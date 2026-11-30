@@ -1,0 +1,92 @@
+{%- comment -%}
+  N°98 Maps: customer account invite (Settings → Notifications → Customer account invite).
+  Same house style as the order confirmation.
+{%- endcomment -%}
+{%- capture email_title -%}Activate your account{%- endcapture -%}
+{%- assign first_name = customer.first_name -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <title>{{ email_title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; background: #E6E0D5; -webkit-text-size-adjust: 100%; }
+    table { border-collapse: collapse; }
+    img { border: 0; display: block; }
+    a { color: #141414; }
+    .serif { font-family: 'Cormorant Garamond', Garamond, Georgia, 'Times New Roman', serif; }
+    .mono { font-family: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    @media (max-width: 620px) {
+      .wrap { width: 100% !important; }
+      .pad { padding-left: 24px !important; padding-right: 24px !important; }
+      .h1 { font-size: 34px !important; }
+      .col { display: block !important; width: 100% !important; padding: 0 0 18px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#E6E0D5;">
+  <div style="display:none;max-height:0;overflow:hidden;">Activate your N°98 Maps account in one click.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E6E0D5;">
+    <tr><td align="center" style="padding:32px 12px;">
+      <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;background:#F4F1EB;">
+
+        <!-- Header -->
+        <tr><td class="pad" style="padding:36px 48px 22px;border-bottom:1px solid #141414;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td valign="middle">
+              {%- if shop.email_logo_url -%}
+                <a href="{{ shop.url }}" style="text-decoration:none;"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 150 }}" style="height:auto;"></a>
+              {%- else -%}
+                <a href="{{ shop.url }}" style="text-decoration:none;color:#141414;"><span class="serif" style="font-size:30px;font-weight:500;color:#141414;">N°98</span><span style="display:inline-block;width:1px;height:22px;background:#141414;margin:0 12px;vertical-align:-3px;"></span><span class="mono" style="font-size:11px;letter-spacing:5px;color:#141414;">MAPS</span></a>
+              {%- endif -%}
+            </td>
+          </tr></table>
+        </td></tr>
+
+        <!-- Intro -->
+        <tr><td class="pad" style="padding:38px 48px 8px;">
+          <p class="mono" style="margin:0 0 14px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">Your account</p>
+          <h1 class="serif h1" style="margin:0;font-size:40px;line-height:1.08;font-weight:400;color:#141414;">
+            {%- if first_name != blank -%}Welcome, {{ first_name }}.{%- else -%}Welcome.{%- endif -%}<br><em style="font-style:italic;">One click to activate.</em>
+          </h1>
+          <p class="sans" style="margin:20px 0 0;font-size:15px;line-height:1.65;color:#47433C;">
+            {%- if custom_message != blank -%}{{ custom_message }}{%- else -%}A customer account has been created for you at N°98 Maps. Activate it to follow your orders and find your maps in one place.{%- endif -%}
+          </p>
+        </td></tr>
+
+        <!-- Button -->
+        <tr><td class="pad" style="padding:26px 48px 4px;">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td style="background:#1E3529;"><a href="{{ customer.account_activation_url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">Activate your account &nbsp;&rarr;</a></td>
+          </tr></table>
+          <p class="sans" style="margin:14px 0 0;font-size:13px;"><a href="{{ shop.url }}" style="color:#141414;">Or visit our store</a></p>
+        </td></tr>
+
+        <!-- Personal note -->
+        <tr><td class="pad" style="padding:40px 48px 0;">
+          <p class="serif" style="margin:0;font-size:20px;line-height:1.45;font-style:italic;color:#141414;">Every map we make is about one place and the story behind it. We are glad you are here.</p>
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td class="pad" style="padding:40px 48px 36px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #141414;"><tr>
+            <td align="center" style="padding-top:22px;">
+              <p class="mono" style="margin:0 0 10px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#141414;">Printed to order &middot; Free shipping in Europe &amp; the US</p>
+              <p class="sans" style="margin:0;font-size:13px;line-height:1.7;color:#5E594F;">
+                Questions? Reply to this email or write to <a href="mailto:{{ shop.email }}" style="color:#141414;">{{ shop.email }}</a><br>
+                <a href="https://wa.me/31613168888" style="color:#141414;">WhatsApp</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/n98.maps/" style="color:#141414;">Instagram</a> &nbsp;&middot;&nbsp; <a href="{{ shop.url }}" style="color:#141414;">n98maps.com</a>
+              </p>
+            </td>
+          </tr></table>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
