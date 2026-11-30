@@ -82,17 +82,24 @@
         </td></tr>
 
         <!-- Buttons -->
+        {%- if fulfillment.tracking_numbers.size == 1 and fulfillment.tracking_url -%}
+          {%- assign main_url = fulfillment.tracking_url -%}{%- assign main_label = 'Track your map' -%}
+        {%- elsif order_status_url -%}
+          {%- assign main_url = order_status_url -%}{%- assign main_label = 'View your order' -%}
+        {%- else -%}
+          {%- assign main_url = shop.url -%}{%- assign main_label = 'Visit our store' -%}
+        {%- endif -%}
         <tr><td class="pad" style="padding:26px 48px 4px;">
           <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-            {%- if fulfillment.tracking_numbers.size == 1 and fulfillment.tracking_url -%}
-            <td style="background:#1E3529;"><a href="{{ fulfillment.tracking_url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">Track your map &nbsp;&rarr;</a></td>
-            {%- if order_status_url -%}<td style="padding-left:16px;" class="sans"><a href="{{ order_status_url }}" style="font-size:13px;color:#141414;">View your order</a></td>{%- endif -%}
-            {%- elsif order_status_url -%}
-            <td style="background:#1E3529;"><a href="{{ order_status_url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">View your order &nbsp;&rarr;</a></td>
-            {%- else -%}
-            <td style="background:#1E3529;"><a href="{{ shop.url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">Visit our store &nbsp;&rarr;</a></td>
+            <td style="background:#1E3529;"><a href="{{ main_url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">{{ main_label }} &nbsp;&rarr;</a></td>
+            {%- if shop_app_tracking_url -%}
+            <td style="width:10px;"></td>
+            <td style="background:#5A31F4;"><a href="{{ shop_app_tracking_url }}" class="sans" style="display:inline-block;padding:12px 20px;font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;white-space:nowrap;">{% if shop_app_tracking_button_variant_key == 'track_with_shop' %}Track with{% else %}Download to track with{% endif %} <img src="{{ 'mailer/shop_logo.png' | cdn_asset_url }}" alt="Shop" width="42" height="17" style="display:inline-block;vertical-align:middle;border:0;"></a></td>
             {%- endif -%}
           </tr></table>
+          {%- if main_label != 'View your order' and order_status_url -%}
+          <p class="sans" style="margin:14px 0 0;font-size:13px;"><a href="{{ order_status_url }}" style="color:#141414;">View your order</a></p>
+          {%- endif -%}
         </td></tr>
 
         <!-- Items -->
