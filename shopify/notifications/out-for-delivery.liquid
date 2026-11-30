@@ -1,0 +1,167 @@
+{%- comment -%}
+  N°98 Maps: out for delivery email (Settings → Notifications → Out for delivery).
+  Same house style as the order confirmation.
+{%- endcomment -%}
+{%- if fulfillment.item_count == item_count -%}
+  {%- assign ofd_head = 'is out for delivery.' -%}{%- assign ofd_eyebrow = 'Out for delivery' -%}{%- assign ofd_whole = true -%}
+{%- elsif fulfillment_status == 'fulfilled' -%}
+  {%- assign ofd_head = 'the last part of your order is out for delivery.' -%}{%- assign ofd_eyebrow = 'Final delivery' -%}
+{%- else -%}
+  {%- assign ofd_head = 'part of your order is out for delivery.' -%}{%- assign ofd_eyebrow = 'Partly out for delivery' -%}
+{%- endif -%}
+{%- capture email_title -%}Your order is out for delivery{%- endcapture -%}
+{%- assign first_name = customer.first_name | default: shipping_address.first_name -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <title>{{ email_title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; background: #E6E0D5; -webkit-text-size-adjust: 100%; }
+    table { border-collapse: collapse; }
+    img { border: 0; display: block; }
+    a { color: #141414; }
+    .serif { font-family: 'Cormorant Garamond', Garamond, Georgia, 'Times New Roman', serif; }
+    .mono { font-family: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    @media (max-width: 620px) {
+      .wrap { width: 100% !important; }
+      .pad { padding-left: 24px !important; padding-right: 24px !important; }
+      .h1 { font-size: 34px !important; }
+      .col { display: block !important; width: 100% !important; padding: 0 0 18px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#E6E0D5;">
+  <div style="display:none;max-height:0;overflow:hidden;">Your map is out for delivery and should be with you today.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E6E0D5;">
+    <tr><td align="center" style="padding:32px 12px;">
+      <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;background:#F4F1EB;">
+
+        <!-- Header -->
+        <tr><td class="pad" style="padding:36px 48px 22px;border-bottom:1px solid #141414;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td valign="middle">
+              {%- if shop.email_logo_url -%}
+                <a href="{{ shop.url }}" style="text-decoration:none;"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 150 }}" style="height:auto;"></a>
+              {%- else -%}
+                <a href="{{ shop.url }}" style="text-decoration:none;color:#141414;"><span class="serif" style="font-size:30px;font-weight:500;color:#141414;">N°98</span><span style="display:inline-block;width:1px;height:22px;background:#141414;margin:0 12px;vertical-align:-3px;"></span><span class="mono" style="font-size:11px;letter-spacing:5px;color:#141414;">MAPS</span></a>
+              {%- endif -%}
+            </td>
+            <td valign="middle" align="right" class="mono" style="font-size:10px;letter-spacing:3px;color:#5E594F;text-transform:uppercase;">Order {{ order_name }}{% if po_number %}<br>PO #{{ po_number }}{% endif %}</td>
+          </tr></table>
+        </td></tr>
+
+        <!-- Intro -->
+        <tr><td class="pad" style="padding:38px 48px 8px;">
+          <p class="mono" style="margin:0 0 14px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">{{ ofd_eyebrow }}</p>
+          <h1 class="serif h1" style="margin:0;font-size:40px;line-height:1.08;font-weight:400;color:#141414;">
+            {%- if ofd_whole -%}
+              {%- if first_name != blank -%}{{ first_name }}, your map<br>{%- else -%}Your map<br>{%- endif -%}<em style="font-style:italic;">{{ ofd_head }}</em>
+            {%- else -%}
+              {%- if first_name != blank -%}{{ first_name }},<br>{%- endif -%}<em style="font-style:italic;">{{ ofd_head | capitalize }}</em>
+            {%- endif -%}
+          </h1>
+          <p class="sans" style="margin:20px 0 0;font-size:15px;line-height:1.65;color:#47433C;">The courier has your parcel and is on the way to your address. Keep an eye on the door, or follow the delivery live with the tracking details below.</p>
+        </td></tr>
+
+        <!-- Tracking -->
+        <tr><td class="pad" style="padding:22px 48px 6px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #DDD6CA;background:#FBFAF7;"><tr>
+            <td style="padding:18px 20px;">
+              {%- if fulfillment.estimated_delivery_at -%}
+                <p class="mono" style="margin:0 0 4px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">Expected</p>
+                <p class="serif" style="margin:0 0 14px;font-size:24px;line-height:1.2;color:#141414;">{{ fulfillment.estimated_delivery_at | date: format: 'date' }}</p>
+              {%- endif -%}
+              <p class="mono" style="margin:0 0 6px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">Tracking</p>
+              {%- if fulfillment.tracking_numbers.size > 0 -%}
+                {%- for tracking_number in fulfillment.tracking_numbers -%}
+                  <p class="sans" style="margin:0 0 4px;font-size:14px;line-height:1.5;color:#141414;">
+                    {%- if fulfillment.tracking_company -%}{{ fulfillment.tracking_company }}: {% endif -%}
+                    {%- if fulfillment.tracking_urls[forloop.index0] -%}<a href="{{ fulfillment.tracking_urls[forloop.index0] }}" style="color:#141414;">{{ tracking_number }}</a>{%- else -%}{{ tracking_number }}{%- endif -%}
+                  </p>
+                {%- endfor -%}
+              {%- else -%}
+                <p class="sans" style="margin:0;font-size:14px;line-height:1.5;color:#141414;">Your tracking details will appear on your order page as soon as the carrier has scanned your parcel.</p>
+              {%- endif -%}
+            </td>
+          </tr></table>
+        </td></tr>
+
+        <!-- Buttons -->
+        {%- if fulfillment.tracking_numbers.size == 1 and fulfillment.tracking_url -%}
+          {%- assign main_url = fulfillment.tracking_url -%}{%- assign main_label = 'Track your map' -%}
+        {%- elsif order_status_url -%}
+          {%- assign main_url = order_status_url -%}{%- assign main_label = 'View your order' -%}
+        {%- else -%}
+          {%- assign main_url = shop.url -%}{%- assign main_label = 'Visit our store' -%}
+        {%- endif -%}
+        <tr><td class="pad" style="padding:26px 48px 4px;">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td style="background:#1E3529;"><a href="{{ main_url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">{{ main_label }} &nbsp;&rarr;</a></td>
+            {%- if shop_app_tracking_url -%}
+            <td style="width:10px;"></td>
+            <td style="background:#5A31F4;"><a href="{{ shop_app_tracking_url }}" class="sans" style="display:inline-block;padding:12px 20px;font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;white-space:nowrap;">{% if shop_app_tracking_button_variant_key == 'track_with_shop' %}Track with{% else %}Download to track with{% endif %} <img src="{{ 'mailer/shop_logo.png' | cdn_asset_url }}" alt="Shop" width="42" height="17" style="display:inline-block;vertical-align:middle;border:0;"></a></td>
+            {%- endif -%}
+          </tr></table>
+          {%- if main_label != 'View your order' and order_status_url -%}
+          <p class="sans" style="margin:14px 0 0;font-size:13px;"><a href="{{ order_status_url }}" style="color:#141414;">View your order</a></p>
+          {%- endif -%}
+        </td></tr>
+
+        <!-- Items -->
+        <tr><td class="pad" style="padding:38px 48px 0;">
+          <p class="mono" style="margin:0 0 10px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">In this parcel</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #141414;">
+            {%- for line in fulfillment.fulfillment_line_items -%}
+            {%- assign li = line.line_item -%}
+            {%- unless li.nested_line_child? -%}
+            <tr>
+              <td valign="top" width="76" style="padding:18px 16px 18px 0;border-bottom:1px solid #DDD6CA;">
+                {%- if li.image -%}<img src="{{ li | img_url: 'compact_cropped' }}" width="60" height="60" alt="" style="width:60px;height:60px;border:1px solid #DDD6CA;">{%- endif -%}
+              </td>
+              <td valign="top" style="padding:18px 0;border-bottom:1px solid #DDD6CA;">
+                <p class="serif" style="margin:0;font-size:21px;line-height:1.2;color:#141414;">{{ li.product.title | default: li.title }}{% if li.quantity > 1 %} <span class="mono" style="font-size:12px;color:#5E594F;">{% if line.quantity < li.quantity %}{{ line.quantity }} of {{ li.quantity }}{% else %}&times; {{ li.quantity }}{% endif %}</span>{% endif %}</p>
+                {%- if li.variant.title != blank and li.variant.title != 'Default Title' -%}
+                  <p class="mono" style="margin:5px 0 0;font-size:11px;letter-spacing:1px;color:#5E594F;">{{ li.variant.title }}</p>
+                {%- endif -%}
+                {%- for property in li.properties -%}
+                  {%- assign p_first = property.first | slice: 0 -%}
+                  {%- if property.last != blank and p_first != '_' and property.first != 'Size' and property.first != 'Frame' and property.first != 'Coordinates' and property.last != 'None' -%}
+                    <p class="sans" style="margin:4px 0 0;font-size:13px;line-height:1.45;color:#47433C;"><span style="color:#8A8378;">{{ property.first }}:</span> {{ property.last }}</p>
+                  {%- endif -%}
+                {%- endfor -%}
+              </td>
+            </tr>
+            {%- endunless -%}
+            {%- endfor -%}
+          </table>
+        </td></tr>
+
+        <!-- Personal note -->
+        <tr><td class="pad" style="padding:40px 48px 0;">
+          <p class="serif" style="margin:0;font-size:20px;line-height:1.45;font-style:italic;color:#141414;">Almost there. We hope it finds the perfect wall.</p>
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td class="pad" style="padding:40px 48px 36px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #141414;"><tr>
+            <td align="center" style="padding-top:22px;">
+              <p class="mono" style="margin:0 0 10px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#141414;">Printed to order &middot; Free shipping in Europe &amp; the US</p>
+              <p class="sans" style="margin:0;font-size:13px;line-height:1.7;color:#5E594F;">
+                Questions? Reply to this email or write to <a href="mailto:{{ shop.email }}" style="color:#141414;">{{ shop.email }}</a><br>
+                <a href="https://wa.me/31613168888" style="color:#141414;">WhatsApp</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/n98.maps/" style="color:#141414;">Instagram</a> &nbsp;&middot;&nbsp; <a href="{{ shop.url }}" style="color:#141414;">n98maps.com</a>
+              </p>
+            </td>
+          </tr></table>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
