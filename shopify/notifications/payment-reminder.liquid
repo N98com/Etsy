@@ -1,0 +1,130 @@
+{%- comment -%}
+  N°98 Maps: payment reminder (Settings → Notifications → Payment reminder).
+  Same house style as the order confirmation.
+{%- endcomment -%}
+{%- assign first_name = customer.first_name | default: billing_address.first_name -%}
+{%- assign ps = payment_schedule -%}
+{%- if ps.overdue? and ps.number_of_days_overdue == 0 -%}
+  {%- assign due_head = 'is due today.' -%}
+{%- elsif ps.due_later? and ps.due_in_days == 0 -%}
+  {%- assign due_head = 'is due today.' -%}
+{%- elsif ps.overdue? and ps.number_of_days_overdue == 1 -%}
+  {%- assign due_head = 'was due yesterday.' -%}
+{%- elsif ps.due_later? and ps.due_in_days == 1 -%}
+  {%- assign due_head = 'is due tomorrow.' -%}
+{%- elsif ps.due_later? and ps.due_in_days > 1 -%}
+  {%- capture due_head -%}is due in {{ ps.due_in_days }} days.{%- endcapture -%}
+{%- else -%}
+  {%- capture due_head -%}is {{ ps.number_of_days_overdue }} days overdue.{%- endcapture -%}
+{%- endif -%}
+{%- capture email_title -%}Payment reminder for order {{ order_name }}{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <title>{{ email_title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; background: #E6E0D5; -webkit-text-size-adjust: 100%; }
+    table { border-collapse: collapse; }
+    img { border: 0; display: block; }
+    a { color: #141414; }
+    .serif { font-family: 'Cormorant Garamond', Garamond, Georgia, 'Times New Roman', serif; }
+    .mono { font-family: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    @media (max-width: 620px) {
+      .wrap { width: 100% !important; }
+      .pad { padding-left: 24px !important; padding-right: 24px !important; }
+      .h1 { font-size: 34px !important; }
+      .col { display: block !important; width: 100% !important; padding: 0 0 18px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#E6E0D5;">
+  <div style="display:none;max-height:0;overflow:hidden;">A friendly reminder about the payment for order {{ order_name }}.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E6E0D5;">
+    <tr><td align="center" style="padding:32px 12px;">
+      <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;background:#F4F1EB;">
+
+        <!-- Header -->
+        <tr><td class="pad" style="padding:36px 48px 22px;border-bottom:1px solid #141414;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td valign="middle">
+              {%- if shop.email_logo_url -%}
+                <a href="{{ shop.url }}" style="text-decoration:none;"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 150 }}" style="height:auto;"></a>
+              {%- else -%}
+                <a href="{{ shop.url }}" style="text-decoration:none;color:#141414;"><span class="serif" style="font-size:30px;font-weight:500;color:#141414;">N°98</span><span style="display:inline-block;width:1px;height:22px;background:#141414;margin:0 12px;vertical-align:-3px;"></span><span class="mono" style="font-size:11px;letter-spacing:5px;color:#141414;">MAPS</span></a>
+              {%- endif -%}
+            </td>
+            <td valign="middle" align="right" class="mono" style="font-size:10px;letter-spacing:3px;color:#5E594F;text-transform:uppercase;">Order {{ order_name }}{% if po_number %}<br>PO #{{ po_number }}{% endif %}</td>
+          </tr></table>
+        </td></tr>
+
+        <!-- Intro -->
+        <tr><td class="pad" style="padding:38px 48px 8px;">
+          <p class="mono" style="margin:0 0 14px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">Payment reminder</p>
+          <h1 class="serif h1" style="margin:0;font-size:40px;line-height:1.08;font-weight:400;color:#141414;">
+            {%- if first_name != blank -%}{{ first_name }}, your payment<br>{%- else -%}Your payment<br>{%- endif -%}<em style="font-style:italic;">{{ due_head }}</em>
+          </h1>
+          <p class="sans" style="margin:20px 0 0;font-size:15px;line-height:1.65;color:#47433C;">
+            {%- if custom_message != blank -%}
+              {{ custom_message }}
+            {%- elsif ps.overdue? and ps.number_of_days_overdue == 0 -%}
+              A friendly reminder that the payment for order {{ order_name }} is due today.
+            {%- elsif ps.due_later? -%}
+              A friendly reminder that the payment for order {{ order_name }} is due on {{ ps.due_at | date: format: 'date' }}.
+            {%- else -%}
+              A friendly reminder that the payment for order {{ order_name }} was due on {{ ps.due_at | date: format: 'date' }}. Already paid? Then you can ignore this email.
+            {%- endif -%}
+          </p>
+        </td></tr>
+
+        <!-- Amount -->
+        <tr><td class="pad" style="padding:22px 48px 6px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #DDD6CA;background:#FBFAF7;"><tr>
+            <td style="padding:18px 20px;">
+              <p class="mono" style="margin:0 0 4px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">Amount due</p>
+              <p class="serif" style="margin:0;font-size:28px;line-height:1.2;color:#141414;">{{ ps.amount_due | money_with_currency }}</p>
+              {%- if ps.due_at -%}
+              <p class="mono" style="margin:14px 0 4px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#5E594F;">Due date</p>
+              <p class="sans" style="margin:0;font-size:14px;line-height:1.5;color:#141414;">{{ ps.due_at | date: format: 'date' }}</p>
+              {%- endif -%}
+            </td>
+          </tr></table>
+        </td></tr>
+
+        {%- if checkout_payment_collection_url -%}
+        <!-- Button -->
+        <tr><td class="pad" style="padding:26px 48px 4px;">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td style="background:#1E3529;"><a href="{{ checkout_payment_collection_url }}" class="sans" style="display:inline-block;padding:15px 26px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F4F1EB;text-decoration:none;">Pay now &nbsp;&rarr;</a></td>
+          </tr></table>
+        </td></tr>
+        {%- endif -%}
+
+        <!-- Personal note -->
+        <tr><td class="pad" style="padding:40px 48px 0;">
+          <p class="serif" style="margin:0;font-size:20px;line-height:1.45;font-style:italic;color:#141414;">Questions about this payment? Just reply to this email, we are happy to help.</p>
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td class="pad" style="padding:40px 48px 36px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #141414;"><tr>
+            <td align="center" style="padding-top:22px;">
+              <p class="mono" style="margin:0 0 10px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#141414;">Printed to order &middot; Free shipping in Europe &amp; the US</p>
+              <p class="sans" style="margin:0;font-size:13px;line-height:1.7;color:#5E594F;">
+                Questions? Reply to this email or write to <a href="mailto:{{ shop.email }}" style="color:#141414;">{{ shop.email }}</a><br>
+                <a href="https://wa.me/31613168888" style="color:#141414;">WhatsApp</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/n98.maps/" style="color:#141414;">Instagram</a> &nbsp;&middot;&nbsp; <a href="{{ shop.url }}" style="color:#141414;">n98maps.com</a>
+              </p>
+            </td>
+          </tr></table>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
