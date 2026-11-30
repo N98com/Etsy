@@ -1,0 +1,22 @@
+{
+ "REFUND_POLICY": {
+  "fp": "bc0adbb8e6dbd2f0374170549d34bdb95dc5a394e05364756fd4047e728ffb6f",
+  "date": "2026-11-27"
+ },
+ "SHIPPING_POLICY": {
+  "fp": "88c11e9323f29dd897c60aa7e750a58a75d000b78eb660d2b06314d4bbd0a388",
+  "date": "2026-11-27"
+ },
+ "TERMS_OF_SERVICE": {
+  "fp": "bac9c93a980b7973a6bdf151afb9a68ac059bedd30a5f56a064100a963824f82",
+  "date": "2026-11-27"
+ },
+ "CONTACT_INFORMATION": {
+  "fp": "351e1d733b3edeee07e83a6c849f44a5866959a0e67336c7fa630a4b90f3307e",
+  "date": "2026-11-30"
+ },
+ "PRIVACY_POLICY": {
+  "fp": "966693b79c44b576f4bf814bcf82407ce9ad308e1c539df4c3af22f6c9fbe7d5",
+  "date": "2026-11-30"
+ }
+}

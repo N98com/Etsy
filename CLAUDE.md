@@ -37,11 +37,14 @@
   (title, done, done_at, position). Read it with `select * from roadmap_items order by done, position`;
   tick an item off with `update roadmap_items set done = true, done_at = now() where id = …` once Bram and
   Claude have actually finished it. Check this list when finishing work.
-- Shop policies (refund, shipping, terms) live in `tools/legal/` (English source + nl/de/fr/sv/nb);
+- Shop policies (refund, shipping, terms, contact, privacy) live in `tools/legal/` (English source + nl/de/fr/sv/nb/pl/it;
+  privacy in `privacy.py`, contact in `contact.py`). "Last updated" is automatic: build.py stamps today's date on every
+  policy whose text changed (fingerprints in `tools/legal/dates.json`); never edit dates by hand, always rebuild and push
+  after any change. The German contact page and privacy policy name the owner (Inhaber: Bram Engbers); keep it DE only.
   `python3 tools/legal/build.py` checks and writes `tools/legal/out/policies.json` + `shopify-en.json`.
   Push, then POST {action:'policies', url:<raw shopify-en.json>} to the Supabase function shopify-translate
   (the app has write_legal_policies); translations: POST {url:<raw tools/i18n/shopify/policies-tr.json>}
-  (items {id: ShopPolicy gid, locale, t:{body}}). Policy ids: POST {action:'policy_ids'}.
+  (items {id: ShopPolicy gid, locale, t:{body}}, written by build.py). Policy ids: POST {action:'policy_ids'}.
 - "On the wall" (designer): eleven fixed walls in `img/rooms/` (forest = `img/room-wall-empty.jpg`). Each palette is linked
   to a wall in `PALETTE_WALLS` (end of `js/mapPalettes.js`); a new palette without an entry gets one automatically from
   `paletteWall()` (same rules, from its background colours). Add an entry only to override that choice.

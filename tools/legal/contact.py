@@ -16,7 +16,7 @@ C = {
 <p>E-mail: {MAIL}<br>Website: n98maps.com</p>
 <p>We reageren meestal binnen 2 werkdagen. Dit is ons bedrijfsadres en geen winkel: bestellen kan alleen online.</p>""",
 'de': f"""<h2>Firmenangaben</h2>
-<p>N°98 Maps<br>{ADDR}Niederlande</p>
+<p>N°98 Maps<br>Inhaber: Bram Engbers<br>{ADDR}Niederlande</p>
 <p>Niederländische Handelskammer (KvK): {KVK}</p>
 <h2>Kontakt</h2>
 <p>E-Mail: {MAIL}<br>Website: n98maps.com</p>
