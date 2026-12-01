@@ -13,13 +13,9 @@
        ?v=N: cache-busting, verhoog bij elke push die css/shop.css of
        js/shop.js wijzigt. -->
   <link rel="stylesheet" href="css/shop.css?v=38">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Eerste regel: de shop-huisstijl. Tweede regel: de onderschrift-fonts
-       die de kaart zelf tekent (zie CAPTION_FONT_PRESETS in location.js) —
-       die moeten hier ook geladen zijn, anders tekent het canvas een fallback. -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@700&family=EB+Garamond:ital,wght@1,400&family=Playfair+Display:wght@700&family=Space+Mono:wght@400;700&family=Kalam:wght@700&family=Archivo+Black&family=Bebas+Neue&family=Lobster+Two:wght@700&family=Kaushan+Script&display=swap">
+  <link rel="stylesheet" href="css/fonts.css?v=1">
+  <!-- fonts.css: alle lettertypes zelf gehost (fonts/), ook de onderschrift-fonts
+       die de kaart zelf tekent (zie CAPTION_FONT_PRESETS in location.js); geen Google Fonts. -->
 </head>
 <body class="shop">
   <div class="shop-app">
