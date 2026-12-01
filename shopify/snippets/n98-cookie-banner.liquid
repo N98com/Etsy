@@ -1,8 +1,10 @@
 {%- comment -%}
   N°98 house style for Shopify's built-in cookie banner (Settings → Customer privacy → Cookie banner).
   Colours come from the banner settings (custom: #F4F1EB / #141414 / #1E3529 / #F4F1EB); this only adds
-  type, square corners and spacing. Rendered in layout/theme.liquid.
+  type, square corners and spacing. Rendered in layout/theme.liquid (in <head>, on every page),
+  so it also loads the self-hosted shop fonts (snippets/n98-fonts.liquid).
 {%- endcomment -%}
+{%- render 'n98-fonts' -%}
 <style>
   .shopify-pc__banner__dialog, .shopify-pc__prefs__dialog,
   .shopify-pc__banner__dialog p, .shopify-pc__prefs__dialog p, .shopify-pc__prefs__dialog label {
