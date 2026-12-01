@@ -1,0 +1,16 @@
+{%- doc -%}
+  N°98 Maps: fixed text under the cart total, per language.
+  Free shipping only to the EU countries and the US (other countries pay shipping at checkout).
+
+  @param {boolean} [has_discounts_enabled] - (not used)
+{%- enddoc -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'nl' -%}<small>Inclusief btw. Gratis verzending in Europa en naar de VS.</small>
+  {%- when 'de' -%}<small>Inkl. MwSt. Kostenloser Versand in Europa und in die USA.</small>
+  {%- when 'fr' -%}<small>TVA incluse. Livraison gratuite en Europe et aux États-Unis.</small>
+  {%- when 'sv' -%}<small>Inklusive moms. Fri frakt i Europa och till USA.</small>
+  {%- when 'nb' -%}<small>Inkludert mva. Gratis frakt i Europa og til USA.</small>
+  {%- when 'pl' -%}<small>Cena zawiera VAT. Darmowa wysyłka w Europie i do USA.</small>
+  {%- when 'it' -%}<small>IVA inclusa. Spedizione gratuita in Europa e negli Stati Uniti.</small>
+  {%- else -%}<small>Taxes included. Free shipping in Europe &amp; the US.</small>
+{%- endcase -%}
