@@ -127,7 +127,7 @@ def build():
         if f.name == 'n98-maps-home.liquid':
             # every language in its own snippet; the section picks one
             body = body.replace('{{ section.id }}', '{{ n98_sid }}')
-            params = "n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews"
+            params = "n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks"
             parts = [pre, '\n{%- case request.locale.iso_code -%}\n']
             for l in LANGS:
                 d, raw = tr[l]

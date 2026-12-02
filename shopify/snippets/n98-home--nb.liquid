@@ -67,6 +67,9 @@
 
 /* cadeau */
 .n98h .n98-occasions { background: var(--paper, #F4F1EB); }
+.n98h .n98-reviews { background: var(--paper, #F4F1EB); border-top: 1px solid var(--line, #DDD6CA); }
+.n98h .n98-reviews .n98-wrap { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+.n98h .n98-reviews-app { margin-top: clamp(24px, 3vw, 40px); }
 .n98h .n98-occasions .n98-wrap { padding-top: clamp(72px, 9vw, 120px); padding-bottom: clamp(40px, 5vw, 64px); }
 .n98h .n98-occ-lede { max-width: 26em; margin: 0; color: #5E594F; font-size: 16px; line-height: 1.6; }
 .n98h .n98-occ-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
@@ -496,6 +499,17 @@
       <p class="n98-occ-guides">Gaveguider: <a href="/nb/pages/wedding-gift-map">Bryllup</a> · <a href="/nb/pages/housewarming-gift-map">Innflytting</a> · <a href="/nb/pages/anniversary-gift-map">Bryllupsdag</a> · <a href="/nb/pages/new-baby-map-print">Ny baby</a> · <a href="/nb/pages/valentines-gift-map">Valentinsdagen</a> · <a href="/nb/pages/memorial-map-print">Til minne</a></p>
     </div>
   </section>
+
+{%- if n98_app_blocks != blank -%}
+<section class="n98-reviews" id="reviews">
+  <div class="n98-wrap">
+    <div class="n98-sec-head n98-reveal">
+      <div class="n98-stack"><p class="n98-eyebrow">Fra kundene våre</p><h2>På ekte vegger, <em>i ekte hjem.</em></h2></div>
+    </div>
+    <div class="n98-reviews-app">{{ n98_app_blocks }}</div>
+  </div>
+</section>
+{%- endif -%}
 
 <section class="n98-steps" id="how-it-works">
     <div class="n98-wrap">

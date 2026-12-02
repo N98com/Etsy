@@ -290,7 +290,10 @@
     "from": "od",
     "reviews": "opinii",
     "Delivered in 5 to 10 working days": "Dostawa w 5 do 10 dni roboczych",
-    "N°98 Maps · KvK 42231154 · VAT NL005604012B85 · Oldenzaal, NL": "N°98 Maps · KvK 42231154 · VAT NL005604012B85 · Oldenzaal, NL"
+    "N°98 Maps · KvK 42231154 · VAT NL005604012B85 · Oldenzaal, NL": "N°98 Maps · KvK 42231154 · VAT NL005604012B85 · Oldenzaal, NL",
+    "From our customers": "Od naszych klientów",
+    "On real walls,": "Na prawdziwych ścianach,",
+    "in real homes.": "w prawdziwych domach."
   },
   "raw": {
     "n98-maps-home.liquid": [
