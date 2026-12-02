@@ -60,6 +60,9 @@
 .n98h .n98-sec-head h2 { font-size: clamp(38px, 4.6vw, 62px); line-height: 1.02; max-width: 15em; }
 .n98h .n98-sec-head .n98-stack { display: flex; flex-direction: column; gap: 14px; }
 .n98h .n98-step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98h .n98-steps-cta { grid-column: -2 / -1; }
+.n98h .n98-btn-green { background: #142019; border-color: #142019; color: #EDE8DE; width: 100%; }
+.n98h .n98-btn-green:hover { background: #1F3127; border-color: #1F3127; }
 .n98h .n98-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
 .n98h .n98-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
 .n98h .n98-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
@@ -267,6 +270,7 @@
   .n98h .n98-frame.is-wide { width: min(100%, 480px); }
   .n98h .n98-find input { font-size: 21px; }
   .n98h .n98-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+  .n98h .n98-steps-cta { grid-column: 1 / -1; }
   .n98h .n98-step p { font-size: 14px; }
 }
 
@@ -513,7 +517,6 @@
     <div class="n98-wrap">
       <div class="n98-sec-head n98-reveal">
         <h2>Six étapes d’un souvenir à une <em>carte au mur.</em></h2>
-        <a class="n98-link-line" href="{{ n98_configurator_url }}">Commencer</a>
       </div>
       <div class="n98-step-grid">
         <div class="n98-step n98-reveal"><span class="n98-num">I</span><h3>Lieu</h3><p>Cherchez une ville, une rue ou un seuil, faites glisser et zoomez jusqu’au bon cadrage, puis vérifiez les mots sur votre carte.</p></div>
@@ -522,6 +525,7 @@
         <div class="n98-step n98-reveal"><span class="n98-num">IV</span><h3>Texte</h3><p>Choisissez une police, une taille et une couleur pour vos mots : un nom, une date, une phrase qui compte.</p></div>
         <div class="n98-step n98-reveal"><span class="n98-num">V</span><h3>Repères</h3><p>Marquez l’endroit où tout s’est passé d’un cœur, d’une maison, de deux alliances ou de vos initiales. Facultatif, et facile à passer.</p></div>
         <div class="n98-step n98-reveal"><span class="n98-num">VI</span><h3>Format &amp; cadre</h3><p>Huit formats galerie, en tirage seul ou dans un cadre en pin massif, prêt à accrocher. Voyez-la au mur, à l’échelle, avant de commander.</p></div>
+        <div class="n98-steps-cta n98-reveal"><a class="n98-btn n98-btn-green" href="{{ n98_configurator_url }}">Commencer <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
       </div>
     </div>
   </section>
