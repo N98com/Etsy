@@ -11,6 +11,13 @@
 {% render 'n98-page-styles' %}
 <div class="n98h n98p">
 <style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; }
 .n98p .n98p-pick { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: 8px; }
 .n98p .n98p-roombox { position: sticky; top: calc(var(--header-height, 80px) + 24px); }
 .n98p .n98-room {
