@@ -25,7 +25,7 @@ SHIPPING_POLICY="""<h2>Koszty wysyłki</h2>
 <h2>Adres dostawy</h2>
 <p>Sprawdź dokładnie adres dostawy. Jeśli paczki nie można doręczyć, ponieważ adres był niepełny lub błędny, skontaktuj się z nami, a razem znajdziemy rozwiązanie.</p>""",
 TERMS_OF_SERVICE=f"""<h2>1. O nas</h2>
-<p>Niniejszy regulamin dotyczy każdego zamówienia złożonego w n98maps.com. N°98 Maps jest zarejestrowane w holenderskiej Izbie Handlowej (KvK) pod numerem 42231154. Pełne dane firmy znajdziesz na naszej stronie z danymi kontaktowymi.</p>
+<p>Niniejszy regulamin dotyczy każdego zamówienia złożonego w n98maps.com. N°98 Maps jest zarejestrowane w holenderskiej Izbie Handlowej (KvK) pod numerem 42231154, numer VAT UE NL005604012B85. Pełne dane firmy znajdziesz na naszej stronie z danymi kontaktowymi.</p>
 <h2>2. Twój projekt</h2>
 <p>Mapę projektujesz samodzielnie w naszym projektancie. Przed zamówieniem dokładnie sprawdź w podglądzie miejsce, tekst, imiona, daty i pisownię. Drukujemy dokładnie ten projekt, który zatwierdzisz. Dane mapy pochodzą z otwartych źródeł i mogą zawierać drobne nieścisłości lub być nieaktualne; nie jest to wada.</p>
 <h2>3. Twój tekst</h2>
@@ -77,7 +77,7 @@ SHIPPING_POLICY="""<h2>Costi di spedizione</h2>
 <h2>Indirizzo di consegna</h2>
 <p>Controlla attentamente l’indirizzo di consegna. Se un pacco non può essere consegnato perché l’indirizzo era incompleto o errato, contattaci e troveremo insieme una soluzione.</p>""",
 TERMS_OF_SERVICE=f"""<h2>1. Chi siamo</h2>
-<p>Queste condizioni si applicano a ogni ordine effettuato su n98maps.com. N°98 Maps è iscritta alla Camera di Commercio dei Paesi Bassi (KvK) con il numero 42231154. Tutti i dati dell’azienda sono nella nostra pagina con le informazioni di contatto.</p>
+<p>Queste condizioni si applicano a ogni ordine effettuato su n98maps.com. N°98 Maps è iscritta alla Camera di Commercio dei Paesi Bassi (KvK) con il numero 42231154, partita IVA NL005604012B85. Tutti i dati dell’azienda sono nella nostra pagina con le informazioni di contatto.</p>
 <h2>2. Il tuo design</h2>
 <p>Crei la tua mappa da solo nel nostro editor. Prima di ordinare, controlla con attenzione nell’anteprima il luogo, il testo, i nomi, le date e l’ortografia. Stampiamo esattamente il design che approvi. I dati cartografici provengono da fonti aperte e possono contenere piccole imprecisioni o non essere aggiornati; questo non è un difetto.</p>
 <h2>3. Il tuo testo</h2>
