@@ -294,7 +294,19 @@
     "N°98 Maps · KvK 42231154 · VAT NL005604012B85 · Oldenzaal, NL": "N°98 Maps · KvK 42231154 · USt-IdNr. NL005604012B85 · Oldenzaal, NL",
     "From our customers": "Von unseren Kunden",
     "On real walls,": "An echten Wänden,",
-    "in real homes.": "in echten Wohnungen."
+    "in real homes.": "in echten Wohnungen.",
+    "Venice map print in Rosé Hour": "Kartendruck von Venedig in Rosé Hour",
+    "Venice": "Venedig",
+    "Vienna map print in Champagne Dusk": "Kartendruck von Wien in Champagne Dusk",
+    "Vienna": "Wien",
+    "Stockholm map print in Northern Lights": "Kartendruck von Stockholm in Northern Lights",
+    "Stockholm": "Stockholm",
+    "Rotterdam map print in Fire Opal": "Kartendruck von Rotterdam in Fire Opal",
+    "Rotterdam": "Rotterdam",
+    "Las Vegas map print in Tropical Dusk": "Kartendruck von Las Vegas in Tropical Dusk",
+    "Las Vegas": "Las Vegas",
+    "Ghent map print in Emerald Halo": "Kartendruck von Gent in Emerald Halo",
+    "Ghent": "Gent"
   },
   "raw": {
     "n98-maps-home.liquid": [
