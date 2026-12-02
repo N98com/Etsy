@@ -1133,6 +1133,24 @@
     // plaatst de klant zelf in stap V (het icoon staat al klaar).
     // De suggesties onder "Your map will say" alleen met gifts=1 of een
     // gelegenheid, zodat de live winkel ongewijzigd blijft tot we live gaan.
+    // #place=Oldenzaal (het zoekveld op de homepage): zoek die plek meteen en
+    // kies het eerste resultaat, zodat de klant direct zijn eigen kaart ziet.
+    (function placeHandoff() {
+      const m = /(?:^|[#&])place=([^&#]+)/.exec(window.location.hash);
+      if (!m || STUDIO) return;
+      let q = '';
+      try { q = decodeURIComponent(m[1].replace(/\+/g, ' ')).trim().slice(0, 120); } catch (e) { return; }
+      const input = $('locationSearchInput'), btn = $('locationSearchBtn'), list = $('locationSearchResults');
+      if (!q || !input || !btn || !list) return;
+      input.value = q;
+      const obs = new MutationObserver(() => {
+        const first = list.querySelector('button.location-search-result');
+        if (first) { obs.disconnect(); first.click(); }
+      });
+      obs.observe(list, { childList: true });
+      setTimeout(() => obs.disconnect(), 20000);
+      btn.click();
+    })();
     (function gifts() {
       const T = window.N98T || (x => x);
       const OCCASIONS = {

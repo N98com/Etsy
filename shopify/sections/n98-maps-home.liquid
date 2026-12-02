@@ -1,11 +1,23 @@
 {%- comment -%}
-  N°98 Maps — landingspagina. GEGENEREERD uit home.html door
-  tools/build-shopify-home.py; pas home.html aan en draai het script opnieuw.
+  N°98 Maps — landingspagina. Oorspronkelijk gemaakt uit home.html met
+  tools/build-shopify-home.py, maar sinds v40 is DIT bestand de bron (home.html loopt achter).
+  Bewerk dit bestand en draai python3 tools/i18n/build.py.
 {%- endcomment -%}
 {%- liquid
   assign n98_handle = section.settings.configurator_handle | default: 'design-your-map'
   assign n98_configurator_url = routes.root_url | append: '/products/' | append: n98_handle | replace: '//', '/'
   assign n98_app_url = section.settings.app_url | default: 'https://n98com.github.io/Etsy/shop.html'
+  assign n98_product = all_products[n98_handle]
+  assign n98_from = n98_product.price_min | money_without_trailing_zeros
+  assign n98_framed_min = n98_product.price_max
+  for v in n98_product.variants
+    if v.option2 != 'No frame' and v.price < n98_framed_min
+      assign n98_framed_min = v.price
+    endif
+  endfor
+  assign n98_framed_from = n98_framed_min | money_without_trailing_zeros
+  assign n98_rating = shop.metafields.judgeme.all_reviews_rating | default: 0
+  assign n98_reviews = shop.metafields.judgeme.all_reviews_count | default: 0 | plus: 0
 -%}
 {%- case request.locale.iso_code -%}
   {%- when 'de' -%}{% render 'n98-home--de', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id %}

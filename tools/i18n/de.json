@@ -277,7 +277,20 @@
     "Yes. Every size comes in portrait or landscape, at the same price. You choose it while you design, and the preview turns with it.": "Ja. Jede Größe gibt es im Hoch- oder Querformat, zum selben Preis. Du wählst es beim Gestalten, und die Vorschau dreht sich mit.",
     "Nothing within the EU and the US: shipping there is always free, so the price you see is the price you pay. We also ship to Norway and Switzerland, where the shipping cost is shown at checkout.": "Nichts innerhalb der EU und in die USA: Dorthin ist der Versand immer kostenlos, der Preis, den du siehst, ist also der Preis, den du zahlst. Wir liefern auch nach Norwegen und in die Schweiz, die Versandkosten dafür siehst du an der Kasse.",
     "Every map is printed fresh after you order, at a print studio close to you. Most orders arrive within 3–7 working days in the Netherlands and the rest of Europe, and within 5–10 working days elsewhere.": "Jede Karte wird nach deiner Bestellung frisch gedruckt, in einer Druckerei in deiner Nähe. Die meisten Bestellungen kommen innerhalb von 3 bis 7 Werktagen in den Niederlanden und im übrigen Europa an, und innerhalb von 5 bis 10 Werktagen anderswo.",
-    "Payment methods": "Zahlungsarten"
+    "Payment methods": "Zahlungsarten",
+    "Custom map print": "Personalisierter Kartendruck",
+    "Delivered in 3 to 7 working days": "In 3 bis 7 Werktagen bei dir",
+    "Design it": "Gestalten",
+    "Free reprint if it isn't right": "Kostenloser Neudruck, falls etwas nicht stimmt",
+    "Make it yours": "Mach sie zu deiner",
+    "Or start without a place": "Oder ohne Ort beginnen",
+    "Prints from": "Drucke ab",
+    "Type a city, street or address": "Stadt, Straße oder Adresse eingeben",
+    "Where is your place?": "Wo ist dein Ort?",
+    "framed from": "gerahmt ab",
+    "from": "ab",
+    "reviews": "Bewertungen",
+    "Delivered in 5 to 10 working days": "In 5 bis 10 Werktagen bei dir"
   },
   "raw": {
     "n98-maps-home.liquid": [

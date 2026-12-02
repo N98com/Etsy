@@ -56,9 +56,12 @@
     var frame = document.getElementById('n98c-frame-{{ section.id }}');
     // Homepage handoff: /products/...#design=... (een kaart uit de galerij) of
     // #occasion=... (een cadeau-sjabloon) opent de designer daarmee
-    if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+)$/.test(window.location.hash)) {
+    // #place=... (het zoekveld op de homepage, of ?place= zonder JavaScript) zoekt die plek meteen
+    var placeQ = new URLSearchParams(window.location.search).get('place');
+    if (placeQ && !window.location.hash) window.location.hash = 'place=' + encodeURIComponent(placeQ.slice(0, 120));
+    if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
-      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
     }
     var APP_ORIGIN = new URL(frame.src).origin;
     var CART_URL = {{ routes.cart_url | json }};

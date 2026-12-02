@@ -276,7 +276,20 @@
     "Yes. Every size comes in portrait or landscape, at the same price. You choose it while you design, and the preview turns with it.": "Ja. Alle størrelser finnes stående eller liggende, til samme pris. Du velger det mens du designer, og forhåndsvisningen snur seg med.",
     "Nothing within the EU and the US: shipping there is always free, so the price you see is the price you pay. We also ship to Norway and Switzerland, where the shipping cost is shown at checkout.": "Ingenting innenfor EU og USA: dit er frakten alltid gratis, så prisen du ser, er prisen du betaler. Vi sender også til Norge og Sveits, der fraktkostnaden vises i kassen.",
     "Every map is printed fresh after you order, at a print studio close to you. Most orders arrive within 3–7 working days in the Netherlands and the rest of Europe, and within 5–10 working days elsewhere.": "Hvert kart trykkes ferskt etter bestillingen din, hos et trykkeri nær deg. De fleste bestillinger kommer frem innen 3 til 7 virkedager i Nederland og resten av Europa, og innen 5 til 10 virkedager andre steder.",
-    "Payment methods": "Betalingsmåter"
+    "Payment methods": "Betalingsmåter",
+    "Custom map print": "Personlig karttrykk",
+    "Delivered in 3 to 7 working days": "Levert innen 3 til 7 virkedager",
+    "Design it": "Design den",
+    "Free reprint if it isn't right": "Gratis nytt trykk hvis noe ikke stemmer",
+    "Make it yours": "Gjør den til din",
+    "Or start without a place": "Eller start uten et sted",
+    "Prints from": "Trykk fra",
+    "Type a city, street or address": "Skriv en by, gate eller adresse",
+    "Where is your place?": "Hvor er stedet ditt?",
+    "framed from": "innrammet fra",
+    "from": "fra",
+    "reviews": "omtaler",
+    "Delivered in 5 to 10 working days": "Levert innen 5 til 10 virkedager"
   },
   "raw": {
     "n98-maps-home.liquid": [

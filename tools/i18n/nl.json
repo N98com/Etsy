@@ -276,7 +276,20 @@
     "Yes. Every size comes in portrait or landscape, at the same price. You choose it while you design, and the preview turns with it.": "Ja. Elk formaat is er staand of liggend, voor dezelfde prijs. Je kiest het tijdens het ontwerpen en het voorbeeld draait mee.",
     "Nothing within the EU and the US: shipping there is always free, so the price you see is the price you pay. We also ship to Norway and Switzerland, where the shipping cost is shown at checkout.": "Niets binnen de EU en de VS: verzending is daar altijd gratis, dus de prijs die je ziet, is de prijs die je betaalt. We versturen ook naar Noorwegen en Zwitserland, daar zie je de verzendkosten bij het afrekenen.",
     "Every map is printed fresh after you order, at a print studio close to you. Most orders arrive within 3–7 working days in the Netherlands and the rest of Europe, and within 5–10 working days elsewhere.": "Elke kaart wordt vers gedrukt na je bestelling, bij een drukkerij dichtbij jou. De meeste bestellingen komen binnen 3 tot 7 werkdagen aan in Nederland en de rest van Europa, en binnen 5 tot 10 werkdagen elders.",
-    "Payment methods": "Betaalmethodes"
+    "Payment methods": "Betaalmethodes",
+    "Custom map print": "Kaartprint op maat",
+    "Delivered in 3 to 7 working days": "Binnen 3 tot 7 werkdagen in huis",
+    "Design it": "Ontwerp hem",
+    "Free reprint if it isn't right": "Gratis nieuwe print als hij niet klopt",
+    "Make it yours": "Maak hem van jou",
+    "Or start without a place": "Of begin zonder plek",
+    "Prints from": "Prints vanaf",
+    "Type a city, street or address": "Typ een stad, straat of adres",
+    "Where is your place?": "Waar ligt jouw plek?",
+    "framed from": "ingelijst vanaf",
+    "from": "vanaf",
+    "reviews": "reviews",
+    "Delivered in 5 to 10 working days": "Binnen 5 tot 10 werkdagen in huis"
   },
   "raw": {
     "n98-maps-home.liquid": [

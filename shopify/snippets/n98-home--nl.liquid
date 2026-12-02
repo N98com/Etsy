@@ -188,6 +188,37 @@
 .n98h .n98-hero2 .n98-btn-solid:hover { background: #fff; }
 .n98h .n98-hero2 .n98-assure { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(237, 232, 222, 0.6); }
 
+/* zoekbalk, prijs en beloftes (v55) */
+.n98h .n98-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.n98h .n98-find--solid { background: var(--hero-ink); border: 0; max-width: 560px; }
+.n98h .n98-find--solid input { color: #141513; padding: 0 18px; font-size: clamp(19px, 1.7vw, 23px); }
+.n98h .n98-find--solid input::placeholder { color: rgba(20, 21, 19, 0.45); }
+.n98h .n98-find--solid button { background: #C9B27C; color: #141513; padding: 0 22px; font-weight: 600; letter-spacing: 0.2em; }
+.n98h .n98-find--solid button:hover { background: #D6C08C; }
+.n98h .n98-find--solid:focus-within { box-shadow: 0 0 0 2px #C9B27C; }
+.n98h .n98-hero-price { color: var(--hero-soft); font-size: 15px; font-weight: 300; }
+.n98h .n98-hero-price b { font-family: var(--serif); font-weight: 500; font-size: 1.6em; color: var(--hero-ink); letter-spacing: 0; }
+.n98h .n98-hero-price .n98-dot { opacity: 0.5; margin: 0 4px; }
+.n98h .n98-promises { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.n98h .n98-promises li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--hero-soft); }
+.n98h .n98-promises li::before { content: '✓'; display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid #C9B27C; border-radius: 50%; color: #C9B27C; font-size: 10px; }
+.n98h .n98-promises li.n98-stars::before { display: none; }
+.n98h .n98-promises li.n98-stars > span:first-child { color: #D8B45A; letter-spacing: 2px; }
+.n98h .n98-skip { align-self: flex-start; color: var(--hero-soft); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.n98h .n98-skip:hover { color: var(--hero-ink); }
+.n98h .n98-sticky { display: none; }
+@media (max-width: 899px) {
+  .n98h .n98-sticky {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: var(--paper); box-shadow: 0 -10px 28px rgba(20, 20, 20, 0.18); transform: translateY(110%); transition: transform 0.35s var(--ease);
+  }
+  .n98h .n98-sticky.is-on { transform: none; }
+  .n98h .n98-sticky-txt { display: flex; flex-direction: column; line-height: 1.15; font-size: 12px; color: var(--mute); }
+  .n98h .n98-sticky-txt b { font-family: var(--serif); font-weight: 500; font-size: 21px; color: var(--ink); }
+  .n98h .n98-sticky .n98-btn { min-height: 48px; padding: 0 18px; font-size: 10.5px; }
+}
+
 /* de lijst met de tekenende kaart */
 .n98h .n98-frame {
   --fw: clamp(10px, 1.1vw, 16px); --mat: clamp(16px, 2.4vw, 34px);
@@ -223,10 +254,15 @@
 .n98h .n98-now b { font-weight: 400; color: var(--hero-ink); }
 
 @media (max-width: 899px) {
-  .n98h .n98-hero2 .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "find"; row-gap: 34px; min-height: 0; }
+  .n98h .n98-hero2 .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "art"; row-gap: 22px; min-height: 0; padding-top: 30px; }
+  .n98h .n98-hero2 .n98-lede { display: none; }
+  .n98h .n98-find--solid { flex-direction: column; }
+  .n98h .n98-find--solid input { min-height: 54px; }
+  .n98h .n98-find--solid button { min-height: 52px; justify-content: center; }
+  .n98h .n98-promises { flex-direction: column; gap: 6px; }
   .n98h .n98-hero2-copy { gap: 18px; }
   .n98h .n98-hero2-find { padding-top: 0; }
-  .n98h .n98-frame { width: min(100%, 360px); }
+  .n98h .n98-frame { width: min(100%, 300px); }
   .n98h .n98-frame.is-wide { width: min(100%, 480px); }
   .n98h .n98-find input { font-size: 21px; }
   .n98h .n98-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
@@ -270,6 +306,7 @@
 .n98h .n98-pcap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .n98h .n98-pcap .n98-name { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.1; }
 .n98h .n98-print:nth-child(1) .n98-pcap .n98-name { font-size: clamp(24px, 2.4vw, 34px); }
+.n98h .n98-pcap .n98-from { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-2); }
 .n98h .n98-pcap .n98-pal { display: block; margin-top: 4px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--mute); text-transform: uppercase; }
 .n98h .n98-pcap .n98-open { flex: 0 0 auto; font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; opacity: 0; transform: translateX(-6px); transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
 .n98h .n98-print:hover .n98-open, .n98h .n98-print:focus-visible .n98-open { opacity: 1; transform: none; }
@@ -409,10 +446,19 @@
       <p class="n98-now" id="n98h-now" aria-live="polite">Nu aan het tekenen · <b>Amsterdam</b></p>
     </div>
     <div class="n98-hero2-find">
-      <div class="n98-ctas">
-        <a class="n98-btn n98-btn-solid" id="n98h-cta" href="{{ n98_configurator_url }}">Ontwerp je kaart <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
-        <span class="n98-assure">Gratis verzending in de EU en de VS</span>
-      </div>
+      <form class="n98-find n98-find--solid" id="n98h-find" action="{{ n98_configurator_url }}" role="search">
+        <label class="n98-vh" for="n98h-place">Waar ligt jouw plek?</label>
+        <input id="n98h-place" type="text" name="place" placeholder="Typ een stad, straat of adres" autocomplete="off" enterkeyhint="go">
+        <button type="submit" id="n98h-cta">Ontwerp hem <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></button>
+      </form>
+      <p class="n98-hero-price"><span>Prints vanaf</span> <b>{{ n98_from }}</b> <span class="n98-dot">·</span> <span>ingelijst vanaf</span> <b>{{ n98_framed_from }}</b></p>
+      <ul class="n98-promises">
+        {%- if n98_reviews >= 5 -%}<li class="n98-stars"><span aria-hidden="true">★★★★★</span> <span>{{ n98_rating | round: 1 }}</span> <span class="n98-dot">·</span> <span>{{ n98_reviews }}</span> <span>reviews</span></li>{%- endif -%}
+        <li>Gratis verzending in de EU en de VS</li>
+        {%- if localization.country.iso_code == 'US' -%}<li>Binnen 5 tot 10 werkdagen in huis</li>{%- else -%}<li>Binnen 3 tot 7 werkdagen in huis</li>{%- endif -%}
+        <li>Gratis nieuwe print als hij niet klopt</li>
+      </ul>
+      <a class="n98-skip" href="{{ n98_configurator_url }}">Of begin zonder plek</a>
     </div>
   </div>
 </section>
@@ -422,6 +468,11 @@
     <ul><li>Elke plek op aarde</li><li>Mat papier van museumkwaliteit, 200 gsm</li><li>Lijsten van massief grenen</li><li>Onbreekbaar plexiglas</li><li>Live preview, precies wat we drukken</li><li>Dichtbij jou gedrukt</li><li>Gratis verzending in de EU en VS</li></ul>
     <ul aria-hidden="true"><li>Elke plek op aarde</li><li>Mat papier van museumkwaliteit, 200 gsm</li><li>Lijsten van massief grenen</li><li>Onbreekbaar plexiglas</li><li>Live preview, precies wat we drukken</li><li>Dichtbij jou gedrukt</li><li>Gratis verzending in de EU en VS</li></ul>
   </div>
+</div>
+
+<div class="n98-sticky" id="n98h-sticky" aria-hidden="true">
+  <span class="n98-sticky-txt"><span>Kaartprint op maat</span><b><span>vanaf</span> {{ n98_from }}</b></span>
+  <a class="n98-btn n98-btn-solid" href="{{ n98_configurator_url }}" tabindex="-1">Ontwerp je kaart</a>
 </div>
 
 <section class="n98-occasions" id="gifts">
@@ -466,15 +517,15 @@
       <a class="n98-link-line" href="{{ n98_configurator_url }}">Ontwerp de jouwe</a>
     </div>
     <div class="n98-salon-grid" id="n98h-salon">
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-amsterdam" data-depth="0.04"><div class="n98-pframe walnut"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-amsterdam--nl.jpg' | asset_url }}" alt="Kaartprint van Amsterdam in Midnight Copper" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Amsterdam</span><span class="n98-pal">Midnight Copper</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-lisbon" data-depth="0.08"><div class="n98-pframe oak"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-lisbon--nl.jpg' | asset_url }}" alt="Kaartprint van Lissabon in Verdigris Dusk" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Lissabon</span><span class="n98-pal">Verdigris Dusk</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-madrid" data-depth="0.02"><div class="n98-pframe"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-madrid--nl.jpg' | asset_url }}" alt="Kaartprint van Madrid in Bordeaux Gold" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Madrid</span><span class="n98-pal">Bordeaux Gold</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-copenhagen" data-depth="0.06"><div class="n98-pframe white"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-copenhagen--nl.jpg' | asset_url }}" alt="Kaartprint van Kopenhagen in Deep Teal" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Kopenhagen</span><span class="n98-pal">Deep Teal</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-paris" data-depth="0.1"><div class="n98-pframe oak"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-paris--nl.jpg' | asset_url }}" alt="Kaartprint van Parijs in Parchment Sepia" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Parijs</span><span class="n98-pal">Parchment Sepia</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-tokyo" data-depth="0.05"><div class="n98-pframe"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-tokyo--nl.jpg' | asset_url }}" alt="Kaartprint van Tokio in Neon Tokyo" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Tokio</span><span class="n98-pal">Neon Tokyo</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-san-francisco" data-depth="0.09"><div class="n98-pframe white"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-san-francisco--nl.jpg' | asset_url }}" alt="Kaartprint van San Francisco in Mono" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">San Francisco</span><span class="n98-pal">Mono</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-rome" data-depth="0.03"><div class="n98-pframe walnut"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-rome--nl.jpg' | asset_url }}" alt="Kaartprint van Rome in Terracotta Sun" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Rome</span><span class="n98-pal">Terracotta Sun</span></div><span class="n98-open">Ontwerp deze</span></div></a>
-      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-barcelona" data-depth="0.07"><div class="n98-pframe"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-barcelona--nl.jpg' | asset_url }}" alt="Kaartprint van Barcelona in Lagoon" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Barcelona</span><span class="n98-pal">Lagoon</span></div><span class="n98-open">Ontwerp deze</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-amsterdam" data-depth="0.04"><div class="n98-pframe walnut"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-amsterdam--nl.jpg' | asset_url }}" alt="Kaartprint van Amsterdam in Midnight Copper" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Amsterdam</span><span class="n98-pal">Midnight Copper</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-lisbon" data-depth="0.08"><div class="n98-pframe oak"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-lisbon--nl.jpg' | asset_url }}" alt="Kaartprint van Lissabon in Verdigris Dusk" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Lissabon</span><span class="n98-pal">Verdigris Dusk</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-madrid" data-depth="0.02"><div class="n98-pframe"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-madrid--nl.jpg' | asset_url }}" alt="Kaartprint van Madrid in Bordeaux Gold" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Madrid</span><span class="n98-pal">Bordeaux Gold</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-copenhagen" data-depth="0.06"><div class="n98-pframe white"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-copenhagen--nl.jpg' | asset_url }}" alt="Kaartprint van Kopenhagen in Deep Teal" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Kopenhagen</span><span class="n98-pal">Deep Teal</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-paris" data-depth="0.1"><div class="n98-pframe oak"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-paris--nl.jpg' | asset_url }}" alt="Kaartprint van Parijs in Parchment Sepia" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Parijs</span><span class="n98-pal">Parchment Sepia</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-tokyo" data-depth="0.05"><div class="n98-pframe"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-tokyo--nl.jpg' | asset_url }}" alt="Kaartprint van Tokio in Neon Tokyo" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Tokio</span><span class="n98-pal">Neon Tokyo</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-san-francisco" data-depth="0.09"><div class="n98-pframe white"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-san-francisco--nl.jpg' | asset_url }}" alt="Kaartprint van San Francisco in Mono" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">San Francisco</span><span class="n98-pal">Mono</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-rome" data-depth="0.03"><div class="n98-pframe walnut"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-rome--nl.jpg' | asset_url }}" alt="Kaartprint van Rome in Terracotta Sun" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Rome</span><span class="n98-pal">Terracotta Sun</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
+      <a class="n98-print n98-reveal" href="{{ n98_configurator_url }}" data-design="g-barcelona" data-depth="0.07"><div class="n98-pframe"><div class="n98-pmat"><div class="n98-pimg"><img src="{{ 'n98-g-barcelona--nl.jpg' | asset_url }}" alt="Kaartprint van Barcelona in Lagoon" loading="lazy" width="1200" height="1680"><span class="n98-loupe"></span></div></div></div><div class="n98-pcap"><div><span class="n98-name">Barcelona</span><span class="n98-pal">Lagoon</span><span class="n98-from"><span>vanaf</span> {{ n98_from }}</span></div><span class="n98-open">Maak hem van jou</span></div></a>
     </div>
     <p class="n98-salon-note n98-reveal">Beweeg over een print om beter te kijken. Kies er een en hij opent in de ontwerper, klaar om er je eigen kaart van te maken.</p>
     <p class="n98-occ-guides n98-city-guides">Stadskaarten in Nederland: <a href="/nl/pages/amsterdam-map-print">Amsterdam</a> · <a href="/nl/pages/rotterdam-map-print">Rotterdam</a> · <a href="/nl/pages/the-hague-map-print">Den Haag</a> · <a href="/nl/pages/utrecht-map-print">Utrecht</a> · <a href="/nl/pages/eindhoven-map-print">Eindhoven</a> · <a href="/nl/pages/groningen-map-print">Groningen</a> · <a href="/nl/pages/tilburg-map-print">Tilburg</a> · <a href="/nl/pages/almere-map-print">Almere</a> · <a href="/nl/pages/breda-map-print">Breda</a> · <a href="/nl/pages/nijmegen-map-print">Nijmegen</a> · <a href="/nl/pages/apeldoorn-map-print">Apeldoorn</a> · <a href="/nl/pages/arnhem-map-print">Arnhem</a> · <a href="/nl/pages/haarlem-map-print">Haarlem</a> · <a href="/nl/pages/enschede-map-print">Enschede</a> · <a href="/nl/pages/amersfoort-map-print">Amersfoort</a> · <a href="/nl/pages/den-bosch-map-print">Den Bosch</a> · <a href="/nl/pages/zwolle-map-print">Zwolle</a> · <a href="/nl/pages/leiden-map-print">Leiden</a> · <a href="/nl/pages/zoetermeer-map-print">Zoetermeer</a> · <a href="/nl/pages/leeuwarden-map-print">Leeuwarden</a> · <a href="/nl/pages/maastricht-map-print">Maastricht</a> · <a href="/nl/pages/dordrecht-map-print">Dordrecht</a> · <a href="/nl/pages/delft-map-print">Delft</a></p>
@@ -689,12 +740,25 @@
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = input.value.trim();
-    if (!q) { input.focus(); return; }
-    if (!iframe || !iframe.src) { window.location.href = SHOP; return; }
+    if (!q) { window.location.href = SHOP; return; }
+    if (!iframe || !iframe.src) { window.location.href = SHOP + '#place=' + encodeURIComponent(q); return; }
     status.textContent = 'We tekenen ' + q + '…';
     iframe.contentWindow.postMessage({ source: 'n98-home', type: 'search', q: q }, heroOrigin);
     if (window.innerWidth < 900) frame.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   });
+
+  // --- mobiel: vaste knop onderin zodra de hero uit beeld is ---
+  var sticky = document.getElementById('n98h-sticky');
+  if (sticky && hero && 'IntersectionObserver' in window) {
+    var stickyLink = sticky.querySelector('a');
+    new IntersectionObserver(function (entries) {
+      var on = !entries[0].isIntersecting;
+      sticky.classList.toggle('is-on', on);
+      document.body.style.paddingBottom = on ? sticky.offsetHeight + 'px' : '';
+      sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (stickyLink) stickyLink.tabIndex = on ? 0 : -1;
+    }).observe(hero);
+  }
 
   // --- galerie: elke print opent in de ontwerper, loep bij hover ---
   var designs = {};
