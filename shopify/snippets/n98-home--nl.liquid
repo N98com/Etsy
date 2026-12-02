@@ -89,17 +89,6 @@
   .n98h .n98-occ h3 { font-size: 21px; }
   .n98h .n98-occ-go { font-size: 9.5px; letter-spacing: 0.14em; }
 }
-.n98h .n98-gift { background: #141513; color: #EDE8DE; }
-.n98h .n98-gift .n98-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(40px, 7vw, 96px); align-items: center; padding-top: clamp(80px, 10vw, 136px); padding-bottom: clamp(80px, 10vw, 136px); }
-.n98h .n98-gift .n98-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: end; }
-.n98h .n98-gift .n98-pair img { width: 100%; height: auto; box-shadow: 0 34px 60px -26px rgba(0, 0, 0, 0.9); }
-.n98h .n98-gift .n98-pair img + img { margin-bottom: 64px; }
-.n98h .n98-gift-copy { display: flex; flex-direction: column; gap: 24px; }
-.n98h .n98-gift h2 { font-size: clamp(40px, 4.8vw, 66px); line-height: 1.02; color: #EDE8DE; }
-.n98h .n98-gift p { color: #CFC8BA; font-weight: 300; max-width: 42ch; font-size: 17px; }
-.n98h .n98-gift .n98-eyebrow { color: #A9A296; }
-.n98h .n98-gift .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #141513; align-self: flex-start; }
-.n98h .n98-gift .n98-btn:hover { background: #fff; }
 
 /* faq */
 .n98h .n98-faq { border-top: 1px solid var(--line); }
@@ -581,7 +570,7 @@
   </div>
 </section>
 
-<section class="n98-spot">
+<section class="n98-spot" id="gift">
   <div class="n98-wrap">
     <div class="n98-spot-art n98-reveal">
       <div class="n98-pframe oak"><div class="n98-pmat"><div class="n98-pimg" style="cursor:default"><img src="{{ 'n98-m-said-yes--nl.jpg' | asset_url }}" alt="Kaart van de Amsterdamse grachtengordel met de titel Waar we ja zeiden, met een ringensymbool op de Westerkerk" loading="lazy" width="1200" height="1680"></div></div></div>
@@ -600,54 +589,13 @@
         <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><ellipse cx="24" cy="34" rx="11" ry="8.5"></ellipse><ellipse cx="10" cy="21" rx="4.2" ry="5.4" transform="rotate(-20 10 21)"></ellipse><ellipse cx="18.5" cy="11.5" rx="4.4" ry="5.8" transform="rotate(-8 18.5 11.5)"></ellipse><ellipse cx="29.5" cy="11.5" rx="4.4" ry="5.8" transform="rotate(8 29.5 11.5)"></ellipse><ellipse cx="38" cy="21" rx="4.2" ry="5.4" transform="rotate(20 38 21)"></ellipse></svg>Pootje</li>
         <li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><text x="24" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-style="italic">A</text></svg>Initialen</li>
       </ul>
-      <a class="n98-link-line" href="{{ n98_configurator_url }}" style="align-self:flex-start">Markeer jouw plek</a>
+      <p>Voeg een naam, een datum of de coördinaten van een voordeur toe. Een persoonlijke kaart is dat zeldzame cadeau dat over jullie allebei gaat.</p>
+      <a class="n98-btn n98-btn-solid" href="{{ n98_configurator_url }}" style="align-self:flex-start">Ontwerp een cadeau <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
     </div>
   </div>
 </section>
 
-<section class="n98-gift" id="gift">
-    <div class="n98-wrap">
-      <div class="n98-pair n98-reveal">
-        <img src="{{ 'n98-gift-barcelona.jpg' | asset_url }}" alt="Kaartprint van Barcelona, Waar we elkaar ontmoetten, in een zwarte lijst" loading="lazy" width="1000" height="1390">
-        <img src="{{ 'n98-gift-paris.jpg' | asset_url }}" alt="Kaartprint van Parijs, Waar we verliefd werden, in een zwarte lijst" loading="lazy" width="1000" height="1390">
-      </div>
-      <div class="n98-gift-copy n98-reveal">
-        <p class="n98-eyebrow">Het cadeau</p>
-        <h2>Voor de plek waar jullie elkaar ontmoetten, het huis dat jullie bouwden, <em>de stad die je achterliet.</em></h2>
-        <p>Voeg een naam, een datum of de coördinaten van een voordeur toe. Een persoonlijke kaart is dat zeldzame cadeau dat over jullie allebei gaat.</p>
-        <a class="n98-btn" href="{{ n98_configurator_url }}">Ontwerp een cadeau <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
-      </div>
-    </div>
-  </section>
 
-<section class="n98-scale">
-  <div class="n98-wrap">
-    <div class="n98-sec-head n98-reveal">
-      <div class="n98-stack"><p class="n98-eyebrow">Galerieformaten, op schaal</p><h2>Van het nachtkastje <em>tot de grote muur.</em></h2></div>
-      <a class="n98-link-line" href="{{ n98_configurator_url }}">Zie hem aan je muur</a>
-    </div>
-    <div class="n98-room n98-reveal" id="n98h-room" style="--w:50;--h:70">
-      <span class="n98-room-tag" id="n98h-room-tag">50×70 cm boven een bank van 220 cm</span>
-      <div class="n98-room-art"><img src="{{ 'n98-g-copenhagen--nl.jpg' | asset_url }}" alt="Kaartprint van Kopenhagen in Deep Teal" loading="lazy" width="1200" height="1680"><img src="{{ 'n98-l-copenhagen--nl.jpg' | asset_url }}" alt="Kaartprint van Kopenhagen in Deep Teal" loading="lazy" width="1680" height="1200" hidden></div>
-      <svg class="n98-plant" viewBox="0 0 52 120" aria-hidden="true"><path d="M26 74C20 52 6 46 4 30c10 4 18 14 22 30-2-22 2-40 12-52 4 16-2 34-8 46 6-12 16-18 22-18-4 14-14 24-22 38z" fill="#5E6B52"/><path d="M12 74h28l-4 46H16z" fill="#C9B79C"/></svg>
-      <svg class="n98-sofa" viewBox="0 0 220 85" aria-hidden="true"><rect x="6" y="20" width="208" height="40" rx="6" fill="#8E8576"/><rect x="0" y="34" width="26" height="44" rx="6" fill="#7E7567"/><rect x="194" y="34" width="26" height="44" rx="6" fill="#7E7567"/><rect x="22" y="48" width="176" height="26" rx="4" fill="#9A9182"/><rect x="14" y="78" width="6" height="7" fill="#3E3A33"/><rect x="200" y="78" width="6" height="7" fill="#3E3A33"/><rect x="40" y="26" width="34" height="24" rx="5" fill="#B9AF9C"/><rect x="146" y="26" width="34" height="24" rx="5" fill="#B5AB98"/></svg>
-    </div>
-    <div class="n98-sizebar n98-orientbar" role="group" aria-label="Oriëntatie" id="n98h-orient">
-      <button type="button" data-o="p" aria-pressed="true">Staand</button>
-      <button type="button" data-o="l" aria-pressed="false">Liggend</button>
-    </div>
-    <div class="n98-sizebar" role="group" aria-label="Kies een formaat" id="n98h-sizes">
-      <button type="button" data-w="20" data-h="25" aria-pressed="false">20×25</button>
-      <button type="button" data-w="27" data-h="35" aria-pressed="false">27×35</button>
-      <button type="button" data-w="30" data-h="40" aria-pressed="false">30×40</button>
-      <button type="button" data-w="40" data-h="50" aria-pressed="false">40×50</button>
-      <button type="button" data-w="45" data-h="60" aria-pressed="false">45×60</button>
-      <button type="button" data-w="50" data-h="70" aria-pressed="true">50×70</button>
-      <button type="button" data-w="60" data-h="90" aria-pressed="false">60×90</button>
-      <button type="button" data-w="70" data-h="100" aria-pressed="false">70×100</button>
-    </div>
-  </div>
-</section>
 
 <section class="n98-faq" id="faq">
     <div class="n98-wrap">
