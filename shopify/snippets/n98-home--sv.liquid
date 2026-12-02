@@ -162,6 +162,16 @@
 }
 .n98h .n98-hero2-copy { grid-area: copy; align-self: end; display: flex; flex-direction: column; gap: 26px; }
 .n98h .n98-hero2-find { grid-area: find; align-self: start; padding-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+.n98h .n98-rating {
+  position: relative; z-index: 2; display: flex; justify-content: center; align-items: baseline; gap: 6px;
+  padding: 13px 16px; border-bottom: 1px solid rgba(244, 241, 235, 0.12); color: var(--hero-soft);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+}
+.n98h .n98-rating b { font-family: var(--serif); font-weight: 500; font-size: 19px; letter-spacing: 0; color: var(--hero-ink); }
+.n98h .n98-rating .n98-rating-max { letter-spacing: 0.05em; margin-right: 4px; }
+.n98h .n98-rating .n98-rating-star { color: #D8B45A; font-size: 15px; letter-spacing: 0; align-self: center; }
+.n98h .n98-rating span:last-child { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.n98h .n98-rating:hover { color: var(--hero-ink); }
 .n98h .n98-hero2-trust { grid-area: trust; align-self: start; padding-top: 22px; }
 @media (max-width: 899px) { .n98h .n98-hero2-trust { padding-top: 6px; } }
 .n98h .n98-hero2-art { grid-area: art; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
@@ -207,8 +217,6 @@
 .n98h .n98-promises { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .n98h .n98-promises li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--hero-soft); }
 .n98h .n98-promises li::before { content: '✓'; display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid #C9B27C; border-radius: 50%; color: #C9B27C; font-size: 10px; }
-.n98h .n98-promises li.n98-stars::before { display: none; }
-.n98h .n98-promises li.n98-stars > span:first-child { color: #D8B45A; letter-spacing: 2px; }
 .n98h .n98-skip { align-self: flex-start; color: var(--hero-soft); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .n98h .n98-skip:hover { color: var(--hero-ink); }
 .n98h .n98-sticky { display: none; }
@@ -406,6 +414,9 @@
 
 <main>
 <section class="n98-hero2" data-shop-url="{{ n98_configurator_url }}">
+  {%- if n98_reviews >= 5 -%}
+  <a class="n98-rating" href="#reviews"><span class="n98-rating-star" aria-hidden="true">★</span> <b>{{ n98_rating | round: 1 }}</b><span class="n98-rating-max">/5</span> <span class="n98-dot">·</span> <span>{{ n98_reviews }}</span> <span>omdömen</span></a>
+  {%- endif -%}
   <div class="n98-wrap">
     <div class="n98-hero2-copy">
       <p class="n98-eyebrow" id="n98h-coords">52.3702° N / 4.8952° E</p>
@@ -461,7 +472,6 @@
     </div>
     <div class="n98-hero2-trust">
       <ul class="n98-promises">
-        {%- if n98_reviews >= 5 -%}<li class="n98-stars"><span aria-hidden="true">★★★★★</span> <span>{{ n98_rating | round: 1 }}</span> <span class="n98-dot">·</span> <span>{{ n98_reviews }}</span> <span>omdömen</span></li>{%- endif -%}
         <li>Fri frakt i EU och USA</li>
         {%- if localization.country.iso_code == 'US' -%}<li>Levereras inom 5 till 10 arbetsdagar</li>{%- else -%}<li>Levereras inom 3 till 7 arbetsdagar</li>{%- endif -%}
         <li>Gratis nytryck om något inte stämmer</li>
