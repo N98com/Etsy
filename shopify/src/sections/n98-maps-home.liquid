@@ -341,9 +341,20 @@
 .n98h .n98-pcap .n98-pal { display: block; margin-top: 4px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--mute); text-transform: uppercase; }
 .n98h .n98-pcap .n98-open { flex: 0 0 auto; font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; opacity: 0; transform: translateX(-6px); transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
 .n98h .n98-print:hover .n98-open, .n98h .n98-print:focus-visible .n98-open { opacity: 1; transform: none; }
+.n98h .n98-salon-dots { display: none; }
 .n98h .n98-salon-note { margin-top: clamp(36px, 4vw, 56px); font-size: 14px; color: var(--mute); }
 @media (max-width: 899px) {
-  .n98h .n98-salon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f g" "h i"; }
+  .n98h .n98-salon-grid {
+    display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * clamp(20px, 4vw, 48px)); padding: 6px clamp(20px, 4vw, 48px) 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .n98h .n98-salon-grid::-webkit-scrollbar { display: none; }
+  .n98h .n98-salon-grid .n98-print { flex: 0 0 76%; max-width: 360px; scroll-snap-align: center; grid-area: auto; opacity: 1; transform: none; }
+  .n98h .n98-salon-grid .n98-print:nth-child(n) .n98-pcap .n98-name { font-size: 24px; }
+  .n98h .n98-salon-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+  .n98h .n98-salon-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(20, 20, 20, 0.22); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+  .n98h .n98-salon-dots button[aria-current="true"] { background: #141414; transform: scale(1.25); }
+  .n98h .n98-salon-note { display: none; }
   .n98h .n98-pcap .n98-open { display: none; }
   .n98h .n98-loupe { display: none; }
 }
@@ -773,6 +784,65 @@
     var d = designs[a.getAttribute('data-design')];
     if (d) a.href = designUrl(d);
   });
+  // --- galerie op mobiel: eindeloos swipen, beide kanten op ---
+  (function () {
+    var track = document.getElementById('n98h-salon');
+    if (!track || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 899px)');
+    var orig = [].slice.call(track.children), n = orig.length, dots = null, timer = 0, on = false;
+    function step() { var a = track.children[0], b = track.children[1]; return b.offsetLeft - a.offsetLeft; }
+    function centerOf(i) { var el = track.children[i]; return el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2; }
+    function current() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+      for (var i = 0; i < track.children.length; i++) { var el = track.children[i], d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
+      return best;
+    }
+    function paint() { if (!dots) return; var k = current() % n; [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
+    function settle() {
+      var i = current();
+      if (i < n || i >= 2 * n) {
+        var snap = track.style.scrollSnapType; track.style.scrollSnapType = 'none';
+        track.scrollLeft += (i < n ? 1 : -1) * n * step();
+        track.style.scrollSnapType = snap;
+      }
+      paint();
+    }
+    function onScroll() { paint(); clearTimeout(timer); timer = setTimeout(settle, 140); }
+    function enable() {
+      if (on) return; on = true;
+      orig.forEach(function (el) { el.classList.add('n98-in'); });
+      var before = document.createDocumentFragment(), after = document.createDocumentFragment();
+      orig.forEach(function (el) {
+        [before, after].forEach(function (frag) {
+          var c = el.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+          frag.appendChild(c);
+        });
+      });
+      track.insertBefore(before, track.firstChild); track.appendChild(after);
+      dots = document.createElement('div'); dots.className = 'n98-salon-dots';
+      orig.forEach(function (el, i) {
+        var b = document.createElement('button'); b.type = 'button';
+        b.setAttribute('aria-label', (el.querySelector('.n98-name') || {}).textContent || String(i + 1));
+        b.addEventListener('click', function () { track.scrollTo({ left: centerOf(n + i), behavior: 'smooth' }); });
+        dots.appendChild(b);
+      });
+      track.parentNode.insertBefore(dots, track.nextSibling);
+      track.scrollLeft = centerOf(n);
+      paint();
+      track.addEventListener('scroll', onScroll, { passive: true });
+    }
+    function disable() {
+      if (!on) return; on = false;
+      track.removeEventListener('scroll', onScroll);
+      [].slice.call(track.querySelectorAll('.is-clone')).forEach(function (c) { c.remove(); });
+      if (dots) { dots.remove(); dots = null; }
+      track.scrollLeft = 0;
+    }
+    function sync() { if (mq.matches) enable(); else disable(); }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+  })();
+
   root.querySelectorAll('.n98-salon .n98-pimg').forEach(function (box) {
     var img = box.querySelector('img'), lens = box.querySelector('.n98-loupe');
     if (!img || !lens) return;
