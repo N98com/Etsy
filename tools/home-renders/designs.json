@@ -25700,7 +25700,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25708,7 +25708,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25722,7 +25722,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25730,7 +25730,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25744,7 +25744,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25752,7 +25752,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25766,7 +25766,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25774,7 +25774,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25788,7 +25788,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25796,7 +25796,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25810,7 +25810,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25818,7 +25818,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25832,7 +25832,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25840,7 +25840,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -25854,7 +25854,7 @@
   "lat": 52.1601,
   "lon": 4.497,
   "zoom": 1.8,
-  "palette": "lapis-gold",
+  "palette": "deep-teal",
   "pins": [
    {
     "lat": 52.1601,
@@ -25862,7 +25862,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#d4af6a",
+  "pinColor": "#e3c27a",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26052,7 +26052,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26074,7 +26074,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26096,7 +26096,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26118,7 +26118,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26140,7 +26140,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26162,7 +26162,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26184,7 +26184,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26206,7 +26206,7 @@
     "icon": "tree"
    }
   ],
-  "pinColor": "#5d6b3a",
+  "pinColor": "#f1e6c4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26748,7 +26748,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26769,7 +26769,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26790,7 +26790,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26811,7 +26811,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26832,7 +26832,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26853,7 +26853,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26874,7 +26874,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
@@ -26895,7 +26895,7 @@
     "icon": "star"
    }
   ],
-  "pinColor": "#b56b78",
+  "pinColor": "#f6e9e4",
   "pinScale": 1.6,
   "w": 900,
   "h": 1260,
