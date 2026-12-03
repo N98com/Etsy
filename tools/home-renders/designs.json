@@ -23790,7 +23790,7 @@
   "h": 1680
  },
  {
-  "id": "o2-wedding",
+  "id": "m-wedding",
   "place": "Florence",
   "country": "Where we said yes · 21.06.2025",
   "lat": 43.7696,
@@ -23811,7 +23811,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--nl",
+  "id": "m-wedding--nl",
   "place": "Florence",
   "country": "Waar we ja zeiden · 21.06.2025",
   "lat": 43.7696,
@@ -23832,7 +23832,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--de",
+  "id": "m-wedding--de",
   "place": "Florenz",
   "country": "Wo wir Ja sagten · 21.06.2025",
   "lat": 43.7696,
@@ -23853,7 +23853,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--fr",
+  "id": "m-wedding--fr",
   "place": "Florence",
   "country": "Là où nous avons dit oui · 21.06.2025",
   "lat": 43.7696,
@@ -23874,7 +23874,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--sv",
+  "id": "m-wedding--sv",
   "place": "Florens",
   "country": "Där vi sa ja · 21.06.2025",
   "lat": 43.7696,
@@ -23895,7 +23895,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--nb",
+  "id": "m-wedding--nb",
   "place": "Firenze",
   "country": "Der vi sa ja · 21.06.2025",
   "lat": 43.7696,
@@ -23916,7 +23916,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--pl",
+  "id": "m-wedding--pl",
   "place": "Florencja",
   "country": "Tu powiedzieliśmy tak · 21.06.2025",
   "lat": 43.7696,
@@ -23937,7 +23937,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-wedding--it",
+  "id": "m-wedding--it",
   "place": "Firenze",
   "country": "Dove ci siamo detti sì · 21.06.2025",
   "lat": 43.7696,
@@ -23958,7 +23958,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-anniversary",
+  "id": "m-anniversary",
   "place": "Paris",
   "country": "Where it all began · 2016",
   "lat": 48.8566,
@@ -23980,7 +23980,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--nl",
+  "id": "m-anniversary--nl",
   "place": "Parijs",
   "country": "Waar het allemaal begon · 2016",
   "lat": 48.8566,
@@ -24002,7 +24002,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--de",
+  "id": "m-anniversary--de",
   "place": "Paris",
   "country": "Wo alles begann · 2016",
   "lat": 48.8566,
@@ -24024,7 +24024,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--fr",
+  "id": "m-anniversary--fr",
   "place": "Paris",
   "country": "Là où tout a commencé · 2016",
   "lat": 48.8566,
@@ -24046,7 +24046,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--sv",
+  "id": "m-anniversary--sv",
   "place": "Paris",
   "country": "Där allt började · 2016",
   "lat": 48.8566,
@@ -24068,7 +24068,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--nb",
+  "id": "m-anniversary--nb",
   "place": "Paris",
   "country": "Der alt begynte · 2016",
   "lat": 48.8566,
@@ -24090,7 +24090,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--pl",
+  "id": "m-anniversary--pl",
   "place": "Paryż",
   "country": "Tu wszystko się zaczęło · 2016",
   "lat": 48.8566,
@@ -24112,7 +24112,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-anniversary--it",
+  "id": "m-anniversary--it",
   "place": "Parigi",
   "country": "Dove tutto è cominciato · 2016",
   "lat": 48.8566,
@@ -24134,7 +24134,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-new-home",
+  "id": "m-new-home",
   "place": "Haarlem",
   "country": "Our first home",
   "lat": 52.3812,
@@ -24155,7 +24155,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--nl",
+  "id": "m-new-home--nl",
   "place": "Haarlem",
   "country": "Ons eerste huis",
   "lat": 52.3812,
@@ -24176,7 +24176,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--de",
+  "id": "m-new-home--de",
   "place": "Haarlem",
   "country": "Unser erstes Zuhause",
   "lat": 52.3812,
@@ -24197,7 +24197,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--fr",
+  "id": "m-new-home--fr",
   "place": "Haarlem",
   "country": "Notre premier chez-nous",
   "lat": 52.3812,
@@ -24218,7 +24218,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--sv",
+  "id": "m-new-home--sv",
   "place": "Haarlem",
   "country": "Vårt första hem",
   "lat": 52.3812,
@@ -24239,7 +24239,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--nb",
+  "id": "m-new-home--nb",
   "place": "Haarlem",
   "country": "Vårt første hjem",
   "lat": 52.3812,
@@ -24260,7 +24260,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--pl",
+  "id": "m-new-home--pl",
   "place": "Haarlem",
   "country": "Nasz pierwszy dom",
   "lat": 52.3812,
@@ -24281,7 +24281,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-new-home--it",
+  "id": "m-new-home--it",
   "place": "Haarlem",
   "country": "La nostra prima casa",
   "lat": 52.3812,
@@ -24302,7 +24302,7 @@
   "layout": "default"
  },
  {
-  "id": "o2-baby",
+  "id": "m-baby",
   "place": "Utrecht",
   "country": "Where you were born · 03.02.2026",
   "lat": 52.0907,
@@ -24324,7 +24324,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--nl",
+  "id": "m-baby--nl",
   "place": "Utrecht",
   "country": "Waar je geboren bent · 03.02.2026",
   "lat": 52.0907,
@@ -24346,7 +24346,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--de",
+  "id": "m-baby--de",
   "place": "Utrecht",
   "country": "Wo du geboren bist · 03.02.2026",
   "lat": 52.0907,
@@ -24368,7 +24368,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--fr",
+  "id": "m-baby--fr",
   "place": "Utrecht",
   "country": "Là où tu es né · 03.02.2026",
   "lat": 52.0907,
@@ -24390,7 +24390,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--sv",
+  "id": "m-baby--sv",
   "place": "Utrecht",
   "country": "Där du föddes · 03.02.2026",
   "lat": 52.0907,
@@ -24412,7 +24412,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--nb",
+  "id": "m-baby--nb",
   "place": "Utrecht",
   "country": "Der du ble født · 03.02.2026",
   "lat": 52.0907,
@@ -24434,7 +24434,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--pl",
+  "id": "m-baby--pl",
   "place": "Utrecht",
   "country": "Tu się urodziłeś · 03.02.2026",
   "lat": 52.0907,
@@ -24456,7 +24456,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-baby--it",
+  "id": "m-baby--it",
   "place": "Utrecht",
   "country": "Dove sei nato · 03.02.2026",
   "lat": 52.0907,
@@ -24478,7 +24478,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-valentine",
+  "id": "m-valentine",
   "place": "Venice",
   "country": "Where we met",
   "lat": 45.4372,
@@ -24499,7 +24499,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--nl",
+  "id": "m-valentine--nl",
   "place": "Venetië",
   "country": "Waar we elkaar ontmoetten",
   "lat": 45.4372,
@@ -24520,7 +24520,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--de",
+  "id": "m-valentine--de",
   "place": "Venedig",
   "country": "Wo wir uns trafen",
   "lat": 45.4372,
@@ -24541,7 +24541,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--fr",
+  "id": "m-valentine--fr",
   "place": "Venise",
   "country": "Là où nous nous sommes rencontrés",
   "lat": 45.4372,
@@ -24562,7 +24562,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--sv",
+  "id": "m-valentine--sv",
   "place": "Venedig",
   "country": "Där vi träffades",
   "lat": 45.4372,
@@ -24583,7 +24583,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--nb",
+  "id": "m-valentine--nb",
   "place": "Venezia",
   "country": "Der vi møttes",
   "lat": 45.4372,
@@ -24604,7 +24604,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--pl",
+  "id": "m-valentine--pl",
   "place": "Wenecja",
   "country": "Tu się poznaliśmy",
   "lat": 45.4372,
@@ -24625,7 +24625,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-valentine--it",
+  "id": "m-valentine--it",
   "place": "Venezia",
   "country": "Dove ci siamo conosciuti",
   "lat": 45.4372,
@@ -24646,7 +24646,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-memory",
+  "id": "m-memory",
   "place": "Lisbon",
   "country": "Forever in our hearts",
   "lat": 38.7139,
@@ -24668,7 +24668,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--nl",
+  "id": "m-memory--nl",
   "place": "Lissabon",
   "country": "Voor altijd in ons hart",
   "lat": 38.7139,
@@ -24690,7 +24690,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--de",
+  "id": "m-memory--de",
   "place": "Lissabon",
   "country": "Für immer in unseren Herzen",
   "lat": 38.7139,
@@ -24712,7 +24712,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--fr",
+  "id": "m-memory--fr",
   "place": "Lisbonne",
   "country": "À jamais dans nos cœurs",
   "lat": 38.7139,
@@ -24734,7 +24734,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--sv",
+  "id": "m-memory--sv",
   "place": "Lissabon",
   "country": "För alltid i våra hjärtan",
   "lat": 38.7139,
@@ -24756,7 +24756,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--nb",
+  "id": "m-memory--nb",
   "place": "Lisboa",
   "country": "For alltid i våre hjerter",
   "lat": 38.7139,
@@ -24778,7 +24778,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--pl",
+  "id": "m-memory--pl",
   "place": "Lizbona",
   "country": "Na zawsze w naszych sercach",
   "lat": 38.7139,
@@ -24800,7 +24800,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-memory--it",
+  "id": "m-memory--it",
   "place": "Lisbona",
   "country": "Per sempre nei nostri cuori",
   "lat": 38.7139,
@@ -24822,7 +24822,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-engagement",
+  "id": "m-engagement",
   "place": "Rome",
   "country": "She said yes · 14.02.2026",
   "lat": 41.8986,
@@ -24844,7 +24844,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--nl",
+  "id": "m-engagement--nl",
   "place": "Rome",
   "country": "Ze zei ja · 14.02.2026",
   "lat": 41.8986,
@@ -24866,7 +24866,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--de",
+  "id": "m-engagement--de",
   "place": "Rom",
   "country": "Sie hat Ja gesagt · 14.02.2026",
   "lat": 41.8986,
@@ -24888,7 +24888,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--fr",
+  "id": "m-engagement--fr",
   "place": "Rome",
   "country": "Elle a dit oui · 14.02.2026",
   "lat": 41.8986,
@@ -24910,7 +24910,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--sv",
+  "id": "m-engagement--sv",
   "place": "Rom",
   "country": "Hon sa ja · 14.02.2026",
   "lat": 41.8986,
@@ -24932,7 +24932,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--nb",
+  "id": "m-engagement--nb",
   "place": "Roma",
   "country": "Hun sa ja · 14.02.2026",
   "lat": 41.8986,
@@ -24954,7 +24954,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--pl",
+  "id": "m-engagement--pl",
   "place": "Rzym",
   "country": "Powiedziała tak · 14.02.2026",
   "lat": 41.8986,
@@ -24976,7 +24976,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-engagement--it",
+  "id": "m-engagement--it",
   "place": "Roma",
   "country": "Ha detto sì · 14.02.2026",
   "lat": 41.8986,
@@ -24998,7 +24998,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-couple",
+  "id": "m-couple",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25021,7 +25021,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--nl",
+  "id": "m-couple--nl",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25044,7 +25044,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--de",
+  "id": "m-couple--de",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25067,7 +25067,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--fr",
+  "id": "m-couple--fr",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25090,7 +25090,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--sv",
+  "id": "m-couple--sv",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25113,7 +25113,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--nb",
+  "id": "m-couple--nb",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25136,7 +25136,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--pl",
+  "id": "m-couple--pl",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25159,7 +25159,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-couple--it",
+  "id": "m-couple--it",
   "place": "Amsterdam",
   "country": "Anna & Tom · 2019",
   "lat": 52.3702,
@@ -25182,7 +25182,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-first-date",
+  "id": "m-first-date",
   "place": "Barcelona",
   "country": "Our first date",
   "lat": 41.3874,
@@ -25204,7 +25204,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--nl",
+  "id": "m-first-date--nl",
   "place": "Barcelona",
   "country": "Onze eerste date",
   "lat": 41.3874,
@@ -25226,7 +25226,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--de",
+  "id": "m-first-date--de",
   "place": "Barcelona",
   "country": "Unser erstes Date",
   "lat": 41.3874,
@@ -25248,7 +25248,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--fr",
+  "id": "m-first-date--fr",
   "place": "Barcelone",
   "country": "Notre premier rendez-vous",
   "lat": 41.3874,
@@ -25270,7 +25270,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--sv",
+  "id": "m-first-date--sv",
   "place": "Barcelona",
   "country": "Vår första dejt",
   "lat": 41.3874,
@@ -25292,7 +25292,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--nb",
+  "id": "m-first-date--nb",
   "place": "Barcelona",
   "country": "Vår første date",
   "lat": 41.3874,
@@ -25314,7 +25314,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--pl",
+  "id": "m-first-date--pl",
   "place": "Barcelona",
   "country": "Nasza pierwsza randka",
   "lat": 41.3874,
@@ -25336,7 +25336,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-first-date--it",
+  "id": "m-first-date--it",
   "place": "Barcellona",
   "country": "Il nostro primo appuntamento",
   "lat": 41.3874,
@@ -25358,7 +25358,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-pet",
+  "id": "m-pet",
   "place": "Copenhagen",
   "country": "Where Max loves to walk",
   "lat": 55.6761,
@@ -25379,7 +25379,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--nl",
+  "id": "m-pet--nl",
   "place": "Kopenhagen",
   "country": "Waar Max graag wandelt",
   "lat": 55.6761,
@@ -25400,7 +25400,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--de",
+  "id": "m-pet--de",
   "place": "Kopenhagen",
   "country": "Wo Max am liebsten spazieren geht",
   "lat": 55.6761,
@@ -25421,7 +25421,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--fr",
+  "id": "m-pet--fr",
   "place": "Copenhague",
   "country": "Là où Max aime se promener",
   "lat": 55.6761,
@@ -25442,7 +25442,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--sv",
+  "id": "m-pet--sv",
   "place": "Köpenhamn",
   "country": "Där Max älskar att promenera",
   "lat": 55.6761,
@@ -25463,7 +25463,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--nb",
+  "id": "m-pet--nb",
   "place": "København",
   "country": "Der Max elsker å gå tur",
   "lat": 55.6761,
@@ -25484,7 +25484,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--pl",
+  "id": "m-pet--pl",
   "place": "Kopenhaga",
   "country": "Tu Max uwielbia spacerować",
   "lat": 55.6761,
@@ -25505,7 +25505,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-pet--it",
+  "id": "m-pet--it",
   "place": "Copenaghen",
   "country": "Dove Max ama passeggiare",
   "lat": 55.6761,
@@ -25526,7 +25526,7 @@
   "layout": "ledger"
  },
  {
-  "id": "o2-hometown",
+  "id": "m-hometown",
   "place": "Ghent",
   "country": "Where we grew up",
   "lat": 51.0543,
@@ -25547,7 +25547,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--nl",
+  "id": "m-hometown--nl",
   "place": "Gent",
   "country": "Waar we opgroeiden",
   "lat": 51.0543,
@@ -25568,7 +25568,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--de",
+  "id": "m-hometown--de",
   "place": "Gent",
   "country": "Wo wir aufgewachsen sind",
   "lat": 51.0543,
@@ -25589,7 +25589,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--fr",
+  "id": "m-hometown--fr",
   "place": "Gand",
   "country": "Là où nous avons grandi",
   "lat": 51.0543,
@@ -25610,7 +25610,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--sv",
+  "id": "m-hometown--sv",
   "place": "Gent",
   "country": "Där vi växte upp",
   "lat": 51.0543,
@@ -25631,7 +25631,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--nb",
+  "id": "m-hometown--nb",
   "place": "Gent",
   "country": "Der vi vokste opp",
   "lat": 51.0543,
@@ -25652,7 +25652,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--pl",
+  "id": "m-hometown--pl",
   "place": "Gandawa",
   "country": "Tu dorastaliśmy",
   "lat": 51.0543,
@@ -25673,7 +25673,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-hometown--it",
+  "id": "m-hometown--it",
   "place": "Gand",
   "country": "Dove siamo cresciuti",
   "lat": 51.0543,
@@ -25694,7 +25694,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-graduation",
+  "id": "m-graduation",
   "place": "Leiden",
   "country": "Class of 2026",
   "lat": 52.1601,
@@ -25716,7 +25716,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--nl",
+  "id": "m-graduation--nl",
   "place": "Leiden",
   "country": "Geslaagd in 2026",
   "lat": 52.1601,
@@ -25738,7 +25738,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--de",
+  "id": "m-graduation--de",
   "place": "Leiden",
   "country": "Abschluss 2026",
   "lat": 52.1601,
@@ -25760,7 +25760,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--fr",
+  "id": "m-graduation--fr",
   "place": "Leyde",
   "country": "Promotion 2026",
   "lat": 52.1601,
@@ -25782,7 +25782,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--sv",
+  "id": "m-graduation--sv",
   "place": "Leiden",
   "country": "Examen 2026",
   "lat": 52.1601,
@@ -25804,7 +25804,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--nb",
+  "id": "m-graduation--nb",
   "place": "Leiden",
   "country": "Uteksaminert 2026",
   "lat": 52.1601,
@@ -25826,7 +25826,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--pl",
+  "id": "m-graduation--pl",
   "place": "Lejda",
   "country": "Rocznik 2026",
   "lat": 52.1601,
@@ -25848,7 +25848,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-graduation--it",
+  "id": "m-graduation--it",
   "place": "Leida",
   "country": "Laurea 2026",
   "lat": 52.1601,
@@ -25870,7 +25870,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-holiday",
+  "id": "m-holiday",
   "place": "Nice",
   "country": "Our summer · 2025",
   "lat": 43.7102,
@@ -25891,7 +25891,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--nl",
+  "id": "m-holiday--nl",
   "place": "Nice",
   "country": "Onze zomer · 2025",
   "lat": 43.7102,
@@ -25912,7 +25912,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--de",
+  "id": "m-holiday--de",
   "place": "Nizza",
   "country": "Unser Sommer · 2025",
   "lat": 43.7102,
@@ -25933,7 +25933,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--fr",
+  "id": "m-holiday--fr",
   "place": "Nice",
   "country": "Notre été · 2025",
   "lat": 43.7102,
@@ -25954,7 +25954,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--sv",
+  "id": "m-holiday--sv",
   "place": "Nice",
   "country": "Vår sommar · 2025",
   "lat": 43.7102,
@@ -25975,7 +25975,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--nb",
+  "id": "m-holiday--nb",
   "place": "Nice",
   "country": "Vår sommer · 2025",
   "lat": 43.7102,
@@ -25996,7 +25996,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--pl",
+  "id": "m-holiday--pl",
   "place": "Nicea",
   "country": "Nasze lato · 2025",
   "lat": 43.7102,
@@ -26017,7 +26017,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-holiday--it",
+  "id": "m-holiday--it",
   "place": "Nizza",
   "country": "La nostra estate · 2025",
   "lat": 43.7102,
@@ -26038,7 +26038,7 @@
   "layout": "fade"
  },
  {
-  "id": "o2-family",
+  "id": "m-family",
   "place": "Bruges",
   "country": "Where our family began",
   "lat": 51.2093,
@@ -26060,7 +26060,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--nl",
+  "id": "m-family--nl",
   "place": "Brugge",
   "country": "Waar onze familie begon",
   "lat": 51.2093,
@@ -26082,7 +26082,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--de",
+  "id": "m-family--de",
   "place": "Brügge",
   "country": "Wo unsere Familie begann",
   "lat": 51.2093,
@@ -26104,7 +26104,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--fr",
+  "id": "m-family--fr",
   "place": "Bruges",
   "country": "Là où notre famille a commencé",
   "lat": 51.2093,
@@ -26126,7 +26126,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--sv",
+  "id": "m-family--sv",
   "place": "Brygge",
   "country": "Där vår familj började",
   "lat": 51.2093,
@@ -26148,7 +26148,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--nb",
+  "id": "m-family--nb",
   "place": "Brugge",
   "country": "Der familien vår begynte",
   "lat": 51.2093,
@@ -26170,7 +26170,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--pl",
+  "id": "m-family--pl",
   "place": "Brugia",
   "country": "Tu zaczęła się nasza rodzina",
   "lat": 51.2093,
@@ -26192,7 +26192,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-family--it",
+  "id": "m-family--it",
   "place": "Bruges",
   "country": "Dove è iniziata la nostra famiglia",
   "lat": 51.2093,
@@ -26214,7 +26214,7 @@
   "mask": "circle"
  },
  {
-  "id": "o2-holidays",
+  "id": "m-holidays",
   "place": "Vienna",
   "country": "Home for the holidays",
   "lat": 48.2082,
@@ -26235,7 +26235,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--nl",
+  "id": "m-holidays--nl",
   "place": "Wenen",
   "country": "Thuis voor de feestdagen",
   "lat": 48.2082,
@@ -26256,7 +26256,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--de",
+  "id": "m-holidays--de",
   "place": "Wien",
   "country": "Zu Hause zum Fest",
   "lat": 48.2082,
@@ -26277,7 +26277,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--fr",
+  "id": "m-holidays--fr",
   "place": "Vienne",
   "country": "À la maison pour les fêtes",
   "lat": 48.2082,
@@ -26298,7 +26298,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--sv",
+  "id": "m-holidays--sv",
   "place": "Wien",
   "country": "Hemma till helgerna",
   "lat": 48.2082,
@@ -26319,7 +26319,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--nb",
+  "id": "m-holidays--nb",
   "place": "Wien",
   "country": "Hjemme til jul",
   "lat": 48.2082,
@@ -26340,7 +26340,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--pl",
+  "id": "m-holidays--pl",
   "place": "Wiedeń",
   "country": "W domu na święta",
   "lat": 48.2082,
@@ -26361,7 +26361,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-holidays--it",
+  "id": "m-holidays--it",
   "place": "Vienna",
   "country": "A casa per le feste",
   "lat": 48.2082,
@@ -26382,7 +26382,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-love",
+  "id": "m-love",
   "place": "Prague",
   "country": "Where we fell in love",
   "lat": 50.0875,
@@ -26404,7 +26404,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--nl",
+  "id": "m-love--nl",
   "place": "Praag",
   "country": "Waar we verliefd werden",
   "lat": 50.0875,
@@ -26426,7 +26426,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--de",
+  "id": "m-love--de",
   "place": "Prag",
   "country": "Wo wir uns verliebten",
   "lat": 50.0875,
@@ -26448,7 +26448,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--fr",
+  "id": "m-love--fr",
   "place": "Prague",
   "country": "Là où nous sommes tombés amoureux",
   "lat": 50.0875,
@@ -26470,7 +26470,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--sv",
+  "id": "m-love--sv",
   "place": "Prag",
   "country": "Där vi blev kära",
   "lat": 50.0875,
@@ -26492,7 +26492,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--nb",
+  "id": "m-love--nb",
   "place": "Praha",
   "country": "Der vi ble forelsket",
   "lat": 50.0875,
@@ -26514,7 +26514,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--pl",
+  "id": "m-love--pl",
   "place": "Praga",
   "country": "Tu się zakochaliśmy",
   "lat": 50.0875,
@@ -26536,7 +26536,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-love--it",
+  "id": "m-love--it",
   "place": "Praga",
   "country": "Dove ci siamo innamorati",
   "lat": 50.0875,
@@ -26558,7 +26558,7 @@
   "mask": "heart"
  },
  {
-  "id": "o2-married",
+  "id": "m-married",
   "place": "Edinburgh",
   "country": "Just married · 2024",
   "lat": 55.9533,
@@ -26580,7 +26580,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--nl",
+  "id": "m-married--nl",
   "place": "Edinburgh",
   "country": "Net getrouwd · 2024",
   "lat": 55.9533,
@@ -26602,7 +26602,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--de",
+  "id": "m-married--de",
   "place": "Edinburgh",
   "country": "Frisch verheiratet · 2024",
   "lat": 55.9533,
@@ -26624,7 +26624,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--fr",
+  "id": "m-married--fr",
   "place": "Édimbourg",
   "country": "Jeunes mariés · 2024",
   "lat": 55.9533,
@@ -26646,7 +26646,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--sv",
+  "id": "m-married--sv",
   "place": "Edinburgh",
   "country": "Nygifta · 2024",
   "lat": 55.9533,
@@ -26668,7 +26668,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--nb",
+  "id": "m-married--nb",
   "place": "Edinburgh",
   "country": "Nygifte · 2024",
   "lat": 55.9533,
@@ -26690,7 +26690,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--pl",
+  "id": "m-married--pl",
   "place": "Edynburg",
   "country": "Świeżo poślubieni · 2024",
   "lat": 55.9533,
@@ -26712,7 +26712,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-married--it",
+  "id": "m-married--it",
   "place": "Edimburgo",
   "country": "Appena sposati · 2024",
   "lat": 55.9533,
@@ -26734,7 +26734,7 @@
   "mask": "diamond"
  },
  {
-  "id": "o2-welcome",
+  "id": "m-welcome",
   "place": "Rotterdam",
   "country": "Welcome home, Noor",
   "lat": 51.9225,
@@ -26755,7 +26755,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--nl",
+  "id": "m-welcome--nl",
   "place": "Rotterdam",
   "country": "Welkom thuis, Noor",
   "lat": 51.9225,
@@ -26776,7 +26776,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--de",
+  "id": "m-welcome--de",
   "place": "Rotterdam",
   "country": "Willkommen zu Hause, Noor",
   "lat": 51.9225,
@@ -26797,7 +26797,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--fr",
+  "id": "m-welcome--fr",
   "place": "Rotterdam",
   "country": "Bienvenue à la maison, Noor",
   "lat": 51.9225,
@@ -26818,7 +26818,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--sv",
+  "id": "m-welcome--sv",
   "place": "Rotterdam",
   "country": "Välkommen hem, Noor",
   "lat": 51.9225,
@@ -26839,7 +26839,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--nb",
+  "id": "m-welcome--nb",
   "place": "Rotterdam",
   "country": "Velkommen hjem, Noor",
   "lat": 51.9225,
@@ -26860,7 +26860,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--pl",
+  "id": "m-welcome--pl",
   "place": "Rotterdam",
   "country": "Witaj w domu, Noor",
   "lat": 51.9225,
@@ -26881,7 +26881,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-welcome--it",
+  "id": "m-welcome--it",
   "place": "Rotterdam",
   "country": "Benvenuta a casa, Noor",
   "lat": 51.9225,
@@ -26902,7 +26902,7 @@
   "layout": "gallery"
  },
  {
-  "id": "o2-friends",
+  "id": "m-friends",
   "place": "Berlin",
   "country": "Where our friendship began",
   "lat": 52.52,
@@ -26924,7 +26924,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--nl",
+  "id": "m-friends--nl",
   "place": "Berlijn",
   "country": "Waar onze vriendschap begon",
   "lat": 52.52,
@@ -26946,7 +26946,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--de",
+  "id": "m-friends--de",
   "place": "Berlin",
   "country": "Wo unsere Freundschaft begann",
   "lat": 52.52,
@@ -26968,7 +26968,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--fr",
+  "id": "m-friends--fr",
   "place": "Berlin",
   "country": "Là où notre amitié a commencé",
   "lat": 52.52,
@@ -26990,7 +26990,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--sv",
+  "id": "m-friends--sv",
   "place": "Berlin",
   "country": "Där vår vänskap började",
   "lat": 52.52,
@@ -27012,7 +27012,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--nb",
+  "id": "m-friends--nb",
   "place": "Berlin",
   "country": "Der vennskapet vårt begynte",
   "lat": 52.52,
@@ -27034,7 +27034,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--pl",
+  "id": "m-friends--pl",
   "place": "Berlin",
   "country": "Tu zaczęła się nasza przyjaźń",
   "lat": 52.52,
@@ -27056,7 +27056,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-friends--it",
+  "id": "m-friends--it",
   "place": "Berlino",
   "country": "Dove è iniziata la nostra amicizia",
   "lat": 52.52,
@@ -27078,7 +27078,7 @@
   "mask": "hexagon"
  },
  {
-  "id": "o2-started",
+  "id": "m-started",
   "place": "New York",
   "country": "Where it all began · 2012",
   "lat": 40.7128,
@@ -27099,7 +27099,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--nl",
+  "id": "m-started--nl",
   "place": "New York",
   "country": "Waar het allemaal begon · 2012",
   "lat": 40.7128,
@@ -27120,7 +27120,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--de",
+  "id": "m-started--de",
   "place": "New York",
   "country": "Wo alles begann · 2012",
   "lat": 40.7128,
@@ -27141,7 +27141,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--fr",
+  "id": "m-started--fr",
   "place": "New York",
   "country": "Là où tout a commencé · 2012",
   "lat": 40.7128,
@@ -27162,7 +27162,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--sv",
+  "id": "m-started--sv",
   "place": "New York",
   "country": "Där allt började · 2012",
   "lat": 40.7128,
@@ -27183,7 +27183,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--nb",
+  "id": "m-started--nb",
   "place": "New York",
   "country": "Der alt begynte · 2012",
   "lat": 40.7128,
@@ -27204,7 +27204,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--pl",
+  "id": "m-started--pl",
   "place": "Nowy Jork",
   "country": "Tu wszystko się zaczęło · 2012",
   "lat": 40.7128,
@@ -27225,7 +27225,7 @@
   "layout": "stamp"
  },
  {
-  "id": "o2-started--it",
+  "id": "m-started--it",
   "place": "New York",
   "country": "Dove tutto è cominciato · 2012",
   "lat": 40.7128,
