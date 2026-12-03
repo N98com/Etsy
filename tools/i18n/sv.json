@@ -71,7 +71,7 @@
     "map on the wall.": "karta på väggen.",
     "Start designing": "Börja designa",
     "Place": "Plats",
-    "Search any city, street or doorstep, drag and zoom until the framing feels right, then check the words on your map.": "Sök en stad, en gata eller en tröskel, dra och zooma tills utsnittet känns rätt och kontrollera sedan orden på din karta.",
+    "Search any city, street or doorstep, drag and zoom until the framing feels right, then check the words on your map.": "Sök en stad, en gata eller en adress, dra och zooma tills utsnittet känns rätt och kontrollera sedan orden på din karta.",
     "Colours": "Färger",
     "Choose from palettes composed to live on a wall, from Midnight Copper to Glacier Mist.": "Välj bland paletter skapade för att hänga på en vägg, från Midnight Copper till Glacier Mist.",
     "Shape": "Form",
@@ -332,7 +332,21 @@
     "Where we fell in love": "Där vi blev kära",
     "Just married": "Nygifta",
     "Welcome home, Noor": "Välkommen hem, Noor",
-    "Where our friendship began": "Där vår vänskap började"
+    "Where our friendship began": "Där vår vänskap började",
+    "See the gift ideas": "Se presentidéerna",
+    "Circle": "Cirkel",
+    "Diamond": "Romb",
+    "Hexagon": "Hexagon",
+    "House": "Hus",
+    "Start from an idea,": "Börja med en idé,",
+    "end with yours.": "sluta med din egen.",
+    "Pick a design": "Välj en design",
+    "Choose the gift idea that comes closest. It opens in the designer with its colours, shape, pin and words already set.": "Välj den presentidé som ligger närmast. Den öppnas i designverktyget med färger, form, nål och ord redan inställda.",
+    "Search your place": "Sök din plats",
+    "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Skriv en stad, en gata eller en adress. Kartan flyttas till din plats och nålen hamnar precis där den ska.",
+    "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Ändra orden, datumet, färgerna eller formen tills den säger precis det du vill säga.",
+    "Start from scratch": "Börja från början",
+    "Make it personal": "Gör den personlig"
   },
   "raw": {
     "n98-maps-home.liquid": [

@@ -71,7 +71,7 @@
     "map on the wall.": "kaart aan de muur.",
     "Start designing": "Begin met ontwerpen",
     "Place": "Plek",
-    "Search any city, street or doorstep, drag and zoom until the framing feels right, then check the words on your map.": "Zoek een stad, straat of voordeur, sleep en zoom tot het goed voelt en kijk dan de woorden op je kaart na.",
+    "Search any city, street or doorstep, drag and zoom until the framing feels right, then check the words on your map.": "Zoek een stad, straat of adres, sleep en zoom tot het goed voelt en kijk dan de woorden op je kaart na.",
     "Colours": "Kleuren",
     "Choose from palettes composed to live on a wall, from Midnight Copper to Glacier Mist.": "Kies uit paletten die gemaakt zijn voor aan de muur, van Midnight Copper tot Glacier Mist.",
     "Shape": "Vorm",
@@ -332,7 +332,21 @@
     "Where we fell in love": "Waar we verliefd werden",
     "Just married": "Net getrouwd",
     "Welcome home, Noor": "Welkom thuis, Noor",
-    "Where our friendship began": "Waar onze vriendschap begon"
+    "Where our friendship began": "Waar onze vriendschap begon",
+    "See the gift ideas": "Bekijk de cadeau-ideeën",
+    "Circle": "Cirkel",
+    "Diamond": "Ruit",
+    "Hexagon": "Zeshoek",
+    "House": "Huisje",
+    "Start from an idea,": "Begin met een idee,",
+    "end with yours.": "eindig met dat van jou.",
+    "Pick a design": "Kies een ontwerp",
+    "Choose the gift idea that comes closest. It opens in the designer with its colours, shape, pin and words already set.": "Kies het cadeau-idee dat er het dichtst bij komt. Het opent in de designer met de kleuren, vorm, pin en woorden al ingesteld.",
+    "Search your place": "Zoek jouw plek",
+    "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Typ een stad, straat of adres. De kaart gaat naar jouw plek en de pin komt precies op de goede plaats.",
+    "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Pas de woorden, de datum, de kleuren of de vorm aan tot het precies zegt wat jij wilt zeggen.",
+    "Start from scratch": "Begin bij nul",
+    "Make it personal": "Maak het persoonlijk"
   },
   "raw": {
     "n98-maps-home.liquid": [

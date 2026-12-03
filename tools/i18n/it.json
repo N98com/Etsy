@@ -71,7 +71,7 @@
     "map on the wall.": "mappa sulla parete.",
     "Start designing": "Inizia a creare",
     "Place": "Luogo",
-    "Search any city, street or doorstep, drag and zoom until the framing feels right, then check the words on your map.": "Cerca qualsiasi città, via o soglia di casa, trascina e zooma finché l’inquadratura è giusta, poi controlla le parole sulla mappa.",
+    "Search any city, street or doorstep, drag and zoom until the framing feels right, then check the words on your map.": "Cerca qualsiasi città, via o indirizzo, trascina e zooma finché l’inquadratura è giusta, poi controlla le parole sulla mappa.",
     "Colours": "Colori",
     "Choose from palettes composed to live on a wall, from Midnight Copper to Glacier Mist.": "Scegli tra palette composte per stare su una parete, da Midnight Copper a Glacier Mist.",
     "Shape": "Forma",
@@ -332,7 +332,21 @@
     "Where we fell in love": "Dove ci siamo innamorati",
     "Just married": "Appena sposati",
     "Welcome home, Noor": "Benvenuta a casa, Noor",
-    "Where our friendship began": "Dove è iniziata la nostra amicizia"
+    "Where our friendship began": "Dove è iniziata la nostra amicizia",
+    "See the gift ideas": "Scopri le idee regalo",
+    "Circle": "Cerchio",
+    "Diamond": "Rombo",
+    "Hexagon": "Esagono",
+    "House": "Casa",
+    "Start from an idea,": "Parti da un’idea,",
+    "end with yours.": "finisci con la tua.",
+    "Pick a design": "Scegli un design",
+    "Choose the gift idea that comes closest. It opens in the designer with its colours, shape, pin and words already set.": "Scegli l’idea regalo più vicina. Si apre nel designer con colori, forma, segnaposto e parole già impostati.",
+    "Search your place": "Cerca il tuo luogo",
+    "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Scrivi una città, una via o un indirizzo. La mappa si sposta sul tuo luogo e il segnaposto va esattamente dove deve.",
+    "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Cambia le parole, la data, i colori o la forma finché non dice esattamente ciò che vuoi.",
+    "Start from scratch": "Parti da zero",
+    "Make it personal": "Rendilo personale"
   },
   "raw": {
     "n98-maps-home.liquid": [

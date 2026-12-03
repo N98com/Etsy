@@ -1,0 +1,957 @@
+{%- comment -%}
+  N°98 Maps: Gifts page. Twenty ready made gift designs (renders in
+  tools/home-renders, ids m-*); each card opens that design in the designer.
+{%- endcomment -%}
+{%- liquid
+  assign n98_handle = section.settings.configurator_handle | default: 'design-your-map'
+  assign n98_product = all_products[n98_handle]
+  assign n98_url = routes.root_url | append: '/products/' | append: n98_handle | replace: '//', '/'
+  assign n98_from = n98_product.price_min | money_without_trailing_zeros
+-%}
+{%- case request.locale.iso_code -%}
+{%- when 'de' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Geschenke für jeden Moment</p>
+      <h1>Für wen <em>ist es?</em></h1>
+      <p class="n98p-lede">Wähle einen Moment und mach ihn zu deinem. Schneide die Karte in ein Herz, einen Kreis, eine Raute oder ein Sechseck, markiere den Ort mit Ringen, einem Haus, einem Stern, einer Pfote oder euren Initialen und füge die passenden Worte hinzu.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Herz</span><span>Kreis</span><span>Raute</span><span>Sechseck</span><span>Ringe</span><span>Haus</span><span>Stern</span><span>Pfote</span><span>Initialen</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Geschenkideen ansehen</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Drucke ab {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--de.jpg' | asset_url }}" alt="Sie hat Ja gesagt" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Eine Verlobung</p><h3>Sie hat Ja gesagt</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--de.jpg' | asset_url }}" alt="Unser erstes Zuhause" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ein neues Zuhause</p><h3>Unser erstes Zuhause</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--de.jpg' | asset_url }}" alt="Wo wir uns trafen" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Valentinstag</p><h3>Wo wir uns trafen</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--de.jpg' | asset_url }}" alt="Abschluss 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Abschluss</p><h3>Abschluss 2026</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--de.jpg' | asset_url }}" alt="Wo wir Ja sagten" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Eine Hochzeit</p><h3>Wo wir Ja sagten</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--de.jpg' | asset_url }}" alt="Wo Max am liebsten spazieren geht" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Für Hundefreunde</p><h3>Wo Max am liebsten spazieren geht</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--de.jpg' | asset_url }}" alt="Wo alles begann" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ein Jahrestag</p><h3>Wo alles begann</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--de.jpg' | asset_url }}" alt="Wo du geboren bist" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Eine Geburt</p><h3>Wo du geboren bist</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--de.jpg' | asset_url }}" alt="Unser Sommer" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ein Urlaub</p><h3>Unser Sommer</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--de.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Für zwei</p><h3>Anna & Tom</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--de.jpg' | asset_url }}" alt="Wo unsere Familie begann" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Für die Familie</p><h3>Wo unsere Familie begann</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--de.jpg' | asset_url }}" alt="Unser erstes Date" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ein erstes Date</p><h3>Unser erstes Date</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--de.jpg' | asset_url }}" alt="Frisch verheiratet" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Frisch vermählt</p><h3>Frisch verheiratet</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--de.jpg' | asset_url }}" alt="Willkommen zu Hause, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Eine Geburt</p><h3>Willkommen zu Hause, Noor</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--de.jpg' | asset_url }}" alt="Wo wir aufgewachsen sind" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Deine Heimatstadt</p><h3>Wo wir aufgewachsen sind</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--de.jpg' | asset_url }}" alt="Für immer in unseren Herzen" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">In Erinnerung</p><h3>Für immer in unseren Herzen</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--de.jpg' | asset_url }}" alt="Wo unsere Freundschaft begann" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Beste Freunde</p><h3>Wo unsere Freundschaft begann</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--de.jpg' | asset_url }}" alt="Wo wir uns verliebten" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Verliebt sein</p><h3>Wo wir uns verliebten</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--de.jpg' | asset_url }}" alt="Zu Hause zum Fest" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Die Feiertage</p><h3>Zu Hause zum Fest</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--de.jpg' | asset_url }}" alt="Wo alles begann" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Eure Geschichte</p><h3>Wo alles begann</h3><span class="n98-occ-go">Dieses Geschenk gestalten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">So funktioniert es</p>
+      <h2>Beginne mit einer Idee, <em>ende mit deiner.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Wähle ein Design</h3><p>Wähle die Geschenkidee, die am besten passt. Sie öffnet sich im Designer mit Farben, Form, Pin und Worten bereits eingestellt.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Suche deinen Ort</h3><p>Gib eine Stadt, eine Straße oder eine Adresse ein. Die Karte springt zu deinem Ort und der Pin landet genau dort, wo er hingehört.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Mach es persönlich</h3><p>Ändere Worte, Datum, Farben oder Form, bis es genau das sagt, was du sagen möchtest.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Von vorn beginnen <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- when 'fr' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Des cadeaux pour chaque moment</p>
+      <h1>Pour qui <em>est-ce ?</em></h1>
+      <p class="n98p-lede">Choisissez un moment et faites-le vôtre. Découpez la carte en cœur, en cercle, en losange ou en hexagone, marquez le lieu avec des alliances, une maison, une étoile, une patte ou vos initiales, et ajoutez les mots qui vont avec.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Cœur</span><span>Cercle</span><span>Losange</span><span>Hexagone</span><span>Alliances</span><span>Maison</span><span>Étoile</span><span>Patte</span><span>Initiales</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Voir les idées cadeaux</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Affiches dès {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--fr.jpg' | asset_url }}" alt="Elle a dit oui" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Des fiançailles</p><h3>Elle a dit oui</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--fr.jpg' | asset_url }}" alt="Notre premier chez-nous" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Une nouvelle maison</p><h3>Notre premier chez-nous</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--fr.jpg' | asset_url }}" alt="Là où nous nous sommes rencontrés" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Saint-Valentin</p><h3>Là où nous nous sommes rencontrés</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--fr.jpg' | asset_url }}" alt="Promotion 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Diplôme</p><h3>Promotion 2026</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--fr.jpg' | asset_url }}" alt="Là où nous avons dit oui" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un mariage</p><h3>Là où nous avons dit oui</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--fr.jpg' | asset_url }}" alt="Là où Max aime se promener" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Pour les amoureux des chiens</p><h3>Là où Max aime se promener</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--fr.jpg' | asset_url }}" alt="Là où tout a commencé" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un anniversaire de couple</p><h3>Là où tout a commencé</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--fr.jpg' | asset_url }}" alt="Là où tu es né" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Une naissance</p><h3>Là où tu es né</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--fr.jpg' | asset_url }}" alt="Notre été" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Des vacances</p><h3>Notre été</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--fr.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Pour deux</p><h3>Anna & Tom</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--fr.jpg' | asset_url }}" alt="Là où notre famille a commencé" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Pour la famille</p><h3>Là où notre famille a commencé</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--fr.jpg' | asset_url }}" alt="Notre premier rendez-vous" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un premier rendez-vous</p><h3>Notre premier rendez-vous</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--fr.jpg' | asset_url }}" alt="Jeunes mariés" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Jeunes mariés</p><h3>Jeunes mariés</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--fr.jpg' | asset_url }}" alt="Bienvenue à la maison, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Une naissance</p><h3>Bienvenue à la maison, Noor</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--fr.jpg' | asset_url }}" alt="Là où nous avons grandi" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Votre ville natale</p><h3>Là où nous avons grandi</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--fr.jpg' | asset_url }}" alt="À jamais dans nos cœurs" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En mémoire</p><h3>À jamais dans nos cœurs</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--fr.jpg' | asset_url }}" alt="Là où notre amitié a commencé" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Meilleurs amis</p><h3>Là où notre amitié a commencé</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--fr.jpg' | asset_url }}" alt="Là où nous sommes tombés amoureux" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Tomber amoureux</p><h3>Là où nous sommes tombés amoureux</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--fr.jpg' | asset_url }}" alt="À la maison pour les fêtes" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Les fêtes</p><h3>À la maison pour les fêtes</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--fr.jpg' | asset_url }}" alt="Là où tout a commencé" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Votre histoire</p><h3>Là où tout a commencé</h3><span class="n98-occ-go">Créer ce cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Comment ça marche</p>
+      <h2>Partez d’une idée, <em>finissez avec la vôtre.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Choisissez un design</h3><p>Choisissez l’idée cadeau la plus proche. Elle s’ouvre dans l’outil avec les couleurs, la forme, l’épingle et les mots déjà en place.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Cherchez votre lieu</h3><p>Tapez une ville, une rue ou une adresse. La carte se place sur votre lieu et l’épingle se pose exactement au bon endroit.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Personnalisez-la</h3><p>Changez les mots, la date, les couleurs ou la forme jusqu’à ce qu’elle dise exactement ce que vous voulez.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Partir de zéro <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- when 'it' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Regali per ogni momento</p>
+      <h1>Per chi <em>è?</em></h1>
+      <p class="n98p-lede">Scegli un momento e rendilo tuo. Ritaglia la mappa a forma di cuore, cerchio, rombo o esagono, segna il luogo con gli anelli, una casa, una stella, una zampa o le vostre iniziali e aggiungi le parole giuste.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Cuore</span><span>Cerchio</span><span>Rombo</span><span>Esagono</span><span>Anelli</span><span>Casa</span><span>Stella</span><span>Zampa</span><span>Iniziali</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Scopri le idee regalo</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Stampe da {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--it.jpg' | asset_url }}" alt="Ha detto sì" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un fidanzamento</p><h3>Ha detto sì</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--it.jpg' | asset_url }}" alt="La nostra prima casa" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Una nuova casa</p><h3>La nostra prima casa</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--it.jpg' | asset_url }}" alt="Dove ci siamo conosciuti" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">San Valentino</p><h3>Dove ci siamo conosciuti</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--it.jpg' | asset_url }}" alt="Laurea 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Laurea</p><h3>Laurea 2026</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--it.jpg' | asset_url }}" alt="Dove ci siamo detti sì" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un matrimonio</p><h3>Dove ci siamo detti sì</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--it.jpg' | asset_url }}" alt="Dove Max ama passeggiare" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Per chi ama i cani</p><h3>Dove Max ama passeggiare</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--it.jpg' | asset_url }}" alt="Dove tutto è cominciato" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un anniversario</p><h3>Dove tutto è cominciato</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--it.jpg' | asset_url }}" alt="Dove sei nato" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Una nascita</p><h3>Dove sei nato</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--it.jpg' | asset_url }}" alt="La nostra estate" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Una vacanza</p><h3>La nostra estate</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--it.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Per due</p><h3>Anna & Tom</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--it.jpg' | asset_url }}" alt="Dove è iniziata la nostra famiglia" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Per la famiglia</p><h3>Dove è iniziata la nostra famiglia</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--it.jpg' | asset_url }}" alt="Il nostro primo appuntamento" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Un primo appuntamento</p><h3>Il nostro primo appuntamento</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--it.jpg' | asset_url }}" alt="Appena sposati" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Sposi novelli</p><h3>Appena sposati</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--it.jpg' | asset_url }}" alt="Benvenuta a casa, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Una nascita</p><h3>Benvenuta a casa, Noor</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--it.jpg' | asset_url }}" alt="Dove siamo cresciuti" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">La tua città natale</p><h3>Dove siamo cresciuti</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--it.jpg' | asset_url }}" alt="Per sempre nei nostri cuori" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">In ricordo</p><h3>Per sempre nei nostri cuori</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--it.jpg' | asset_url }}" alt="Dove è iniziata la nostra amicizia" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Migliori amici</p><h3>Dove è iniziata la nostra amicizia</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--it.jpg' | asset_url }}" alt="Dove ci siamo innamorati" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Innamorarsi</p><h3>Dove ci siamo innamorati</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--it.jpg' | asset_url }}" alt="A casa per le feste" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Le feste</p><h3>A casa per le feste</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--it.jpg' | asset_url }}" alt="Dove tutto è cominciato" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">La vostra storia</p><h3>Dove tutto è cominciato</h3><span class="n98-occ-go">Crea questo regalo <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Come funziona</p>
+      <h2>Parti da un’idea, <em>finisci con la tua.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Scegli un design</h3><p>Scegli l’idea regalo più vicina. Si apre nel designer con colori, forma, segnaposto e parole già impostati.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Cerca il tuo luogo</h3><p>Scrivi una città, una via o un indirizzo. La mappa si sposta sul tuo luogo e il segnaposto va esattamente dove deve.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Rendilo personale</h3><p>Cambia le parole, la data, i colori o la forma finché non dice esattamente ciò che vuoi.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Parti da zero <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- when 'nb' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Gaver for enhver anledning</p>
+      <h1>Hvem er det <em>til?</em></h1>
+      <p class="n98p-lede">Velg et øyeblikk og gjør det til ditt. Form kartet som et hjerte, en sirkel, en rombe eller en sekskant, marker stedet med ringer, et hus, en stjerne, en pote eller initialene deres, og legg til ordene som hører til.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Hjerte</span><span>Sirkel</span><span>Rombe</span><span>Sekskant</span><span>Ringer</span><span>Hus</span><span>Stjerne</span><span>Pote</span><span>Initialer</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Se gaveideene</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Trykk fra {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--nb.jpg' | asset_url }}" alt="Hun sa ja" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En forlovelse</p><h3>Hun sa ja</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--nb.jpg' | asset_url }}" alt="Vårt første hjem" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Et nytt hjem</p><h3>Vårt første hjem</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--nb.jpg' | asset_url }}" alt="Der vi møttes" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Valentinsdagen</p><h3>Der vi møttes</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--nb.jpg' | asset_url }}" alt="Uteksaminert 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Eksamen</p><h3>Uteksaminert 2026</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--nb.jpg' | asset_url }}" alt="Der vi sa ja" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Et bryllup</p><h3>Der vi sa ja</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--nb.jpg' | asset_url }}" alt="Der Max elsker å gå tur" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">For hundeelskeren</p><h3>Der Max elsker å gå tur</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--nb.jpg' | asset_url }}" alt="Der alt begynte" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En bryllupsdag</p><h3>Der alt begynte</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--nb.jpg' | asset_url }}" alt="Der du ble født" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En ny baby</p><h3>Der du ble født</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--nb.jpg' | asset_url }}" alt="Vår sommer" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En ferie</p><h3>Vår sommer</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--nb.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">For to</p><h3>Anna & Tom</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--nb.jpg' | asset_url }}" alt="Der familien vår begynte" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">For familien</p><h3>Der familien vår begynte</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--nb.jpg' | asset_url }}" alt="Vår første date" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En første date</p><h3>Vår første date</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--nb.jpg' | asset_url }}" alt="Nygifte" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Nygifte</p><h3>Nygifte</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--nb.jpg' | asset_url }}" alt="Velkommen hjem, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En fødsel</p><h3>Velkommen hjem, Noor</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--nb.jpg' | asset_url }}" alt="Der vi vokste opp" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Hjembyen din</p><h3>Der vi vokste opp</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--nb.jpg' | asset_url }}" alt="For alltid i våre hjerter" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Til minne</p><h3>For alltid i våre hjerter</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--nb.jpg' | asset_url }}" alt="Der vennskapet vårt begynte" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Bestevenner</p><h3>Der vennskapet vårt begynte</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--nb.jpg' | asset_url }}" alt="Der vi ble forelsket" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Forelskelse</p><h3>Der vi ble forelsket</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--nb.jpg' | asset_url }}" alt="Hjemme til jul" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Høytiden</p><h3>Hjemme til jul</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--nb.jpg' | asset_url }}" alt="Der alt begynte" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Deres historie</p><h3>Der alt begynte</h3><span class="n98-occ-go">Design denne gaven <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Slik fungerer det</p>
+      <h2>Start med en idé, <em>slutt med din egen.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Velg et design</h3><p>Velg gaveideen som ligger nærmest. Den åpnes i designverktøyet med farger, form, nål og ord allerede på plass.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Søk etter ditt sted</h3><p>Skriv inn en by, en gate eller en adresse. Kartet flytter seg til stedet ditt og nålen havner akkurat der den skal.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Gjør det personlig</h3><p>Endre ordene, datoen, fargene eller formen til den sier akkurat det du vil.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Start fra bunnen <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- when 'nl' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Cadeaus voor elk moment</p>
+      <h1>Voor wie <em>is het?</em></h1>
+      <p class="n98p-lede">Kies een moment en maak het van jou. Knip de kaart in een hart, een cirkel, een ruit of een zeshoek, markeer de plek met ringen, een huisje, een ster, een pootje of jullie initialen, en zet er de woorden bij die erbij horen.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Hart</span><span>Cirkel</span><span>Ruit</span><span>Zeshoek</span><span>Ringen</span><span>Huisje</span><span>Ster</span><span>Pootje</span><span>Initialen</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Bekijk de cadeau-ideeën</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Prints vanaf {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--nl.jpg' | asset_url }}" alt="Ze zei ja" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een verloving</p><h3>Ze zei ja</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--nl.jpg' | asset_url }}" alt="Ons eerste huis" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een nieuw huis</p><h3>Ons eerste huis</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--nl.jpg' | asset_url }}" alt="Waar we elkaar ontmoetten" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Valentijnsdag</p><h3>Waar we elkaar ontmoetten</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--nl.jpg' | asset_url }}" alt="Geslaagd in 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Afstuderen</p><h3>Geslaagd in 2026</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--nl.jpg' | asset_url }}" alt="Waar we ja zeiden" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een bruiloft</p><h3>Waar we ja zeiden</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--nl.jpg' | asset_url }}" alt="Waar Max graag wandelt" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Voor de hondenliefhebber</p><h3>Waar Max graag wandelt</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--nl.jpg' | asset_url }}" alt="Waar het allemaal begon" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een jubileum</p><h3>Waar het allemaal begon</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--nl.jpg' | asset_url }}" alt="Waar je geboren bent" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een geboorte</p><h3>Waar je geboren bent</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--nl.jpg' | asset_url }}" alt="Onze zomer" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een vakantie</p><h3>Onze zomer</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--nl.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Voor twee</p><h3>Anna & Tom</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--nl.jpg' | asset_url }}" alt="Waar onze familie begon" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Voor de familie</p><h3>Waar onze familie begon</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--nl.jpg' | asset_url }}" alt="Onze eerste date" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een eerste date</p><h3>Onze eerste date</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--nl.jpg' | asset_url }}" alt="Net getrouwd" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Pasgetrouwd</p><h3>Net getrouwd</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--nl.jpg' | asset_url }}" alt="Welkom thuis, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een geboorte</p><h3>Welkom thuis, Noor</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--nl.jpg' | asset_url }}" alt="Waar we opgroeiden" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Je geboorteplaats</p><h3>Waar we opgroeiden</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--nl.jpg' | asset_url }}" alt="Voor altijd in ons hart" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ter nagedachtenis</p><h3>Voor altijd in ons hart</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--nl.jpg' | asset_url }}" alt="Waar onze vriendschap begon" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Beste vrienden</p><h3>Waar onze vriendschap begon</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--nl.jpg' | asset_url }}" alt="Waar we verliefd werden" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Verliefd worden</p><h3>Waar we verliefd werden</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--nl.jpg' | asset_url }}" alt="Thuis voor de feestdagen" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">De feestdagen</p><h3>Thuis voor de feestdagen</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--nl.jpg' | asset_url }}" alt="Waar het allemaal begon" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Jullie verhaal</p><h3>Waar het allemaal begon</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Zo werkt het</p>
+      <h2>Begin met een idee, <em>eindig met dat van jou.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Kies een ontwerp</h3><p>Kies het cadeau-idee dat er het dichtst bij komt. Het opent in de designer met de kleuren, vorm, pin en woorden al ingesteld.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Zoek jouw plek</h3><p>Typ een stad, straat of adres. De kaart gaat naar jouw plek en de pin komt precies op de goede plaats.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Maak het persoonlijk</h3><p>Pas de woorden, de datum, de kleuren of de vorm aan tot het precies zegt wat jij wilt zeggen.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Begin bij nul <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- when 'pl' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Prezenty na każdą okazję</p>
+      <h1>Dla kogo <em>ma być?</em></h1>
+      <p class="n98p-lede">Wybierz chwilę i uczyń ją swoją. Wytnij mapę w kształt serca, koła, rombu lub sześciokąta, zaznacz miejsce obrączkami, domkiem, gwiazdą, łapką albo inicjałami i dodaj słowa, które do niej pasują.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Serce</span><span>Koło</span><span>Romb</span><span>Sześciokąt</span><span>Obrączki</span><span>Domek</span><span>Gwiazda</span><span>Łapka</span><span>Inicjały</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Zobacz pomysły na prezent</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Wydruki od {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--pl.jpg' | asset_url }}" alt="Powiedziała tak" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Zaręczyny</p><h3>Powiedziała tak</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--pl.jpg' | asset_url }}" alt="Nasz pierwszy dom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Nowy dom</p><h3>Nasz pierwszy dom</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--pl.jpg' | asset_url }}" alt="Tu się poznaliśmy" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Walentynki</p><h3>Tu się poznaliśmy</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--pl.jpg' | asset_url }}" alt="Rocznik 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ukończenie studiów</p><h3>Rocznik 2026</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--pl.jpg' | asset_url }}" alt="Tu powiedzieliśmy tak" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ślub</p><h3>Tu powiedzieliśmy tak</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--pl.jpg' | asset_url }}" alt="Tu Max uwielbia spacerować" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Dla miłośnika psów</p><h3>Tu Max uwielbia spacerować</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--pl.jpg' | asset_url }}" alt="Tu wszystko się zaczęło" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Rocznica</p><h3>Tu wszystko się zaczęło</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--pl.jpg' | asset_url }}" alt="Tu się urodziłeś" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Narodziny dziecka</p><h3>Tu się urodziłeś</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--pl.jpg' | asset_url }}" alt="Nasze lato" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Wakacje</p><h3>Nasze lato</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--pl.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Dla dwojga</p><h3>Anna & Tom</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--pl.jpg' | asset_url }}" alt="Tu zaczęła się nasza rodzina" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Dla rodziny</p><h3>Tu zaczęła się nasza rodzina</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--pl.jpg' | asset_url }}" alt="Nasza pierwsza randka" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Pierwsza randka</p><h3>Nasza pierwsza randka</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--pl.jpg' | asset_url }}" alt="Świeżo poślubieni" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Nowożeńcy</p><h3>Świeżo poślubieni</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--pl.jpg' | asset_url }}" alt="Witaj w domu, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Narodziny</p><h3>Witaj w domu, Noor</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--pl.jpg' | asset_url }}" alt="Tu dorastaliśmy" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Twoje rodzinne miasto</p><h3>Tu dorastaliśmy</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--pl.jpg' | asset_url }}" alt="Na zawsze w naszych sercach" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Na pamiątkę</p><h3>Na zawsze w naszych sercach</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--pl.jpg' | asset_url }}" alt="Tu zaczęła się nasza przyjaźń" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Najlepsi przyjaciele</p><h3>Tu zaczęła się nasza przyjaźń</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--pl.jpg' | asset_url }}" alt="Tu się zakochaliśmy" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Zakochanie</p><h3>Tu się zakochaliśmy</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--pl.jpg' | asset_url }}" alt="W domu na święta" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Święta</p><h3>W domu na święta</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--pl.jpg' | asset_url }}" alt="Tu wszystko się zaczęło" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Wasza historia</p><h3>Tu wszystko się zaczęło</h3><span class="n98-occ-go">Zaprojektuj ten prezent <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Jak to działa</p>
+      <h2>Zacznij od pomysłu, <em>skończ na własnym.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Wybierz projekt</h3><p>Wybierz pomysł na prezent, który jest najbliższy. Otworzy się w kreatorze z gotowymi kolorami, kształtem, pinezką i słowami.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Wyszukaj swoje miejsce</h3><p>Wpisz miasto, ulicę lub adres. Mapa przeniesie się na Twoje miejsce, a pinezka trafi dokładnie tam, gdzie trzeba.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Spersonalizuj</h3><p>Zmień słowa, datę, kolory lub kształt, aż powie dokładnie to, co chcesz.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Zacznij od zera <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- when 'sv' -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Presenter för varje tillfälle</p>
+      <h1>Vem är den <em>till?</em></h1>
+      <p class="n98p-lede">Välj ett ögonblick och gör det till ditt. Forma kartan som ett hjärta, en cirkel, en romb eller en hexagon, markera platsen med ringar, ett hus, en stjärna, en tass eller era initialer, och lägg till orden som hör till.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Hjärta</span><span>Cirkel</span><span>Romb</span><span>Hexagon</span><span>Ringar</span><span>Hus</span><span>Stjärna</span><span>Tass</span><span>Initialer</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">Se presentidéerna</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Tryck från {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement--sv.jpg' | asset_url }}" alt="Hon sa ja" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En förlovning</p><h3>Hon sa ja</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--sv.jpg' | asset_url }}" alt="Vårt första hem" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ett nytt hem</p><h3>Vårt första hem</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine--sv.jpg' | asset_url }}" alt="Där vi träffades" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Alla hjärtans dag</p><h3>Där vi träffades</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation--sv.jpg' | asset_url }}" alt="Examen 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Examen</p><h3>Examen 2026</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding--sv.jpg' | asset_url }}" alt="Där vi sa ja" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Ett bröllop</p><h3>Där vi sa ja</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet--sv.jpg' | asset_url }}" alt="Där Max älskar att promenera" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">För hundälskaren</p><h3>Där Max älskar att promenera</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--sv.jpg' | asset_url }}" alt="Där allt började" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En årsdag</p><h3>Där allt började</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby--sv.jpg' | asset_url }}" alt="Där du föddes" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En ny bebis</p><h3>Där du föddes</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday--sv.jpg' | asset_url }}" alt="Vår sommar" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En semester</p><h3>Vår sommar</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple--sv.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">För två</p><h3>Anna & Tom</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family--sv.jpg' | asset_url }}" alt="Där vår familj började" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">För familjen</p><h3>Där vår familj började</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date--sv.jpg' | asset_url }}" alt="Vår första dejt" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En första dejt</p><h3>Vår första dejt</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married--sv.jpg' | asset_url }}" alt="Nygifta" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Nygifta</p><h3>Nygifta</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome--sv.jpg' | asset_url }}" alt="Välkommen hem, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En födsel</p><h3>Välkommen hem, Noor</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown--sv.jpg' | asset_url }}" alt="Där vi växte upp" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Din hemstad</p><h3>Där vi växte upp</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory--sv.jpg' | asset_url }}" alt="För alltid i våra hjärtan" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Till minne</p><h3>För alltid i våra hjärtan</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends--sv.jpg' | asset_url }}" alt="Där vår vänskap började" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Bästa vänner</p><h3>Där vår vänskap började</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love--sv.jpg' | asset_url }}" alt="Där vi blev kära" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Förälskelse</p><h3>Där vi blev kära</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays--sv.jpg' | asset_url }}" alt="Hemma till helgerna" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Helgerna</p><h3>Hemma till helgerna</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started--sv.jpg' | asset_url }}" alt="Där allt började" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Er historia</p><h3>Där allt började</h3><span class="n98-occ-go">Designa den här presenten <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Så fungerar det</p>
+      <h2>Börja med en idé, <em>sluta med din egen.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Välj en design</h3><p>Välj den presentidé som ligger närmast. Den öppnas i designverktyget med färger, form, nål och ord redan inställda.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Sök din plats</h3><p>Skriv en stad, en gata eller en adress. Kartan flyttas till din plats och nålen hamnar precis där den ska.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Gör den personlig</h3><p>Ändra orden, datumet, färgerna eller formen tills den säger precis det du vill säga.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Börja från början <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- else -%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98g">
+<style>
+.n98h.n98p .n98p-hero {
+  background: radial-gradient(120% 90% at 72% 38%, rgba(239, 226, 196, 0.10), transparent 60%), radial-gradient(80% 70% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #142019;
+  color: #EDE8DE; border-bottom: 0;
+}
+.n98h.n98p .n98p-hero .n98-eyebrow { color: #B9C2B8; }
+.n98h.n98p .n98p-hero h1 { color: #EDE8DE; }
+.n98h.n98p .n98p-hero p.n98p-lede { color: #B9C2B8; max-width: 38em; }
+.n98g .n98g-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98g .n98g-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #142019; }
+.n98g .n98g-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98g .n98g-hero-row .n98g-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #B9C2B8; }
+.n98g .n98g-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.n98g .n98g-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #EDE8DE; border: 1px solid rgba(237, 232, 222, 0.28); padding: 7px 12px; }
+.n98g .n98g-list { padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
+.n98g .n98-occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+.n98g .n98-occ { display: flex; flex-direction: column; gap: 9px; color: inherit; text-decoration: none; }
+.n98g .n98-occ-img { background: #E6E0D5; padding: 9%; margin-bottom: 8px; transition: background 0.4s ease; }
+.n98g .n98-occ-img img { display: block; width: 100%; height: auto; box-shadow: 0 1px 1px rgba(30,24,16,.1), 0 22px 36px -18px rgba(30,24,16,.55); transition: transform 0.6s cubic-bezier(.22,.61,.36,1); }
+.n98g .n98-occ:hover .n98-occ-img { background: #DDD5C7; }
+.n98g .n98-occ:hover .n98-occ-img img { transform: translateY(-6px); }
+.n98g .n98-occ h3 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; }
+.n98g .n98-occ-go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #141414; margin-top: 2px; }
+.n98g .n98-occ-go svg { transition: transform 0.3s ease; }
+.n98g .n98-occ:hover .n98-occ-go svg { transform: translateX(4px); }
+.n98g .n98g-how { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 104px) 0; }
+.n98g .n98g-how h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.05; margin: 14px 0 clamp(32px, 4vw, 48px); }
+.n98g .n98g-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98g .n98g-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98g .n98g-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98g .n98g-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98g .n98g-step p { color: var(--ink-2); font-weight: 300; }
+.n98g .n98g-cta { margin-top: clamp(40px, 5vw, 56px); }
+.n98g .n98g-cta .n98-btn { background: #142019; border-color: #142019; color: #EDE8DE; }
+.n98g .n98g-cta .n98-btn:hover { background: #1F3127; border-color: #1F3127; }
+@media (max-width: 1100px) { .n98g .n98-occ-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .n98g .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .n98g .n98-occ h3 { font-size: 19px; }
+  .n98g .n98-occ .n98-eyebrow { font-size: 9.5px; letter-spacing: 0.16em; }
+  .n98g .n98-occ-go { font-size: 9px; letter-spacing: 0.12em; gap: 6px; }
+  .n98g .n98g-steps { grid-template-columns: 1fr; gap: 28px; }
+  .n98g .n98g-hero-row .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Gifts for every moment</p>
+      <h1>Who is it <em>for?</em></h1>
+      <p class="n98p-lede">Pick a moment and make it yours. Cut the map into a heart, a circle, a diamond or a hexagon, mark the spot with rings, a house, a star, a paw or your initials, and add the words that belong to it.</p>
+      <div class="n98g-tags" aria-hidden="true"><span>Heart</span><span>Circle</span><span>Diamond</span><span>Hexagon</span><span>Rings</span><span>House</span><span>Star</span><span>Paw</span><span>Initials</span></div>
+      <div class="n98g-hero-row">
+        <a class="n98-btn" href="#n98g-list">See the gift ideas</a>
+        {%- if n98_from != blank -%}<span class="n98g-from">Prints from {{ n98_from }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-list" id="n98g-list">
+    <div class="n98-wrap">
+      <div class="n98-occ-grid">
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-engagement"><div class="n98-occ-img"><img src="{{ 'n98-m-engagement.jpg' | asset_url }}" alt="She said yes" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">An engagement</p><h3>She said yes</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home.jpg' | asset_url }}" alt="Our first home" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">A new home</p><h3>Our first home</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-valentine"><div class="n98-occ-img"><img src="{{ 'n98-m-valentine.jpg' | asset_url }}" alt="Where we met" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Valentine's Day</p><h3>Where we met</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-graduation"><div class="n98-occ-img"><img src="{{ 'n98-m-graduation.jpg' | asset_url }}" alt="Class of 2026" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Graduation</p><h3>Class of 2026</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-wedding"><div class="n98-occ-img"><img src="{{ 'n98-m-wedding.jpg' | asset_url }}" alt="Where we said yes" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">A wedding</p><h3>Where we said yes</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-pet"><div class="n98-occ-img"><img src="{{ 'n98-m-pet.jpg' | asset_url }}" alt="Where Max loves to walk" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">For the dog lover</p><h3>Where Max loves to walk</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary.jpg' | asset_url }}" alt="Where it all began" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">An anniversary</p><h3>Where it all began</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-baby"><div class="n98-occ-img"><img src="{{ 'n98-m-baby.jpg' | asset_url }}" alt="Where you were born" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">A new baby</p><h3>Where you were born</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holiday"><div class="n98-occ-img"><img src="{{ 'n98-m-holiday.jpg' | asset_url }}" alt="Our summer" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">A holiday</p><h3>Our summer</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-couple"><div class="n98-occ-img"><img src="{{ 'n98-m-couple.jpg' | asset_url }}" alt="Anna & Tom" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">For two</p><h3>Anna & Tom</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-family"><div class="n98-occ-img"><img src="{{ 'n98-m-family.jpg' | asset_url }}" alt="Where our family began" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">For the family</p><h3>Where our family began</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-first-date"><div class="n98-occ-img"><img src="{{ 'n98-m-first-date.jpg' | asset_url }}" alt="Our first date" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">A first date</p><h3>Our first date</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-married"><div class="n98-occ-img"><img src="{{ 'n98-m-married.jpg' | asset_url }}" alt="Just married" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Newlyweds</p><h3>Just married</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-welcome"><div class="n98-occ-img"><img src="{{ 'n98-m-welcome.jpg' | asset_url }}" alt="Welcome home, Noor" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">A birth</p><h3>Welcome home, Noor</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-hometown"><div class="n98-occ-img"><img src="{{ 'n98-m-hometown.jpg' | asset_url }}" alt="Where we grew up" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Your hometown</p><h3>Where we grew up</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-memory"><div class="n98-occ-img"><img src="{{ 'n98-m-memory.jpg' | asset_url }}" alt="Forever in our hearts" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">In memory</p><h3>Forever in our hearts</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-friends"><div class="n98-occ-img"><img src="{{ 'n98-m-friends.jpg' | asset_url }}" alt="Where our friendship began" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Best friends</p><h3>Where our friendship began</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-love"><div class="n98-occ-img"><img src="{{ 'n98-m-love.jpg' | asset_url }}" alt="Where we fell in love" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Falling in love</p><h3>Where we fell in love</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-holidays"><div class="n98-occ-img"><img src="{{ 'n98-m-holidays.jpg' | asset_url }}" alt="Home for the holidays" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">The holidays</p><h3>Home for the holidays</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ" href="{{ n98_url }}" data-design="m-started"><div class="n98-occ-img"><img src="{{ 'n98-m-started.jpg' | asset_url }}" alt="Where it all began" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Your story</p><h3>Where it all began</h3><span class="n98-occ-go">Design this gift <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98g-how">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">How it works</p>
+      <h2>Start from an idea, <em>end with yours.</em></h2>
+      <div class="n98g-steps">
+        <div class="n98g-step"><span class="n98-num">I</span><h3>Pick a design</h3><p>Choose the gift idea that comes closest. It opens in the designer with its colours, shape, pin and words already set.</p></div>
+        <div class="n98g-step"><span class="n98-num">II</span><h3>Search your place</h3><p>Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.</p></div>
+        <div class="n98g-step"><span class="n98-num">III</span><h3>Make it personal</h3><p>Change the words, the date, the colours or the shape until it says exactly what you want it to say.</p></div>
+      </div>
+      <div class="n98g-cta"><a class="n98-btn" href="{{ n98_url }}">Start from scratch <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+    </div>
+  </section>
+
+<script type="application/json" id="n98g-designs">{}</script>
+<script>
+(function () {
+  var designs = {};
+  try { designs = JSON.parse(document.getElementById('n98g-designs').textContent || '{}'); } catch (e) {}
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  document.querySelectorAll('.n98g [data-design]').forEach(function (a) {
+    var st = designs[a.getAttribute('data-design')];
+    if (!st) return;
+    var enc = b64(JSON.stringify(st));
+    if (enc) a.href = a.getAttribute('href').split('#')[0] + '#design=' + enc;
+  });
+})();
+</script>
+</div>
+{%- endcase -%}
+
+{% schema %}
+{
+  "name": "N°98 gifts page",
+  "settings": [
+    { "type": "text", "id": "configurator_handle", "label": "Designer product handle", "default": "design-your-map" }
+  ]
+}
+{% endschema %}
