@@ -9,7 +9,7 @@
   "w": 1200,
   "h": 1680,
   "trace": true,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--nl",
@@ -20,7 +20,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--de",
@@ -31,7 +31,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--fr",
@@ -42,7 +42,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--sv",
@@ -53,7 +53,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--nb",
@@ -64,7 +64,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--pl",
@@ -75,7 +75,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-amsterdam--it",
@@ -86,7 +86,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-lisbon",
@@ -96,7 +96,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--nl",
@@ -106,7 +107,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--de",
@@ -116,7 +118,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--fr",
@@ -126,7 +129,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--sv",
@@ -136,7 +140,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--nb",
@@ -146,7 +151,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--pl",
@@ -156,7 +162,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-lisbon--it",
@@ -166,7 +173,8 @@
   "lon": -9.1394,
   "palette": "verdigris-dusk",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-new-york",
@@ -256,7 +264,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--nl",
@@ -266,7 +275,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--de",
@@ -276,7 +286,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--fr",
@@ -286,7 +297,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--sv",
@@ -296,7 +308,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--nb",
@@ -306,7 +319,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--pl",
@@ -316,7 +330,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-copenhagen--it",
@@ -326,7 +341,8 @@
   "lon": 12.5753,
   "palette": "deep-teal",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-paris",
@@ -338,7 +354,7 @@
   "w": 1200,
   "h": 1680,
   "trace": true,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--nl",
@@ -349,7 +365,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--de",
@@ -360,7 +376,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--fr",
@@ -371,7 +387,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--sv",
@@ -382,7 +398,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--nb",
@@ -393,7 +409,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--pl",
@@ -404,7 +420,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-paris--it",
@@ -415,7 +431,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-tokyo",
@@ -425,7 +441,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--nl",
@@ -435,7 +452,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--de",
@@ -445,7 +463,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--fr",
@@ -455,7 +474,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--sv",
@@ -465,7 +485,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--nb",
@@ -475,7 +496,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--pl",
@@ -485,7 +507,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-tokyo--it",
@@ -495,7 +518,8 @@
   "lon": 139.7671,
   "palette": "neon-tokyo",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-san-francisco",
@@ -587,7 +611,7 @@
   "w": 1200,
   "h": 1680,
   "trace": true,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--nl",
@@ -598,7 +622,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--de",
@@ -609,7 +633,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--fr",
@@ -620,7 +644,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--sv",
@@ -631,7 +655,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--nb",
@@ -642,7 +666,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--pl",
@@ -653,7 +677,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-rome--it",
@@ -664,7 +688,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "retry": 1
+  "rev": 2
  },
  {
   "id": "g-barcelona",
@@ -674,7 +698,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--nl",
@@ -684,7 +709,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--de",
@@ -694,7 +720,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--fr",
@@ -704,7 +731,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--sv",
@@ -714,7 +742,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--nb",
@@ -724,7 +753,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--pl",
@@ -734,7 +764,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-barcelona--it",
@@ -744,7 +775,8 @@
   "lon": 2.1686,
   "palette": "lagoon",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "m-said-yes",
@@ -1205,7 +1237,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--nl",
@@ -1215,7 +1248,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--de",
@@ -1225,7 +1259,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--fr",
@@ -1235,7 +1270,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--sv",
@@ -1245,7 +1281,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--nb",
@@ -1255,7 +1292,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--pl",
@@ -1265,7 +1303,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "g-madrid--it",
@@ -1275,7 +1314,8 @@
   "lon": -3.7,
   "palette": "bordeaux-gold",
   "w": 1200,
-  "h": 1680
+  "h": 1680,
+  "rev": 2
  },
  {
   "id": "h-prague",
