@@ -9,7 +9,7 @@
   "w": 1200,
   "h": 1680,
   "trace": true,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--nl",
@@ -20,7 +20,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--de",
@@ -31,7 +31,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--fr",
@@ -42,7 +42,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--sv",
@@ -53,7 +53,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--nb",
@@ -64,7 +64,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--pl",
@@ -75,7 +75,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-amsterdam--it",
@@ -86,7 +86,7 @@
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon",
@@ -97,7 +97,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--nl",
@@ -108,7 +108,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--de",
@@ -119,7 +119,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--fr",
@@ -130,7 +130,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--sv",
@@ -141,7 +141,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--nb",
@@ -152,7 +152,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--pl",
@@ -163,7 +163,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-lisbon--it",
@@ -174,7 +174,7 @@
   "palette": "verdigris-dusk",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-new-york",
@@ -265,7 +265,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--nl",
@@ -276,7 +276,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--de",
@@ -287,7 +287,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--fr",
@@ -298,7 +298,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--sv",
@@ -309,7 +309,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--nb",
@@ -320,7 +320,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--pl",
@@ -331,7 +331,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-copenhagen--it",
@@ -342,7 +342,7 @@
   "palette": "deep-teal",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris",
@@ -354,7 +354,7 @@
   "w": 1200,
   "h": 1680,
   "trace": true,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--nl",
@@ -365,7 +365,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--de",
@@ -376,7 +376,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--fr",
@@ -387,7 +387,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--sv",
@@ -398,7 +398,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--nb",
@@ -409,7 +409,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--pl",
@@ -420,7 +420,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-paris--it",
@@ -431,7 +431,7 @@
   "palette": "parchment-sepia",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-tokyo",
@@ -442,7 +442,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--nl",
@@ -453,7 +453,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--de",
@@ -464,7 +464,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--fr",
@@ -475,7 +475,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--sv",
@@ -486,7 +486,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--nb",
@@ -497,7 +497,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--pl",
@@ -508,7 +508,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-tokyo--it",
@@ -519,7 +519,7 @@
   "palette": "neon-tokyo",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.6
  },
  {
   "id": "g-san-francisco",
@@ -611,7 +611,7 @@
   "w": 1200,
   "h": 1680,
   "trace": true,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--nl",
@@ -622,7 +622,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--de",
@@ -633,7 +633,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--fr",
@@ -644,7 +644,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--sv",
@@ -655,7 +655,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--nb",
@@ -666,7 +666,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--pl",
@@ -677,7 +677,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-rome--it",
@@ -688,7 +688,7 @@
   "palette": "terracotta-sun",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona",
@@ -699,7 +699,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--nl",
@@ -710,7 +710,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--de",
@@ -721,7 +721,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--fr",
@@ -732,7 +732,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--sv",
@@ -743,7 +743,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--nb",
@@ -754,7 +754,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--pl",
@@ -765,7 +765,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-barcelona--it",
@@ -776,7 +776,7 @@
   "palette": "lagoon",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "m-said-yes",
@@ -1238,7 +1238,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--nl",
@@ -1249,7 +1249,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--de",
@@ -1260,7 +1260,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--fr",
@@ -1271,7 +1271,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--sv",
@@ -1282,7 +1282,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--nb",
@@ -1293,7 +1293,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--pl",
@@ -1304,7 +1304,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "g-madrid--it",
@@ -1315,7 +1315,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "rev": 2
+  "zoom": 1.35
  },
  {
   "id": "h-prague",
