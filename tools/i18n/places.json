@@ -779,5 +779,104 @@
   },
   "Lyon": {
     "it": "Lione"
+  },
+  "She said yes": {
+    "nl": "Ze zei ja",
+    "de": "Sie hat Ja gesagt",
+    "fr": "Elle a dit oui",
+    "sv": "Hon sa ja",
+    "nb": "Hun sa ja",
+    "pl": "Powiedziała tak",
+    "it": "Ha detto sì"
+  },
+  "Our first date": {
+    "nl": "Onze eerste date",
+    "de": "Unser erstes Date",
+    "fr": "Notre premier rendez-vous",
+    "sv": "Vår första dejt",
+    "nb": "Vår første date",
+    "pl": "Nasza pierwsza randka",
+    "it": "Il nostro primo appuntamento"
+  },
+  "Where Max loves to walk": {
+    "nl": "Waar Max graag wandelt",
+    "de": "Wo Max am liebsten spazieren geht",
+    "fr": "Là où Max aime se promener",
+    "sv": "Där Max älskar att promenera",
+    "nb": "Der Max elsker å gå tur",
+    "pl": "Tu Max uwielbia spacerować",
+    "it": "Dove Max ama passeggiare"
+  },
+  "Where we grew up": {
+    "nl": "Waar we opgroeiden",
+    "de": "Wo wir aufgewachsen sind",
+    "fr": "Là où nous avons grandi",
+    "sv": "Där vi växte upp",
+    "nb": "Der vi vokste opp",
+    "pl": "Tu dorastaliśmy",
+    "it": "Dove siamo cresciuti"
+  },
+  "Class of 2026": {
+    "nl": "Geslaagd in 2026",
+    "de": "Abschluss 2026",
+    "fr": "Promotion 2026",
+    "sv": "Examen 2026",
+    "nb": "Uteksaminert 2026",
+    "pl": "Rocznik 2026",
+    "it": "Laurea 2026"
+  },
+  "Our summer": {
+    "nl": "Onze zomer",
+    "de": "Unser Sommer",
+    "fr": "Notre été",
+    "sv": "Vår sommar",
+    "nb": "Vår sommer",
+    "pl": "Nasze lato",
+    "it": "La nostra estate"
+  },
+  "Where our family began": {
+    "nl": "Waar onze familie begon",
+    "de": "Wo unsere Familie begann",
+    "fr": "Là où notre famille a commencé",
+    "sv": "Där vår familj började",
+    "nb": "Der familien vår begynte",
+    "pl": "Tu zaczęła się nasza rodzina",
+    "it": "Dove è iniziata la nostra famiglia"
+  },
+  "Home for the holidays": {
+    "nl": "Thuis voor de feestdagen",
+    "de": "Zu Hause zum Fest",
+    "fr": "À la maison pour les fêtes",
+    "sv": "Hemma till helgerna",
+    "nb": "Hjemme til jul",
+    "pl": "W domu na święta",
+    "it": "A casa per le feste"
+  },
+  "Just married": {
+    "nl": "Net getrouwd",
+    "de": "Frisch verheiratet",
+    "fr": "Jeunes mariés",
+    "sv": "Nygifta",
+    "nb": "Nygifte",
+    "pl": "Świeżo poślubieni",
+    "it": "Appena sposati"
+  },
+  "Welcome home, Noor": {
+    "nl": "Welkom thuis, Noor",
+    "de": "Willkommen zu Hause, Noor",
+    "fr": "Bienvenue à la maison, Noor",
+    "sv": "Välkommen hem, Noor",
+    "nb": "Velkommen hjem, Noor",
+    "pl": "Witaj w domu, Noor",
+    "it": "Benvenuta a casa, Noor"
+  },
+  "Where our friendship began": {
+    "nl": "Waar onze vriendschap begon",
+    "de": "Wo unsere Freundschaft begann",
+    "fr": "Là où notre amitié a commencé",
+    "sv": "Där vår vänskap började",
+    "nb": "Der vennskapet vårt begynte",
+    "pl": "Tu zaczęła się nasza przyjaźń",
+    "it": "Dove è iniziata la nostra amicizia"
   }
 }

@@ -23788,5 +23788,3461 @@
   "pinScale": 1.6,
   "w": 1200,
   "h": 1680
+ },
+ {
+  "id": "o2-wedding",
+  "place": "Florence",
+  "country": "Where we said yes · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--nl",
+  "place": "Florence",
+  "country": "Waar we ja zeiden · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--de",
+  "place": "Florenz",
+  "country": "Wo wir Ja sagten · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--fr",
+  "place": "Florence",
+  "country": "Là où nous avons dit oui · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--sv",
+  "place": "Florens",
+  "country": "Där vi sa ja · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--nb",
+  "place": "Firenze",
+  "country": "Der vi sa ja · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--pl",
+  "place": "Florencja",
+  "country": "Tu powiedzieliśmy tak · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-wedding--it",
+  "place": "Firenze",
+  "country": "Dove ci siamo detti sì · 21.06.2025",
+  "lat": 43.7696,
+  "lon": 11.2558,
+  "zoom": 1.3,
+  "palette": "rosewater-bloom",
+  "pins": [
+   {
+    "lat": 43.7696,
+    "lon": 11.2558,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-anniversary",
+  "place": "Paris",
+  "country": "Where it all began · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--nl",
+  "place": "Parijs",
+  "country": "Waar het allemaal begon · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--de",
+  "place": "Paris",
+  "country": "Wo alles begann · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--fr",
+  "place": "Paris",
+  "country": "Là où tout a commencé · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--sv",
+  "place": "Paris",
+  "country": "Där allt började · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--nb",
+  "place": "Paris",
+  "country": "Der alt begynte · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--pl",
+  "place": "Paryż",
+  "country": "Tu wszystko się zaczęło · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-anniversary--it",
+  "place": "Parigi",
+  "country": "Dove tutto è cominciato · 2016",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "zoom": 1.2,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-new-home",
+  "place": "Haarlem",
+  "country": "Our first home",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--nl",
+  "place": "Haarlem",
+  "country": "Ons eerste huis",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--de",
+  "place": "Haarlem",
+  "country": "Unser erstes Zuhause",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--fr",
+  "place": "Haarlem",
+  "country": "Notre premier chez-nous",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--sv",
+  "place": "Haarlem",
+  "country": "Vårt första hem",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--nb",
+  "place": "Haarlem",
+  "country": "Vårt første hjem",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--pl",
+  "place": "Haarlem",
+  "country": "Nasz pierwszy dom",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-new-home--it",
+  "place": "Haarlem",
+  "country": "La nostra prima casa",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default"
+ },
+ {
+  "id": "o2-baby",
+  "place": "Utrecht",
+  "country": "Where you were born · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--nl",
+  "place": "Utrecht",
+  "country": "Waar je geboren bent · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--de",
+  "place": "Utrecht",
+  "country": "Wo du geboren bist · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--fr",
+  "place": "Utrecht",
+  "country": "Là où tu es né · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--sv",
+  "place": "Utrecht",
+  "country": "Där du föddes · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--nb",
+  "place": "Utrecht",
+  "country": "Der du ble født · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--pl",
+  "place": "Utrecht",
+  "country": "Tu się urodziłeś · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-baby--it",
+  "place": "Utrecht",
+  "country": "Dove sei nato · 03.02.2026",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-valentine",
+  "place": "Venice",
+  "country": "Where we met",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--nl",
+  "place": "Venetië",
+  "country": "Waar we elkaar ontmoetten",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--de",
+  "place": "Venedig",
+  "country": "Wo wir uns trafen",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--fr",
+  "place": "Venise",
+  "country": "Là où nous nous sommes rencontrés",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--sv",
+  "place": "Venedig",
+  "country": "Där vi träffades",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--nb",
+  "place": "Venezia",
+  "country": "Der vi møttes",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--pl",
+  "place": "Wenecja",
+  "country": "Tu się poznaliśmy",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-valentine--it",
+  "place": "Venezia",
+  "country": "Dove ci siamo conosciuti",
+  "lat": 45.4372,
+  "lon": 12.3346,
+  "zoom": 1.3,
+  "palette": "rose-hour",
+  "pins": [
+   {
+    "lat": 45.4372,
+    "lon": 12.3346,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-memory",
+  "place": "Lisbon",
+  "country": "Forever in our hearts",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--nl",
+  "place": "Lissabon",
+  "country": "Voor altijd in ons hart",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--de",
+  "place": "Lissabon",
+  "country": "Für immer in unseren Herzen",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--fr",
+  "place": "Lisbonne",
+  "country": "À jamais dans nos cœurs",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--sv",
+  "place": "Lissabon",
+  "country": "För alltid i våra hjärtan",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--nb",
+  "place": "Lisboa",
+  "country": "For alltid i våre hjerter",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--pl",
+  "place": "Lizbona",
+  "country": "Na zawsze w naszych sercach",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-memory--it",
+  "place": "Lisbona",
+  "country": "Per sempre nei nostri cuori",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.3,
+  "palette": "mono",
+  "pins": [
+   {
+    "lat": 38.7139,
+    "lon": -9.1394,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#9c7a3c",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-engagement",
+  "place": "Rome",
+  "country": "She said yes · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--nl",
+  "place": "Rome",
+  "country": "Ze zei ja · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--de",
+  "place": "Rom",
+  "country": "Sie hat Ja gesagt · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--fr",
+  "place": "Rome",
+  "country": "Elle a dit oui · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--sv",
+  "place": "Rom",
+  "country": "Hon sa ja · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--nb",
+  "place": "Roma",
+  "country": "Hun sa ja · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--pl",
+  "place": "Rzym",
+  "country": "Powiedziała tak · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-engagement--it",
+  "place": "Roma",
+  "country": "Ha detto sì · 14.02.2026",
+  "lat": 41.8986,
+  "lon": 12.4769,
+  "zoom": 1.3,
+  "palette": "champagne-dusk",
+  "pins": [
+   {
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-couple",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--nl",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--de",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--fr",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--sv",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--nb",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--pl",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-couple--it",
+  "place": "Amsterdam",
+  "country": "Anna & Tom · 2019",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.4,
+  "palette": "midnight-copper",
+  "pins": [
+   {
+    "lat": 52.3702,
+    "lon": 4.8952,
+    "icon": "letters",
+    "text": "A&T"
+   }
+  ],
+  "pinColor": "#d08a4a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-first-date",
+  "place": "Barcelona",
+  "country": "Our first date",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--nl",
+  "place": "Barcelona",
+  "country": "Onze eerste date",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--de",
+  "place": "Barcelona",
+  "country": "Unser erstes Date",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--fr",
+  "place": "Barcelone",
+  "country": "Notre premier rendez-vous",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--sv",
+  "place": "Barcelona",
+  "country": "Vår första dejt",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--nb",
+  "place": "Barcelona",
+  "country": "Vår første date",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--pl",
+  "place": "Barcelona",
+  "country": "Nasza pierwsza randka",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-first-date--it",
+  "place": "Barcellona",
+  "country": "Il nostro primo appuntamento",
+  "lat": 41.3874,
+  "lon": 2.1686,
+  "zoom": 1.3,
+  "palette": "terracotta-sun",
+  "pins": [
+   {
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#7a1f1a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-pet",
+  "place": "Copenhagen",
+  "country": "Where Max loves to walk",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--nl",
+  "place": "Kopenhagen",
+  "country": "Waar Max graag wandelt",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--de",
+  "place": "Kopenhagen",
+  "country": "Wo Max am liebsten spazieren geht",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--fr",
+  "place": "Copenhague",
+  "country": "Là où Max aime se promener",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--sv",
+  "place": "Köpenhamn",
+  "country": "Där Max älskar att promenera",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--nb",
+  "place": "København",
+  "country": "Der Max elsker å gå tur",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--pl",
+  "place": "Kopenhaga",
+  "country": "Tu Max uwielbia spacerować",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-pet--it",
+  "place": "Copenaghen",
+  "country": "Dove Max ama passeggiare",
+  "lat": 55.6761,
+  "lon": 12.5683,
+  "zoom": 1.5,
+  "palette": "forest-mist",
+  "pins": [
+   {
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "icon": "paw"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "ledger"
+ },
+ {
+  "id": "o2-hometown",
+  "place": "Ghent",
+  "country": "Where we grew up",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--nl",
+  "place": "Gent",
+  "country": "Waar we opgroeiden",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--de",
+  "place": "Gent",
+  "country": "Wo wir aufgewachsen sind",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--fr",
+  "place": "Gand",
+  "country": "Là où nous avons grandi",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--sv",
+  "place": "Gent",
+  "country": "Där vi växte upp",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--nb",
+  "place": "Gent",
+  "country": "Der vi vokste opp",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--pl",
+  "place": "Gandawa",
+  "country": "Tu dorastaliśmy",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-hometown--it",
+  "place": "Gand",
+  "country": "Dove siamo cresciuti",
+  "lat": 51.0543,
+  "lon": 3.7174,
+  "zoom": 1.5,
+  "palette": "emerald-halo",
+  "pins": [
+   {
+    "lat": 51.0543,
+    "lon": 3.7174,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-graduation",
+  "place": "Leiden",
+  "country": "Class of 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--nl",
+  "place": "Leiden",
+  "country": "Geslaagd in 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--de",
+  "place": "Leiden",
+  "country": "Abschluss 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--fr",
+  "place": "Leyde",
+  "country": "Promotion 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--sv",
+  "place": "Leiden",
+  "country": "Examen 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--nb",
+  "place": "Leiden",
+  "country": "Uteksaminert 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--pl",
+  "place": "Lejda",
+  "country": "Rocznik 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-graduation--it",
+  "place": "Leida",
+  "country": "Laurea 2026",
+  "lat": 52.1601,
+  "lon": 4.497,
+  "zoom": 1.8,
+  "palette": "lapis-gold",
+  "pins": [
+   {
+    "lat": 52.1601,
+    "lon": 4.497,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-holiday",
+  "place": "Nice",
+  "country": "Our summer · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--nl",
+  "place": "Nice",
+  "country": "Onze zomer · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--de",
+  "place": "Nizza",
+  "country": "Unser Sommer · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--fr",
+  "place": "Nice",
+  "country": "Notre été · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--sv",
+  "place": "Nice",
+  "country": "Vår sommar · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--nb",
+  "place": "Nice",
+  "country": "Vår sommer · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--pl",
+  "place": "Nicea",
+  "country": "Nasze lato · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-holiday--it",
+  "place": "Nizza",
+  "country": "La nostra estate · 2025",
+  "lat": 43.7102,
+  "lon": 7.262,
+  "zoom": 1.4,
+  "palette": "golden-hour",
+  "pins": [
+   {
+    "lat": 43.7102,
+    "lon": 7.262,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#fff1d6",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "fade"
+ },
+ {
+  "id": "o2-family",
+  "place": "Bruges",
+  "country": "Where our family began",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--nl",
+  "place": "Brugge",
+  "country": "Waar onze familie begon",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--de",
+  "place": "Brügge",
+  "country": "Wo unsere Familie begann",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--fr",
+  "place": "Bruges",
+  "country": "Là où notre famille a commencé",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--sv",
+  "place": "Brygge",
+  "country": "Där vår familj började",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--nb",
+  "place": "Brugge",
+  "country": "Der familien vår begynte",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--pl",
+  "place": "Brugia",
+  "country": "Tu zaczęła się nasza rodzina",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-family--it",
+  "place": "Bruges",
+  "country": "Dove è iniziata la nostra famiglia",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "zoom": 1.8,
+  "palette": "olive-leaf",
+  "pins": [
+   {
+    "lat": 51.2093,
+    "lon": 3.2247,
+    "icon": "tree"
+   }
+  ],
+  "pinColor": "#5d6b3a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "circle"
+ },
+ {
+  "id": "o2-holidays",
+  "place": "Vienna",
+  "country": "Home for the holidays",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--nl",
+  "place": "Wenen",
+  "country": "Thuis voor de feestdagen",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--de",
+  "place": "Wien",
+  "country": "Zu Hause zum Fest",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--fr",
+  "place": "Vienne",
+  "country": "À la maison pour les fêtes",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--sv",
+  "place": "Wien",
+  "country": "Hemma till helgerna",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--nb",
+  "place": "Wien",
+  "country": "Hjemme til jul",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--pl",
+  "place": "Wiedeń",
+  "country": "W domu na święta",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-holidays--it",
+  "place": "Vienna",
+  "country": "A casa per le feste",
+  "lat": 48.2082,
+  "lon": 16.3738,
+  "zoom": 1.4,
+  "palette": "claret",
+  "pins": [
+   {
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-love",
+  "place": "Prague",
+  "country": "Where we fell in love",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--nl",
+  "place": "Praag",
+  "country": "Waar we verliefd werden",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--de",
+  "place": "Prag",
+  "country": "Wo wir uns verliebten",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--fr",
+  "place": "Prague",
+  "country": "Là où nous sommes tombés amoureux",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--sv",
+  "place": "Prag",
+  "country": "Där vi blev kära",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--nb",
+  "place": "Praha",
+  "country": "Der vi ble forelsket",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--pl",
+  "place": "Praga",
+  "country": "Tu się zakochaliśmy",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-love--it",
+  "place": "Praga",
+  "country": "Dove ci siamo innamorati",
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "zoom": 1.3,
+  "palette": "cherry-blossom",
+  "pins": [
+   {
+    "lat": 50.0875,
+    "lon": 14.4213,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#b3262e",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "heart"
+ },
+ {
+  "id": "o2-married",
+  "place": "Edinburgh",
+  "country": "Just married · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--nl",
+  "place": "Edinburgh",
+  "country": "Net getrouwd · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--de",
+  "place": "Edinburgh",
+  "country": "Frisch verheiratet · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--fr",
+  "place": "Édimbourg",
+  "country": "Jeunes mariés · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--sv",
+  "place": "Edinburgh",
+  "country": "Nygifta · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--nb",
+  "place": "Edinburgh",
+  "country": "Nygifte · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--pl",
+  "place": "Edynburg",
+  "country": "Świeżo poślubieni · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-married--it",
+  "place": "Edimburgo",
+  "country": "Appena sposati · 2024",
+  "lat": 55.9533,
+  "lon": -3.1883,
+  "zoom": 1.3,
+  "palette": "sapphire-night",
+  "pins": [
+   {
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "icon": "rings"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "diamond"
+ },
+ {
+  "id": "o2-welcome",
+  "place": "Rotterdam",
+  "country": "Welcome home, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--nl",
+  "place": "Rotterdam",
+  "country": "Welkom thuis, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--de",
+  "place": "Rotterdam",
+  "country": "Willkommen zu Hause, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--fr",
+  "place": "Rotterdam",
+  "country": "Bienvenue à la maison, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--sv",
+  "place": "Rotterdam",
+  "country": "Välkommen hem, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--nb",
+  "place": "Rotterdam",
+  "country": "Velkommen hjem, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--pl",
+  "place": "Rotterdam",
+  "country": "Witaj w domu, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-welcome--it",
+  "place": "Rotterdam",
+  "country": "Benvenuta a casa, Noor",
+  "lat": 51.9225,
+  "lon": 4.4792,
+  "zoom": 1.4,
+  "palette": "ash-rose",
+  "pins": [
+   {
+    "lat": 51.9225,
+    "lon": 4.4792,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#b56b78",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "gallery"
+ },
+ {
+  "id": "o2-friends",
+  "place": "Berlin",
+  "country": "Where our friendship began",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--nl",
+  "place": "Berlijn",
+  "country": "Waar onze vriendschap begon",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--de",
+  "place": "Berlin",
+  "country": "Wo unsere Freundschaft begann",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--fr",
+  "place": "Berlin",
+  "country": "Là où notre amitié a commencé",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--sv",
+  "place": "Berlin",
+  "country": "Där vår vänskap började",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--nb",
+  "place": "Berlin",
+  "country": "Der vennskapet vårt begynte",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--pl",
+  "place": "Berlin",
+  "country": "Tu zaczęła się nasza przyjaźń",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-friends--it",
+  "place": "Berlino",
+  "country": "Dove è iniziata la nostra amicizia",
+  "lat": 52.52,
+  "lon": 13.405,
+  "zoom": 1.2,
+  "palette": "amethyst-gold",
+  "pins": [
+   {
+    "lat": 52.52,
+    "lon": 13.405,
+    "icon": "basic"
+   }
+  ],
+  "pinColor": "#e3c27a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "default",
+  "mask": "hexagon"
+ },
+ {
+  "id": "o2-started",
+  "place": "New York",
+  "country": "Where it all began · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--nl",
+  "place": "New York",
+  "country": "Waar het allemaal begon · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--de",
+  "place": "New York",
+  "country": "Wo alles begann · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--fr",
+  "place": "New York",
+  "country": "Là où tout a commencé · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--sv",
+  "place": "New York",
+  "country": "Där allt började · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--nb",
+  "place": "New York",
+  "country": "Der alt begynte · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--pl",
+  "place": "Nowy Jork",
+  "country": "Tu wszystko się zaczęło · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
+ },
+ {
+  "id": "o2-started--it",
+  "place": "New York",
+  "country": "Dove tutto è cominciato · 2012",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "zoom": 1.4,
+  "palette": "graphite-gold",
+  "pins": [
+   {
+    "lat": 40.7128,
+    "lon": -74.006,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#d4af6a",
+  "pinScale": 1.6,
+  "w": 900,
+  "h": 1260,
+  "layout": "stamp"
  }
 ]
