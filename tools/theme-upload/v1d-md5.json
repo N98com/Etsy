@@ -1,0 +1,38 @@
+[
+ {
+  "filename": "sections/n98-page-gifts.liquid",
+  "md5": "ba571209092778163c7d3a5420d94095"
+ },
+ {
+  "filename": "snippets/n98-home--de.liquid",
+  "md5": "771f25bb06586cc368d263c05bdcd3e3"
+ },
+ {
+  "filename": "snippets/n98-home--en.liquid",
+  "md5": "18e7b9a61ebae675f9298e34760682d8"
+ },
+ {
+  "filename": "snippets/n98-home--fr.liquid",
+  "md5": "443fd14421b670328a1077d462d23af9"
+ },
+ {
+  "filename": "snippets/n98-home--it.liquid",
+  "md5": "0a9b3c46a3a07cfdc5a344e5892bd28c"
+ },
+ {
+  "filename": "snippets/n98-home--nb.liquid",
+  "md5": "55aa5badd1aa946a7cbcf287305bbdbc"
+ },
+ {
+  "filename": "snippets/n98-home--nl.liquid",
+  "md5": "fc9b60cdfcd4ec3212ecb0b0411b5b4c"
+ },
+ {
+  "filename": "snippets/n98-home--pl.liquid",
+  "md5": "4a3cabbe0610da05e5d8204826e1f5c2"
+ },
+ {
+  "filename": "snippets/n98-home--sv.liquid",
+  "md5": "f566cf358f9c4303e4d09a75a873abec"
+ }
+]
