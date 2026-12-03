@@ -1,0 +1,682 @@
+[
+ {
+  "filename": "sections/n98-page-gifts.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/sections/n98-page-gifts.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--de.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--de.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--en.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--en.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--fr.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--fr.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--it.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--it.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--nb.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--nb.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--nl.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--nl.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--pl.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--pl.liquid"
+ },
+ {
+  "filename": "snippets/n98-home--sv.liquid",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/snippets/n98-home--sv.liquid"
+ },
+ {
+  "filename": "templates/page.gifts.json",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/68a42c6401f16c506ce488746a56fb227a3f3537/shopify/templates/page.gifts.json"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-anniversary.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-anniversary.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-baby.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-baby.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-couple.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-couple.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-engagement.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-engagement.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-family.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-family.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-first-date.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-first-date.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-friends.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-friends.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-graduation.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-graduation.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holiday.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holiday.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-holidays.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-holidays.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-hometown.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-hometown.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-love.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-love.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-married.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-married.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-memory.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-memory.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-new-home.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-new-home.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-pet.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-pet.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-started.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-started.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-valentine.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-valentine.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-wedding.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-wedding.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--de.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--de.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--fr.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--fr.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--it.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--it.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--nb.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--nb.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--nl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--nl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--pl.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--pl.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome--sv.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome--sv.jpg"
+ },
+ {
+  "filename": "assets/n98-m-welcome.jpg",
+  "url": "https://raw.githubusercontent.com/N98com/Etsy/63061bb64397711dc72f82bcf7b4daf6f30fe5c2/m-welcome.jpg"
+ }
+]
