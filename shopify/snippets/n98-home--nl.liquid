@@ -87,9 +87,14 @@
 .n98h .n98-occ-guides { margin: clamp(32px, 4vw, 48px) 0 0; font-size: 14px; line-height: 1.9; color: #5E594F; }
 .n98h .n98-occ-guides a { color: #141414; text-underline-offset: 3px; }
 @media (max-width: 899px) {
-  .n98h .n98-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
-  .n98h .n98-occ h3 { font-size: 21px; }
-  .n98h .n98-occ-go { font-size: 9.5px; letter-spacing: 0.14em; }
+  .n98h .n98-occ-grid {
+    display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * clamp(20px, 4vw, 48px)); padding: 4px clamp(20px, 4vw, 48px) 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .n98h .n98-occ-grid::-webkit-scrollbar { display: none; }
+  .n98h .n98-occ-grid .n98-occ { flex: 0 0 76%; max-width: 360px; scroll-snap-align: center; opacity: 1; transform: none; }
+  .n98h .n98-occ h3 { font-size: 24px; }
+  .n98h .n98-occ-go { font-size: 10px; letter-spacing: 0.18em; }
 }
 
 /* faq */
@@ -557,7 +562,7 @@
         <div class="n98-stack"><p class="n98-eyebrow">Cadeaus voor elk moment</p><h2>Voor wie <em>is het?</em></h2></div>
         <p class="n98-occ-lede">Kies het moment. Wij zetten de woorden en een palet voor je klaar; jij voegt de plek toe en markeert het punt.</p>
       </div>
-      <div class="n98-occ-grid">
+      <div class="n98-occ-grid n98-swipe" id="n98h-occ">
         <a class="n98-occ n98-reveal" href="{{ n98_configurator_url }}" data-occasion="wedding"><div class="n98-occ-img"><img src="{{ 'n98-o-wedding--nl.jpg' | asset_url }}" alt="Kaartprint van Florence met twee ringen, Waar we ja zeiden" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een bruiloft</p><h3>Waar we ja zeiden</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
         <a class="n98-occ n98-reveal" href="{{ n98_configurator_url }}" data-occasion="new-home"><div class="n98-occ-img"><img src="{{ 'n98-o-new-home--nl.jpg' | asset_url }}" alt="Kaartprint van Haarlem met een huisje, Ons eerste huis" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een nieuw huis</p><h3>Ons eerste huis</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
         <a class="n98-occ n98-reveal" href="{{ n98_configurator_url }}" data-occasion="anniversary"><div class="n98-occ-img"><img src="{{ 'n98-o-anniversary--nl.jpg' | asset_url }}" alt="Kaartprint van Parijs in de vorm van een hart, Waar het allemaal begon" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">Een jubileum</p><h3>Waar het allemaal begon</h3><span class="n98-occ-go">Ontwerp dit cadeau <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
@@ -766,8 +771,7 @@
     if (d) a.href = designUrl(d);
   });
   // --- galerie op mobiel: eindeloos swipen, beide kanten op ---
-  (function () {
-    var track = document.getElementById('n98h-salon');
+  function n98Carousel(track) {
     if (!track || !window.matchMedia) return;
     var mq = window.matchMedia('(max-width: 899px)');
     var orig = [].slice.call(track.children), n = orig.length, dots = null, timer = 0, on = false;
@@ -803,7 +807,7 @@
       dots = document.createElement('div'); dots.className = 'n98-salon-dots';
       orig.forEach(function (el, i) {
         var b = document.createElement('button'); b.type = 'button';
-        b.setAttribute('aria-label', (el.querySelector('.n98-name') || {}).textContent || String(i + 1));
+        b.setAttribute('aria-label', (el.querySelector('.n98-name, h3') || {}).textContent || String(i + 1));
         b.addEventListener('click', function () { track.scrollTo({ left: centerOf(n + i), behavior: 'smooth' }); });
         dots.appendChild(b);
       });
@@ -822,7 +826,9 @@
     function sync() { if (mq.matches) enable(); else disable(); }
     sync();
     if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
-  })();
+  }
+  n98Carousel(document.getElementById('n98h-salon'));
+  n98Carousel(document.getElementById('n98h-occ'));
 
   root.querySelectorAll('.n98-salon .n98-pimg').forEach(function (box) {
     var img = box.querySelector('img'), lens = box.querySelector('.n98-loupe');
