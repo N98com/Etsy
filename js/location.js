@@ -117,7 +117,7 @@ window.LocationApp = (() => {
 
   // Vijf posterlayouts — zie js/mapRender.js voor de tekencode van elk.
   const LAYOUT_PRESETS = [
-    { id: 'default', label: 'Frame', hint: 'The map sits above a plain mat that holds the caption.' },
+    { id: 'default', label: 'Frame', hint: 'The map sits in a plain white border, like a passe-partout, with the caption below.' },
     { id: 'fade', label: 'Fade', hint: 'Full-bleed map. The caption sits directly on it, over a dark fade at the bottom.' },
     { id: 'gallery', label: 'Gallery', hint: 'Like Frame, with a thin frame line and museum-label rules around the caption.' },
     { id: 'stamp', label: 'Stamp', hint: 'Full-bleed map with a small captioned label tucked in the bottom-left corner.' },
@@ -196,7 +196,7 @@ window.LocationApp = (() => {
     scale: 0, // px per graad breedtegraad ("zoom") — gezet in init()
     ratioId: 'in10x12', ratio: { w: 5, h: 6 },
     landscape: false, // liggend: dezelfde Gelato-maat, breedte en hoogte omgedraaid
-    layoutId: 'fade', maskId: 'none', pinIconId: 'basic', pinScale: 1,
+    layoutId: 'default', maskId: 'none', pinIconId: 'basic', pinScale: 1,
     mapPaletteId: MAP_PALETTES[0].id,
     captionFontId: CAPTION_FONT_PRESETS[0].id,
     showPlace: true, showRegion: false, showCountry: true, showCoords: true,

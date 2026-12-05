@@ -575,6 +575,13 @@ const MapRender = (() => {
       if (masking) {
         const seedStr = `${bounds.south},${bounds.west},${bounds.north},${bounds.east}`;
         painter.beginClipPath([buildMaskRing(maskId, mapW, mapH, seedStr)]);
+      } else if (layoutId === 'default') {
+        // "Frame": de kaart staat in een effen rand (passe-partout) aan de
+        // boven- en zijkanten; onderin draagt dezelfde mat het onderschrift.
+        // Alleen de zichtbare uitsnede krimpt, de projectie blijft gelijk,
+        // zodat slepen en pins in de designer pixel-nauwkeurig blijven.
+        const m = Math.round(Math.min(w, h) * 0.06);
+        painter.beginClip(m, m, mapW - 2 * m, mapH - m);
       } else {
         painter.beginClip(0, 0, mapW, mapH);
       }
