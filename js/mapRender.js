@@ -758,7 +758,10 @@ const MapRender = (() => {
         // ondoorzichtig) zodat de tekst leesbaar blijft ongeacht de
         // onderliggende kaartkleuren — vaste lichte inkt i.p.v. de
         // paletafhankelijke captionInk/Sub/Faint, om diezelfde reden.
-        const fadeH = layout.total * 1.9;
+        // Extra ademruimte onder het onderschrift: een lijst dekt aan de rand een
+        // paar millimeter af, dus de coördinaten mogen niet tegen de rand staan.
+        const lift = h * 0.022;
+        const fadeH = layout.total * 1.9 + lift;
         painter.verticalGradientRect(0, h - fadeH, w, fadeH, [
           { offset: 0, color: '#000000', opacity: 0 },
           { offset: 0.55, color: '#000000', opacity: 0.32 },
@@ -768,7 +771,7 @@ const MapRender = (() => {
         // captionInk) — zonder override blijft dit de vaste lichte inkt,
         // want die is hier juist bewust gekozen (leesbaar tegen de waas over
         // de kaart), niet afgeleid van de mat-kleur.
-        drawCaptionBlock(painter, w, h - layout.total, layout, caption, {
+        drawCaptionBlock(painter, w, h - layout.total - lift, layout, caption, {
           ink: captionTextColor || '#faf7ef', sub: captionTextColor || '#e3ddcd', faint: captionTextColor || '#c3bca8',
         });
       } else if (layoutId === 'stamp') {

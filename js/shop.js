@@ -472,8 +472,23 @@
       const px = cm => Math.round(cm / 2.54 * PRINT_DPI);
       return px(+m[1]) + ' × ' + px(+m[2]) + ' px';
     }
+    // Met een lijst oogt een print met witte rand (layout "Frame") het mooist, als
+    // een passe-partout. Kiest iemand een lijst terwijl de kaart nog op een
+    // randloze layout staat die hij niet zelf koos, dan schakelen we één keer om.
+    let layoutChosen = /(?:^|[#&])(?:design|order)=/.test(window.location.hash);
+    const layoutTabsEl = document.getElementById('layoutTabs');
+    if (layoutTabsEl) layoutTabsEl.addEventListener('click', e => { if (e.isTrusted) layoutChosen = true; });
+    function matForFrame(id) {
+      if (id === 'none' || layoutChosen || !layoutTabsEl) return;
+      const active = layoutTabsEl.querySelector('.active');
+      const cur = active && active.dataset.layoutId;
+      if (cur === 'default' || cur === 'gallery') return;
+      const b = layoutTabsEl.querySelector('[data-layout-id="default"]');
+      if (b) { b.click(); layoutChosen = true; }
+    }
     function selectFrame(id) {
       frameId = id;
+      matForFrame(id);
       [...frameGrid.children].forEach(b => {
         const on = b.dataset.frameId === id;
         b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');

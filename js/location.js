@@ -341,11 +341,23 @@ window.LocationApp = (() => {
     const { r, g, b } = Utils.hexToRgb(hex);
     return 0.2126 * (r / 255) + 0.7152 * (g / 255) + 0.0722 * (b / 255);
   }
-  function autoPinColor(bgHex) {
-    return relLuminance(bgHex) > 0.5 ? '#e63946' : '#ffb703';
+  // Standaard pinkleur volgt het palet: de kleur van de hoofdwegen (of een eigen
+  // palette.pin), zodat de pin bij de kaart past in plaats van altijd geel/rood.
+  // Alleen als die kleur te weinig afsteekt tegen de ondergrond valt hij terug
+  // op de tekstkleur, en anders op het oude geel/rood.
+  function contrastRatio(a, b) {
+    const la = relLuminance(a), lb = relLuminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function autoPinColor(pal) {
+    const bg = pal.bg;
+    for (const c of [pal.pin, pal.road, pal.text]) {
+      if (c && /^#[0-9a-f]{6}$/i.test(c) && contrastRatio(c, bg) >= 2.6) return c;
+    }
+    return relLuminance(bg) > 0.5 ? '#e63946' : '#ffb703';
   }
   function refreshAutoPinColor() {
-    if (!pinColorTouched) pinColorInput.value = autoPinColor(getActivePalette().bg);
+    if (!pinColorTouched) pinColorInput.value = autoPinColor(getActivePalette());
   }
 
   // Elke tekstgrootte-slider heeft alleen zin zolang de bijbehorende regel
