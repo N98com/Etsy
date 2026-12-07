@@ -31,6 +31,7 @@ let manifest = {}, prevStates = {};
 try { manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')); } catch (e) {}
 try { prevStates = JSON.parse(fs.readFileSync(path.join(OUT, 'designs.json'), 'utf8')); } catch (e) {}
 const newManifest = {};
+let renderedSinceSave = 0;
 
 async function renderOnce(d) {
   return page.evaluate(({ w, h, crop }) => {
@@ -95,6 +96,9 @@ for (const d of designs) {
   }
   if (blank) delete newManifest[d.id];
   fs.writeFileSync(path.join(OUT, d.id + '.jpg'), Buffer.from(b64, 'base64'));
+  // Keep the manifest current while rendering, so a run that is stopped early (step
+  // timeout) still publishes what it finished and the next run only does the rest.
+  if (++renderedSinceSave >= 10) { renderedSinceSave = 0; fs.writeFileSync(MANIFEST, JSON.stringify(Object.assign({}, manifest, newManifest))); }
   if (d.trace) {
     // Potloodversie voor de homepagina: neem elke lijn en elk vlak op dat de
     // kaartmotor tekent (vereenvoudigd en afgerond), zodat de homepagina de

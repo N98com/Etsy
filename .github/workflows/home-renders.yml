@@ -39,8 +39,13 @@ jobs:
           fi
       - name: Render
         working-directory: tools/home-renders
+        # Stop rendering in time so the publish step below still runs; whatever was
+        # rendered is kept and the rest is picked up by the next run (manifest keys).
+        timeout-minutes: 215
+        continue-on-error: true
         run: node render.mjs
       - name: Publish to the home-renders branch
+        if: always()
         run: |
           cd tools/home-renders/out
           git init -q -b home-renders
