@@ -9830,8 +9830,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bochum--nb",
@@ -9843,8 +9842,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bochum--pl",
@@ -9856,8 +9854,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bochum--it",
@@ -9869,8 +9866,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal",
@@ -9881,8 +9877,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--nl",
@@ -9893,8 +9888,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--de",
@@ -9905,8 +9899,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--fr",
@@ -9917,8 +9910,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--sv",
@@ -9929,8 +9921,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--nb",
@@ -9941,8 +9932,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--pl",
@@ -9953,8 +9943,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-wuppertal--it",
@@ -9965,8 +9954,7 @@
   "palette": "glacier-mist",
   "w": 1200,
   "h": 1680,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld",
@@ -9978,8 +9966,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--nl",
@@ -9991,8 +9978,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--de",
@@ -10004,8 +9990,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--fr",
@@ -10017,8 +10002,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--sv",
@@ -10030,8 +10014,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--nb",
@@ -10043,8 +10026,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--pl",
@@ -10056,8 +10038,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bielefeld--it",
@@ -10069,8 +10050,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn",
@@ -10082,8 +10062,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--nl",
@@ -10095,8 +10074,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--de",
@@ -10108,8 +10086,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--fr",
@@ -10121,8 +10098,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--sv",
@@ -10134,8 +10110,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--nb",
@@ -10147,8 +10122,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--pl",
@@ -10160,8 +10134,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bonn--it",
@@ -10173,8 +10146,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster",
@@ -10186,8 +10158,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--nl",
@@ -10199,8 +10170,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--de",
@@ -10212,8 +10182,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--fr",
@@ -10225,8 +10194,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--sv",
@@ -10238,8 +10206,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--nb",
@@ -10251,8 +10218,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--pl",
@@ -10264,8 +10230,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-munster--it",
@@ -10277,8 +10242,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent",
@@ -10290,8 +10254,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--nl",
@@ -10303,8 +10266,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--de",
@@ -10316,8 +10278,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--fr",
@@ -10329,8 +10290,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--sv",
@@ -10342,8 +10302,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--nb",
@@ -10355,8 +10314,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--pl",
@@ -10368,8 +10326,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ghent--it",
@@ -10381,8 +10338,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi",
@@ -10394,8 +10350,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--nl",
@@ -10407,8 +10362,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--de",
@@ -10420,8 +10374,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--fr",
@@ -10433,8 +10386,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--sv",
@@ -10446,8 +10398,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--nb",
@@ -10459,8 +10410,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--pl",
@@ -10472,8 +10422,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-charleroi--it",
@@ -10485,8 +10434,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.2,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege",
@@ -10498,8 +10446,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--nl",
@@ -10511,8 +10458,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--de",
@@ -10524,8 +10470,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--fr",
@@ -10537,8 +10482,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--sv",
@@ -10550,8 +10494,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--nb",
@@ -10563,8 +10506,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--pl",
@@ -10576,8 +10518,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-liege--it",
@@ -10589,8 +10530,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels",
@@ -10602,8 +10542,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--nl",
@@ -10615,8 +10554,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--de",
@@ -10628,8 +10566,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--fr",
@@ -10641,8 +10578,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--sv",
@@ -10654,8 +10590,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--nb",
@@ -10667,8 +10602,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--pl",
@@ -10680,8 +10614,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-brussels--it",
@@ -10693,8 +10626,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges",
@@ -10706,8 +10638,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--nl",
@@ -10719,8 +10650,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--de",
@@ -10732,8 +10662,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--fr",
@@ -10745,8 +10674,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--sv",
@@ -10758,8 +10686,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--nb",
@@ -10771,8 +10698,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--pl",
@@ -10784,8 +10710,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-bruges--it",
@@ -10797,8 +10722,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur",
@@ -10810,8 +10734,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--nl",
@@ -10823,8 +10746,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--de",
@@ -10836,8 +10758,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--fr",
@@ -10849,8 +10770,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--sv",
@@ -10862,8 +10782,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--nb",
@@ -10875,8 +10794,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--pl",
@@ -10888,8 +10806,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-namur--it",
@@ -10901,8 +10818,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven",
@@ -10914,8 +10830,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--nl",
@@ -10927,8 +10842,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--de",
@@ -10940,8 +10854,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--fr",
@@ -10953,8 +10866,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--sv",
@@ -10966,8 +10878,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--nb",
@@ -10979,8 +10890,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--pl",
@@ -10992,8 +10902,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-leuven--it",
@@ -11005,8 +10914,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons",
@@ -11018,8 +10926,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--nl",
@@ -11031,8 +10938,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--de",
@@ -11044,8 +10950,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--fr",
@@ -11057,8 +10962,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--sv",
@@ -11070,8 +10974,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--nb",
@@ -11083,8 +10986,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--pl",
@@ -11096,8 +10998,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mons--it",
@@ -11109,8 +11010,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst",
@@ -11122,8 +11022,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--nl",
@@ -11135,8 +11034,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--de",
@@ -11148,8 +11046,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--fr",
@@ -11161,8 +11058,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--sv",
@@ -11174,8 +11070,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--nb",
@@ -11187,8 +11082,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--pl",
@@ -11200,8 +11094,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-aalst--it",
@@ -11213,8 +11106,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen",
@@ -11226,8 +11118,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--nl",
@@ -11239,8 +11130,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--de",
@@ -11252,8 +11142,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--fr",
@@ -11265,8 +11154,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--sv",
@@ -11278,8 +11166,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--nb",
@@ -11291,8 +11178,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--pl",
@@ -11304,8 +11190,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-mechelen--it",
@@ -11317,8 +11202,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere",
@@ -11330,8 +11214,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--nl",
@@ -11343,8 +11226,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--de",
@@ -11356,8 +11238,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--fr",
@@ -11369,8 +11250,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--sv",
@@ -11382,8 +11262,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--nb",
@@ -11395,8 +11274,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--pl",
@@ -11408,8 +11286,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-la-louviere--it",
@@ -11421,8 +11298,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt",
@@ -11434,8 +11310,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--nl",
@@ -11447,8 +11322,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--de",
@@ -11460,8 +11334,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--fr",
@@ -11473,8 +11346,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--sv",
@@ -11486,8 +11358,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--nb",
@@ -11499,8 +11370,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--pl",
@@ -11512,8 +11382,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-hasselt--it",
@@ -11525,8 +11394,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk",
@@ -11538,8 +11406,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--nl",
@@ -11551,8 +11418,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--de",
@@ -11564,8 +11430,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--fr",
@@ -11577,8 +11442,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--sv",
@@ -11590,8 +11454,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--nb",
@@ -11603,8 +11466,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--pl",
@@ -11616,8 +11478,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-kortrijk--it",
@@ -11629,8 +11490,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas",
@@ -11642,8 +11502,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--nl",
@@ -11655,8 +11514,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--de",
@@ -11668,8 +11526,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--fr",
@@ -11681,8 +11538,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--sv",
@@ -11694,8 +11550,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--nb",
@@ -11707,8 +11562,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--pl",
@@ -11720,8 +11574,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-sint-niklaas--it",
@@ -11733,8 +11586,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.4,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ostend",
@@ -11746,8 +11598,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ostend--nl",
@@ -11759,8 +11610,7 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.3,
-  "layout": "default",
-  "rev": "mat1"
+  "layout": "default"
  },
  {
   "id": "w-ostend--de",
