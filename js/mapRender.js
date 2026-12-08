@@ -940,21 +940,23 @@ const MapRender = (() => {
     const rtl = isRTLText(caption.place) || isRTLText(caption.region) || isRTLText(caption.country);
     const font = resolveCaptionFont(rtl, caption.font);
     const placeScale = caption.placeScale || 1, countryScale = caption.countryScale || 1;
-    const bandH = layout.total * 0.62;
+    // Ruime marges (links en onder), zodat de tekst ook met een passe-partout
+    // of een smalle lijstsponning niet te dicht bij de rand komt.
+    const bandH = layout.total * 0.72;
     const y0 = h - bandH;
     painter.polygon([[0, y0], [w, y0], [w, h], [0, h]], { fill: matColor });
     painter.polyline([[0, y0], [w, y0]], {
       stroke: ink, strokeWidth: Math.max(1, Math.min(w, h) * 0.0015), opacity: 0.35,
     });
-    const textX = rtl ? w * 0.945 : w * 0.055;
+    const textX = rtl ? w * 0.915 : w * 0.085;
     const align = rtl ? 'right' : 'left';
-    let y = y0 + bandH * 0.18;
+    let y = y0 + bandH * 0.2;
     if (caption.showPlace) {
       y += layout.cityH * 0.55;
       const placeFontSize = layout.cityH * 0.5 * placeScale;
       const extra = drawPlaceName(painter, textX, y, placeText(caption.place, font), {
         fill: ink, fontSize: placeFontSize, fontFamily: font.family, weight: font.placeWeight, fontStyle: font.style,
-        align, letterSpacing: rtl ? 0 : placeSpacing(layout.cityH * 0.05, font), maxWidth: w * 0.89,
+        align, letterSpacing: rtl ? 0 : placeSpacing(layout.cityH * 0.05, font), maxWidth: w * 0.83,
       });
       y += layout.cityH * 0.14 + extra;
     }
