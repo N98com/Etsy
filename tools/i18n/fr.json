@@ -32,14 +32,12 @@
     "Which size should I choose?": "Quel format choisir ?",
     "For a gift that fits any room, 30×40 or 40×50 cm. For a statement above a sofa or bed, 50×70 cm or larger. The preview shows your map on a wall, to scale, before you order.": "Pour un cadeau qui trouve sa place dans toutes les pièces : 30×40 ou 40×50 cm. Pour une pièce forte au dessus d’un canapé ou d’un lit : 50×70 cm ou plus. L’aperçu montre votre carte au mur, à l’échelle, avant de commander.",
     "Say hello": "Dites bonjour",
-    "Any city, street or coastline, drawn in your own colours and words. Printed to order on museum-grade paper and made to be framed.": "Chaque ville, rue ou côte, dessinée dans vos couleurs et vos mots. Imprimée à la commande sur un papier de qualité musée et faite pour être encadrée.",
     "A map print being drawn by hand, city by city": "Une affiche de carte dessinée à la main, ville après ville",
     "Now drawing ·": "En cours de dessin ·",
     "Design your map": "Créez votre carte",
     "Free shipping in the EU and the US": "Livraison gratuite dans l’UE et aux États-Unis",
     "Why N°98": "Pourquoi N°98",
     "Any place on earth": "N’importe quel lieu au monde",
-    "Museum-grade matte paper, 200 gsm": "Papier mat qualité musée, 200 gsm",
     "Solid pine frames": "Cadres en pin massif",
     "Shatterproof plexiglass": "Plexiglas incassable",
     "Live preview, exactly what we print": "Aperçu en direct, exactement ce que nous imprimons",
@@ -346,7 +344,11 @@
     "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Tapez une ville, une rue ou une adresse. La carte se place sur votre lieu et l’épingle se pose exactement au bon endroit.",
     "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Changez les mots, la date, les couleurs ou la forme jusqu’à ce qu’elle dise exactement ce que vous voulez.",
     "Start from scratch": "Partir de zéro",
-    "Make it personal": "Personnalisez-la"
+    "Make it personal": "Personnalisez-la",
+    "Any city, street or coastline, drawn in your own colours and words. Printed to order on premium matte paper and made to be framed.": "Chaque ville, rue ou côte, dessinée dans vos couleurs et vos mots. Imprimée à la commande sur un papier mat premium et faite pour être encadrée.",
+    "Premium matte paper, 200 gsm": "Papier mat premium, 200 gsm",
+    "See all gift ideas": "Voir toutes les idées cadeaux",
+    "Preparing your map studio": "Préparation de votre atelier de carte"
   },
   "raw": {
     "n98-maps-home.liquid": [

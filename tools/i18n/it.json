@@ -32,14 +32,12 @@
     "Which size should I choose?": "Che formato scelgo?",
     "For a gift that fits any room, 30×40 or 40×50 cm. For a statement above a sofa or bed, 50×70 cm or larger. The preview shows your map on a wall, to scale, before you order.": "Per un regalo adatto a ogni stanza, 30×40 o 40×50 cm. Per un punto focale sopra un divano o un letto, 50×70 cm o più. L’anteprima mostra la tua mappa su una parete, in scala, prima di ordinare.",
     "Say hello": "Scrivici",
-    "Any city, street or coastline, drawn in your own colours and words. Printed to order on museum-grade paper and made to be framed.": "Ogni città, via o costa, disegnata nei tuoi colori e con le tue parole. Stampata su ordinazione su carta di qualità museale e pensata per essere incorniciata.",
     "A map print being drawn by hand, city by city": "Una stampa con mappa disegnata a mano, città dopo città",
     "Now drawing ·": "Stiamo disegnando ·",
     "Design your map": "Crea la tua mappa",
     "Free shipping in the EU and the US": "Spedizione gratuita in UE e Stati Uniti",
     "Why N°98": "Perché N°98",
     "Any place on earth": "Qualsiasi luogo sulla terra",
-    "Museum-grade matte paper, 200 gsm": "Carta opaca di qualità museale, 200 g/m²",
     "Solid pine frames": "Cornici in pino massello",
     "Shatterproof plexiglass": "Plexiglas infrangibile",
     "Live preview, exactly what we print": "Anteprima dal vivo, esattamente ciò che stampiamo",
@@ -346,7 +344,11 @@
     "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Scrivi una città, una via o un indirizzo. La mappa si sposta sul tuo luogo e il segnaposto va esattamente dove deve.",
     "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Cambia le parole, la data, i colori o la forma finché non dice esattamente ciò che vuoi.",
     "Start from scratch": "Parti da zero",
-    "Make it personal": "Rendilo personale"
+    "Make it personal": "Rendilo personale",
+    "Any city, street or coastline, drawn in your own colours and words. Printed to order on premium matte paper and made to be framed.": "Ogni città, via o costa, disegnata nei tuoi colori e con le tue parole. Stampata su ordinazione su carta opaca premium e pensata per essere incorniciata.",
+    "Premium matte paper, 200 gsm": "Carta opaca premium, 200 g/m²",
+    "See all gift ideas": "Vedi tutte le idee regalo",
+    "Preparing your map studio": "Stiamo preparando il tuo studio"
   },
   "raw": {
     "n98-maps-home.liquid": [

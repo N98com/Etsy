@@ -1,0 +1,34 @@
+{%- comment -%}
+  N°98 Maps: brand type for the parts of the shop that come from the base theme
+  (cart, cart drawer, account, search, policies, contact, header menu).
+  Our own sections already use these fonts; this makes the rest match them.
+  Rendered in layout/theme.liquid right after 'theme-styles-variables'.
+  The font files are loaded by snippets/n98-fonts.liquid (via n98-cookie-banner).
+{%- endcomment -%}
+<style>
+  :root {
+    --font-body--family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body--weight: 400;
+    --font-body--style: normal;
+    --font-subheading--family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-subheading--weight: 500;
+    --font-subheading--style: normal;
+    --font-heading--family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+    --font-heading--weight: 400;
+    --font-heading--style: normal;
+    --font-accent--family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+    --font-accent--weight: 400;
+    --font-accent--style: normal;
+  }
+  /* Buttons of the base theme in the same quiet style as ours: small capitals, wide spacing. */
+  .button:not(.button-unstyled):not(.button--plain),
+  button.button,
+  a.button {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  /* Headings of the base theme: the serif reads better slightly lighter and tighter. */
+  h1, h2, .h1, .h2 { letter-spacing: -0.01em; }
+</style>

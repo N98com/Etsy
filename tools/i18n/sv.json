@@ -32,14 +32,12 @@
     "Which size should I choose?": "Vilken storlek ska jag välja?",
     "For a gift that fits any room, 30×40 or 40×50 cm. For a statement above a sofa or bed, 50×70 cm or larger. The preview shows your map on a wall, to scale, before you order.": "För en present som passar i alla rum: 30×40 eller 40×50 cm. För ett blickfång ovanför soffan eller sängen: 50×70 cm eller större. Förhandsvisningen visar din karta på en vägg, i skala, innan du beställer.",
     "Say hello": "Säg hej",
-    "Any city, street or coastline, drawn in your own colours and words. Printed to order on museum-grade paper and made to be framed.": "Varje stad, gata eller kustlinje, ritad i dina egna färger och ord. Tryckt på beställning på papper av museikvalitet och gjord för att ramas in.",
     "A map print being drawn by hand, city by city": "Ett kartprint som ritas för hand, stad för stad",
     "Now drawing ·": "Ritar nu ·",
     "Design your map": "Designa din karta",
     "Free shipping in the EU and the US": "Fri frakt i EU och USA",
     "Why N°98": "Varför N°98",
     "Any place on earth": "Vilken plats som helst på jorden",
-    "Museum-grade matte paper, 200 gsm": "Matt papper av museikvalitet, 200 g/m²",
     "Solid pine frames": "Ramar av massiv furu",
     "Shatterproof plexiglass": "Splitterfritt plexiglas",
     "Live preview, exactly what we print": "Live förhandsvisning, exakt det vi trycker",
@@ -346,7 +344,11 @@
     "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Skriv en stad, en gata eller en adress. Kartan flyttas till din plats och nålen hamnar precis där den ska.",
     "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Ändra orden, datumet, färgerna eller formen tills den säger precis det du vill säga.",
     "Start from scratch": "Börja från början",
-    "Make it personal": "Gör den personlig"
+    "Make it personal": "Gör den personlig",
+    "Any city, street or coastline, drawn in your own colours and words. Printed to order on premium matte paper and made to be framed.": "Varje stad, gata eller kustlinje, ritad i dina egna färger och ord. Tryckt på beställning på exklusivt matt papper och gjord för att ramas in.",
+    "Premium matte paper, 200 gsm": "Exklusivt matt papper, 200 g/m²",
+    "See all gift ideas": "Se alla presentidéer",
+    "Preparing your map studio": "Din kartstudio förbereds"
   },
   "raw": {
     "n98-maps-home.liquid": [

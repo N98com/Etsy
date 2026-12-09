@@ -32,14 +32,12 @@
     "Which size should I choose?": "Jaki rozmiar wybrać?",
     "For a gift that fits any room, 30×40 or 40×50 cm. For a statement above a sofa or bed, 50×70 cm or larger. The preview shows your map on a wall, to scale, before you order.": "Na prezent, który pasuje do każdego pokoju: 30×40 lub 40×50 cm. Jako mocny akcent nad sofą lub łóżkiem: 50×70 cm lub większy. Podgląd pokazuje Twoją mapę na ścianie, w skali, zanim złożysz zamówienie.",
     "Say hello": "Napisz do nas",
-    "Any city, street or coastline, drawn in your own colours and words. Printed to order on museum-grade paper and made to be framed.": "Każde miasto, ulica czy linia brzegowa, narysowane w Twoich kolorach i słowach. Drukowane na zamówienie na papierze muzealnej jakości i gotowe do oprawienia.",
     "A map print being drawn by hand, city by city": "Plakat z mapą rysowany ręcznie, miasto po mieście",
     "Now drawing ·": "Teraz rysujemy ·",
     "Design your map": "Zaprojektuj swoją mapę",
     "Free shipping in the EU and the US": "Darmowa wysyłka w UE i USA",
     "Why N°98": "Dlaczego N°98",
     "Any place on earth": "Dowolne miejsce na ziemi",
-    "Museum-grade matte paper, 200 gsm": "Matowy papier muzealnej jakości, 200 g/m²",
     "Solid pine frames": "Ramy z litej sosny",
     "Shatterproof plexiglass": "Nietłukące się pleksi",
     "Live preview, exactly what we print": "Podgląd na żywo, dokładnie to, co drukujemy",
@@ -346,7 +344,11 @@
     "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Wpisz miasto, ulicę lub adres. Mapa przeniesie się na Twoje miejsce, a pinezka trafi dokładnie tam, gdzie trzeba.",
     "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Zmień słowa, datę, kolory lub kształt, aż powie dokładnie to, co chcesz.",
     "Start from scratch": "Zacznij od zera",
-    "Make it personal": "Spersonalizuj"
+    "Make it personal": "Spersonalizuj",
+    "Any city, street or coastline, drawn in your own colours and words. Printed to order on premium matte paper and made to be framed.": "Każde miasto, ulica czy linia brzegowa, narysowane w Twoich kolorach i słowach. Drukowane na zamówienie na matowym papierze premium i gotowe do oprawienia.",
+    "Premium matte paper, 200 gsm": "Matowy papier premium, 200 g/m²",
+    "See all gift ideas": "Zobacz wszystkie pomysły na prezent",
+    "Preparing your map studio": "Przygotowujemy Twoje studio mapy"
   },
   "raw": {
     "n98-maps-home.liquid": [

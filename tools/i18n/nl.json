@@ -32,14 +32,12 @@
     "Which size should I choose?": "Welk formaat moet ik kiezen?",
     "For a gift that fits any room, 30×40 or 40×50 cm. For a statement above a sofa or bed, 50×70 cm or larger. The preview shows your map on a wall, to scale, before you order.": "Voor een cadeau dat in elke kamer past: 30×40 of 40×50 cm. Voor een blikvanger boven de bank of het bed: 50×70 cm of groter. De preview laat je kaart op ware grootte aan een muur zien, nog voordat je bestelt.",
     "Say hello": "Zeg hallo",
-    "Any city, street or coastline, drawn in your own colours and words. Printed to order on museum-grade paper and made to be framed.": "Elke stad, straat of kustlijn, getekend in je eigen kleuren en woorden. Op bestelling gedrukt op papier van museumkwaliteit en gemaakt om in te lijsten.",
     "A map print being drawn by hand, city by city": "Een kaartprint die met de hand wordt getekend, stad na stad",
     "Now drawing ·": "Nu aan het tekenen ·",
     "Design your map": "Ontwerp je kaart",
     "Free shipping in the EU and the US": "Gratis verzending in de EU en de VS",
     "Why N°98": "Waarom N°98",
     "Any place on earth": "Elke plek op aarde",
-    "Museum-grade matte paper, 200 gsm": "Mat papier van museumkwaliteit, 200 gsm",
     "Solid pine frames": "Lijsten van massief grenen",
     "Shatterproof plexiglass": "Onbreekbaar plexiglas",
     "Live preview, exactly what we print": "Live preview, precies wat we drukken",
@@ -346,7 +344,11 @@
     "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Typ een stad, straat of adres. De kaart gaat naar jouw plek en de pin komt precies op de goede plaats.",
     "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Pas de woorden, de datum, de kleuren of de vorm aan tot het precies zegt wat jij wilt zeggen.",
     "Start from scratch": "Begin bij nul",
-    "Make it personal": "Maak het persoonlijk"
+    "Make it personal": "Maak het persoonlijk",
+    "Any city, street or coastline, drawn in your own colours and words. Printed to order on premium matte paper and made to be framed.": "Elke stad, straat of kustlijn, getekend in je eigen kleuren en woorden. Op bestelling gedrukt op premium mat papier en gemaakt om in te lijsten.",
+    "Premium matte paper, 200 gsm": "Premium mat papier, 200 gsm",
+    "See all gift ideas": "Bekijk alle cadeau-ideeën",
+    "Preparing your map studio": "Je kaartstudio wordt klaargezet"
   },
   "raw": {
     "n98-maps-home.liquid": [

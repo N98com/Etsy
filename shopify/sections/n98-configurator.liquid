@@ -35,6 +35,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Dein Kartenstudio wird vorbereitet</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Aktiviere JavaScript, um deine Karte zu gestalten.</p></noscript>
 </section>
 
@@ -45,6 +52,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -127,6 +145,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -136,7 +161,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -223,6 +248,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Préparation de votre atelier de carte</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Activez JavaScript pour créer votre carte.</p></noscript>
 </section>
 
@@ -233,6 +265,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -315,6 +358,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -324,7 +374,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -411,6 +461,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Stiamo preparando il tuo studio</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Attiva JavaScript per creare la tua mappa.</p></noscript>
 </section>
 
@@ -421,6 +478,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -503,6 +571,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -512,7 +587,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -599,6 +674,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Kartstudioet ditt gjøres klart</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Slå på JavaScript for å designe kartet ditt.</p></noscript>
 </section>
 
@@ -609,6 +691,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -691,6 +784,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -700,7 +800,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -787,6 +887,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Je kaartstudio wordt klaargezet</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Zet JavaScript aan om je kaart te ontwerpen.</p></noscript>
 </section>
 
@@ -797,6 +904,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -879,6 +997,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -888,7 +1013,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -975,6 +1100,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Przygotowujemy Twoje studio mapy</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Włącz JavaScript, aby zaprojektować swoją mapę.</p></noscript>
 </section>
 
@@ -985,6 +1117,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -1067,6 +1210,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -1076,7 +1226,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -1163,6 +1313,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Din kartstudio förbereds</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Aktivera JavaScript för att designa din karta.</p></noscript>
 </section>
 
@@ -1173,6 +1330,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -1255,6 +1423,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -1264,7 +1439,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling
@@ -1351,6 +1526,13 @@
     title="{{ product.title | escape }}"
     allow="clipboard-write; fullscreen"
   ></iframe>
+  <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
+    <div class="n98c-load-in">
+      <p class="n98c-load-logo">N°98 <span>Maps</span></p>
+      <p class="n98c-load-txt">Preparing your map studio</p>
+      <span class="n98c-load-bar"><i></i></span>
+    </div>
+  </div>
   <noscript><p class="n98c-note">Please enable JavaScript to design your map.</p></noscript>
 </section>
 
@@ -1361,6 +1543,17 @@
   .n98c-frame { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 640px; border: 0; background: #F4F1EB; }
   .n98c-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .n98c-note { padding: 40px 20px; text-align: center; }
+  /* Laadscherm: rustig merkscherm over de ontwerper tot die klaar is, in plaats van een leeg vlak. */
+  .n98c-load { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: #F4F1EB; transition: opacity .5s cubic-bezier(.22,.61,.36,1), visibility .5s; }
+  .n98c-load.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .n98c-load-in { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -8vh; }
+  .n98c-load-logo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1; color: #141414; letter-spacing: -0.01em; }
+  .n98c-load-logo span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; vertical-align: middle; margin-left: 10px; padding-left: 12px; border-left: 1px solid #B9B0A1; }
+  .n98c-load-txt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: #5E594F; }
+  .n98c-load-bar { position: relative; display: block; width: 120px; height: 1px; background: #DDD6CA; overflow: hidden; }
+  .n98c-load-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #1E3529; animation: n98c-bar 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes n98c-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .n98c-load-bar i { animation: none; width: 100%; } }
   /* Ontwerppagina: de zwarte aankondigingsbalk ("Printed to order") weg,
      zodat de ontwerper meer ruimte krijgt. Alleen op deze pagina. */
   [id$="__header_announcements_9jGBFp"] { display: none !important; }
@@ -1443,6 +1636,13 @@
     window.addEventListener('load', function () { lastW = 0; onResize(); });
     frame.addEventListener('load', sendHost);
 
+    // Laadscherm weg zodra de ontwerper er is (load of zijn eerste bericht),
+    // en uiterlijk na 12 seconden, zodat het nooit blijft hangen.
+    var loader = document.getElementById('n98c-load-{{ section.id }}');
+    function hideLoader() { if (loader && !loader.classList.contains('is-done')) loader.classList.add('is-done'); }
+    frame.addEventListener('load', function () { setTimeout(hideLoader, 250); });
+    setTimeout(hideLoader, 12000);
+
     function reply(type, message, itemCount) {
       frame.contentWindow.postMessage({ source: 'n98-shop', type: type, message: message, itemCount: itemCount }, APP_ORIGIN);
     }
@@ -1452,7 +1652,7 @@
       if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'go-cart') window.location.href = CART_URL;
       if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'host-scroll') setHeaderY(e.data.y);
-      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') sendHost();
+      if (e.data && e.data.source === 'n98-shop-frame' && e.data.type === 'hello') { sendHost(); hideLoader(); }
     });
 
     // Link naar de werkbank met het ontwerp erin: één tik in de bestelling

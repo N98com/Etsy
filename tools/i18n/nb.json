@@ -32,14 +32,12 @@
     "Which size should I choose?": "Hvilken størrelse bør jeg velge?",
     "For a gift that fits any room, 30×40 or 40×50 cm. For a statement above a sofa or bed, 50×70 cm or larger. The preview shows your map on a wall, to scale, before you order.": "For en gave som passer i alle rom: 30×40 eller 40×50 cm. For et blikkfang over sofaen eller sengen: 50×70 cm eller større. Forhåndsvisningen viser kartet ditt på en vegg, i riktig målestokk, før du bestiller.",
     "Say hello": "Si hei",
-    "Any city, street or coastline, drawn in your own colours and words. Printed to order on museum-grade paper and made to be framed.": "Hver by, gate eller kystlinje, tegnet i dine egne farger og ord. Trykket på bestilling på papir av museumskvalitet og laget for å rammes inn.",
     "A map print being drawn by hand, city by city": "En kartplakat som tegnes for hånd, by for by",
     "Now drawing ·": "Tegner nå ·",
     "Design your map": "Design kartet ditt",
     "Free shipping in the EU and the US": "Gratis frakt i EU og USA",
     "Why N°98": "Hvorfor N°98",
     "Any place on earth": "Hvilket som helst sted på jorden",
-    "Museum-grade matte paper, 200 gsm": "Matt papir av museumskvalitet, 200 g/m²",
     "Solid pine frames": "Rammer av massiv furu",
     "Shatterproof plexiglass": "Knusesikkert pleksiglass",
     "Live preview, exactly what we print": "Direkte forhåndsvisning, nøyaktig det vi trykker",
@@ -346,7 +344,11 @@
     "Type a city, a street or an address. The map moves to your place and the pin goes right where it belongs.": "Skriv inn en by, en gate eller en adresse. Kartet flytter seg til stedet ditt og nålen havner akkurat der den skal.",
     "Change the words, the date, the colours or the shape until it says exactly what you want it to say.": "Endre ordene, datoen, fargene eller formen til den sier akkurat det du vil.",
     "Start from scratch": "Start fra bunnen",
-    "Make it personal": "Gjør det personlig"
+    "Make it personal": "Gjør det personlig",
+    "Any city, street or coastline, drawn in your own colours and words. Printed to order on premium matte paper and made to be framed.": "Hver by, gate eller kystlinje, tegnet i dine egne farger og ord. Trykket på bestilling på eksklusivt matt papir og laget for å rammes inn.",
+    "Premium matte paper, 200 gsm": "Eksklusivt matt papir, 200 g/m²",
+    "See all gift ideas": "Se alle gaveideer",
+    "Preparing your map studio": "Kartstudioet ditt gjøres klart"
   },
   "raw": {
     "n98-maps-home.liquid": [
