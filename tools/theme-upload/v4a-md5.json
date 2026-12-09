@@ -1,0 +1,42 @@
+[
+ {
+  "filename": "sections/n98-configurator.liquid",
+  "md5": "7fa808695894f34f3addcf53f7cc70ac"
+ },
+ {
+  "filename": "snippets/n98-brand.liquid",
+  "md5": "564dc3e3929de76fdc4fb3abf42b072f"
+ },
+ {
+  "filename": "snippets/n98-home--de.liquid",
+  "md5": "d99e14fab77f0f057bb635e8f91f9440"
+ },
+ {
+  "filename": "snippets/n98-home--en.liquid",
+  "md5": "784232203e8826a1e3dd0618b022212f"
+ },
+ {
+  "filename": "snippets/n98-home--fr.liquid",
+  "md5": "f775a1b79eee20dc4829ed4ce9c733b3"
+ },
+ {
+  "filename": "snippets/n98-home--it.liquid",
+  "md5": "9c1b0be6f4977c50ba74ac280605d9d7"
+ },
+ {
+  "filename": "snippets/n98-home--nb.liquid",
+  "md5": "785fce62daf79a8cdeacd5af35970efd"
+ },
+ {
+  "filename": "snippets/n98-home--nl.liquid",
+  "md5": "11eff1be1e8e33a88eefeacea6617d2d"
+ },
+ {
+  "filename": "snippets/n98-home--pl.liquid",
+  "md5": "1eb2bfeecab73bd5515934252f0b84f1"
+ },
+ {
+  "filename": "snippets/n98-home--sv.liquid",
+  "md5": "89f465b3254569e2f154c9fa1b2d036a"
+ }
+]
