@@ -433,10 +433,70 @@
   .n98h .n98-hero2 h1 .w { opacity: 1; transform: none; filter: none; }
   .n98h .n98-ticker-track { animation: none; }
 }
+
+/* ================= v5: Mapiful-style layout ================= */
+.n98h .n98-hero-photo { position: relative; background: #0f1426; }
+.n98h .n98-hero-photo::after { display: none; }
+.n98h .n98-hero-bg { position: absolute; inset: 0; z-index: 0; }
+.n98h .n98-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; display: block; }
+.n98h .n98-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(8, 11, 24, 0.82) 0%, rgba(8, 11, 24, 0.55) 42%, rgba(8, 11, 24, 0) 70%); }
+.n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 620px); grid-template-areas: "copy" "find" "trust"; justify-content: start; min-height: min(calc(100svh - 80px), 820px); }
+.n98h .n98-hero-photo .n98-hero2-copy { align-self: end; }
+.n98h .n98-hero-photo h1 { font-size: clamp(46px, 5.6vw, 88px); }
+.n98h .n98-hero-photo .n98-lede, .n98h .n98-hero-photo .n98-promises li, .n98h .n98-hero-photo .n98-eyebrow { color: rgba(255, 255, 255, 0.86); }
+.n98h .n98-hero-photo .n98-find button { background: #fff; color: #141414; }
+@media (max-width: 899px) {
+  .n98h .n98-hero-photo .n98-hero-bg img { object-position: 50% 30%; }
+  .n98h .n98-hero-photo::before { background: linear-gradient(0deg, rgba(8, 11, 24, 0.92) 0%, rgba(8, 11, 24, 0.7) 48%, rgba(8, 11, 24, 0.05) 78%); }
+  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: min(calc(100svh - 64px), 760px); align-content: end; padding-top: 40vh; }
+}
+.n98h .n98-steps3 { background: var(--card); }
+.n98h .n98-s3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
+.n98h .n98-s3 { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+.n98h .n98-s3-img { aspect-ratio: 1 / 1; overflow: hidden; background: var(--wall); }
+.n98h .n98-s3-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.n98h .n98-s3:hover .n98-s3-img img { transform: scale(1.04); }
+.n98h .n98-s3 .n98-num { margin-top: 10px; display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--ink); border-radius: 50%; font-family: var(--mono); font-size: 12px; }
+.n98h .n98-s3 h3 { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 30px); font-weight: 400; line-height: 1.1; }
+.n98h .n98-s3 p { margin: 0; color: var(--ink-2); font-weight: 300; max-width: 30em; }
+.n98h .n98-s3-cta { margin-top: clamp(32px, 4vw, 52px); text-align: center; }
+.n98h .n98-shapes { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; background: var(--paper); }
+.n98h .n98-shapes-img { aspect-ratio: 16 / 10; overflow: hidden; }
+.n98h .n98-shapes-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.n98h .n98-shapes-copy { padding: clamp(36px, 6vw, 96px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.n98h .n98-shapes-copy h2 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; }
+.n98h .n98-shapes-copy p { margin: 0; color: var(--ink-2); font-weight: 300; max-width: 26em; }
+.n98h .n98-rooms { background: var(--card); }
+.n98h .n98-rooms .n98-wrap { padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(56px, 7vw, 96px); }
+.n98h .n98-rooms-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.n98h .n98-rooms-row::-webkit-scrollbar { display: none; }
+.n98h .n98-room-card { position: relative; display: block; scroll-snap-align: start; overflow: hidden; aspect-ratio: 4 / 5; }
+.n98h .n98-room-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.n98h .n98-room-card:hover img { transform: scale(1.04); }
+.n98h .n98-room-name { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; background: rgba(255, 255, 255, 0.9); color: #141414; font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+.n98h .n98-rooms-note { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
+.n98h .n98-values { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.n98h .n98-values .n98-wrap { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
+.n98h .n98-val-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.n98h .n98-val { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.n98h .n98-val svg { color: var(--accent); }
+.n98h .n98-val h3 { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.n98h .n98-val p { margin: 0; font-size: 14px; color: var(--ink-2); font-weight: 300; max-width: 22em; }
+@media (max-width: 899px) {
+  .n98h .n98-s3-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
+  .n98h .n98-s3 { scroll-snap-align: start; }
+  .n98h .n98-shapes { grid-template-columns: minmax(0, 1fr); }
+  .n98h .n98-rooms-row { grid-auto-columns: 62%; margin: 0 -20px; padding: 0 20px; }
+  .n98h .n98-val-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+}
 </style>
 
 <main>
-<section class="n98-hero2" data-shop-url="{{ n98_configurator_url }}">
+<section class="n98-hero2 n98-hero-photo" data-shop-url="{{ n98_configurator_url }}">
+  <picture class="n98-hero-bg">
+    <source media="(max-width: 899px)" srcset="{{ 'n98-life-hero-m.jpg' | asset_url }}">
+    <img src="{{ 'n98-life-hero.jpg' | asset_url }}" alt="Twee ingelijste kaartposters op een diepblauwe muur" width="1800" height="1125" fetchpriority="high">
+  </picture>
   {%- if n98_reviews >= 5 -%}
   <a class="n98-rating" href="#reviews"><span class="n98-rating-star" aria-hidden="true">★</span> <b>{{ n98_rating | round: 1 }}</b><span class="n98-rating-max">/5</span> <span class="n98-dot">·</span> <span>{{ n98_reviews }}</span> <span>reviews</span></a>
   {%- endif -%}
@@ -445,44 +505,6 @@
       <p class="n98-eyebrow" id="n98h-coords">52.3702° N / 4.8952° E</p>
       <h1 aria-label="De plekken die jou gemaakt hebben, getekend om te blijven."><span class="w" style="--i:0">De</span> <span class="w" style="--i:1">plekken</span> <span class="w" style="--i:2">die</span> <span class="w" style="--i:3">jou</span> <span class="w" style="--i:4">maakten,</span> <em><span class="w" style="--i:5">getekend</span> <span class="w" style="--i:6">om</span> <span class="w" style="--i:7">te</span> <span class="w" style="--i:8">blijven.</span></em></h1>
       <p class="n98-lede">Elke stad, straat of kustlijn, getekend in je eigen kleuren en woorden. Op bestelling gedrukt op premium mat papier en gemaakt om in te lijsten.</p>
-    </div>
-    <div class="n98-hero2-art">
-      <div class="n98-frame" id="n98h-frame" data-trace-base="{{ n98_app_url | split: 'shop.html' | first }}img/home/ https://cdn.jsdelivr.net/gh/N98com/Etsy@5406f31e2f30306ccabf3d59bd4f34e86d3de07f/img/home/ https://raw.githubusercontent.com/N98com/Etsy/5406f31e2f30306ccabf3d59bd4f34e86d3de07f/img/home/" data-pencil="off">
-        <div class="n98-frame-mat">
-          <div class="n98-frame-art">
-            <canvas id="n98h-draw" aria-hidden="true"></canvas>
-            <img id="n98h-final" src="{{ 'n98-g-amsterdam--nl.jpg' | asset_url }}" alt="Een kaartprint die met de hand wordt getekend, stad na stad" width="1200" height="1680" fetchpriority="high">
-          </div>
-        </div>
-        <div class="n98-pencil" id="n98h-pencil" aria-hidden="true"><svg viewBox="0 0 220 22" width="220" height="22"><defs><linearGradient id="n98pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a38"/><stop offset=".35" stop-color="#1a1a19"/><stop offset="1" stop-color="#050505"/></linearGradient><linearGradient id="n98pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C98F"/><stop offset=".5" stop-color="#B8915A"/><stop offset="1" stop-color="#7E6038"/></linearGradient><linearGradient id="n98pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DDBF"/><stop offset="1" stop-color="#C9A57A"/></linearGradient></defs><path d="M0 11 L9 8.6 L9 13.4 Z" fill="#2b2b2b"/><path d="M9 8.6 L34 2 L34 20 L9 13.4 Z" fill="url(#n98pw)"/><rect x="34" y="2" width="146" height="18" fill="url(#n98pb)"/><rect x="34" y="3.2" width="146" height="1.6" fill="#fff" opacity=".12"/><rect x="180" y="1.5" width="18" height="19" fill="url(#n98pf)"/><rect x="184" y="1.5" width="1.4" height="19" fill="#6c5231" opacity=".6"/><rect x="192" y="1.5" width="1.4" height="19" fill="#6c5231" opacity=".6"/><path d="M198 2.5 h14 a6 6 0 0 1 6 6 v5 a6 6 0 0 1 -6 6 h-14 Z" fill="#D8C2A6"/><text x="110" y="14.5" font-family="Georgia, serif" font-size="8" letter-spacing="2" fill="#C9A86A" text-anchor="middle">N°98 MAPS</text></svg></div>
-      </div>
-      <div id="n98h-cities" hidden>
-        <img data-id="g-amsterdam" data-place="Amsterdam" data-lat="52.3702" data-lon="4.8952" src="{{ 'n98-g-amsterdam--nl.jpg' | asset_url }}" alt="" width="1200" height="1680">
-        <img data-id="h-rotterdam" data-place="Rotterdam" data-lat="51.9180" data-lon="4.4830" src="{{ 'n98-h-rotterdam--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="g-paris" data-place="Parijs" data-lat="48.8576" data-lon="2.3448" src="{{ 'n98-g-paris--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-london" data-place="Londen" data-lat="51.5090" data-lon="-0.1100" src="{{ 'n98-h-london--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="g-rome" data-place="Rome" data-lat="41.8986" data-lon="12.4769" src="{{ 'n98-g-rome--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-berlin" data-place="Berlijn" data-lat="52.5170" data-lon="13.3950" src="{{ 'n98-h-berlin--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-prague" data-place="Praag" data-lat="50.0865" data-lon="14.4185" src="{{ 'n98-h-prague--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-utrecht" data-place="Utrecht" data-lat="52.0907" data-lon="5.1214" src="{{ 'n98-h-utrecht--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-antwerp" data-place="Antwerpen" data-lat="51.2205" data-lon="4.4005" src="{{ 'n98-h-antwerp--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-vienna" data-place="Wenen" data-lat="48.2070" data-lon="16.3690" src="{{ 'n98-h-vienna--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-barcelona" data-place="Barcelona" data-lat="41.3910" data-lon="2.1700" src="{{ 'n98-h-barcelona--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-venice" data-place="Venetië" data-lat="45.4372" data-lon="12.3330" src="{{ 'n98-h-venice--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-lisbon" data-place="Lissabon" data-lat="38.7139" data-lon="-9.1394" src="{{ 'n98-h-lisbon--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-copenhagen" data-place="Kopenhagen" data-lat="55.6786" data-lon="12.5753" src="{{ 'n98-h-copenhagen--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-stockholm" data-place="Stockholm" data-lat="59.3294" data-lon="18.0686" src="{{ 'n98-h-stockholm--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-new-york" data-place="New York" data-lat="40.7484" data-lon="-73.9857" src="{{ 'n98-h-new-york--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-los-angeles" data-place="Los Angeles" data-lat="34.0522" data-lon="-118.2437" src="{{ 'n98-h-los-angeles--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-madrid" data-place="Madrid" data-lat="40.4180" data-lon="-3.7000" src="{{ 'n98-h-madrid--nl.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-milan" data-place="Milaan" data-lat="45.4642" data-lon="9.1900" src="{{ 'n98-h-milan--nl.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
-        <img data-id="h-munich" data-place="München" data-lat="48.1374" data-lon="11.5755" src="{{ 'n98-h-munich--nl.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
-        <img data-id="h-budapest" data-place="Boedapest" data-lat="47.4979" data-lon="19.0402" src="{{ 'n98-h-budapest--nl.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
-        <img data-id="h-athens" data-place="Athene" data-lat="37.9755" data-lon="23.7348" src="{{ 'n98-h-athens--nl.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
-        <img data-id="h-warsaw" data-place="Warschau" data-lat="52.2297" data-lon="21.0122" src="{{ 'n98-h-warsaw--nl.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
-        <img data-id="h-hamburg" data-place="Hamburg" data-lat="53.5503" data-lon="9.9930" src="{{ 'n98-h-hamburg--nl.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
-      </div>
-      <p class="n98-now" id="n98h-now" aria-live="polite">Nu aan het tekenen · <b>Amsterdam</b></p>
     </div>
     <div class="n98-hero2-find">
       <form class="n98-find n98-find--solid" id="n98h-find" action="{{ n98_configurator_url }}" role="search">
@@ -529,6 +551,30 @@
   </div>
 </section>
 
+<section class="n98-steps n98-steps3" id="how-it-works">
+  <div class="n98-wrap">
+    <div class="n98-sec-head n98-reveal">
+      <div class="n98-stack"><p class="n98-eyebrow">Zo werkt het</p><h2>Van je scherm <em>naar je muur.</em></h2></div>
+    </div>
+    <div class="n98-s3-grid">
+      <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}"><div class="n98-s3-img"><img src="{{ 'n98-life-detail.jpg' | asset_url }}" alt="Close-up van de straten van Rome op een kaartposter" loading="lazy" width="900" height="900"></div><span class="n98-num">1</span><h3>Vind je plek</h3><p>Zoek een stad, straat of adres en kader het zoals jij het je herinnert.</p></a>
+      <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}" data-design="m-anniversary"><div class="n98-s3-img"><img src="{{ 'n98-m-anniversary--nl.jpg' | asset_url }}" alt="Hartvormige kaartposter met een pin en een datum" loading="lazy" width="900" height="1260"></div><span class="n98-num">2</span><h3>Maak hem van jou</h3><p>Kies kleuren, een vorm en een pin, en voeg een naam, een datum of een zin toe die ertoe doet.</p></a>
+      <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}" data-design="g-amsterdam"><div class="n98-s3-img"><img src="{{ 'n98-life-wall.jpg' | asset_url }}" alt="Ingelijste kaartposter van Amsterdam op een warme muur" loading="lazy" width="900" height="1012"></div><span class="n98-num">3</span><h3>Hang hem op</h3><p>We drukken hem op bestelling op premium mat papier, ingelijst als je wilt, en sturen hem naar je deur.</p></a>
+    </div>
+    <div class="n98-s3-cta n98-reveal"><a class="n98-btn n98-btn-solid" href="{{ n98_configurator_url }}">Begin met ontwerpen <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
+  </div>
+</section>
+
+<section class="n98-shapes">
+  <div class="n98-shapes-img n98-reveal"><img src="{{ 'n98-life-shapes.jpg' | asset_url }}" alt="Drie kaartposters in de vorm van een hart, een ruit en een cirkel" loading="lazy" width="1600" height="1000"></div>
+  <div class="n98-shapes-copy n98-reveal">
+    <p class="n98-eyebrow">Vormen</p>
+    <h2>Geef je plek <em>een vorm.</em></h2>
+    <p>Een hart voor waar jullie elkaar ontmoetten, een cirkel voor thuis, een ruit voor de dag dat je ja zei. Elke vorm krijgt jouw eigen woorden eronder.</p>
+    <a class="n98-btn n98-btn-solid" href="{{ n98_configurator_url }}" data-design="m-anniversary">Kies een vorm <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
+  </div>
+</section>
+
 <section class="n98-salon" id="collection">
   <div class="n98-wrap">
     <div class="n98-sec-head n98-reveal">
@@ -566,22 +612,25 @@
 </section>
 {%- endif -%}
 
-<section class="n98-steps" id="how-it-works">
-    <div class="n98-wrap">
-      <div class="n98-sec-head n98-reveal">
-        <h2>Zes stappen van een herinnering naar een <em>kaart aan de muur.</em></h2>
-      </div>
-      <div class="n98-step-grid">
-        <div class="n98-step n98-reveal"><span class="n98-num">I</span><h3>Plek</h3><p>Zoek een stad, straat of adres, sleep en zoom tot het goed voelt en kijk dan de woorden op je kaart na.</p></div>
-        <div class="n98-step n98-reveal"><span class="n98-num">II</span><h3>Kleuren</h3><p>Kies uit paletten die gemaakt zijn voor aan de muur, van Midnight Copper tot Glacier Mist.</p></div>
-        <div class="n98-step n98-reveal"><span class="n98-num">III</span><h3>Vorm</h3><p>Een klassieke rechthoek, een cirkel of een hart, met een opmaak die je plek precies goed inkadert.</p></div>
-        <div class="n98-step n98-reveal"><span class="n98-num">IV</span><h3>Tekst</h3><p>Kies een lettertype, een grootte en een kleur voor je woorden: een naam, een datum, een zin die ertoe doet.</p></div>
-        <div class="n98-step n98-reveal"><span class="n98-num">V</span><h3>Pins</h3><p>Markeer waar het gebeurde met een hart, een huisje, twee ringen of je eigen initialen. Niet verplicht, en makkelijk over te slaan.</p></div>
-        <div class="n98-step n98-reveal"><span class="n98-num">VI</span><h3>Formaat &amp; lijst</h3><p>Acht galerieformaten, als losse print of in een lijst van massief grenen, klaar om op te hangen. Zie hem op ware grootte aan een muur voordat je bestelt.</p></div>
-        <div class="n98-steps-cta n98-reveal"><a class="n98-btn n98-btn-green" href="{{ n98_configurator_url }}">Begin met ontwerpen <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
-      </div>
+
+
+<section class="n98-rooms" id="rooms">
+  <div class="n98-wrap">
+    <div class="n98-sec-head n98-reveal">
+      <div class="n98-stack"><p class="n98-eyebrow">Ideeën voor elke kamer</p><h2>Eén kaart, <em>elke kamer.</em></h2></div>
+      <a class="n98-btn n98-btn-line" href="{{ n98_configurator_url }}">Ontwerp je eigen</a>
     </div>
-  </section>
+    <div class="n98-rooms-row">
+      <a class="n98-room-card n98-reveal" href="{{ n98_configurator_url }}" data-design="g-paris"><img src="{{ 'n98-life-paris.jpg' | asset_url }}" alt="Kaartposter van Parijs in een lijst op een gekleurde muur" loading="lazy" width="720" height="900"><span class="n98-room-name">Parijs</span></a>
+      <a class="n98-room-card n98-reveal" href="{{ n98_configurator_url }}" data-design="g-lisbon"><img src="{{ 'n98-life-lisbon.jpg' | asset_url }}" alt="Kaartposter van Lissabon in een lijst op een gekleurde muur" loading="lazy" width="720" height="900"><span class="n98-room-name">Lissabon</span></a>
+      <a class="n98-room-card n98-reveal" href="{{ n98_configurator_url }}" data-design="m-new-home"><img src="{{ 'n98-life-newhome.jpg' | asset_url }}" alt="Kaartposter van Haarlem in een lijst op een gekleurde muur" loading="lazy" width="720" height="900"><span class="n98-room-name">Haarlem</span></a>
+      <a class="n98-room-card n98-reveal" href="{{ n98_configurator_url }}" data-design="g-copenhagen"><img src="{{ 'n98-life-copenhagen.jpg' | asset_url }}" alt="Kaartposter van Kopenhagen in een lijst op een gekleurde muur" loading="lazy" width="720" height="900"><span class="n98-room-name">Kopenhagen</span></a>
+      <a class="n98-room-card n98-reveal" href="{{ n98_configurator_url }}" data-design="g-barcelona"><img src="{{ 'n98-life-barcelona.jpg' | asset_url }}" alt="Kaartposter van Barcelona in een lijst op een gekleurde muur" loading="lazy" width="720" height="900"><span class="n98-room-name">Barcelona</span></a>
+      <a class="n98-room-card n98-reveal" href="{{ n98_configurator_url }}"><img src="{{ 'n98-life-venice.jpg' | asset_url }}" alt="Kaartposter van Venetië in een lijst op een gekleurde muur" loading="lazy" width="720" height="900"><span class="n98-room-name">Venetië</span></a>
+    </div>
+    <p class="n98-rooms-note">Voorbeelden gemaakt in onze ontwerptool. Tik erop om met dat ontwerp te beginnen.</p>
+  </div>
+</section>
 
 <section class="n98-occasions" id="gifts">
     <div class="n98-wrap">
@@ -651,6 +700,17 @@
 </section>
 
 
+
+<section class="n98-values">
+  <div class="n98-wrap">
+    <div class="n98-val-grid">
+      <div class="n98-val n98-reveal"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="1"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><h3>Op bestelling gemaakt</h3><p>Niets ligt op de plank. Elke kaart wordt vers gedrukt, na je bestelling.</p></div>
+      <div class="n98-val n98-reveal"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 29s-9-8.5-9-15a9 9 0 0 1 18 0c0 6.5-9 15-9 15z"/><circle cx="16" cy="14" r="3"/></svg><h3>Dichtbij jou gedrukt</h3><p>Gedrukt bij jou in de buurt door onze drukpartner, zodat hij minder reist.</p></div>
+      <div class="n98-val n98-reveal"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="22" height="22"/><rect x="10" y="10" width="12" height="12"/></svg><h3>Lijsten die passen</h3><p>Massief grenen lijsten in zwart, wit, naturel of donker hout, klaar om op te hangen.</p></div>
+      <div class="n98-val n98-reveal"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M5 4v6h6"/></svg><h3>Gratis nieuwe print als hij niet klopt</h3><p>Is er iets mis met je print? Dan maken we hem gratis opnieuw.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="n98-faq" id="faq">
     <div class="n98-wrap">
