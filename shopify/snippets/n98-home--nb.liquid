@@ -446,10 +446,12 @@
 .n98h .n98-hero-photo .n98-lede, .n98h .n98-hero-photo .n98-promises li, .n98h .n98-hero-photo .n98-eyebrow { color: rgba(255, 255, 255, 0.86); }
 .n98h .n98-hero-photo .n98-find button { background: #fff; color: #141414; }
 @media (max-width: 899px) {
-  .n98h .n98-hero-photo .n98-hero-bg img { object-position: 50% 0%; }
-  .n98h .n98-hero-photo .n98-hero-bg { bottom: auto; height: 100%; }
-  .n98h .n98-hero-photo::before { background: linear-gradient(0deg, rgba(8, 11, 24, 0.92) 0%, rgba(8, 11, 24, 0.7) 48%, rgba(8, 11, 24, 0.05) 78%); }
-  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: 0; align-content: end; padding-top: calc(100vw * 0.84); }
+  .n98h .n98-hero-photo { background: #2b3754; }
+  .n98h .n98-hero-photo::before { display: none; }
+  .n98h .n98-hero-photo .n98-hero-bg { position: relative; inset: auto; display: block; }
+  .n98h .n98-hero-photo .n98-hero-bg img { height: auto; aspect-ratio: 900 / 820; object-fit: cover; }
+  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: 0; padding-top: 4px; margin-top: -12vw; }
+}
 }
 .n98h .n98-steps3 { background: var(--card); }
 .n98h .n98-s3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
@@ -495,7 +497,7 @@
 <main>
 <section class="n98-hero2 n98-hero-photo" data-shop-url="{{ n98_configurator_url }}">
   <picture class="n98-hero-bg">
-    <source media="(max-width: 899px)" srcset="{{ 'n98-life-hero-m.jpg' | asset_url }}">
+    <source media="(max-width: 899px)" srcset="{{ 'n98-life-hero-m.jpg' | asset_url }}" width="900" height="820">
     <img src="{{ 'n98-life-hero.jpg' | asset_url }}" alt="To innrammede kartplakater på en dypblå vegg" width="2000" height="900" fetchpriority="high">
   </picture>
   {%- if n98_reviews >= 5 -%}
