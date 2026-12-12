@@ -73,7 +73,7 @@
     }
     return CURRENCY + (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ','));
   }
-  const DEFAULT_SIZE = 'in20x28'; // 50×70 cm — het populairste wandformaat
+  const DEFAULT_SIZE = 'in8x10'; // 20×25 cm: het kleinste formaat, zodat de tool met de laagste prijs opent
   const STEP_NAMES = ['Place', 'Style', 'Text', 'Size'];
 
   // "Aan de muur": een lege muur (img/room-wall-empty.jpg, 1080×1300) waarop
