@@ -3,16 +3,19 @@
 //   1. Search first: on a phone, step I starts with a search bar on top of the map.
 //   2. Delivery estimate: "Order today, delivered between … and …" in the buy bar.
 //   3. Start from an idea: one tap for a classic map, a heart, a circle or a diamond.
+//   4. Use my current location (one tap, the browser asks permission first).
+//   5. Popular places: one tap chips under the search.
+//   6. Studio picks: a small badge on three palettes we recommend.
 (function () {
   var lang = (/[?&]lang=([a-z]{2})/.exec(location.search) || [])[1] || 'en';
   var iso = ((/[?&]iso=([A-Za-z]{3})/.exec(location.search) || [])[1] || '').toUpperCase();
   var TXT = {
     en: { search: 'Search your city, street or address', idea: 'Or start from an idea', classic: 'Classic', heart: 'Heart', circle: 'Circle', diamond: 'Diamond',
-          order: 'Order today, delivered between', and: 'and' },
+          order: 'Order today, delivered between', and: 'and', here: 'Use my current location', finding: 'Finding you…', popular: 'Popular places', pick: 'Studio pick' },
     nl: { search: 'Zoek je stad, straat of adres', idea: 'Of begin met een idee', classic: 'Klassiek', heart: 'Hart', circle: 'Cirkel', diamond: 'Ruit',
-          order: 'Vandaag besteld, bezorgd tussen', and: 'en' },
+          order: 'Vandaag besteld, bezorgd tussen', and: 'en', here: 'Gebruik mijn huidige locatie', finding: 'Locatie zoeken…', popular: 'Populaire plekken', pick: 'Onze favoriet' },
     de: { search: 'Suche deine Stadt, Straße oder Adresse', idea: 'Oder starte mit einer Idee', classic: 'Klassisch', heart: 'Herz', circle: 'Kreis', diamond: 'Raute',
-          order: 'Heute bestellt, geliefert zwischen', and: 'und' },
+          order: 'Heute bestellt, geliefert zwischen', and: 'und', here: 'Meinen Standort verwenden', finding: 'Standort wird gesucht…', popular: 'Beliebte Orte', pick: 'Unser Favorit' },
   };
   var t = TXT[lang] || TXT.en;
   var LOCALE = { nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', sv: 'sv-SE', nb: 'nb-NO', pl: 'pl-PL' }[lang] || 'en-GB';
@@ -38,6 +41,13 @@
     '.b-idea svg{width:34px;height:34px}',
     '.b-eta{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:12px/1.3 var(--sans, system-ui);color:#3B5B45}',
     '.b-eta b{font-weight:600;color:#1E3529}',
+    '.b-here{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:0;background:none;border:0;color:#1E3529;font:500 14px/1.2 var(--sans, system-ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px}',
+    '.b-pop{margin:16px 0 0}',
+    '.b-pop-row{display:flex;flex-wrap:wrap;gap:6px}',
+    '.b-chip{padding:7px 12px;border:1px solid #DDD6CA;border-radius:999px;background:#FAF8F3;color:#141414;font:13px/1 var(--sans, system-ui);cursor:pointer}',
+    '.b-chip:hover{border-color:#141414}',
+    '.map-palette-card{position:relative}',
+    '.b-badge{position:absolute;top:6px;left:6px;padding:3px 6px;background:#141414;color:#F4F1EB;font:600 8.5px/1 var(--sans, system-ui);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}',
   ].join('');
   document.head.appendChild(css);
 
@@ -85,6 +95,51 @@
       });
       slot.appendChild(box);
     }
+    // 4 + 5. current location and popular places (step I, under the search)
+    var btn = document.getElementById('locationSearchBtn'), list = document.getElementById('locationSearchResults');
+    function searchFor(q) {
+      if (!input || !btn || !list) return;
+      input.value = q;
+      var obs = new MutationObserver(function () {
+        var first = list.querySelector('button.location-search-result');
+        if (first) { obs.disconnect(); first.click(); }
+      });
+      obs.observe(list, { childList: true });
+      setTimeout(function () { obs.disconnect(); }, 20000);
+      btn.click();
+    }
+    if (slot && input && 'geolocation' in navigator) {
+      var here = document.createElement('button');
+      here.type = 'button'; here.className = 'b-here';
+      here.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span></span>';
+      var hs = here.querySelector('span'); hs.textContent = t.here;
+      here.addEventListener('click', function () {
+        hs.textContent = t.finding;
+        navigator.geolocation.getCurrentPosition(function (p) {
+          hs.textContent = t.here;
+          searchFor(p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5));
+        }, function () { hs.textContent = t.here; }, { timeout: 10000, maximumAge: 600000 });
+      });
+      slot.insertBefore(here, slot.querySelector('.b-ideas'));
+    }
+    if (slot && input) {
+      var POP = { nl: ['Amsterdam', 'Rotterdam', 'Utrecht', 'Den Haag', 'Haarlem', 'Groningen'], de: ['Berlin', 'Hamburg', 'München', 'Köln', 'Wien', 'Zürich'],
+                  us: ['New York', 'Chicago', 'San Francisco', 'Boston', 'Los Angeles', 'Austin'], en: ['London', 'Paris', 'New York', 'Amsterdam', 'Rome', 'Barcelona'] };
+      var pop = document.createElement('div'); pop.className = 'b-pop';
+      pop.innerHTML = '<p class="b-ideas-h"></p><div class="b-pop-row"></div>';
+      pop.querySelector('.b-ideas-h').textContent = t.popular;
+      (POP[iso === 'USD' ? 'us' : lang] || POP.en).forEach(function (c) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'b-chip'; b.textContent = c;
+        b.addEventListener('click', function () { searchFor(c); });
+        pop.querySelector('.b-pop-row').appendChild(b);
+      });
+      slot.insertBefore(pop, slot.querySelector('.b-ideas'));
+    }
+    // 6. studio picks on the palette cards
+    ['midnight-copper', 'bordeaux-gold', 'parchment-sepia'].forEach(function (id) {
+      var card = document.querySelector('.map-palette-card[data-palette-id="' + id + '"]');
+      if (card && !card.querySelector('.b-badge')) { var b = document.createElement('span'); b.className = 'b-badge'; b.textContent = t.pick; card.appendChild(b); }
+    });
     // 2. delivery estimate in the buy bar
     var bar = document.querySelector('.buy-bar');
     if (bar) {
