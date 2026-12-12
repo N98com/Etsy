@@ -473,8 +473,9 @@
 .n98h .n98-hero-photo .n98-find button { background: #fff; color: #141414; }
 @media (max-width: 899px) {
   .n98h .n98-hero-photo .n98-hero-bg img { object-position: 50% 0%; }
+  .n98h .n98-hero-photo .n98-hero-bg { bottom: auto; height: 100%; }
   .n98h .n98-hero-photo::before { background: linear-gradient(0deg, rgba(8, 11, 24, 0.92) 0%, rgba(8, 11, 24, 0.7) 48%, rgba(8, 11, 24, 0.05) 78%); }
-  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: min(calc(100svh - 64px), 780px); align-content: end; padding-top: 46vh; }
+  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: 0; align-content: end; padding-top: calc(100vw * 0.84); }
 }
 .n98h .n98-steps3 { background: var(--card); }
 .n98h .n98-s3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
