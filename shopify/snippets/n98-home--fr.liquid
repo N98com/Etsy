@@ -438,7 +438,7 @@
 .n98h .n98-hero-photo { position: relative; background: #0f1426; }
 .n98h .n98-hero-photo::after { display: none; }
 .n98h .n98-hero-bg { position: absolute; inset: 0; z-index: 0; }
-.n98h .n98-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; display: block; }
+.n98h .n98-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%; display: block; }
 .n98h .n98-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(8, 11, 24, 0.82) 0%, rgba(8, 11, 24, 0.55) 42%, rgba(8, 11, 24, 0) 70%); }
 .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 620px); grid-template-areas: "copy" "find" "trust"; justify-content: start; min-height: min(calc(100svh - 80px), 820px); }
 .n98h .n98-hero-photo .n98-hero2-copy { align-self: end; }
@@ -446,9 +446,9 @@
 .n98h .n98-hero-photo .n98-lede, .n98h .n98-hero-photo .n98-promises li, .n98h .n98-hero-photo .n98-eyebrow { color: rgba(255, 255, 255, 0.86); }
 .n98h .n98-hero-photo .n98-find button { background: #fff; color: #141414; }
 @media (max-width: 899px) {
-  .n98h .n98-hero-photo .n98-hero-bg img { object-position: 50% 30%; }
+  .n98h .n98-hero-photo .n98-hero-bg img { object-position: 50% 0%; }
   .n98h .n98-hero-photo::before { background: linear-gradient(0deg, rgba(8, 11, 24, 0.92) 0%, rgba(8, 11, 24, 0.7) 48%, rgba(8, 11, 24, 0.05) 78%); }
-  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: min(calc(100svh - 64px), 760px); align-content: end; padding-top: 40vh; }
+  .n98h .n98-hero-photo .n98-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "find" "trust"; min-height: min(calc(100svh - 64px), 780px); align-content: end; padding-top: 46vh; }
 }
 .n98h .n98-steps3 { background: var(--card); }
 .n98h .n98-s3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
@@ -495,7 +495,7 @@
 <section class="n98-hero2 n98-hero-photo" data-shop-url="{{ n98_configurator_url }}">
   <picture class="n98-hero-bg">
     <source media="(max-width: 899px)" srcset="{{ 'n98-life-hero-m.jpg' | asset_url }}">
-    <img src="{{ 'n98-life-hero.jpg' | asset_url }}" alt="Deux affiches de carte encadrées sur un mur bleu profond" width="1800" height="1125" fetchpriority="high">
+    <img src="{{ 'n98-life-hero.jpg' | asset_url }}" alt="Deux affiches de carte encadrées sur un mur bleu profond" width="2000" height="900" fetchpriority="high">
   </picture>
   {%- if n98_reviews >= 5 -%}
   <a class="n98-rating" href="#reviews"><span class="n98-rating-star" aria-hidden="true">★</span> <b>{{ n98_rating | round: 1 }}</b><span class="n98-rating-max">/5</span> <span class="n98-dot">·</span> <span>{{ n98_reviews }}</span> <span>avis</span></a>
@@ -558,7 +558,7 @@
     </div>
     <div class="n98-s3-grid">
       <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}"><div class="n98-s3-img"><img src="{{ 'n98-life-detail.jpg' | asset_url }}" alt="Gros plan sur les rues de Rome sur une affiche" loading="lazy" width="900" height="900"></div><span class="n98-num">1</span><h3>Trouve ton lieu</h3><p>Cherche une ville, une rue ou une adresse et cadre-la comme dans ton souvenir.</p></a>
-      <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}" data-design="m-anniversary"><div class="n98-s3-img"><img src="{{ 'n98-m-anniversary--fr.jpg' | asset_url }}" alt="Affiche en forme de cœur avec un repère et une date" loading="lazy" width="900" height="1260"></div><span class="n98-num">2</span><h3>Faites-la vôtre</h3><p>Choisis les couleurs, une forme et un repère, puis ajoute un prénom, une date ou une phrase qui compte.</p></a>
+      <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}" data-design="m-anniversary"><div class="n98-s3-img"><img src="{{ 'n98-m-anniversary--fr.jpg' | asset_url }}" alt="Affiche en forme de cœur avec un repère et une date" style="object-position: 50% 38%" loading="lazy" width="900" height="1260"></div><span class="n98-num">2</span><h3>Faites-la vôtre</h3><p>Choisis les couleurs, une forme et un repère, puis ajoute un prénom, une date ou une phrase qui compte.</p></a>
       <a class="n98-s3 n98-reveal" href="{{ n98_configurator_url }}" data-design="g-amsterdam"><div class="n98-s3-img"><img src="{{ 'n98-life-wall.jpg' | asset_url }}" alt="Affiche encadrée d'Amsterdam sur un mur chaleureux" loading="lazy" width="900" height="1012"></div><span class="n98-num">3</span><h3>Accroche-la</h3><p>Nous l'imprimons à la commande sur papier mat premium, encadrée si tu le souhaites, et l'envoyons chez toi.</p></a>
     </div>
     <div class="n98-s3-cta n98-reveal"><a class="n98-btn n98-btn-solid" href="{{ n98_configurator_url }}">Commencer <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a></div>
