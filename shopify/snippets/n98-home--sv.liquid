@@ -70,6 +70,18 @@
 
 /* cadeau */
 .n98h .n98-occasions { background: var(--paper, #F4F1EB); border-top: 1px solid var(--line, #DDD6CA); }
+/* "What would you like to make?": three ways to start, each opens the designer with that design */
+.n98h .n98-start { background: var(--paper, #F4F1EB); }
+.n98h .n98-start .n98-wrap { padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(48px, 6vw, 80px); }
+.n98h .n98-start-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.n98h .n98-start-lede { margin: 0; color: #5E594F; font-size: 15px; line-height: 1.55; max-width: 24em; }
+.n98h .n98-start-note { margin: clamp(28px, 4vw, 44px) 0 0; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5E594F; }
+.n98h .n98-start-note b { color: #141414; font-weight: 500; }
+@media (max-width: 899px) {
+  .n98h .n98-start-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
+  .n98h .n98-start-grid::-webkit-scrollbar { display: none; }
+  .n98h .n98-start-card { scroll-snap-align: start; }
+}
 .n98h .n98-reviews { background: var(--paper, #F4F1EB); border-top: 1px solid var(--line, #DDD6CA); }
 .n98h .n98-reviews .n98-wrap { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
 .n98h .n98-reviews-app { margin-top: clamp(24px, 3vw, 40px); }
@@ -502,6 +514,20 @@
   <span class="n98-sticky-txt"><span>Personligt karttryck</span><b><span>från</span> {{ n98_from }}</b></span>
   <a class="n98-btn n98-btn-solid" href="{{ n98_configurator_url }}" tabindex="-1">Designa din karta</a>
 </div>
+
+<section class="n98-start" id="start">
+  <div class="n98-wrap">
+    <div class="n98-sec-head n98-reveal">
+      <div class="n98-stack"><p class="n98-eyebrow">Börja här</p><h2>Vad vill du <em>skapa?</em></h2></div>
+    </div>
+    <div class="n98-start-grid">
+        <a class="n98-occ n98-start-card n98-reveal" href="{{ n98_configurator_url }}" data-design="g-amsterdam"><div class="n98-occ-img"><img src="{{ 'n98-g-amsterdam--sv.jpg' | asset_url }}" alt="Kartaffisch över Amsterdam" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En klassisk stadskarta</p><h3>Gatorna du kan utantill</h3><p class="n98-start-lede">Varje stad, gata eller kust, i en färgpalett gjord för din vägg.</p><span class="n98-occ-go">Börja designa <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ n98-start-card n98-reveal" href="{{ n98_configurator_url }}" data-design="m-anniversary"><div class="n98-occ-img"><img src="{{ 'n98-m-anniversary--sv.jpg' | asset_url }}" alt="Hjärtformad karta över Paris" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En karta i en form</p><h3>Ett hjärta runt din plats</h3><p class="n98-start-lede">Ett hjärta, en cirkel eller en romb, med dina ord under.</p><span class="n98-occ-go">Börja designa <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+        <a class="n98-occ n98-start-card n98-reveal" href="{{ n98_configurator_url }}" data-design="m-new-home"><div class="n98-occ-img"><img src="{{ 'n98-m-new-home--sv.jpg' | asset_url }}" alt="Karta över Haarlem med ett hus" loading="lazy" width="900" height="1260"></div><p class="n98-eyebrow">En karta med en nål</p><h3>Markera den exakta platsen</h3><p class="n98-start-lede">Ett hjärta, ett hus eller era initialer på platsen som betyder något.</p><span class="n98-occ-go">Börja designa <svg width="18" height="8" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></span></a>
+    </div>
+    <p class="n98-start-note n98-reveal"><span>Varje tryck</span> <b><span>från</span> {{ n98_from }}</b> <span class="n98-dot">·</span> <span>fri frakt inom EU och till USA</span></p>
+  </div>
+</section>
 
 <section class="n98-salon" id="collection">
   <div class="n98-wrap">
