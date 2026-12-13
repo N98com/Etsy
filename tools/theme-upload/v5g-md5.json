@@ -1,0 +1,42 @@
+[
+ {
+  "filename": "snippets/n98-home--de.liquid",
+  "md5": "bfb0074028ba20d62a80e884decbf815"
+ },
+ {
+  "filename": "snippets/n98-home--en.liquid",
+  "md5": "6d286072ba256e4858a37725ad861d93"
+ },
+ {
+  "filename": "snippets/n98-home--fr.liquid",
+  "md5": "c9510aae243086cf1b7e1f87d2e4f72d"
+ },
+ {
+  "filename": "snippets/n98-home--it.liquid",
+  "md5": "9d3893e0c92bb4ab9b7d61704eff71f0"
+ },
+ {
+  "filename": "snippets/n98-home--nb.liquid",
+  "md5": "a16f0ee956f23f7cef22f2e8ff45d77a"
+ },
+ {
+  "filename": "snippets/n98-home--nl.liquid",
+  "md5": "b5fd85c598281e203aaca08cd1431cff"
+ },
+ {
+  "filename": "snippets/n98-home--pl.liquid",
+  "md5": "4d4bf9505383b70d96f195762bae5bdd"
+ },
+ {
+  "filename": "snippets/n98-home--sv.liquid",
+  "md5": "0eaa5587c72565d8083a4072bca965f2"
+ },
+ {
+  "filename": "snippets/n98-social-icons.liquid",
+  "md5": "b46cc2f14dc47b0a9e55817fc4d732b5"
+ },
+ {
+  "filename": "sections/n98-footer-social.liquid",
+  "md5": "163ad4f86563007df129e3006c796298"
+ }
+]
