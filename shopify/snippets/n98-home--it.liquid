@@ -78,7 +78,7 @@
 .n98h .n98-start-note { margin: clamp(28px, 4vw, 44px) 0 0; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5E594F; }
 .n98h .n98-start-note b { color: #141414; font-weight: 500; }
 @media (max-width: 899px) {
-  .n98h .n98-start-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
+  .n98h .n98-start-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
   .n98h .n98-start-grid::-webkit-scrollbar { display: none; }
   .n98h .n98-start-card { scroll-snap-align: start; }
 }
@@ -101,7 +101,7 @@
 .n98h .n98-occ-all { margin: clamp(28px, 4vw, 48px) 0 0; text-align: center; }
 @media (max-width: 899px) {
   .n98h .n98-occ-grid {
-    display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     margin: 0 calc(-1 * clamp(20px, 4vw, 48px)); padding: 4px clamp(20px, 4vw, 48px) 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .n98h .n98-occ-grid::-webkit-scrollbar { display: none; }
@@ -339,7 +339,7 @@
 .n98h .n98-salon-note { margin-top: clamp(36px, 4vw, 56px); font-size: 14px; color: var(--mute); }
 @media (max-width: 899px) {
   .n98h .n98-salon-grid {
-    display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     margin: 0 calc(-1 * clamp(20px, 4vw, 48px)); padding: 6px clamp(20px, 4vw, 48px) 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .n98h .n98-salon-grid::-webkit-scrollbar { display: none; }
@@ -466,11 +466,11 @@
 .n98h .n98-shapes-copy p { margin: 0; color: var(--ink-2); font-weight: 300; max-width: 26em; }
 .n98h .n98-rooms { background: var(--card); }
 .n98h .n98-rooms .n98-wrap { padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(56px, 7vw, 96px); }
-.n98h .n98-rooms-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.n98h .n98-rooms-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6); gap: 14px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .n98h .n98-rooms-row::-webkit-scrollbar { display: none; }
 .n98h .n98-room-card { position: relative; display: block; scroll-snap-align: start; overflow: hidden; aspect-ratio: 4 / 5; }
 .n98h .n98-room-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
-.n98h .n98-room-card:hover img { transform: scale(1.04); }
+@media (hover: hover) { .n98h .n98-room-card:hover img { transform: scale(1.04); } }
 .n98h .n98-room-name { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; background: rgba(255, 255, 255, 0.9); color: #141414; font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
 .n98h .n98-rooms-note { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
 .n98h .n98-values { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -551,7 +551,6 @@
         <img data-id="h-lisbon" data-place="Lisbona" data-lat="38.7139" data-lon="-9.1394" src="{{ 'n98-h-lisbon--it.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
         <img data-id="h-copenhagen" data-place="Copenaghen" data-lat="55.6786" data-lon="12.5753" src="{{ 'n98-h-copenhagen--it.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
         <img data-id="h-stockholm" data-place="Stoccolma" data-lat="59.3294" data-lon="18.0686" src="{{ 'n98-h-stockholm--it.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
-        <img data-id="h-new-york" data-place="New York" data-lat="40.7484" data-lon="-73.9857" src="{{ 'n98-h-new-york--it.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
         <img data-id="h-los-angeles" data-place="Los Angeles" data-lat="34.0522" data-lon="-118.2437" src="{{ 'n98-h-los-angeles--it.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
         <img data-id="h-madrid" data-place="Madrid" data-lat="40.4180" data-lon="-3.7000" src="{{ 'n98-h-madrid--it.jpg' | asset_url }}" alt="" width="1200" height="1680" loading="lazy">
         <img data-id="h-milan" data-place="Milano" data-lat="45.4642" data-lon="9.1900" src="{{ 'n98-h-milan--it.jpg' | asset_url }}" alt="" width="1680" height="1200" loading="lazy">
