@@ -4,7 +4,7 @@
  */
 // Runs before everything else in shop.html. The designer only works:
 // - embedded in the N°98 Maps shop (n98maps.com, its Shopify domains and the theme editor),
-// - as the Studio (?studio=1, behind a login) and for renders (?render=1) on n98com.github.io,
+// - as the Studio (?studio=1, behind a login), for renders (?render=1) and the beta preview (?beta=1) on n98com.github.io,
 // - locally for development.
 // Anyone who embeds or hosts it elsewhere gets a short notice with a link to the shop.
 (function () {
@@ -30,6 +30,6 @@
     return;
   }
   // opened directly: only the Studio, renders and development; everyone else goes to the shop
-  if (/[?&](studio|render|dev)=1\b/.test(q) || location.hostname !== 'n98com.github.io') return;
+  if (/[?&](studio|render|dev|beta)=1\b/.test(q) || location.hostname !== 'n98com.github.io') return;
   location.replace(SHOP + (location.hash || ''));
 })();
