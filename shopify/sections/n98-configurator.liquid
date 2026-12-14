@@ -24,7 +24,7 @@
 -%}
 {%- case request.locale.iso_code -%}
 {%- when 'de' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -33,7 +33,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -236,7 +236,7 @@
   })();
 </script>
 {%- when 'fr' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -245,7 +245,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -448,7 +448,7 @@
   })();
 </script>
 {%- when 'it' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -457,7 +457,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -660,7 +660,7 @@
   })();
 </script>
 {%- when 'nb' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -669,7 +669,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -872,7 +872,7 @@
   })();
 </script>
 {%- when 'nl' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -881,7 +881,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -1084,7 +1084,7 @@
   })();
 </script>
 {%- when 'pl' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -1093,7 +1093,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -1296,7 +1296,7 @@
   })();
 </script>
 {%- when 'sv' -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -1305,7 +1305,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
@@ -1508,7 +1508,7 @@
   })();
 </script>
 {%- else -%}
-{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
+{%- capture frame_src -%}{{ app_url }}?embed=1&frames=1&orient=1&parentOrigin={{ request.origin | url_encode }}&currency={{ cart.currency.symbol | url_encode }}&iso={{ cart.currency.iso_code }}&prices={{ price_list | url_encode }}&gifts=1&geo=1&lang={{ request.locale.iso_code }}&v={{ 'now' | date: '%Y%m%d%H%M' }}{%- endcapture -%}
 
 <section class="n98c" id="n98c-{{ section.id }}">
   <h1 class="n98c-visually-hidden">{{ product.title | escape }}</h1>
@@ -1517,7 +1517,7 @@
     class="n98c-frame"
     src="{{ frame_src }}"
     title="{{ product.title | escape }}"
-    allow="clipboard-write; fullscreen"
+    allow="clipboard-write; fullscreen; geolocation"
   ></iframe>
   <div class="n98c-load" id="n98c-load-{{ section.id }}" aria-hidden="true">
     <div class="n98c-load-in">
