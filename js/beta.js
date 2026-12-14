@@ -55,7 +55,7 @@
     var input = document.getElementById('locationSearchInput');
     var stage = document.querySelector('.stage-frame') || document.querySelector('.shop-stage');
     // 1. search bar on the map (phone, step I only)
-    var pill = null;
+    var pill = null, box = null, pop = null, here = null, eta = null;
     if (stage && input) {
       pill = document.createElement('button');
       pill.type = 'button'; pill.className = 'b-search';
@@ -70,7 +70,7 @@
     // 3. start from an idea (step I, under the search)
     var slot = document.getElementById('shopSlotSearch');
     if (slot) {
-      var box = document.createElement('div'); box.className = 'b-ideas';
+      box = document.createElement('div'); box.className = 'b-ideas';
       var icons = {
         none: '<rect x="8" y="5" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 9h12M11 13h12M11 17h8M14 9v12M19 9v12" stroke="currentColor" stroke-width=".8"/>',
         heart: '<path d="M17 28C10 22 6 18 6 13a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 5-4 9-11 15z" fill="none" stroke="currentColor" stroke-width="1.4"/>',
@@ -109,7 +109,7 @@
       btn.click();
     }
     if (slot && input && 'geolocation' in navigator) {
-      var here = document.createElement('button');
+      here = document.createElement('button');
       here.type = 'button'; here.className = 'b-here';
       here.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span></span>';
       var hs = here.querySelector('span'); hs.textContent = t.here;
@@ -125,7 +125,7 @@
     if (slot && input) {
       var POP = { nl: ['Amsterdam', 'Rotterdam', 'Utrecht', 'Den Haag', 'Haarlem', 'Groningen'], de: ['Berlin', 'Hamburg', 'München', 'Köln', 'Wien', 'Zürich'],
                   us: ['New York', 'Chicago', 'San Francisco', 'Boston', 'Los Angeles', 'Austin'], en: ['London', 'Paris', 'New York', 'Amsterdam', 'Rome', 'Barcelona'] };
-      var pop = document.createElement('div'); pop.className = 'b-pop';
+      pop = document.createElement('div'); pop.className = 'b-pop';
       pop.innerHTML = '<p class="b-ideas-h"></p><div class="b-pop-row"></div>';
       pop.querySelector('.b-ideas-h').textContent = t.popular;
       (POP[iso === 'USD' ? 'us' : lang] || POP.en).forEach(function (c) {
@@ -145,14 +145,43 @@
     if (bar) {
       var us = iso === 'USD';
       var from = addWorkdays(new Date(), us ? 5 : 3), to = addWorkdays(new Date(), us ? 10 : 7);
-      var eta = document.createElement('p'); eta.className = 'b-eta';
+      eta = document.createElement('p'); eta.className = 'b-eta';
       eta.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span></span>';
       eta.querySelector('span').innerHTML = t.order + ' <b>' + fmt(from) + '</b> ' + t.and + ' <b>' + fmt(to) + '</b>';
       bar.insertBefore(eta, bar.querySelector('.buy-row'));
     }
     // search bar only on step I
     var prev = window.N98OnStep;
-    window.N98OnStep = function (st) { if (prev) prev(st); if (pill) pill.hidden = st !== 0; };
+    window.N98OnStep = function (st) { if (prev) prev(st); if (pill) pill.hidden = st !== 0; setTimeout(ensure, 50); };
+    // the designer re-renders parts of the page (language, results, palettes):
+    // put back anything that was removed, and badge palette cards that appear later
+    function ensure() {
+      var s2 = document.getElementById('shopSlotSearch');
+      if (s2) {
+        if (box && !s2.contains(box)) s2.appendChild(box);
+        if (pop && !s2.contains(pop)) s2.insertBefore(pop, box && s2.contains(box) ? box : null);
+        if (here && !s2.contains(here)) s2.insertBefore(here, pop && s2.contains(pop) ? pop : null);
+      }
+      var st2 = document.querySelector('.stage-frame') || document.querySelector('.shop-stage');
+      if (pill && st2 && !st2.contains(pill)) st2.appendChild(pill);
+      var bar2 = document.querySelector('.buy-bar');
+      if (eta && bar2 && !bar2.contains(eta)) bar2.insertBefore(eta, bar2.querySelector('.buy-row'));
+      ['midnight-copper', 'bordeaux-gold', 'parchment-sepia'].forEach(function (id) {
+        var card = document.querySelector('.map-palette-card[data-palette-id="' + id + '"]');
+        if (card && !card.querySelector('.b-badge')) { var b = document.createElement('span'); b.className = 'b-badge'; b.textContent = t.pick; card.appendChild(b); }
+      });
+    }
+    var n = 0, iv = setInterval(function () { ensure(); if (++n > 60) clearInterval(iv); }, 1000);
   }
-  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+  // start as soon as the page is parsed (waiting for 'load' can take long while map tiles stream in)
+  var started = false;
+  function start() {
+    if (started) return;
+    if (!document.getElementById('shopSlotSearch') && document.readyState !== 'complete') return;
+    started = true;
+    try { init(); } catch (e) { if (window.console) console.warn('[beta]', e); }
+  }
+  if (document.readyState !== 'loading') start();
+  document.addEventListener('DOMContentLoaded', start);
+  window.addEventListener('load', start);
 })();
