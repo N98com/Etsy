@@ -403,7 +403,20 @@
     "A rectangle, a circle or a heart.": "Et rektangel, en sirkel eller et hjerte.",
     "Add a name, a date or a line.": "Legg til et navn, en dato eller en linje.",
     "Mark the spot, if you like.": "Marker stedet, om du vil.",
-    "Eight sizes, framed if you like.": "Åtte størrelser, med ramme om du vil."
+    "Eight sizes, framed if you like.": "Åtte størrelser, med ramme om du vil.",
+    "Close": "Lukk",
+    "Welcome.": "Velkommen.",
+    "Here is your 5% off.": "Her er dine 5 % rabatt.",
+    "Use this code on your next order:": "Bruk denne koden på din neste bestilling:",
+    "Copy": "Kopier",
+    "Design my map": "Lag kartet mitt",
+    "The N°98 letter": "N°98-brevet",
+    "5% off": "5 % rabatt",
+    "your first map.": "på ditt første kart.",
+    "Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.": "Meld deg på for nye paletter, nåler og en og annen historie fra studioet, og få 5 % rabatt på neste bestilling.",
+    "Get my 5%": "Gi meg 5 %",
+    "One letter now and then. Unsubscribe any time. See our": "Et brev nå og da. Meld deg av når som helst. Se vår",
+    "privacy policy": "personvernerklæring"
   },
   "raw": {
     "n98-maps-home.liquid": [

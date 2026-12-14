@@ -403,7 +403,20 @@
     "A rectangle, a circle or a heart.": "Prostokąt, koło lub serce.",
     "Add a name, a date or a line.": "Dodaj imię, datę lub zdanie.",
     "Mark the spot, if you like.": "Zaznacz miejsce, jeśli chcesz.",
-    "Eight sizes, framed if you like.": "Osiem rozmiarów, w ramie jeśli chcesz."
+    "Eight sizes, framed if you like.": "Osiem rozmiarów, w ramie jeśli chcesz.",
+    "Close": "Zamknij",
+    "Welcome.": "Witaj.",
+    "Here is your 5% off.": "Oto Twoje 5% rabatu.",
+    "Use this code on your next order:": "Użyj tego kodu przy następnym zamówieniu:",
+    "Copy": "Kopiuj",
+    "Design my map": "Zaprojektuj moją mapę",
+    "The N°98 letter": "List N°98",
+    "5% off": "5% rabatu",
+    "your first map.": "na Twoją pierwszą mapę.",
+    "Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.": "Zapisz się, aby poznawać nowe palety, pinezki i historie z pracowni, i odbierz 5% rabatu na następne zamówienie.",
+    "Get my 5%": "Chcę moje 5%",
+    "One letter now and then. Unsubscribe any time. See our": "List od czasu do czasu. Wypisać się możesz w każdej chwili. Zobacz naszą",
+    "privacy policy": "politykę prywatności"
   },
   "raw": {
     "n98-maps-home.liquid": [

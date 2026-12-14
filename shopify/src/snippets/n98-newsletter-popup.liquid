@@ -1,0 +1,104 @@
+{%- comment -%}
+  N°98 Maps: newsletter popup with 5% off the next order (code WELCOME5).
+  Rendered at the end of <body> in layout/theme.liquid. Not shown on the designer, the cart, to subscribed customers,
+  or again within 30 days after closing. After signing up (here or anywhere else on the site)
+  the popup opens with the code and a link that applies it at checkout.
+{%- endcomment -%}
+{%- liquid
+  assign n98_nl_code = 'WELCOME5'
+  assign n98_nl_skip = false
+  if request.page_type == 'product' or request.page_type == 'cart' or request.design_mode
+    assign n98_nl_skip = true
+  endif
+  if customer and customer.accepts_marketing
+    assign n98_nl_skip = true
+  endif
+-%}
+{%- form 'customer', id: 'n98-nl-form', class: 'n98-nl__form' -%}
+  {%- assign n98_nl_ok = form.posted_successfully? -%}
+  {%- unless n98_nl_skip and n98_nl_ok == false -%}
+  <div class="n98-nl" id="n98-nl" role="dialog" aria-modal="true" aria-labelledby="n98-nl-h" hidden{% if n98_nl_ok %} data-open="1"{% endif %}>
+    <div class="n98-nl__back" data-nl-close></div>
+    <div class="n98-nl__card">
+      <button type="button" class="n98-nl__x" data-nl-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      {%- if n98_nl_ok -%}
+        <p class="n98-nl__eyebrow">The N°98 letter</p>
+        <h2 class="n98-nl__h" id="n98-nl-h"><em>Welcome.</em> Here is your 5% off.</h2>
+        <p class="n98-nl__p">Use this code on your next order:</p>
+        <p class="n98-nl__code"><span>{{ n98_nl_code }}</span><button type="button" data-nl-copy="{{ n98_nl_code }}">Copy</button></p>
+        <a class="n98-nl__btn" href="/discount/{{ n98_nl_code }}?redirect={{ routes.root_url }}">Design my map</a>
+      {%- else -%}
+        <p class="n98-nl__eyebrow">The N°98 letter</p>
+        <h2 class="n98-nl__h" id="n98-nl-h"><em>5% off</em> your first map.</h2>
+        <p class="n98-nl__p">Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.</p>
+        <input type="hidden" name="contact[tags]" value="newsletter,popup">
+        <label class="n98-nl__label" for="n98-nl-email">Email address</label>
+        <div class="n98-nl__row">
+          <input id="n98-nl-email" type="email" name="contact[email]" autocomplete="email" required placeholder="Your email address">
+          <button type="submit" class="n98-nl__btn">Get my 5%</button>
+        </div>
+        {%- if form.errors -%}<p class="n98-nl__err">{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        <p class="n98-nl__small">One letter now and then. Unsubscribe any time. See our <a href="{{ shop.privacy_policy.url }}">privacy policy</a>.</p>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- endunless -%}
+{%- endform -%}
+<style>
+  .n98-nl[hidden] { display: none; }
+  .n98-nl, .n98-nl * { box-sizing: border-box; }
+  .n98-nl { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 20px; }
+  .n98-nl__back { position: absolute; inset: 0; background: rgba(20, 20, 20, .45); }
+  .n98-nl__card { position: relative; width: min(460px, 100%); background: #F4F1EB; color: #141414; padding: 44px 36px 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); font-family: 'Hanken Grotesk', system-ui, sans-serif; animation: n98-nl-in .45s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes n98-nl-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .n98-nl__x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; color: #141414; cursor: pointer; }
+  .n98-nl__eyebrow { margin: 0 0 10px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #5E594F; }
+  .n98-nl__h { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.05; }
+  .n98-nl__h em { font-style: italic; }
+  .n98-nl__p { margin: 14px 0 22px; font-size: 15px; line-height: 1.55; color: #4A463F; font-weight: 300; }
+  .n98-nl__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .n98-nl__row { display: flex; gap: 8px; }
+  .n98-nl__row input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 1px solid #B9B0A1; background: #fff; font: inherit; font-size: 16px; color: #141414; border-radius: 0; }
+  .n98-nl__btn { display: inline-grid; place-items: center; height: 50px; padding: 0 20px; border: 0; background: #1E3529; color: #F4F1EB; font: 500 12px/1 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .n98-nl__card > .n98-nl__btn { width: 100%; margin-top: 18px; }
+  .n98-nl__small { margin: 14px 0 0; font-size: 12px; color: #6B665C; }
+  .n98-nl__small a { color: inherit; }
+  .n98-nl__err { margin: 10px 0 0; font-size: 13px; color: #9A2E2E; }
+  .n98-nl__code { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 14px 16px; border: 1px dashed #1E3529; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 20px; letter-spacing: .2em; }
+  .n98-nl__code button { background: none; border: 0; font: 500 11px/1 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #1E3529; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 599px) {
+    .n98-nl { place-items: end stretch; padding: 0; }
+    .n98-nl__card { width: 100%; padding: 40px 22px 26px; }
+    .n98-nl__h { font-size: 32px; }
+    .n98-nl__row { flex-direction: column; }
+    .n98-nl__row input { flex: none; width: 100%; }
+    .n98-nl__row .n98-nl__btn { width: 100%; }
+  }
+</style>
+<script>
+  (function () {
+    var el = document.getElementById('n98-nl'); if (!el) return;
+    var KEY = 'n98_nl_closed', open = el.getAttribute('data-open') === '1';
+    function get() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
+    function set() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+    function cookieOpen() { var b = document.querySelector('.shopify-pc__banner__dialog, .shopify-pc__prefs__dialog'); return !!(b && b.offsetParent); }
+    function show() { if (!el.hidden) return; if (!open && cookieOpen()) { setTimeout(show, 4000); return; } el.hidden = false; var i = el.querySelector('input[type=email]'); if (i && window.matchMedia('(min-width: 600px)').matches) i.focus(); }
+    function hide() { el.hidden = true; set(); }
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('[data-nl-close]')) hide();
+      var c = e.target.closest('[data-nl-copy]');
+      if (c) { try { navigator.clipboard.writeText(c.getAttribute('data-nl-copy')); c.textContent = '✓'; } catch (err) {} }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) hide(); });
+    if (open) { set(); show(); return; }
+    {%- if n98_nl_skip -%}return;{%- endif -%}
+    if (Date.now() - get() < 30 * 864e5) return;
+    var t = setTimeout(show, 20000);
+    window.addEventListener('scroll', function onS() {
+      var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.55) { clearTimeout(t); show(); removeEventListener('scroll', onS); }
+    }, { passive: true });
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY < 8) { clearTimeout(t); show(); } });
+  })();
+</script>
