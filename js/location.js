@@ -210,6 +210,12 @@ window.LocationApp = (() => {
   };
 
   let canvas = null, ctx = null;
+  // "Our story": two or three places on one poster (test flag ?multi=1). null = the normal single map.
+  // { count, arrangement, same, active, title, subtitle, panels: [{ center, scale, palette, pins, place,
+  //   line, autoPlace, autoRegion, autoCountry, streets, buildings, fetchedBounds, fetchedTier, tier }] }
+  // The active panel lives in `state` (so search, pan, zoom and pins work as before); the others are snapshots.
+  let multi = null;
+  const MULTI_OK = /[?&]multi=1\b/.test(location.search);
   let pinColorTouched = false;
   let fetchTimer = null;
   let placeNameTimer = null;
@@ -386,7 +392,7 @@ window.LocationApp = (() => {
     };
   }
   function mapAreaHeight(h) {
-    if (fullBleed()) return h;
+    if (fullBleed() || multi) return h;
     return h - MapRender.captionLayout(h, captionOpts()).total;
   }
 
@@ -396,10 +402,10 @@ window.LocationApp = (() => {
   // komt makeCoverProjector's cover-fit altijd 1-op-1 uit (geen crop/
   // offset), en blijven klikken/pins pixel-nauwkeurig kloppen.
   function liveViewBounds() {
-    const mapH = mapAreaHeight(canvas.height);
+    const mapH = mapAreaHeight(VH());
     const cosLat = Math.cos((state.center.lat * Math.PI) / 180) || 0.0001;
     const spanLatDeg = mapH / state.scale;
-    const spanLonDeg = canvas.width / (state.scale * cosLat);
+    const spanLonDeg = VW() / (state.scale * cosLat);
     return {
       north: state.center.lat + spanLatDeg / 2, south: state.center.lat - spanLatDeg / 2,
       east: state.center.lon + spanLonDeg / 2, west: state.center.lon - spanLonDeg / 2,
@@ -435,9 +441,9 @@ window.LocationApp = (() => {
   }
   function forwardProject(lat, lon) {
     const bounds = effectiveBounds();
-    const mapH = mapAreaHeight(canvas.height);
+    const mapH = mapAreaHeight(VH());
     if (isolating() && hasRealBoundary()) {
-      const m = containMetrics(bounds, canvas.width, mapH);
+      const m = containMetrics(bounds, VW(), mapH);
       return [m.offsetX + (lon - bounds.west) * m.lonScale * m.scale, m.offsetY + (bounds.north - lat) * m.scale];
     }
     const cosLat = Math.cos((state.center.lat * Math.PI) / 180) || 0.0001;
@@ -445,9 +451,9 @@ window.LocationApp = (() => {
   }
   function inverseProject(x, y) {
     const bounds = effectiveBounds();
-    const mapH = mapAreaHeight(canvas.height);
+    const mapH = mapAreaHeight(VH());
     if (isolating() && hasRealBoundary()) {
-      const m = containMetrics(bounds, canvas.width, mapH);
+      const m = containMetrics(bounds, VW(), mapH);
       return { lat: bounds.north - (y - m.offsetY) / m.scale, lon: bounds.west + (x - m.offsetX) / (m.lonScale * m.scale) };
     }
     const cosLat = Math.cos((state.center.lat * Math.PI) / 180) || 0.0001;
@@ -465,15 +471,16 @@ window.LocationApp = (() => {
   // ProtomapsFetch's continent-tier rendert op die schaal nog steeds
   // gewoon een complete, alleen grovere kaart).
   function clampScale(s) {
-    const minScale = canvas.height / 300;
-    const maxScale = canvas.height / 0.003; // ingezoomd tot straatniveau
+    const minScale = VH() / 300;
+    const maxScale = VH() / 0.003; // ingezoomd tot straatniveau
     return Math.max(minScale, Math.min(maxScale, s));
   }
   function canvasPoint(e) {
     const rect = canvas.getBoundingClientRect();
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const cy = e.touches ? e.touches[0].clientY : e.clientY;
-    return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+    const v = VR();
+    return { x: (cx - rect.left) * (canvas.width / rect.width) - v.x, y: (cy - rect.top) * (canvas.height / rect.height) - v.y };
   }
 
   // ---- ophalen (gedebounced) ----
@@ -599,6 +606,7 @@ window.LocationApp = (() => {
       const geo = await MapGeo.reverseGeocode(state.center.lat, state.center.lon, state.captionLang);
       state.autoPlace = geo.place; state.autoRegion = geo.region; state.autoCountry = geo.country;
       render();
+      if (multi) multiChanged();
     } catch { /* stille no-op: het onderschrift is puur decoratief */ }
   }
 
@@ -615,6 +623,11 @@ window.LocationApp = (() => {
 
   // ---- tekenen ----
   function buildRenderOpts() {
+    const single = buildPanelOpts();
+    if (!multi) return single;
+    return Object.assign({}, single, { multi: buildMultiOpts(single) });
+  }
+  function buildPanelOpts() {
     const pc = computePlaceCountry();
     return {
       bounds: effectiveBounds(),
@@ -658,10 +671,225 @@ window.LocationApp = (() => {
     requestAnimationFrame(() => { renderQueued = false; render(); });
   }
 
+
+  // ---- "Our story": several maps on one poster ----
+  // View rect = the part of the canvas that pan, zoom, clicks and pins work in: the active panel in
+  // multi mode, otherwise the whole canvas.
+  function VR() {
+    if (!multi) return { x: 0, y: 0, w: canvas.width, h: canvas.height };
+    return MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
+  }
+  function VW() { return VR().w; }
+  function VH() { return VR().h; }
+  function inView(pt) { return pt.x >= 0 && pt.y >= 0 && pt.x <= VW() && pt.y <= VH(); }
+  // A tap on another map makes that map the active one (returns true: the tap is used up).
+  function multiPick(e) {
+    if (!multi) return false;
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches && e.touches.length ? e.touches[0] : e;
+    const x = (t.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (t.clientY - rect.top) * (canvas.height / rect.height);
+    const rects = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height);
+    const i = rects.findIndex(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+    if (i < 0 || i === multi.active) return false;
+    setMultiActive(i);
+    return true;
+  }
+  const MULTI_DEFAULTS = [
+    null, // map 1 starts where the customer already is
+    { place: 'Paris', lat: 48.8566, lon: 2.3522 },
+    { place: 'Rome', lat: 41.9028, lon: 12.4964 },
+  ];
+  function multiMask() { return multi.arrangement === 'trio' ? 'circle' : 'none'; }
+  function panelBounds(center, scale, w, h) {
+    const cosLat = Math.cos((center.lat * Math.PI) / 180) || 0.0001;
+    const spanLat = h / scale, spanLon = w / (scale * cosLat);
+    return { north: center.lat + spanLat / 2, south: center.lat - spanLat / 2, east: center.lon + spanLon / 2, west: center.lon - spanLon / 2 };
+  }
+  function snapActivePanel() {
+    if (!multi) return;
+    const p = multi.panels[multi.active];
+    Object.assign(p, {
+      center: { ...state.center }, scale: state.scale, pins: state.pins,
+      place: placeNameInput.value.trim(),
+      autoPlace: state.autoPlace, autoRegion: state.autoRegion, autoCountry: state.autoCountry,
+      streets: state.streets, buildings: state.buildings,
+      fetchedBounds: state.fetchedBounds, fetchedTier: state.fetchedTier, tier: state.tier,
+    });
+    if (!multi.same) p.palette = state.mapPaletteId;
+  }
+  function markPalette(id) {
+    [...paletteGrid.children, ...solidPaletteGrid.children].forEach(c => c.classList.toggle('active', c.dataset.paletteId === id));
+  }
+  function loadPanel(i) {
+    const p = multi.panels[i];
+    multi.active = i;
+    state.center = { ...p.center };
+    state.scale = clampScale(p.scale);
+    state.pins = p.pins || [];
+    state.selectedPin = null;
+    placeNameInput.value = p.place || '';
+    state.autoPlace = p.autoPlace || ''; state.autoRegion = p.autoRegion || ''; state.autoCountry = p.autoCountry || '';
+    state.streets = p.streets || []; state.buildings = p.buildings || [];
+    state.fetchedBounds = p.fetchedBounds || null; state.fetchedTier = p.fetchedTier || null; state.tier = p.tier || 'street';
+    if (!multi.same && p.palette) { state.mapPaletteId = p.palette; markPalette(p.palette); refreshAutoPinColor(); }
+    refreshPinControls();
+  }
+  function setMultiActive(i) {
+    if (!multi || i === multi.active || i >= multi.count) return;
+    snapActivePanel();
+    loadPanel(i);
+    render();
+    scheduleFetch(0);
+    multiChanged();
+  }
+  // Map data for a panel that is not active (the active one uses the normal fetch flow).
+  async function fetchPanel(p) {
+    const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.panels.indexOf(p)] || VR();
+    const b = panelBounds(p.center, p.scale, r.w, r.h);
+    const tier = MapGeo.classifyAreaTier(b);
+    if (p.streets && p.fetchedTier === tier && p.fetchedBounds && boundsContain(p.fetchedBounds, b)) return;
+    const padded = padBounds(b, 0.5);
+    const cached = findCachedFetch(tier, null, false, b);
+    try {
+      const streets = cached ? cached.streets : await ProtomapsFetch.fetchStreets(padded, tier, null);
+      if (!cached) storeCachedFetch(tier, null, false, padded, streets, []);
+      Object.assign(p, { streets, buildings: [], fetchedBounds: cached ? cached.bounds : padded, fetchedTier: tier, tier });
+      if (!p.autoPlace && !p.place) {
+        try { const g = await MapGeo.reverseGeocode(p.center.lat, p.center.lon, state.captionLang); p.autoPlace = g.place; p.autoRegion = g.region; p.autoCountry = g.country; } catch (e) { /* decorative */ }
+      }
+      if (multi) { render(); multiChanged(); }
+    } catch (e) { /* the panel stays empty; a later change retries */ }
+  }
+  function fetchOtherPanels() {
+    if (!multi) return;
+    multi.panels.slice(0, multi.count).forEach((p, i) => { if (i !== multi.active) fetchPanel(p); });
+  }
+  function newPanel(i) {
+    const d = MULTI_DEFAULTS[i];
+    const base = { center: { ...state.center }, scale: state.scale, palette: state.mapPaletteId, pins: [], place: '', line: '' };
+    if (d) Object.assign(base, { center: { lat: d.lat, lon: d.lon }, place: '', autoPlace: d.place });
+    return base;
+  }
+  // count 1 = back to the normal poster; 2 = duo; 3 = trio (circles) unless "stack" was chosen.
+  function setMultiCount(n) {
+    n = Math.max(1, Math.min(3, n | 0));
+    if (n === 1) {
+      if (!multi) return;
+      snapActivePanel();
+      const h0 = VH();
+      multi = null; // the active map becomes the single poster
+      state.scale = clampScale(state.scale * canvas.height / h0);
+      render(); invalidateFetch(); multiChanged();
+      return;
+    }
+    if (!multi) {
+      const h0 = canvas.height;
+      multi = { count: n, arrangement: n === 2 ? 'duo' : 'trio', same: true, active: 0, title: 'Our story', subtitle: '', panels: [] };
+      state.scale = clampScale(state.scale * VH() / h0); // keep roughly the same area in the smaller frame
+      multi.panels.push(newPanel(0));
+      snapActivePanel();
+    } else {
+      snapActivePanel();
+      multi.count = n;
+      if (n === 2) multi.arrangement = 'duo';
+      else if (multi.arrangement === 'duo') multi.arrangement = 'trio';
+    }
+    while (multi.panels.length < n) multi.panels.push(newPanel(multi.panels.length));
+    if (multi.active >= n) loadPanel(0);
+    // the active panel changed size: keep its framing roughly, then refetch
+    render(); invalidateFetch(); fetchOtherPanels(); multiChanged();
+  }
+  function setMultiArrangement(a) {
+    if (!multi || !MapRender.MULTI_ARRANGEMENTS[a]) return;
+    if (MapRender.MULTI_ARRANGEMENTS[a].count !== multi.count) return;
+    multi.arrangement = a;
+    render(); invalidateFetch(); fetchOtherPanels(); multiChanged();
+  }
+  function setMultiSame(on) {
+    if (!multi) return;
+    snapActivePanel();
+    multi.same = !!on;
+    if (!multi.same) multi.panels.forEach(p => { p.palette = p.palette || state.mapPaletteId; });
+    else multi.panels.forEach(p => { p.palette = state.mapPaletteId; });
+    render(); multiChanged();
+  }
+  function buildMultiOpts(single) {
+    const rects = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height);
+    const mask = multiMask();
+    const panels = [], labels = [];
+    for (let i = 0; i < multi.count; i++) {
+      const p = multi.panels[i];
+      let o;
+      if (i === multi.active) {
+        o = Object.assign({}, single, { layout: 'fade', mask });
+        labels.push({ place: o.caption.place, line: p.line || '' });
+      } else {
+        const r = rects[i];
+        const place = p.place || p.autoPlace || '';
+        o = {
+          bounds: panelBounds(p.center, p.scale, r.w, r.h), streets: p.streets || [], buildings: [],
+          palette: getMapPalette(multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId)), tier: p.tier || 'street',
+          layout: 'fade', mask, matColor: maskColorInput.value,
+          pins: p.pins || [], pinColor: pinColorInput.value, pinIcon: state.pinIconId, pinScale: state.pinScale,
+          caption: { place, lat: p.center.lat, lon: p.center.lon, font: state.captionFontId },
+        };
+        labels.push({ place, line: p.line || '' });
+      }
+      panels.push(o);
+    }
+    return {
+      arrangement: multi.arrangement, panels, labels,
+      title: multi.title, subtitle: multi.subtitle,
+      matColor: maskColorInput.value, font: state.captionFontId,
+      textColor: captionColorOverrideCheck.checked ? captionColorInput.value : null,
+    };
+  }
+  function multiInfo() {
+    if (!multi) return { count: 1 };
+    const opts = buildRenderOpts().multi;
+    return {
+      count: multi.count, arrangement: multi.arrangement, same: multi.same, active: multi.active,
+      title: multi.title, subtitle: multi.subtitle,
+      panels: multi.panels.slice(0, multi.count).map((p, i) => ({
+        place: opts.labels[i].place, line: p.line || '',
+        palette: i === multi.active || multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId),
+        ready: i === multi.active ? !!(state.streets && state.streets.length) : !!(p.streets && p.streets.length),
+      })),
+    };
+  }
+  const multiListeners = [];
+  function multiChanged() { multiListeners.forEach(f => { try { f(multiInfo()); } catch (e) { /* listener never breaks the map */ } }); }
+  function exportMultiState() {
+    if (!multi) return null;
+    snapActivePanel();
+    return {
+      count: multi.count, arrangement: multi.arrangement, same: multi.same, active: multi.active,
+      title: multi.title, subtitle: multi.subtitle,
+      panels: multi.panels.slice(0, multi.count).map(p => ({
+        center: { lat: +p.center.lat.toFixed(7), lon: +p.center.lon.toFixed(7) }, scale: p.scale,
+        palette: p.palette || state.mapPaletteId, place: p.place || p.autoPlace || '', line: p.line || '',
+        pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat.toFixed(7), lon: +q.lon.toFixed(7), icon: q.icon || state.pinIconId }, q.icon === 'letters' ? { text: q.text || 'A' } : {})),
+      })),
+    };
+  }
+  function applyMultiState(m) {
+    if (!m || !m.panels || m.panels.length < 2) { multi = null; return; }
+    multi = {
+      count: m.panels.length, arrangement: MapRender.MULTI_ARRANGEMENTS[m.arrangement] ? m.arrangement : (m.panels.length === 2 ? 'duo' : 'trio'),
+      same: m.same !== false, active: Math.min(m.active | 0, m.panels.length - 1),
+      title: m.title || '', subtitle: m.subtitle || '',
+      panels: m.panels.map(p => ({
+        center: { lat: +p.center.lat, lon: +p.center.lon }, scale: +p.scale, palette: p.palette, place: p.place || '', line: p.line || '',
+        pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat, lon: +q.lon, icon: q.icon || 'basic' }, q.icon === 'letters' ? { text: MapRender.cleanPinText(q.text) || 'A' } : {})),
+      })),
+    };
+  }
+
   // ---- pan/zoom/klik-interactie op het canvas zelf ----
   function pinHitTest(pt, pin) {
     const [x, y] = forwardProject(pin.lat, pin.lon);
-    const r = Math.min(canvas.width, mapAreaHeight(canvas.height)) * 0.016 * state.pinScale;
+    const r = Math.min(VW(), mapAreaHeight(VH())) * 0.016 * state.pinScale;
     if (pin.icon === 'letters') { // letters staan gecentreerd op het punt
       const n = Math.max(1, (pin.text || 'A').length);
       return Math.abs(pt.x - x) < r * (1.2 * n + 0.6) && Math.abs(pt.y - y) < r * 1.7;
@@ -684,7 +912,7 @@ window.LocationApp = (() => {
   // verwijderen gaat bewust alleen via de knop, zodat een mislukte sleep-
   // poging nooit per ongeluk een pin weghaalt.
   function handleCanvasClick(pt) {
-    if (pt.y > mapAreaHeight(canvas.height)) return; // klik in de onderschrift-mat: negeren
+    if (pt.y > mapAreaHeight(VH()) || (multi && (pt.x < 0 || pt.y < 0 || pt.x > VW()))) return; // klik in de mat: negeren
     const hitIdx = pinAt(pt);
     if (hitIdx >= 0 && !state.addingPin) { selectPin(hitIdx); return; }
     if (!state.addingPin) { if (state.selectedPin != null) selectPin(null); return; }
@@ -765,7 +993,7 @@ window.LocationApp = (() => {
     }
     function dragPin(pt) {
       const nx = pt.x + drag.offX;
-      const ny = Math.min(pt.y + drag.offY, mapAreaHeight(canvas.height)); // niet in het onderschrift
+      const ny = Math.min(pt.y + drag.offY, mapAreaHeight(VH())); // niet in het onderschrift
       const { lat, lon } = inverseProject(nx, ny);
       const pin = state.pins[drag.pinIdx];
       pin.lat = lat; pin.lon = lon;
@@ -781,8 +1009,9 @@ window.LocationApp = (() => {
 
     canvas.addEventListener('mousedown', e => {
       if (isEmulatedMouse()) return;
+      if (multiPick(e)) return;
       const pt = canvasPoint(e);
-      if (pt.y > mapAreaHeight(canvas.height)) return;
+      if (pt.y > mapAreaHeight(VH()) || (multi && !inView(pt))) return;
       startDrag(pt);
     });
     canvas.addEventListener('mousemove', e => {
@@ -821,8 +1050,9 @@ window.LocationApp = (() => {
     canvas.addEventListener('touchstart', e => {
       lastTouchAt = Date.now();
       if (e.touches.length === 1) {
+        if (multiPick(e)) return;
         const pt = canvasPoint(e);
-        if (pt.y > mapAreaHeight(canvas.height)) return;
+        if (pt.y > mapAreaHeight(VH()) || (multi && !inView(pt))) return;
         startDrag(pt);
       } else if (e.touches.length === 2) {
         drag = null;
@@ -858,11 +1088,7 @@ window.LocationApp = (() => {
       if (drag && e.changedTouches.length === 1) {
         if (!drag.moved) e.preventDefault(); // geen nagebootste muisklik na deze tik (zie lastTouchAt)
         const t = e.changedTouches[0];
-        const rect = canvas.getBoundingClientRect();
-        endDrag({
-          x: (t.clientX - rect.left) * (canvas.width / rect.width),
-          y: (t.clientY - rect.top) * (canvas.height / rect.height),
-        });
+        endDrag(canvasPoint(t));
       }
       drag = null; pinchDist = null;
     });
@@ -881,18 +1107,19 @@ window.LocationApp = (() => {
   // het onderschrift i.p.v. het hele land in beeld).
   const RESULT_FIT_MARGIN = 0.85; // laat ~15% lucht rondom het gevonden gebied
   function scaleForBounds(bounds) {
-    const mapH = mapAreaHeight(canvas.height);
+    const mapH = mapAreaHeight(VH());
     const cosLat = Math.cos((((bounds.south + bounds.north) / 2) * Math.PI) / 180) || 0.0001;
     const spanLatDeg = Math.max(bounds.north - bounds.south, 0.0005) / RESULT_FIT_MARGIN;
     const spanLonDeg = Math.max(bounds.east - bounds.west, 0.0005) / RESULT_FIT_MARGIN;
-    return clampScale(Math.min(mapH / spanLatDeg, canvas.width / (spanLonDeg * cosLat)));
+    return clampScale(Math.min(mapH / spanLatDeg, VW() / (spanLonDeg * cosLat)));
   }
   function jumpTo(lat, lon, bounds) {
     state.center = { lat, lon };
-    state.scale = bounds ? scaleForBounds(bounds) : clampScale(mapAreaHeight(canvas.height) / 0.02);
+    state.scale = bounds ? scaleForBounds(bounds) : clampScale(mapAreaHeight(VH()) / 0.02);
     placeNameInput.value = ''; regionNameInput.value = ''; countryNameInput.value = '';
     render();
     invalidateFetch();
+    if (multi) multiChanged();
     document.dispatchEvent(new CustomEvent('mapgen:place')); // klant heeft een plek gekozen
   }
 
@@ -992,7 +1219,7 @@ window.LocationApp = (() => {
           // het adres buiten de kaart, dan geen onzichtbare pin maar uitleg.
           if (window.N98MapLocked === true) {
             const [qx, qy] = forwardProject(lat, lon);
-            const fits = qx >= 0 && qx <= canvas.width && qy >= 0 && qy <= mapAreaHeight(canvas.height);
+            const fits = qx >= 0 && qx <= VW() && qy >= 0 && qy <= mapAreaHeight(VH());
             if (!fits) {
               pinAddressResults.innerHTML = '<div class="location-search-result">This address is outside your map. Go back to step 1 and move the map to include it.</div>';
               return;
@@ -1006,7 +1233,7 @@ window.LocationApp = (() => {
           // adres erbuiten, dan schuift de kaart ernaartoe — anders lijkt het
           // alsof er niets gebeurd is.
           const [px, py] = forwardProject(lat, lon);
-          const inView = px >= 0 && px <= canvas.width && py >= 0 && py <= mapAreaHeight(canvas.height);
+          const inView = px >= 0 && px <= VW() && py >= 0 && py <= mapAreaHeight(VH());
           if (!inView && window.N98MapLocked !== true && !(isolating() && hasRealBoundary())) {
             state.center = { lat, lon };
             scheduleFetch(0);
@@ -1396,6 +1623,7 @@ window.LocationApp = (() => {
       pinScale: state.pinScale,
       printBorder: printBorderCheck.checked,
       style: state.gtaStyle ? 'gta' : state.mw2Style ? 'mw2' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null,
+      ...(multi ? { multi: exportMultiState() } : {}),
     };
   }
   function applyDesignState(d) {
@@ -1443,7 +1671,15 @@ window.LocationApp = (() => {
     printBorderCheck.checked = d.printBorder !== false;
     // uitsnede als laatste, zodat niets hem nog verschuift
     if (d.center) state.center = { lat: +d.center.lat, lon: +d.center.lon };
+    applyMultiState(d.multi);
     if (d.scale) state.scale = clampScale(+d.scale);
+    if (multi) {
+      // the top level of the design is the active map; the panel list carries every map
+      const a = multi.panels[multi.active];
+      a.center = { ...state.center }; a.scale = state.scale; a.pins = state.pins;
+      fetchOtherPanels();
+      multiChanged();
+    }
     refreshPinControls();
     updateExportSizes(currentRatioPreset());
     invalidateFetch();
@@ -1872,7 +2108,25 @@ window.LocationApp = (() => {
       // een wit randje tussen lijst en kaart. Zonder lijst: witte rand aan.
       printBorderCheck.checked = false; // geen witte rand meer: altijd rand-tot-rand (lijst of eigen lijst valt ~5 mm over de rand)
     },
-    isDataReady: () => !exportPNGBtn.disabled,
+    isDataReady: () => !exportPNGBtn.disabled && (!multi || multi.panels.slice(0, multi.count).every((p, i) => i === multi.active || (p.streets && p.streets.length))),
+    multi: {
+      available: MULTI_OK,
+      info: () => multiInfo(),
+      onChange: f => { multiListeners.push(f); },
+      setCount: n => setMultiCount(n),
+      setArrangement: a => setMultiArrangement(a),
+      setActive: i => setMultiActive(i),
+      setSame: on => setMultiSame(on),
+      setLine: (i, s) => { if (!multi || !multi.panels[i]) return; multi.panels[i].line = String(s || '').slice(0, 60); requestRender(); },
+      setPlace: (i, s) => {
+        if (!multi || !multi.panels[i]) return;
+        if (i === multi.active) placeNameInput.value = String(s || '').slice(0, 40);
+        else multi.panels[i].place = String(s || '').slice(0, 40);
+        requestRender();
+      },
+      setTitle: s => { if (multi) { multi.title = String(s || '').slice(0, 40); requestRender(); } },
+      setSubtitle: s => { if (multi) { multi.subtitle = String(s || '').slice(0, 60); requestRender(); } },
+    },
     renderPrintFile: scale => renderPrintBlob(scale),
     applyDesign: d => applyDesignState(d),
     setOrientation: on => setOrientation(on),
