@@ -693,3 +693,9 @@ html.is-hero #locationCanvas.hero-draw {
 .shop-panel .gift-date-btn { display: flex; flex-direction: row; align-items: center; justify-content: center; margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .shop-panel .gift-date-btn .gift-date-label { font: inherit; letter-spacing: 0; text-transform: none; }
 .is-embedded, .is-embedded body { overscroll-behavior-y: contain; }
+
+/* Typing on a phone: hide the price bar ("Next", shipping line) so the keyboard leaves room for the map and the field */
+@media (max-width: 899px) {
+  html:has(input:focus:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="button"])) .buy-bar,
+  html:has(textarea:focus) .buy-bar { display: none; }
+}
