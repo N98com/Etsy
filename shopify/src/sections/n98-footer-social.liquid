@@ -26,8 +26,8 @@
       {%- for policy in shop.policies -%}
         {%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endif -%}
       {%- endfor -%}
+      <li class="n98-footbar__gpsr"><details class="n98-footsocial__gpsr"><summary>EU GPSR</summary><p>Manufacturer: Gelato, Dronning Eufemias gate 8, 0191 Oslo, Norway · support@gelato.com. Age guidelines: for adults. Warranty (consumer sales): 2 years.</p></details></li>
     </ul>
-    <details class="n98-footsocial__gpsr"><summary>Product safety information (EU GPSR)</summary><p>Manufacturer: Gelato, Dronning Eufemias gate 8, 0191 Oslo, Norway · support@gelato.com. Age guidelines: for adults. Warranty (consumer sales): 2 years.</p></details>
   </div>
 </div>
 <style>
@@ -49,7 +49,8 @@
   .n98-footbar__links li { margin: 0; }
   .n98-footbar a, .n98-footsocial__gpsr summary { color: #EFEAE0; text-decoration: none; border-bottom: 1px solid rgba(239, 234, 224, .35); padding-bottom: 2px; }
   .n98-footbar a:hover, .n98-footsocial__gpsr summary:hover { border-bottom-color: #EFEAE0; }
-  .n98-footsocial__gpsr { flex-basis: 100%; max-width: 640px; margin: 4px auto 0; color: rgba(239, 234, 224, .75); }
+  .n98-footsocial__gpsr { max-width: 640px; margin: 0 auto; color: rgba(239, 234, 224, .75); }
+  .n98-footbar__links li:has(details[open]) { flex-basis: 100%; }
   .n98-footsocial__gpsr summary { display: inline; cursor: pointer; list-style: none; }
   .n98-footsocial__gpsr summary::-webkit-details-marker { display: none; }
   .n98-footsocial__gpsr p { margin: 10px 0 0; letter-spacing: .04em; line-height: 1.6; }
