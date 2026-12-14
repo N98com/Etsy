@@ -489,12 +489,150 @@ const MapRender = (() => {
   // grootste (120cm) formaat — ruim binnen die 3-10mm-marge op elke schaal.
   const PRINT_BORDER_FRACTION = 0.03;
   function render(painter, w, h, opts) {
-    if (!opts.printBorder) return renderContent(painter, w, h, opts);
+    const content = opts.multi ? renderMultiContent : renderContent;
+    if (!opts.printBorder) return content(painter, w, h, opts);
     const border = Math.round(Math.min(w, h) * PRINT_BORDER_FRACTION);
     painter.polygon([[0, 0], [w, 0], [w, h], [0, h]], { fill: '#ffffff' });
     painter.translate(border, border);
-    renderContent(painter, w - border * 2, h - border * 2, opts);
+    content(painter, w - border * 2, h - border * 2, opts);
     painter.restoreTranslate();
+  }
+
+  // ---- "Our story": two or three places on one poster ----
+  // opts.multi = { arrangement: 'duo' | 'trio' | 'stack', panels: [renderOpts of one map, ...],
+  //   labels: [{ place, line }], title, subtitle, matColor, font, textColor }
+  // Every panel is drawn with the normal map renderer inside its own rectangle (no caption,
+  // full bleed, its own palette, mask and pins); the place names, lines and the shared title
+  // are drawn here. multiRects is also used by the designer to map clicks to the active panel.
+  const MULTI_ARRANGEMENTS = {
+    duo: { count: 2, mask: 'none' },
+    trio: { count: 3, mask: 'circle' },
+    stack: { count: 3, mask: 'none' },
+  };
+  function multiRects(arrangement, w, h) {
+    const a = MULTI_ARRANGEMENTS[arrangement] ? arrangement : 'duo';
+    const n = MULTI_ARRANGEMENTS[a].count;
+    const landscape = w >= h;
+    const m = Math.min(w, h) * 0.075;          // outer margin
+    const titleH = h * (landscape ? 0.15 : 0.12); // shared title + subtitle
+    const top = m, bottom = h - titleH - m * 0.4;
+    const rects = [];
+    if (a === 'stack') {
+      // strips: under each other (portrait) or next to each other (landscape); label inside the strip
+      const g = Math.min(w, h) * 0.025;
+      if (landscape) {
+        const pw = (w - 2 * m - (n - 1) * g) / n;
+        for (let i = 0; i < n; i++) rects.push({ x: m + i * (pw + g), y: top, w: pw, h: bottom - top, label: 'inside' });
+      } else {
+        const ph = (bottom - top - (n - 1) * g) / n;
+        for (let i = 0; i < n; i++) rects.push({ x: m, y: top + i * (ph + g), w: w - 2 * m, h: ph, label: 'inside' });
+      }
+      return rects;
+    }
+    const labelH = h * (landscape ? 0.11 : 0.085); // place name + line under each map
+    const g = w * (landscape ? 0.04 : 0.05);
+    const square = a === 'trio';
+    if (landscape || a === 'duo' && w / h > 0.62) {
+      // side by side
+      const cols = n;
+      let pw = (w - 2 * m - (cols - 1) * g) / cols;
+      let ph = bottom - top - labelH;
+      if (square) { const s = Math.min(pw, ph); pw = s; ph = s; }
+      const totalW = cols * pw + (cols - 1) * g;
+      const x0 = (w - totalW) / 2;
+      const y0 = top + Math.max(0, (bottom - top - labelH - ph) / 2);
+      for (let i = 0; i < cols; i++) rects.push({ x: x0 + i * (pw + g), y: y0, w: pw, h: ph, label: 'below', labelH });
+    } else if (square) {
+      // portrait trio: two circles on top, one centred under them
+      const vg = h * 0.02;
+      let sz = Math.min((w - 2 * m - g) / 2, (bottom - top - 2 * labelH - vg) / 2);
+      const totalH = 2 * (sz + labelH) + vg;
+      const y0 = top + Math.max(0, (bottom - top - totalH) / 2);
+      const x0 = (w - (2 * sz + g)) / 2;
+      rects.push({ x: x0, y: y0, w: sz, h: sz, label: 'below', labelH });
+      rects.push({ x: x0 + sz + g, y: y0, w: sz, h: sz, label: 'below', labelH });
+      rects.push({ x: (w - sz) / 2, y: y0 + sz + labelH + vg, w: sz, h: sz, label: 'below', labelH });
+    } else {
+      // under each other
+      const vg = h * 0.025;
+      let ph = (bottom - top - n * labelH - (n - 1) * vg) / n;
+      let pw = w - 2 * m;
+      if (square) { const s = Math.min(pw, ph); pw = s; ph = s; }
+      const totalH = n * (ph + labelH) + (n - 1) * vg;
+      const y0 = top + Math.max(0, (bottom - top - totalH) / 2);
+      for (let i = 0; i < n; i++) rects.push({ x: (w - pw) / 2, y: y0 + i * (ph + labelH + vg), w: pw, h: ph, label: 'below', labelH });
+    }
+    return rects;
+  }
+
+  function renderMultiContent(painter, w, h, opts) {
+    const mo = opts.multi;
+    const matColor = mo.matColor || '#f7f4ee';
+    const inks = pickContrastInkSet(matColor);
+    const ink = mo.textColor || inks.ink, sub = mo.textColor || inks.sub, faint = mo.textColor || inks.faint;
+    const font = resolveCaptionFont(false, mo.font);
+    painter.setBackground(matColor);
+    const rects = multiRects(mo.arrangement, w, h);
+    const unit = Math.min(w, h);
+    rects.forEach((r, i) => {
+      const panel = mo.panels[i];
+      if (!panel) return;
+      painter.translate(r.x, r.y);
+      renderContent(painter, r.w, r.h, Object.assign({}, panel, {
+        layout: 'fade', noBackground: true, matColor,
+        caption: Object.assign({}, panel.caption, { showPlace: false, showRegion: false, showCountry: false, showCoords: false }),
+      }));
+      painter.restoreTranslate();
+      const lab = (mo.labels && mo.labels[i]) || {};
+      const place = lab.place || (panel.caption && panel.caption.place) || '';
+      const line = lab.line || '';
+      if (r.label === 'inside') {
+        // a small cream tag in the lower left corner of the strip
+        const txt = [place, line].filter(Boolean).join('  ·  ').toUpperCase();
+        if (!txt) return;
+        let fs = unit * 0.017;
+        const maxTw = r.w - unit * 0.04;
+        const w1 = measureTextWidth(txt, fs, 'IBM Plex Mono, monospace', '400', fs * 0.22) + fs * 1.6;
+        if (w1 > maxTw) fs *= maxTw / w1;
+        const tw = Math.min(w1, maxTw);
+        const th = fs * 2.2;
+        const tx = r.x + unit * 0.02, ty = r.y + r.h - th - unit * 0.02;
+        painter.polygon([[tx, ty], [tx + tw, ty], [tx + tw, ty + th], [tx, ty + th]], { fill: matColor, opacity: 0.94 });
+        painter.text(tx + fs * 0.8, ty + th * 0.66, txt, { fill: ink, fontSize: fs, fontFamily: 'IBM Plex Mono, monospace', align: 'left', letterSpacing: fs * 0.22 });
+        return;
+      }
+      const cx = r.x + r.w / 2;
+      const nameFs = Math.min(r.labelH * 0.34, unit * 0.042);
+      let y = r.y + r.h + r.labelH * 0.42;
+      if (place) {
+        drawPlaceName(painter, cx, y, placeText(place, font), {
+          fill: ink, fontSize: nameFs, fontFamily: font.family, weight: font.placeWeight, fontStyle: font.style,
+          align: 'center', letterSpacing: placeSpacing(nameFs * 0.16, font), maxWidth: Math.max(r.w, unit * 0.25) * 1.05,
+        });
+      }
+      if (line) {
+        const lfs = nameFs * 0.42;
+        painter.text(cx, y + r.labelH * 0.3, line.toUpperCase(), {
+          fill: sub, fontSize: lfs, fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic', letterSpacing: lfs * 0.24,
+        });
+      }
+    });
+    // shared title and subtitle
+    const landscape = w >= h;
+    const titleH = h * (landscape ? 0.15 : 0.12);
+    const ty = h - titleH - unit * 0.075 * 0.4;
+    if (mo.title) {
+      const tfs = Math.min(titleH * 0.42, unit * 0.075);
+      painter.text(w / 2, ty + titleH * 0.5, mo.title, {
+        fill: ink, fontSize: tfs, fontFamily: font.family, weight: font.otherWeight || '400', fontStyle: 'italic', align: 'center', baseline: 'alphabetic',
+      });
+    }
+    if (mo.subtitle) {
+      const sfs = Math.min(titleH * 0.13, unit * 0.02);
+      painter.text(w / 2, ty + titleH * 0.5 + sfs * 2.6, mo.subtitle.toUpperCase(), {
+        fill: faint, fontSize: sfs, fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic', letterSpacing: sfs * 0.28,
+      });
+    }
   }
 
   function renderContent(painter, w, h, opts) {
@@ -517,7 +655,7 @@ const MapRender = (() => {
     const captionSub = gtaStyle ? '#a8a8a8' : mw2Style ? '#a39c81' : rdr2Style ? '#5c4d38' : experimentalStyle ? '#c9c2b0' : nightlightStyle ? '#d9a86c' : (captionTextColor || autoInkSet.sub);
     const captionFaint = gtaStyle ? '#828282' : mw2Style ? '#847d66' : rdr2Style ? '#6b5c45' : experimentalStyle ? '#948c7c' : nightlightStyle ? '#8a6b47' : (captionTextColor || autoInkSet.faint);
 
-    painter.setBackground(matColor);
+    if (!opts.noBackground) painter.setBackground(matColor);
 
     // "Default" en "Gallery" reserveren onderin een effen mat voor het
     // onderschrift (de kaart wordt er dus kleiner voor). De andere layouts
@@ -1007,5 +1145,5 @@ const MapRender = (() => {
     }
   }
 
-  return { render, captionLayout, drawPinIcon, cleanPinText };
+  return { render, captionLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS };
 })();
