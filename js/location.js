@@ -196,7 +196,7 @@ window.LocationApp = (() => {
     scale: 0, // px per graad breedtegraad ("zoom") — gezet in init()
     ratioId: 'in10x12', ratio: { w: 5, h: 6 },
     landscape: false, // liggend: dezelfde Gelato-maat, breedte en hoogte omgedraaid
-    layoutId: 'default', maskId: 'none', pinIconId: 'basic', pinScale: 1,
+    layoutId: 'fade', maskId: 'none', pinIconId: 'basic', pinScale: 1,
     mapPaletteId: MAP_PALETTES[0].id,
     captionFontId: CAPTION_FONT_PRESETS[0].id,
     showPlace: true, showRegion: false, showCountry: true, showCoords: true,
