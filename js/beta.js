@@ -10,21 +10,21 @@
   var iso = ((/[?&]iso=([A-Za-z]{3})/.exec(location.search) || [])[1] || '').toUpperCase();
   var TXT = {
     en: { search: 'Search your city, street or address', idea: 'Or start from an idea', classic: 'Classic', heart: 'Heart', circle: 'Circle', diamond: 'Diamond',
-          order: 'Order today, delivered between', and: 'and', here: 'Use my current location', finding: 'Finding you…', popular: 'Popular places', pick: 'Studio pick' },
+          order: 'Order today, delivered between', and: 'and', here: 'Use my current location', finding: 'Finding you…', popular: 'Popular places', pick: 'Studio pick', nogeo: 'Location not available' },
     nl: { search: 'Zoek je stad, straat of adres', idea: 'Of begin met een idee', classic: 'Klassiek', heart: 'Hart', circle: 'Cirkel', diamond: 'Ruit',
-          order: 'Vandaag besteld, bezorgd tussen', and: 'en', here: 'Gebruik mijn huidige locatie', finding: 'Locatie zoeken…', popular: 'Populaire plekken', pick: 'Onze favoriet' },
+          order: 'Vandaag besteld, bezorgd tussen', and: 'en', here: 'Gebruik mijn huidige locatie', finding: 'Locatie zoeken…', popular: 'Populaire plekken', pick: 'Onze favoriet', nogeo: 'Locatie niet beschikbaar' },
     de: { search: 'Suche deine Stadt, Straße oder Adresse', idea: 'Oder starte mit einer Idee', classic: 'Klassisch', heart: 'Herz', circle: 'Kreis', diamond: 'Raute',
-          order: 'Heute bestellt, geliefert zwischen', and: 'und', here: 'Meinen Standort verwenden', finding: 'Standort wird gesucht…', popular: 'Beliebte Orte', pick: 'Unser Favorit' },
+          order: 'Heute bestellt, geliefert zwischen', and: 'und', here: 'Meinen Standort verwenden', finding: 'Standort wird gesucht…', popular: 'Beliebte Orte', pick: 'Unser Favorit', nogeo: 'Standort nicht verfügbar' },
     fr: { search: 'Cherche ta ville, ta rue ou ton adresse', idea: 'Ou pars d\u2019une idée', classic: 'Classique', heart: 'Cœur', circle: 'Cercle', diamond: 'Losange',
-          order: 'Commandé aujourd\u2019hui, livré entre le', and: 'et le', here: 'Utiliser ma position actuelle', finding: 'Localisation…', popular: 'Lieux populaires', pick: 'Notre coup de cœur' },
+          order: 'Commandé aujourd\u2019hui, livré entre le', and: 'et le', here: 'Utiliser ma position actuelle', finding: 'Localisation…', popular: 'Lieux populaires', pick: 'Notre coup de cœur', nogeo: 'Position indisponible' },
     it: { search: 'Cerca la tua città, via o indirizzo', idea: 'Oppure parti da un\u2019idea', classic: 'Classica', heart: 'Cuore', circle: 'Cerchio', diamond: 'Rombo',
-          order: 'Ordina oggi, consegna tra', and: 'e', here: 'Usa la mia posizione attuale', finding: 'Ricerca posizione…', popular: 'Luoghi popolari', pick: 'La nostra scelta' },
+          order: 'Ordina oggi, consegna tra', and: 'e', here: 'Usa la mia posizione attuale', finding: 'Ricerca posizione…', popular: 'Luoghi popolari', pick: 'La nostra scelta', nogeo: 'Posizione non disponibile' },
     nb: { search: 'Søk etter by, gate eller adresse', idea: 'Eller start med en idé', classic: 'Klassisk', heart: 'Hjerte', circle: 'Sirkel', diamond: 'Rombe',
-          order: 'Bestill i dag, levert mellom', and: 'og', here: 'Bruk min nåværende posisjon', finding: 'Finner deg…', popular: 'Populære steder', pick: 'Vår favoritt' },
+          order: 'Bestill i dag, levert mellom', and: 'og', here: 'Bruk min nåværende posisjon', finding: 'Finner deg…', popular: 'Populære steder', pick: 'Vår favoritt', nogeo: 'Posisjon ikke tilgjengelig' },
     pl: { search: 'Wyszukaj miasto, ulicę lub adres', idea: 'Albo zacznij od pomysłu', classic: 'Klasyczna', heart: 'Serce', circle: 'Koło', diamond: 'Romb',
-          order: 'Zamów dziś, dostawa między', and: 'a', here: 'Użyj mojej lokalizacji', finding: 'Szukam lokalizacji…', popular: 'Popularne miejsca', pick: 'Nasz wybór' },
+          order: 'Zamów dziś, dostawa między', and: 'a', here: 'Użyj mojej lokalizacji', finding: 'Szukam lokalizacji…', popular: 'Popularne miejsca', pick: 'Nasz wybór', nogeo: 'Lokalizacja niedostępna' },
     sv: { search: 'Sök din stad, gata eller adress', idea: 'Eller börja med en idé', classic: 'Klassisk', heart: 'Hjärta', circle: 'Cirkel', diamond: 'Romb',
-          order: 'Beställ i dag, levereras mellan', and: 'och', here: 'Använd min nuvarande plats', finding: 'Hittar dig…', popular: 'Populära platser', pick: 'Vår favorit' },
+          order: 'Beställ i dag, levereras mellan', and: 'och', here: 'Använd min nuvarande plats', finding: 'Hittar dig…', popular: 'Populära platser', pick: 'Vår favorit', nogeo: 'Plats inte tillgänglig' },
   };
   var t = TXT[lang] || TXT.en;
   var LOCALE = { nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', sv: 'sv-SE', nb: 'nb-NO', pl: 'pl-PL' }[lang] || 'en-GB';
@@ -117,7 +117,9 @@
       setTimeout(function () { obs.disconnect(); }, 20000);
       btn.click();
     }
-    if (slot && input && 'geolocation' in navigator) {
+    // inside the shop the iframe must allow geolocation; the theme then adds geo=1 to the designer url
+    var geoOk = window.parent === window || /[?&]geo=1\b/.test(location.search);
+    if (slot && input && 'geolocation' in navigator && geoOk) {
       here = document.createElement('button');
       here.type = 'button'; here.className = 'b-here';
       here.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span></span>';
@@ -127,7 +129,7 @@
         navigator.geolocation.getCurrentPosition(function (p) {
           hs.textContent = t.here;
           searchFor(p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5));
-        }, function () { hs.textContent = t.here; }, { timeout: 10000, maximumAge: 600000 });
+        }, function () { hs.textContent = t.nogeo; setTimeout(function () { hs.textContent = t.here; }, 4000); }, { timeout: 10000, maximumAge: 600000 });
       });
       slot.insertBefore(here, slot.querySelector('.b-ideas'));
     }
