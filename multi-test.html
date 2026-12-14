@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Multi place test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=EB+Garamond:ital@0;1&display=swap">
+<style>
+  :root { --bg:#f4f1ea; --ink:#1d1d1d; --line:#d8d2c4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { display:grid; grid-template-columns: 340px 1fr; gap:24px; padding:20px; max-width:1400px; margin:0 auto; }
+  @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; padding:16px; } }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; display:grid; gap:12px; align-content:start; }
+  label { display:grid; gap:4px; font-size:12px; color:#555; }
+  input, select { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; width:100%; background:#fff; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .place { border-top:1px solid var(--line); padding-top:10px; display:grid; gap:6px; }
+  .place h4 { margin:0; font-size:13px; }
+  .seg { display:flex; gap:6px; } .seg button { flex:1; padding:8px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; font:inherit; }
+  .seg button.on { background:#1d1d1d; color:#fff; border-color:#1d1d1d; }
+  .check { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--ink); } .check input { width:auto; }
+  .go { padding:10px; background:#1E3529; color:#fff; border:0; border-radius:6px; font:inherit; cursor:pointer; }
+  .stage { display:grid; place-items:center; align-content:start; gap:10px; }
+  canvas { width:100%; max-width:620px; height:auto; box-shadow:0 10px 40px rgba(0,0,0,.18); background:#fff; }
+  #status { font-size:12px; color:#666; min-height:1.4em; }
+  .samepal[hidden] { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <strong>Our story: test</strong>
+    <div class="seg" id="arr">
+      <button data-v="duo">Duo</button><button data-v="trio" class="on">Trio</button><button data-v="stack">Stacked</button>
+    </div>
+    <div class="seg" id="ori"><button data-v="p" class="on">Portrait</button><button data-v="l">Landscape</button></div>
+    <label class="check"><input type="checkbox" id="same" checked> Same colours for all maps</label>
+    <label class="samepal">Colours <select id="pal0"></select></label>
+    <div id="places"></div>
+    <label>Title <input id="title" value="Our story"></label>
+    <label>Subtitle <input id="subtitle" value="Three places, one love"></label>
+    <div class="row">
+      <label>Background <input id="mat" type="color" value="#f4efe6"></label>
+      <label>Zoom (km) <input id="km" type="number" value="4" min="1" max="60"></label>
+    </div>
+    <button class="go" id="go">Draw poster</button>
+    <button class="go" id="dl" style="background:#555">Download PNG</button>
+  </div>
+  <div class="stage"><canvas id="c"></canvas><div id="status"></div></div>
+</div>
+<script src="js/utils.js?v=50"></script>
+<script src="js/rng.js?v=50"></script>
+<script src="js/palettes.js?v=50"></script>
+<script src="js/geom.js?v=50"></script>
+<script src="js/painters.js?v=53"></script>
+<script src="js/mapPalettes.js?v=64"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@3/dist/pmtiles.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pbf@3/dist/pbf.js"></script>
+<script src="js/vendor/vector-tile.js?v=22"></script>
+<script src="js/protomapsAdapter.js?v=51"></script>
+<script src="js/protomapsFetch.js?v=52"></script>
+<script src="js/mapGeo.js?v=50"></script>
+<script src="js/mapRender.js?v=67"></script>
+<script>
+(function () {
+  const defaults = [
+    ['Amsterdam', 'Where we met · 2016', 'old-navy'],
+    ['Paris', 'Engaged · 2019', 'coral'],
+    ['Rome', 'Married · 2022', 'mauve'],
+  ];
+  const pals = MAP_PALETTES.concat(SOLID_PALETTES);
+  const opts = pals.map(p => `<option value="${p.id}">${p.name || p.label || p.id}</option>`).join('');
+  const $ = id => document.getElementById(id);
+  $('pal0').innerHTML = opts; $('pal0').value = 'old-navy';
+  $('places').innerHTML = defaults.map((d, i) => `
+    <div class="place" data-i="${i}">
+      <h4>Map ${i + 1}</h4>
+      <input class="q" value="${d[0]}" placeholder="Place">
+      <input class="line" value="${d[1]}" placeholder="Line, e.g. Where we met · 2016">
+      <select class="pal">${opts}</select>
+    </div>`).join('');
+  document.querySelectorAll('.place .pal').forEach((s, i) => { s.value = defaults[i][2]; });
+  let arrangement = 'trio', orient = 'p';
+  const seg = (id, set) => $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); set(b.dataset.v); syncUi(); draw();
+  });
+  seg('arr', v => arrangement = v); seg('ori', v => orient = v);
+  function syncUi() {
+    const n = MapRender.MULTI_ARRANGEMENTS[arrangement].count;
+    const same = $('same').checked;
+    document.querySelectorAll('.place').forEach((el, i) => {
+      el.hidden = i >= n; el.querySelector('.pal').hidden = same;
+    });
+    $('pal0').closest('label').hidden = !same;
+  }
+  $('same').addEventListener('change', () => { syncUi(); draw(); });
+  ['title', 'subtitle', 'mat', 'pal0'].forEach(id => $(id).addEventListener('change', draw));
+  document.querySelectorAll('.place input, .place select').forEach(el => el.addEventListener('change', draw));
+  $('km').addEventListener('change', draw);
+  $('go').addEventListener('click', draw);
+  $('dl').addEventListener('click', () => {
+    const a = document.createElement('a'); a.download = 'our-story.png'; a.href = $('c').toDataURL('image/png'); a.click();
+  });
+
+  const geoCache = {}, dataCache = {};
+  async function locate(q) {
+    if (geoCache[q]) return geoCache[q];
+    const r = await MapGeo.searchPlace(q, 'en');
+    if (!r.length) throw new Error('Place not found: ' + q);
+    return (geoCache[q] = { lat: +r[0].lat, lon: +r[0].lon, name: (r[0].name || q) });
+  }
+  function boundsFor(lat, lon, km) {
+    const dLat = km / 111 / 2, dLon = km / (111 * Math.cos(lat * Math.PI / 180)) / 2;
+    return { south: lat - dLat, north: lat + dLat, west: lon - dLon, east: lon + dLon };
+  }
+  let seq = 0;
+  async function draw() {
+    const my = ++seq;
+    const n = MapRender.MULTI_ARRANGEMENTS[arrangement].count;
+    const w = orient === 'p' ? 1500 : 2000, h = orient === 'p' ? 2000 : 1500;
+    const km = Math.max(1, +$('km').value || 4);
+    const same = $('same').checked;
+    $('status').textContent = 'Loading map data…';
+    try {
+      const els = [...document.querySelectorAll('.place')].slice(0, n);
+      const panels = [], labels = [];
+      for (const el of els) {
+        const q = el.querySelector('.q').value.trim() || 'Amsterdam';
+        const g = await locate(q);
+        // stack strips are wide: show more width so the map is not cropped too tight
+        const bounds = boundsFor(g.lat, g.lon, km);
+        const key = q + '|' + km;
+        if (!dataCache[key]) dataCache[key] = await ProtomapsFetch.fetchStreets(boundsFor(g.lat, g.lon, km * 1.8), MapGeo.classifyAreaTier(bounds), null);
+        panels.push({
+          bounds, streets: dataCache[key], buildings: [],
+          palette: getMapPalette(same ? $('pal0').value : el.querySelector('.pal').value),
+          mask: arrangement === 'trio' ? 'circle' : null, caption: { place: q }, pins: [],
+        });
+        labels.push({ place: q, line: el.querySelector('.line').value.trim() });
+      }
+      if (my !== seq) return;
+      const c = $('c'); c.width = w; c.height = h;
+      const p = new CanvasPainter(c.getContext('2d'), w, h);
+      MapRender.render(p, w, h, { multi: {
+        arrangement, panels, labels, matColor: $('mat').value,
+        title: $('title').value.trim(), subtitle: $('subtitle').value.trim(), font: 'eb-garamond-italic',
+      } });
+      $('status').textContent = '';
+    } catch (e) {
+      if (my === seq) $('status').textContent = 'Error: ' + e.message;
+    }
+  }
+  syncUi();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+})();
+</script>
+</body>
+</html>
