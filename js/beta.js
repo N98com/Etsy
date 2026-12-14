@@ -38,10 +38,10 @@
 
   var css = document.createElement('style');
   css.textContent = [
-    '.b-search{position:absolute;left:16px;right:78px;top:12px;z-index:6;display:flex;align-items:center;gap:10px;padding:13px 16px;',
+    '.b-search{position:absolute;left:16px;right:16px;top:10px;z-index:7;display:none;align-items:center;gap:10px;padding:12px 16px;',
     'background:rgba(250,248,243,.96);border:1px solid #CFC6B6;box-shadow:0 10px 24px -14px rgba(30,24,16,.45);font:15px/1.2 var(--sans, system-ui);color:#5E594F;cursor:text;text-align:left}',
     '.b-search svg{flex:none}',
-    '@media (min-width:900px){.b-search{display:none}}',
+    '@media (max-width:899px){html.b-has-search .b-search{display:flex}html.b-has-search .shop-stage:not(.is-full){padding-top:64px;box-sizing:border-box}html.b-has-search .shop-stage:not(.is-full) .stage-views,html.b-has-search .shop-stage:not(.is-full) .stage-expand{top:128px}}',
     '.b-ideas{margin:22px 0 6px}',
     '.b-ideas-h{margin:0 0 10px;font:500 11px/1 var(--mono, monospace);letter-spacing:.22em;text-transform:uppercase;color:#141414}',
     '.b-ideas-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}',
@@ -62,7 +62,7 @@
 
   function init() {
     var input = document.getElementById('locationSearchInput');
-    var stage = document.querySelector('.stage-frame') || document.querySelector('.shop-stage');
+    var stage = document.querySelector('.shop-stage');
     // 1. search bar on the map (phone, step I only)
     var pill = null, box = null, pop = null, here = null, eta = null;
     if (stage && input) {
@@ -163,7 +163,17 @@
     }
     // search bar only on step I
     var prev = window.N98OnStep;
-    window.N98OnStep = function (st) { if (prev) prev(st); if (pill) pill.hidden = st !== 0; setTimeout(ensure, 50); };
+    var step = 0;
+    function searchBar() {
+      var on = !!pill && step === 0 && (window.scrollY || document.documentElement.scrollTop || 0) < 12;
+      if (document.documentElement.classList.contains('b-has-search') !== on) {
+        document.documentElement.classList.toggle('b-has-search', on);
+        window.dispatchEvent(new Event('resize'));
+      }
+    }
+    window.addEventListener('scroll', searchBar, { passive: true });
+    searchBar();
+    window.N98OnStep = function (st) { if (prev) prev(st); step = st; searchBar(); setTimeout(ensure, 50); };
     // the designer re-renders parts of the page (language, results, palettes):
     // put back anything that was removed, and badge palette cards that appear later
     function ensure() {
@@ -173,7 +183,7 @@
         if (pop && !s2.contains(pop)) s2.insertBefore(pop, box && s2.contains(box) ? box : null);
         if (here && !s2.contains(here)) s2.insertBefore(here, pop && s2.contains(pop) ? pop : null);
       }
-      var st2 = document.querySelector('.stage-frame') || document.querySelector('.shop-stage');
+      var st2 = document.querySelector('.shop-stage');
       if (pill && st2 && !st2.contains(pill)) st2.appendChild(pill);
       var bar2 = document.querySelector('.buy-bar');
       if (eta && bar2 && !bar2.contains(eta)) bar2.insertBefore(eta, bar2.querySelector('.buy-row'));
