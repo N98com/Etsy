@@ -297,6 +297,7 @@ button.location-search-result:hover { background: var(--paper); }
 .palette-cat[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .palette-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .palette-solid-head { margin-top: 6px; }
+#shopSlotSolid:not([hidden]) { margin-bottom: 26px; }
 .map-palette-card[hidden], .map-palette-grid[hidden] { display: none; }
 @media (min-width: 900px) { .palette-cats { margin: 0 -44px; padding: 2px 44px 4px; flex-wrap: wrap; overflow: visible; } }
 .map-palette-card {
