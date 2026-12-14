@@ -1,5 +1,4 @@
-// N°98 Maps: preview of editor ideas taken from the Mapiful comparison.
-// Loaded only with ?beta=1 (see shop.html), so the live designer is unchanged.
+// N°98 Maps: editor extras taken from the Mapiful comparison (live since 14 Dec 2026; was ?beta=1).
 //   1. Search first: on a phone, step I starts with a search bar on top of the map.
 //   2. Delivery estimate: "Order today, delivered between … and …" in the buy bar.
 //   3. Start from an idea: one tap for a classic map, a heart, a circle or a diamond.
@@ -16,6 +15,16 @@
           order: 'Vandaag besteld, bezorgd tussen', and: 'en', here: 'Gebruik mijn huidige locatie', finding: 'Locatie zoeken…', popular: 'Populaire plekken', pick: 'Onze favoriet' },
     de: { search: 'Suche deine Stadt, Straße oder Adresse', idea: 'Oder starte mit einer Idee', classic: 'Klassisch', heart: 'Herz', circle: 'Kreis', diamond: 'Raute',
           order: 'Heute bestellt, geliefert zwischen', and: 'und', here: 'Meinen Standort verwenden', finding: 'Standort wird gesucht…', popular: 'Beliebte Orte', pick: 'Unser Favorit' },
+    fr: { search: 'Cherche ta ville, ta rue ou ton adresse', idea: 'Ou pars d\u2019une idée', classic: 'Classique', heart: 'Cœur', circle: 'Cercle', diamond: 'Losange',
+          order: 'Commandé aujourd\u2019hui, livré entre le', and: 'et le', here: 'Utiliser ma position actuelle', finding: 'Localisation…', popular: 'Lieux populaires', pick: 'Notre coup de cœur' },
+    it: { search: 'Cerca la tua città, via o indirizzo', idea: 'Oppure parti da un\u2019idea', classic: 'Classica', heart: 'Cuore', circle: 'Cerchio', diamond: 'Rombo',
+          order: 'Ordina oggi, consegna tra', and: 'e', here: 'Usa la mia posizione attuale', finding: 'Ricerca posizione…', popular: 'Luoghi popolari', pick: 'La nostra scelta' },
+    nb: { search: 'Søk etter by, gate eller adresse', idea: 'Eller start med en idé', classic: 'Klassisk', heart: 'Hjerte', circle: 'Sirkel', diamond: 'Rombe',
+          order: 'Bestill i dag, levert mellom', and: 'og', here: 'Bruk min nåværende posisjon', finding: 'Finner deg…', popular: 'Populære steder', pick: 'Vår favoritt' },
+    pl: { search: 'Wyszukaj miasto, ulicę lub adres', idea: 'Albo zacznij od pomysłu', classic: 'Klasyczna', heart: 'Serce', circle: 'Koło', diamond: 'Romb',
+          order: 'Zamów dziś, dostawa między', and: 'a', here: 'Użyj mojej lokalizacji', finding: 'Szukam lokalizacji…', popular: 'Popularne miejsca', pick: 'Nasz wybór' },
+    sv: { search: 'Sök din stad, gata eller adress', idea: 'Eller börja med en idé', classic: 'Klassisk', heart: 'Hjärta', circle: 'Cirkel', diamond: 'Romb',
+          order: 'Beställ i dag, levereras mellan', and: 'och', here: 'Använd min nuvarande plats', finding: 'Hittar dig…', popular: 'Populära platser', pick: 'Vår favorit' },
   };
   var t = TXT[lang] || TXT.en;
   var LOCALE = { nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', sv: 'sv-SE', nb: 'nb-NO', pl: 'pl-PL' }[lang] || 'en-GB';
@@ -123,7 +132,7 @@
       slot.insertBefore(here, slot.querySelector('.b-ideas'));
     }
     if (slot && input) {
-      var POP = { nl: ['Amsterdam', 'Rotterdam', 'Utrecht', 'Den Haag', 'Haarlem', 'Groningen'], de: ['Berlin', 'Hamburg', 'München', 'Köln', 'Wien', 'Zürich'],
+      var POP = { fr: ['Paris', 'Lyon', 'Marseille', 'Bruxelles', 'Nice', 'Bordeaux'], it: ['Roma', 'Milano', 'Firenze', 'Venezia', 'Napoli', 'Torino'], nb: ['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Tromsø', 'København'], sv: ['Stockholm', 'Göteborg', 'Malmö', 'Uppsala', 'Köpenhamn', 'Oslo'], pl: ['Warszawa', 'Kraków', 'Gdańsk', 'Wrocław', 'Poznań', 'Łódź'], nl: ['Amsterdam', 'Rotterdam', 'Utrecht', 'Den Haag', 'Haarlem', 'Groningen'], de: ['Berlin', 'Hamburg', 'München', 'Köln', 'Wien', 'Zürich'],
                   us: ['New York', 'Chicago', 'San Francisco', 'Boston', 'Los Angeles', 'Austin'], en: ['London', 'Paris', 'New York', 'Amsterdam', 'Rome', 'Barcelona'] };
       pop = document.createElement('div'); pop.className = 'b-pop';
       pop.innerHTML = '<p class="b-ideas-h"></p><div class="b-pop-row"></div>';
@@ -142,7 +151,7 @@
     });
     // 2. delivery estimate in the buy bar
     var bar = document.querySelector('.buy-bar');
-    if (bar) {
+    if (bar && !/[?&]studio=1\b/.test(location.search)) {
       var us = iso === 'USD';
       var from = addWorkdays(new Date(), us ? 5 : 3), to = addWorkdays(new Date(), us ? 10 : 7);
       eta = document.createElement('p'); eta.className = 'b-eta';
