@@ -479,6 +479,7 @@
     const layoutTabsEl = document.getElementById('layoutTabs');
     if (layoutTabsEl) layoutTabsEl.addEventListener('click', e => { if (e.isTrusted) layoutChosen = true; });
     function matForFrame(id) {
+      return; // Dec 2026: Fade stays the layout when a frame is chosen (Bram); the old switch to Frame is kept below for reference
       if (id === 'none' || layoutChosen || !layoutTabsEl) return;
       const active = layoutTabsEl.querySelector('.active');
       const cur = active && active.dataset.layoutId;

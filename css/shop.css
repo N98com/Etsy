@@ -273,7 +273,9 @@ button.location-search-result:hover { background: var(--paper); }
 }
 .ratio-tabs button:hover { border-color: var(--ink); }
 .ratio-tabs button.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-#fontTabs button { font-size: 17px; min-height: 48px; }
+/* typefaces: compact grid of three, each name in its own face */
+#fontTabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+#fontTabs button { font-size: 12.5px; line-height: 1.1; min-height: 38px; padding: 4px 4px; }
 .color-row { margin-top: 12px; }
 .color-row label { margin: 0; flex: 1 1 auto; }
 
