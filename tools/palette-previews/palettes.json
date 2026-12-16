@@ -1,48 +1,952 @@
 [
  {
-  "bg": "#0d0d0d",
-  "water": "#175c46",
-  "park": "#242424",
-  "road": "#c9a227",
-  "roadMinor": "#7a6636",
-  "text": "#c9a227",
-  "id": "e0-huidig",
-  "name": "Emerald Gold Noir (nu)"
+  "id": "f01",
+  "name": "01 Oat Mist",
+  "gradDir": "diag",
+  "bg": "#efe8dc",
+  "bgStops": [
+   "#efe8dc",
+   "#dfe4e2"
+  ],
+  "water": "#e5d8c1",
+  "waterStops": [
+   "#e5d8c1",
+   "#cbd4d0"
+  ],
+  "park": "#efe8dc",
+  "road": "#403e31",
+  "roadMinor": "#9c9a91",
+  "text": "#403e31"
  },
  {
-  "bg": "#0d0d0d",
-  "water": "#175c46",
-  "park": "#242424",
-  "road": "#c9a227",
-  "roadMinor": "#7a6636",
-  "text": "#c9a227",
-  "id": "e1-dunner-1",
-  "name": "Emerald Gold Noir dunner 1",
-  "waterInset": 0.0008,
-  "riverScale": 0.7
+  "id": "f02",
+  "name": "02 Blush Sand",
+  "gradDir": "vertical",
+  "bg": "#f3e3dc",
+  "bgStops": [
+   "#f3e3dc",
+   "#eee6d6"
+  ],
+  "water": "#ecccbe",
+  "waterStops": [
+   "#ecccbe",
+   "#e5d7ba"
+  ],
+  "park": "#f3e3dc",
+  "road": "#4f3823",
+  "roadMinor": "#a89787",
+  "text": "#4f3823"
  },
  {
-  "bg": "#0d0d0d",
-  "water": "#175c46",
-  "park": "#242424",
-  "road": "#c9a227",
-  "roadMinor": "#7a6636",
-  "text": "#c9a227",
-  "id": "e2-dunner-2",
-  "name": "Emerald Gold Noir dunner 2",
-  "waterInset": 0.0014,
-  "riverScale": 0.6
+  "id": "f03",
+  "name": "03 Powder Lilac",
+  "gradDir": "diag",
+  "bg": "#e6e9f2",
+  "bgStops": [
+   "#e6e9f2",
+   "#ece2ef"
+  ],
+  "water": "#ccd3e6",
+  "waterStops": [
+   "#ccd3e6",
+   "#ddc9e3"
+  ],
+  "park": "#e6e9f2",
+  "road": "#372c49",
+  "roadMinor": "#9992a5",
+  "text": "#372c49"
  },
  {
-  "bg": "#0d0d0d",
-  "water": "#175c46",
-  "park": "#242424",
-  "road": "#c9a227",
-  "roadMinor": "#7a6636",
-  "text": "#c9a227",
-  "id": "e3-dunner-3",
-  "name": "Emerald Gold Noir dunner 3",
-  "waterInset": 0.0022,
-  "riverScale": 0.5
+  "id": "f04",
+  "name": "04 Pistachio Cream",
+  "gradDir": "horizontal",
+  "bg": "#e9eedc",
+  "bgStops": [
+   "#e9eedc",
+   "#f3ecd9"
+  ],
+  "water": "#dae4c2",
+  "waterStops": [
+   "#dae4c2",
+   "#ecdfbb"
+  ],
+  "park": "#e9eedc",
+  "road": "#4c4a27",
+  "roadMinor": "#a5a48a",
+  "text": "#4c4a27"
+ },
+ {
+  "id": "f05",
+  "name": "05 Apricot Haze",
+  "gradDir": "diag",
+  "bg": "#f6e4d2",
+  "bgStops": [
+   "#f6e4d2",
+   "#f3dcd3"
+  ],
+  "water": "#f3d2b1",
+  "waterStops": [
+   "#f3d2b1",
+   "#eec4b4"
+  ],
+  "park": "#f6e4d2",
+  "road": "#58331a",
+  "roadMinor": "#ae927f",
+  "text": "#58331a"
+ },
+ {
+  "id": "f06",
+  "name": "06 Sea Glass",
+  "gradDir": "vertical",
+  "bg": "#dfece8",
+  "bgStops": [
+   "#dfece8",
+   "#e5ebf1"
+  ],
+  "water": "#c7dfd8",
+  "waterStops": [
+   "#c7dfd8",
+   "#cbd8e5"
+  ],
+  "park": "#dfece8",
+  "road": "#2f4545",
+  "roadMinor": "#91a1a1",
+  "text": "#2f4545"
+ },
+ {
+  "id": "f07",
+  "name": "07 Butter Linen",
+  "gradDir": "diag",
+  "bg": "#f5eed3",
+  "bgStops": [
+   "#f5eed3",
+   "#efe6da"
+  ],
+  "water": "#f1e4b2",
+  "waterStops": [
+   "#f1e4b2",
+   "#e6d5bf"
+  ],
+  "park": "#f5eed3",
+  "road": "#54441e",
+  "roadMinor": "#ab9f83",
+  "text": "#54441e"
+ },
+ {
+  "id": "f08",
+  "name": "08 Fog Lavender",
+  "gradDir": "horizontal",
+  "bg": "#e4e2ea",
+  "bgStops": [
+   "#e4e2ea",
+   "#dde4e6"
+  ],
+  "water": "#d0ccdb",
+  "waterStops": [
+   "#d0ccdb",
+   "#c7d4d7"
+  ],
+  "park": "#e4e2ea",
+  "road": "#313741",
+  "roadMinor": "#91969d",
+  "text": "#313741"
+ },
+ {
+  "id": "f09",
+  "name": "09 Rose Quartz",
+  "gradDir": "diag",
+  "bg": "#f1dfe1",
+  "bgStops": [
+   "#f1dfe1",
+   "#e9e1ea"
+  ],
+  "water": "#e7c4c8",
+  "waterStops": [
+   "#e7c4c8",
+   "#dacbdc"
+  ],
+  "park": "#f1dfe1",
+  "road": "#472c36",
+  "roadMinor": "#a28f96",
+  "text": "#472c36"
+ },
+ {
+  "id": "f10",
+  "name": "10 Sage Morning",
+  "gradDir": "vertical",
+  "bg": "#e1e7da",
+  "bgStops": [
+   "#e1e7da",
+   "#ece8dd"
+  ],
+  "water": "#cfdac3",
+  "waterStops": [
+   "#cfdac3",
+   "#e0d9c4"
+  ],
+  "park": "#e1e7da",
+  "road": "#40432e",
+  "roadMinor": "#9b9e8e",
+  "text": "#40432e"
+ },
+ {
+  "id": "f11",
+  "name": "11 Pearl Blue",
+  "gradDir": "diag",
+  "bg": "#e2eaf1",
+  "bgStops": [
+   "#e2eaf1",
+   "#efece6"
+  ],
+  "water": "#c7d8e6",
+  "waterStops": [
+   "#c7d8e6",
+   "#e1dbce"
+  ],
+  "park": "#e2eaf1",
+  "road": "#353d40",
+  "roadMinor": "#979d9f",
+  "text": "#353d40"
+ },
+ {
+  "id": "f12",
+  "name": "12 Peach Fog",
+  "gradDir": "horizontal",
+  "bg": "#f4e2d8",
+  "bgStops": [
+   "#f4e2d8",
+   "#ece4e4"
+  ],
+  "water": "#eeccb9",
+  "waterStops": [
+   "#eeccb9",
+   "#ddcdcd"
+  ],
+  "park": "#f4e2d8",
+  "road": "#4d3126",
+  "roadMinor": "#a7938b",
+  "text": "#4d3126"
+ },
+ {
+  "id": "f13",
+  "name": "13 Celadon Paper",
+  "gradDir": "diag",
+  "bg": "#dde9e1",
+  "bgStops": [
+   "#dde9e1",
+   "#eaeedf"
+  ],
+  "water": "#c6dccd",
+  "waterStops": [
+   "#c6dccd",
+   "#dbe3c6"
+  ],
+  "park": "#dde9e1",
+  "road": "#33462d",
+  "roadMinor": "#94a18f",
+  "text": "#33462d"
+ },
+ {
+  "id": "f14",
+  "name": "14 Wheat Field",
+  "gradDir": "vertical",
+  "bg": "#efe3c9",
+  "bgStops": [
+   "#efe3c9",
+   "#eadfcf"
+  ],
+  "water": "#ead6ab",
+  "waterStops": [
+   "#ead6ab",
+   "#e1cfb4"
+  ],
+  "park": "#efe3c9",
+  "road": "#4e3e20",
+  "roadMinor": "#a5987f",
+  "text": "#4e3e20"
+ },
+ {
+  "id": "f15",
+  "name": "15 Mauve Dust",
+  "gradDir": "diag",
+  "bg": "#eadde3",
+  "bgStops": [
+   "#eadde3",
+   "#e2dcd6"
+  ],
+  "water": "#ddc5d0",
+  "waterStops": [
+   "#ddc5d0",
+   "#d4cac0"
+  ],
+  "park": "#eadde3",
+  "road": "#413030",
+  "roadMinor": "#9c8f8f",
+  "text": "#413030"
+ },
+ {
+  "id": "f16",
+  "name": "16 Ice Mint",
+  "gradDir": "horizontal",
+  "bg": "#e0f0ec",
+  "bgStops": [
+   "#e0f0ec",
+   "#e8eef3"
+  ],
+  "water": "#c6e5dd",
+  "waterStops": [
+   "#c6e5dd",
+   "#cedce7"
+  ],
+  "park": "#e0f0ec",
+  "road": "#2b474a",
+  "roadMinor": "#91a3a5",
+  "text": "#2b474a"
+ },
+ {
+  "id": "f17",
+  "name": "17 Lemon Chalk",
+  "gradDir": "diag",
+  "bg": "#f2f0d8",
+  "bgStops": [
+   "#f2f0d8",
+   "#e7ece0"
+  ],
+  "water": "#ebe7ba",
+  "waterStops": [
+   "#ebe7ba",
+   "#d6dfc8"
+  ],
+  "park": "#f2f0d8",
+  "road": "#474b27",
+  "roadMinor": "#a2a58b",
+  "text": "#474b27"
+ },
+ {
+  "id": "f18",
+  "name": "18 Clay Blush",
+  "gradDir": "vertical",
+  "bg": "#ecd9cf",
+  "bgStops": [
+   "#ecd9cf",
+   "#e6dccf"
+  ],
+  "water": "#e4c4b3",
+  "waterStops": [
+   "#e4c4b3",
+   "#dccbb6"
+  ],
+  "park": "#ecd9cf",
+  "road": "#493625",
+  "roadMinor": "#a19183",
+  "text": "#493625"
+ },
+ {
+  "id": "f19",
+  "name": "19 Periwinkle Air",
+  "gradDir": "diag",
+  "bg": "#e0e4f3",
+  "bgStops": [
+   "#e0e4f3",
+   "#e6ecf0"
+  ],
+  "water": "#c3ccea",
+  "waterStops": [
+   "#c3ccea",
+   "#cedae3"
+  ],
+  "park": "#e0e4f3",
+  "road": "#27344e",
+  "roadMinor": "#8e97a8",
+  "text": "#27344e"
+ },
+ {
+  "id": "f20",
+  "name": "20 Almond Milk",
+  "gradDir": "horizontal",
+  "bg": "#f1e9de",
+  "bgStops": [
+   "#f1e9de",
+   "#e9e3d8"
+  ],
+  "water": "#e8d8c2",
+  "waterStops": [
+   "#e8d8c2",
+   "#ddd3c0"
+  ],
+  "park": "#f1e9de",
+  "road": "#4a3d28",
+  "roadMinor": "#a49a8a",
+  "text": "#4a3d28"
+ },
+ {
+  "id": "f21",
+  "name": "21 Seafoam Sand",
+  "gradDir": "diag",
+  "bg": "#e2ede3",
+  "bgStops": [
+   "#e2ede3",
+   "#efe7d7"
+  ],
+  "water": "#cae0cc",
+  "waterStops": [
+   "#cae0cc",
+   "#e7d8bb"
+  ],
+  "park": "#e2ede3",
+  "road": "#41452d",
+  "roadMinor": "#9da08e",
+  "text": "#41452d"
+ },
+ {
+  "id": "f22",
+  "name": "22 Heather Grey",
+  "gradDir": "vertical",
+  "bg": "#e5e1e6",
+  "bgStops": [
+   "#e5e1e6",
+   "#dfe1df"
+  ],
+  "water": "#d4cdd6",
+  "waterStops": [
+   "#d4cdd6",
+   "#ccd0cc"
+  ],
+  "park": "#e5e1e6",
+  "road": "#393839",
+  "roadMinor": "#969596",
+  "text": "#393839"
+ },
+ {
+  "id": "f23",
+  "name": "23 Coral Whisper",
+  "gradDir": "diag",
+  "bg": "#f6e0da",
+  "bgStops": [
+   "#f6e0da",
+   "#f2e8de"
+  ],
+  "water": "#f1c6ba",
+  "waterStops": [
+   "#f1c6ba",
+   "#e9d5c2"
+  ],
+  "park": "#f6e0da",
+  "road": "#55311f",
+  "roadMinor": "#ac9387",
+  "text": "#55311f"
+ },
+ {
+  "id": "f24",
+  "name": "24 Glacier Sage",
+  "gradDir": "horizontal",
+  "bg": "#e1ebea",
+  "bgStops": [
+   "#e1ebea",
+   "#e3e8dc"
+  ],
+  "water": "#cadddb",
+  "waterStops": [
+   "#cadddb",
+   "#d2dbc5"
+  ],
+  "park": "#e1ebea",
+  "road": "#314233",
+  "roadMinor": "#929e94",
+  "text": "#314233"
+ },
+ {
+  "id": "f25",
+  "name": "25 Vanilla Rose",
+  "gradDir": "diag",
+  "bg": "#f4ebe0",
+  "bgStops": [
+   "#f4ebe0",
+   "#f0e0e3"
+  ],
+  "water": "#ecd9c2",
+  "waterStops": [
+   "#ecd9c2",
+   "#e5c6cc"
+  ],
+  "park": "#f4ebe0",
+  "road": "#4f2e26",
+  "roadMinor": "#a9938d",
+  "text": "#4f2e26"
+ },
+ {
+  "id": "f26",
+  "name": "26 Ink Slate",
+  "gradDir": "diag",
+  "bg": "#151c26",
+  "bgStops": [
+   "#151c26",
+   "#2a3340"
+  ],
+  "water": "#0d1118",
+  "waterStops": [
+   "#0d1118",
+   "#1a2028"
+  ],
+  "park": "#151c26",
+  "road": "#dde0e5",
+  "roadMinor": "#7e848c",
+  "text": "#dde0e5"
+ },
+ {
+  "id": "f27",
+  "name": "27 Spruce Night",
+  "gradDir": "vertical",
+  "bg": "#0f2421",
+  "bgStops": [
+   "#0f2421",
+   "#1f3a36"
+  ],
+  "water": "#091614",
+  "waterStops": [
+   "#091614",
+   "#132421"
+  ],
+  "park": "#0f2421",
+  "road": "#d3e2e0",
+  "roadMinor": "#758886",
+  "text": "#d3e2e0"
+ },
+ {
+  "id": "f28",
+  "name": "28 Aubergine Smoke",
+  "gradDir": "diag",
+  "bg": "#21161f",
+  "bgStops": [
+   "#21161f",
+   "#3a2836"
+  ],
+  "water": "#140e13",
+  "waterStops": [
+   "#140e13",
+   "#241921"
+  ],
+  "park": "#21161f",
+  "road": "#e2dae0",
+  "roadMinor": "#887c85",
+  "text": "#e2dae0"
+ },
+ {
+  "id": "f29",
+  "name": "29 Espresso Cocoa",
+  "gradDir": "horizontal",
+  "bg": "#1c1410",
+  "bgStops": [
+   "#1c1410",
+   "#3a2a20"
+  ],
+  "water": "#110c0a",
+  "waterStops": [
+   "#110c0a",
+   "#241a14"
+  ],
+  "park": "#1c1410",
+  "road": "#e0d7d3",
+  "roadMinor": "#867b76",
+  "text": "#e0d7d3"
+ },
+ {
+  "id": "f30",
+  "name": "30 Storm Petrol",
+  "gradDir": "diag",
+  "bg": "#12232a",
+  "bgStops": [
+   "#12232a",
+   "#283c44"
+  ],
+  "water": "#0b161a",
+  "waterStops": [
+   "#0b161a",
+   "#19252a"
+  ],
+  "park": "#12232a",
+  "road": "#dce4e7",
+  "roadMinor": "#7d8a8f",
+  "text": "#dce4e7"
+ },
+ {
+  "id": "f31",
+  "name": "31 Moss Shadow",
+  "gradDir": "vertical",
+  "bg": "#1a2116",
+  "bgStops": [
+   "#1a2116",
+   "#2f3a26"
+  ],
+  "water": "#10140e",
+  "waterStops": [
+   "#10140e",
+   "#1d2418"
+  ],
+  "park": "#1a2116",
+  "road": "#dde2d9",
+  "roadMinor": "#80887c",
+  "text": "#dde2d9"
+ },
+ {
+  "id": "f32",
+  "name": "32 Oxblood Dusk",
+  "gradDir": "diag",
+  "bg": "#24100f",
+  "bgStops": [
+   "#24100f",
+   "#40201c"
+  ],
+  "water": "#160a09",
+  "waterStops": [
+   "#160a09",
+   "#281411"
+  ],
+  "park": "#24100f",
+  "road": "#e4d5d3",
+  "roadMinor": "#8b7674",
+  "text": "#e4d5d3"
+ },
+ {
+  "id": "f33",
+  "name": "33 Indigo Ink",
+  "gradDir": "horizontal",
+  "bg": "#131530",
+  "bgStops": [
+   "#131530",
+   "#272b52"
+  ],
+  "water": "#0c0d1e",
+  "waterStops": [
+   "#0c0d1e",
+   "#181b33"
+  ],
+  "park": "#131530",
+  "road": "#e1e2ec",
+  "roadMinor": "#7f8196",
+  "text": "#e1e2ec"
+ },
+ {
+  "id": "f34",
+  "name": "34 Graphite Rose",
+  "gradDir": "diag",
+  "bg": "#1e1a1c",
+  "bgStops": [
+   "#1e1a1c",
+   "#3a2c31"
+  ],
+  "water": "#131011",
+  "waterStops": [
+   "#131011",
+   "#241b1e"
+  ],
+  "park": "#1e1a1c",
+  "road": "#e1dddf",
+  "roadMinor": "#868083",
+  "text": "#e1dddf"
+ },
+ {
+  "id": "f35",
+  "name": "35 Deep Pine",
+  "gradDir": "vertical",
+  "bg": "#0e1c17",
+  "bgStops": [
+   "#0e1c17",
+   "#22382d"
+  ],
+  "water": "#09110e",
+  "waterStops": [
+   "#09110e",
+   "#15231c"
+  ],
+  "park": "#0e1c17",
+  "road": "#d2dfd9",
+  "roadMinor": "#75847e",
+  "text": "#d2dfd9"
+ },
+ {
+  "id": "f36",
+  "name": "36 Steel Night",
+  "gradDir": "diag",
+  "bg": "#171b20",
+  "bgStops": [
+   "#171b20",
+   "#30363e"
+  ],
+  "water": "#0e1114",
+  "waterStops": [
+   "#0e1114",
+   "#1e2126"
+  ],
+  "park": "#171b20",
+  "road": "#dfe0e3",
+  "roadMinor": "#828489",
+  "text": "#dfe0e3"
+ },
+ {
+  "id": "f37",
+  "name": "37 Bronze Dusk",
+  "gradDir": "horizontal",
+  "bg": "#1f1a12",
+  "bgStops": [
+   "#1f1a12",
+   "#3d3220"
+  ],
+  "water": "#13100b",
+  "waterStops": [
+   "#13100b",
+   "#261f14"
+  ],
+  "park": "#1f1a12",
+  "road": "#e1ddd5",
+  "roadMinor": "#888277",
+  "text": "#e1ddd5"
+ },
+ {
+  "id": "f38",
+  "name": "38 Midnight Sage",
+  "gradDir": "diag",
+  "bg": "#141c19",
+  "bgStops": [
+   "#141c19",
+   "#2b3a33"
+  ],
+  "water": "#0c1110",
+  "waterStops": [
+   "#0c1110",
+   "#1b2420"
+  ],
+  "park": "#141c19",
+  "road": "#dae0dd",
+  "roadMinor": "#7d8682",
+  "text": "#dae0dd"
+ },
+ {
+  "id": "f39",
+  "name": "39 Ash Plum",
+  "gradDir": "vertical",
+  "bg": "#1c1820",
+  "bgStops": [
+   "#1c1820",
+   "#352d3a"
+  ],
+  "water": "#110f14",
+  "waterStops": [
+   "#110f14",
+   "#211c24"
+  ],
+  "park": "#1c1820",
+  "road": "#e0dde2",
+  "roadMinor": "#848088",
+  "text": "#e0dde2"
+ },
+ {
+  "id": "f40",
+  "name": "40 Navy Fog",
+  "gradDir": "diag",
+  "bg": "#111a2b",
+  "bgStops": [
+   "#111a2b",
+   "#2c3a4f"
+  ],
+  "water": "#0b101b",
+  "waterStops": [
+   "#0b101b",
+   "#1b2431"
+  ],
+  "park": "#111a2b",
+  "road": "#e0e4ea",
+  "roadMinor": "#7f8793",
+  "text": "#e0e4ea"
+ },
+ {
+  "id": "f41",
+  "name": "41 Cedar Smoke",
+  "gradDir": "horizontal",
+  "bg": "#1e1612",
+  "bgStops": [
+   "#1e1612",
+   "#3b2b22"
+  ],
+  "water": "#130e0b",
+  "waterStops": [
+   "#130e0b",
+   "#251b15"
+  ],
+  "park": "#1e1612",
+  "road": "#e0d9d5",
+  "roadMinor": "#867c78",
+  "text": "#e0d9d5"
+ },
+ {
+  "id": "f42",
+  "name": "42 Abyss Teal",
+  "gradDir": "diag",
+  "bg": "#0a1a1d",
+  "bgStops": [
+   "#0a1a1d",
+   "#18363b"
+  ],
+  "water": "#061012",
+  "waterStops": [
+   "#061012",
+   "#0f2125"
+  ],
+  "park": "#0a1a1d",
+  "road": "#cbdee1",
+  "roadMinor": "#6e8386",
+  "text": "#cbdee1"
+ },
+ {
+  "id": "f43",
+  "name": "43 Charcoal Olive",
+  "gradDir": "vertical",
+  "bg": "#1a1b15",
+  "bgStops": [
+   "#1a1b15",
+   "#34362a"
+  ],
+  "water": "#10110d",
+  "waterStops": [
+   "#10110d",
+   "#20211a"
+  ],
+  "park": "#1a1b15",
+  "road": "#ddded9",
+  "roadMinor": "#82837c",
+  "text": "#ddded9"
+ },
+ {
+  "id": "f44",
+  "name": "44 Wine Slate",
+  "gradDir": "diag",
+  "bg": "#1d1419",
+  "bgStops": [
+   "#1d1419",
+   "#2f2a33"
+  ],
+  "water": "#120c0f",
+  "waterStops": [
+   "#120c0f",
+   "#1d1a20"
+  ],
+  "park": "#1d1419",
+  "road": "#dcd8dc",
+  "roadMinor": "#817c81",
+  "text": "#dcd8dc"
+ },
+ {
+  "id": "f45",
+  "name": "45 Arctic Night",
+  "gradDir": "horizontal",
+  "bg": "#0f1820",
+  "bgStops": [
+   "#0f1820",
+   "#223646"
+  ],
+  "water": "#090f14",
+  "waterStops": [
+   "#090f14",
+   "#15212b"
+  ],
+  "park": "#0f1820",
+  "road": "#d6dee4",
+  "roadMinor": "#77828c",
+  "text": "#d6dee4"
+ },
+ {
+  "id": "f46",
+  "name": "46 Mocha Rose",
+  "gradDir": "diag",
+  "bg": "#22191a",
+  "bgStops": [
+   "#22191a",
+   "#43302e"
+  ],
+  "water": "#151010",
+  "waterStops": [
+   "#151010",
+   "#2a1e1d"
+  ],
+  "park": "#22191a",
+  "road": "#e6e0e0",
+  "roadMinor": "#8c8282",
+  "text": "#e6e0e0"
+ },
+ {
+  "id": "f47",
+  "name": "47 Thunder Blue",
+  "gradDir": "vertical",
+  "bg": "#161b24",
+  "bgStops": [
+   "#161b24",
+   "#262f42"
+  ],
+  "water": "#0e1116",
+  "waterStops": [
+   "#0e1116",
+   "#181d29"
+  ],
+  "park": "#161b24",
+  "road": "#dbdee5",
+  "roadMinor": "#7c828c",
+  "text": "#dbdee5"
+ },
+ {
+  "id": "f48",
+  "name": "48 Forest Ink",
+  "gradDir": "diag",
+  "bg": "#10181a",
+  "bgStops": [
+   "#10181a",
+   "#1f3130"
+  ],
+  "water": "#0a0f10",
+  "waterStops": [
+   "#0a0f10",
+   "#131e1e"
+  ],
+  "park": "#10181a",
+  "road": "#d1dbdb",
+  "roadMinor": "#748080",
+  "text": "#d1dbdb"
+ },
+ {
+  "id": "f49",
+  "name": "49 Iron Clay",
+  "gradDir": "horizontal",
+  "bg": "#1d1715",
+  "bgStops": [
+   "#1d1715",
+   "#3b2b25"
+  ],
+  "water": "#120e0d",
+  "waterStops": [
+   "#120e0d",
+   "#251b17"
+  ],
+  "park": "#1d1715",
+  "road": "#e0dad8",
+  "roadMinor": "#867e7a",
+  "text": "#e0dad8"
+ },
+ {
+  "id": "f50",
+  "name": "50 Night Lilac",
+  "gradDir": "diag",
+  "bg": "#17141f",
+  "bgStops": [
+   "#17141f",
+   "#2d2840"
+  ],
+  "water": "#0e0c13",
+  "waterStops": [
+   "#0e0c13",
+   "#1c1928"
+  ],
+  "park": "#17141f",
+  "road": "#dcdae3",
+  "roadMinor": "#7f7c8a",
+  "text": "#dcdae3"
  }
 ]
