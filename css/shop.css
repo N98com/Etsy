@@ -701,26 +701,26 @@ html.is-hero #locationCanvas.hero-draw {
 }
 
 /* ---------- Pins step: icons, one status line, your pins, colour and size ---------- */
-.ux2 #unitPins .pin-old-buttons { display: none; }
-.ux2 #pinIconTabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.ux2 #pinIconTabs button {
+html.pins2 #unitPins .pin-old-buttons { display: none; }
+html.pins2 #pinIconTabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+html.pins2 #pinIconTabs button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   min-height: 60px; padding: 6px 2px; font-size: 11px; line-height: 1.1; text-align: center;
 }
-.ux2 #pinIconTabs button canvas, .ux2 #pinIconTabs button svg, .ux2 #pinIconTabs button img { margin: 0 !important; }
-.ux2 #pinIconTabs button.active { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.ux2 .pin-status {
+html.pins2 #pinIconTabs button canvas, html.pins2 #pinIconTabs button svg, html.pins2 #pinIconTabs button img { margin: 0 !important; }
+html.pins2 #pinIconTabs button.active { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+html.pins2 .pin-status {
   margin: 2px 0 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: rgba(30, 53, 41, 0.06);
   font-size: 13.5px; line-height: 1.4; color: var(--ink);
 }
-.ux2 #unitPins .pin-list { margin-top: 0; }
-.ux2 .pin-style { display: flex; align-items: center; gap: 16px; }
-.ux2 .pin-style-col { display: flex; align-items: center; gap: 10px; flex: none; margin: 0; }
-.ux2 .pin-style-col span, .ux2 .pin-style #pinSizeRow label {
+html.pins2 #unitPins .pin-list { margin-top: 0; }
+html.pins2 .pin-style { display: flex; align-items: center; gap: 16px; }
+html.pins2 .pin-style-col { display: flex; align-items: center; gap: 10px; flex: none; margin: 0; }
+html.pins2 .pin-style-col span, html.pins2 .pin-style #pinSizeRow label {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2);
 }
-.ux2 .pin-style #pinSizeRow { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; margin: 0; }
-.ux2 .pin-style #pinSizeRow input { flex: 1 1 auto; min-width: 0; }
-.ux2 .pin-by-address .row { margin-top: 10px; }
-.ux2 .pin-style #pinSizeRow label { white-space: nowrap; }
-.ux2 .pin-style #pinColorInput { width: 34px !important; height: 34px !important; min-height: 0 !important; flex: none; }
+html.pins2 .pin-style #pinSizeRow { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; margin: 0; }
+html.pins2 .pin-style #pinSizeRow input { flex: 1 1 auto; min-width: 0; }
+html.pins2 .pin-by-address .row { margin-top: 10px; }
+html.pins2 .pin-style #pinSizeRow label { white-space: nowrap; }
+html.pins2 .pin-style #pinColorInput { width: 34px !important; height: 34px !important; min-height: 0 !important; flex: none; }

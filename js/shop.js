@@ -1116,9 +1116,18 @@
       // Tapping the map places a pin straight away (window.N98TapPlaces in step Pins), so no
       // "Place a pin" / "Remove pins" buttons: each pin in the list has its own ×.
       // Order: icons, one status line, your pins, then colour and size; address search folded away.
+      const PINS2 = /[?&]multi=1\b/.test(window.location.search); // test link only, until Bram approves
+      if (PINS2) document.documentElement.classList.add('pins2');
+      if (!PINS2 && iconRow && addBtn) iconRow.addEventListener('click', e => {
+        if (!e.target.closest('button')) return;
+        const pp = window.LocationApp && window.LocationApp.getPins ? window.LocationApp.getPins() : null;
+        const hasSelected = pp && pp.selected != null && pp.selected >= 0;
+        if (!addBtn.classList.contains('active') && !hasSelected) addBtn.click();
+      });
       const hint = $('pinsHint');
-      if (hint) { hint.textContent = 'Tap the map to place a pin. Pick an icon first if you like.'; hint.dataset.text = hint.textContent; hint.classList.add('pin-status'); }
-      if (unitPins) {
+      if (hint && !PINS2) { hint.textContent = 'Choose an icon, then tap the spot on the map. You can drag it afterwards.'; hint.dataset.text = hint.textContent; }
+      if (hint && PINS2) { hint.textContent = 'Tap the map to place a pin. Pick an icon first if you like.'; hint.dataset.text = hint.textContent; hint.classList.add('pin-status'); }
+      if (unitPins && PINS2) {
         const txtRow = $('pinTextRow'), list = $('shopPinList');
         if (txtRow) iconRow.after(txtRow);
         if (hint) (txtRow || iconRow).after(hint);
@@ -1143,7 +1152,7 @@
       if (bbtn) bbtn.addEventListener('click', () => goTo(step - 1, true));
       window.N98OnStep = st => {
         const locked = st >= 4;
-        window.N98TapPlaces = st === 4;
+        window.N98TapPlaces = st === 4 && document.documentElement.classList.contains('pins2');
         const bb = $('uxBackBtn'); if (bb) bb.hidden = st === 0;
         tabs.forEach((t, k) => t.classList.toggle('past', k < st));
         window.N98MapLocked = locked;

@@ -36,10 +36,31 @@
       '.mx-in:focus { outline:none; border-color:var(--ink); }',
       '.mx-same { display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; }',
       '.mx-same input { width:18px; height:18px; accent-color:var(--accent); margin:0; }',
+      '.mx-sets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }',
+      '.mx-set { display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 6px; border:1px solid var(--line-strong); background:transparent; cursor:pointer; font:inherit; font-size:12px; color:var(--ink); }',
+      '.mx-set.active { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }',
+      '.mx-set .sw { display:flex; gap:3px; } .mx-set .sw i { position:relative; width:20px; height:26px; display:block; overflow:hidden; }',
+      '.mx-set .sw i b { position:absolute; left:-4px; right:-4px; top:55%; height:2px; transform:rotate(-24deg); opacity:.9; }',
+      '.mx-sets-hint { margin:6px 0 0; font-size:12px; color:var(--mute); }',
       'html.mx-on .ux-say, html.mx-on #shopSlotCaption, html.mx-on #shopSlotMask, html.mx-on #shopSlotLayout, html.mx-on .b-ideas, html.mx-on .mx-hide { display:none !important; }'
     ].join('\n');
     document.head.appendChild(css);
 
+    // Colour sets: palettes that sit well side by side. Two maps use the first two.
+    var SETS = [
+      { name: 'Gallery', ids: ['parchment-sepia', 'terracotta-sun', 'deep-teal'] },
+      { name: 'Midnight', ids: ['old-navy', 'bordeaux-gold', 'forest-brass'] },
+      { name: 'Blush', ids: ['cherry-blossom', 'mint-etching', 'glacier-mist'] },
+      { name: 'Earth', ids: ['earth', 'clay-pot', 'sandstone-lagoon'] },
+      { name: 'Jewel', ids: ['lapis-gold', 'emerald-city', 'amethyst-gold'] },
+      { name: 'Ink', ids: ['mono', 'graphite-line', 'sepia-noir'] }
+    ];
+    var curSet = 0;
+    var swatch = function (id) {
+      var p = window.getMapPalette ? getMapPalette(id) : null;
+      if (!p) return '';
+      return '<i style="background:' + p.bg + '"><b style="background:' + (p.road || p.ink || '#999') + '"></b></i>';
+    };
     var dots = function (n) { var s = '<span class="mx-dots" aria-hidden="true">'; for (var i = 0; i < n; i++) s += '<i></i>'; return s + '</span>'; };
 
     // ---- Step 1: how many places, which map, its words ----
@@ -50,7 +71,10 @@
       [1, 2, 3].map(function (n) { return '<button type="button" class="orient-card" data-n="' + n + '">' + dots(n) + '<span>' + n + '</span></button>'; }).join('') +
       '</div>' +
       '<div class="mx-multi" hidden>' +
-      '<div class="mx-tabs" data-tabs></div>' +
+      '<h3 class="step-sub" style="margin-top:6px">Colours</h3>' +
+      '<div class="mx-sets" role="group" aria-label="Colours"></div>' +
+      '<p class="mx-sets-hint">Change a single map in step II.</p>' +
+      '<div class="mx-tabs" data-tabs style="margin-top:14px"></div>' +
       '<div class="mx-fields" style="margin-top:10px">' +
       '<input class="mx-in" data-f="place" maxlength="40" aria-label="Place name" placeholder="Place name">' +
       '<input class="mx-in" data-f="line" maxlength="60" aria-label="A line under it" placeholder="A line, e.g. Where we met · 2016">' +
@@ -94,8 +118,24 @@
     l4.parentNode.insertBefore(p4, l4.nextSibling);
 
     // ---- wiring ----
+    var setsEl = p0.querySelector('.mx-sets');
+    function drawSets(n) {
+      setsEl.innerHTML = SETS.map(function (st, i) {
+        return '<button type="button" class="mx-set' + (i === curSet ? ' active' : '') + '" data-set="' + i + '" aria-pressed="' + (i === curSet) + '">' +
+          '<span class="sw">' + st.ids.slice(0, n).map(swatch).join('') + '</span><span>' + st.name + '</span></button>';
+      }).join('');
+    }
+    setsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-set]'); if (!b) return;
+      curSet = +b.dataset.set; M.setPalettes(SETS[curSet].ids);
+    });
     p0.querySelector('.mx-count').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-n]'); if (b) M.setCount(+b.dataset.n);
+      var b = e.target.closest('[data-n]'); if (!b) return;
+      var before = curSet, wasOne = M.info().count === 1;
+      M.setCount(+b.dataset.n);
+      // two or three maps start with a matching colour set, so the options show right away;
+      // a set already chosen carries over (2 -> 3 gives the third colour of the same set)
+      if (+b.dataset.n > 1 && (wasOne || before >= 0)) M.setPalettes(SETS[wasOne ? 0 : before].ids);
     });
     p2.querySelector('.mx-arr').addEventListener('click', function (e) {
       var b = e.target.closest('[data-a]'); if (b) M.setArrangement(b.dataset.a);
@@ -119,6 +159,13 @@
         var a = +b.dataset.n === info.count; b.classList.toggle('active', a); b.setAttribute('aria-pressed', a);
       });
       p0.querySelector('.mx-multi').hidden = !on;
+      if (on) {
+        // the set stays marked only while the maps still carry its colours
+        var pals = info.panels.map(function (p) { return p.palette; });
+        var match = info.same ? -1 : SETS.findIndex(function (st) { return pals.every(function (id, i) { return st.ids[i] === id; }); });
+        curSet = match;
+        drawSets(info.count);
+      }
       [p1, p3, p4].forEach(function (x) { x.hidden = !on; });
       p2.hidden = !(on && info.count === 3);
       if (!on) return;

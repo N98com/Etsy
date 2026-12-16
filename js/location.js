@@ -814,6 +814,16 @@ window.LocationApp = (() => {
     else multi.panels.forEach(p => { p.palette = state.mapPaletteId; });
     render(); multiChanged();
   }
+  // A colour set: one palette per map (turns "same colours" off).
+  function setMultiPalettes(ids) {
+    if (!multi || !ids || !ids.length) return;
+    snapActivePanel();
+    multi.same = false;
+    multi.panels.forEach((p, i) => { const id = ids[i % ids.length]; if (getMapPalette(id)) p.palette = id; });
+    const a = multi.panels[multi.active].palette;
+    state.mapPaletteId = a; markPalette(a); refreshAutoPinColor();
+    render(); multiChanged();
+  }
   function buildMultiOpts(single) {
     const rects = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height);
     const mask = multiMask();
@@ -2122,6 +2132,7 @@ window.LocationApp = (() => {
       setArrangement: a => setMultiArrangement(a),
       setActive: i => setMultiActive(i),
       setSame: on => setMultiSame(on),
+      setPalettes: ids => setMultiPalettes(ids),
       setLine: (i, s) => { if (!multi || !multi.panels[i]) return; multi.panels[i].line = String(s || '').slice(0, 60); requestRender(); },
       setPlace: (i, s) => {
         if (!multi || !multi.panels[i]) return;
