@@ -20,6 +20,7 @@
 
     var css = el('style');
     css.textContent = [
+      '.b-pop { display:none !important; }', // test version: no popular places under the search
       '.mx-block { display:flex; flex-direction:column; gap:10px; margin:2px 0 14px; }',
       '.mx-count { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }',
       '.mx-count .orient-card, .mx-arr .orient-card { justify-content:center; min-height:46px; padding:8px 10px; gap:10px; }',
