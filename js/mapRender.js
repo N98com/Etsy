@@ -574,6 +574,8 @@ const MapRender = (() => {
     painter.setBackground(matColor);
     const rects = multiRects(mo.arrangement, w, h);
     const unit = Math.min(w, h);
+    const ts = mo.textScale || {};
+    const sTitle = ts.title || 1, sNames = ts.names || 1, sLines = ts.lines || 1;
     rects.forEach((r, i) => {
       const panel = mo.panels[i];
       if (!panel) return;
@@ -590,7 +592,7 @@ const MapRender = (() => {
         // a small cream tag in the lower left corner of the strip
         const txt = [place, line].filter(Boolean).join('  ·  ').toUpperCase();
         if (!txt) return;
-        let fs = unit * 0.017;
+        let fs = unit * 0.017 * sNames;
         const maxTw = r.w - unit * 0.04;
         const w1 = measureTextWidth(txt, fs, 'IBM Plex Mono, monospace', '400', fs * 0.22) + fs * 1.6;
         if (w1 > maxTw) fs *= maxTw / w1;
@@ -602,7 +604,7 @@ const MapRender = (() => {
         return;
       }
       const cx = r.x + r.w / 2;
-      const nameFs = Math.min(r.labelH * 0.34, unit * 0.042);
+      const nameFs = Math.min(r.labelH * 0.34, unit * 0.042) * sNames;
       let y = r.y + r.h + r.labelH * 0.42;
       if (place) {
         drawPlaceName(painter, cx, y, placeText(place, font), {
@@ -611,7 +613,7 @@ const MapRender = (() => {
         });
       }
       if (line) {
-        const lfs = nameFs * 0.42;
+        const lfs = nameFs / sNames * 0.42 * sLines;
         painter.text(cx, y + r.labelH * 0.3, line.toUpperCase(), {
           fill: sub, fontSize: lfs, fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic', letterSpacing: lfs * 0.24,
         });
@@ -622,13 +624,13 @@ const MapRender = (() => {
     const titleH = h * (landscape ? 0.15 : 0.12);
     const ty = h - titleH - unit * 0.075 * 0.4;
     if (mo.title) {
-      const tfs = Math.min(titleH * 0.42, unit * 0.075);
+      const tfs = Math.min(titleH * 0.42, unit * 0.075) * sTitle;
       painter.text(w / 2, ty + titleH * 0.5, mo.title, {
         fill: ink, fontSize: tfs, fontFamily: font.family, weight: font.otherWeight || '400', fontStyle: 'italic', align: 'center', baseline: 'alphabetic',
       });
     }
     if (mo.subtitle) {
-      const sfs = Math.min(titleH * 0.13, unit * 0.02);
+      const sfs = Math.min(titleH * 0.13, unit * 0.02) * sLines;
       painter.text(w / 2, ty + titleH * 0.5 + sfs * 2.6, mo.subtitle.toUpperCase(), {
         fill: faint, fontSize: sfs, fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic', letterSpacing: sfs * 0.28,
       });

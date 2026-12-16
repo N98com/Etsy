@@ -840,6 +840,8 @@ window.LocationApp = (() => {
     }
     return {
       arrangement: multi.arrangement, panels, labels,
+      // the text size sliders: Title = poster title, Subtitle = place names, Coordinates = the small lines
+      textScale: { title: state.placeFontScale, names: state.countryFontScale, lines: state.coordsFontScale },
       title: multi.title, subtitle: multi.subtitle,
       matColor: maskColorInput.value, font: state.captionFontId,
       textColor: captionColorOverrideCheck.checked ? captionColorInput.value : null,
