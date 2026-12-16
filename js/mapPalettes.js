@@ -263,6 +263,14 @@ const SOLID_PALETTES = [
     bg: '#8a2a52', water: '#5b1834', park: '#8a2a52', road: '#f6f3ec', roadMinor: '#c599a7', text: '#f6f3ec' },
 ];
 
+// Test version only (?multi=1, Bram Dec 2026): thinner water on the palettes where rivers and canals
+// read too wide (strong water colour). Goes live once Bram approves; until then prints are unchanged.
+if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
+  ['chalk-harbor', 'graphite-harbor', 'mint-etching', 'sandstone-lagoon', 'emerald-gold-noir'].forEach(id => {
+    const p = MAP_PALETTES.find(x => x.id === id);
+    if (p) Object.assign(p, { waterInset: 0.0013, riverScale: 0.55 });
+  });
+}
 function getMapPalette(id) {
   return MAP_PALETTES.find(p => p.id === id) || SOLID_PALETTES.find(p => p.id === id) || MAP_PALETTES[0];
 }
