@@ -12,6 +12,7 @@
   var lang = m ? m[1] : 'en';
   var DICTS = {
     nl: {
+      'Share': 'Delen', 'Share your map': 'Deel je kaart', 'Look at the map I made': 'Kijk eens naar de kaart die ik heb gemaakt', 'Link copied. Send it to anyone: they will see your map.': 'Link gekopieerd. Stuur hem naar wie je wilt: die ziet meteen je kaart.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tik op de kaart om een pin te zetten. Kies eerst een icoon als je wilt.', 'Colour': 'Kleur', 'Place a pin by address': 'Zet een pin via een adres',
       // steps
       'Place': 'Plek', 'Colours': 'Kleuren', 'Shape': 'Vorm', 'Text': 'Tekst', 'Pins': 'Pins', 'Size': 'Formaat', 'Style': 'Stijl',
@@ -131,6 +132,7 @@
       'Home is wherever you are': 'Thuis is waar jij bent', 'Forever in our hearts': 'Voor altijd in ons hart'
     },
     de: {
+      'Share': 'Teilen', 'Share your map': 'Teile deine Karte', 'Look at the map I made': 'Schau dir die Karte an, die ich gemacht habe', 'Link copied. Send it to anyone: they will see your map.': 'Link kopiert. Schick ihn, wem du willst: man sieht sofort deine Karte.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tippe auf die Karte, um einen Pin zu setzen. Wähle vorher ein Symbol, wenn du magst.', 'Colour': 'Farbe', 'Place a pin by address': 'Pin über eine Adresse setzen',
       "Orientation": "Ausrichtung", "Portrait": "Hochformat", "Landscape": "Querformat",
       "Place": "Ort",
@@ -368,6 +370,7 @@
       "Forever in our hearts": "Für immer in unseren Herzen"
     },
     fr: {
+      'Share': 'Partager', 'Share your map': 'Partagez votre carte', 'Look at the map I made': 'Regarde la carte que j\'ai créée', 'Link copied. Send it to anyone: they will see your map.': 'Lien copié. Envoyez-le à qui vous voulez : on verra tout de suite votre carte.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Touchez la carte pour placer un repère. Choisissez d\'abord une icône si vous le souhaitez.', 'Colour': 'Couleur', 'Place a pin by address': 'Placer un repère par adresse',
       "Orientation": "Orientation", "Portrait": "Portrait", "Landscape": "Paysage",
       "Place": "Lieu",
@@ -605,6 +608,7 @@
       "Forever in our hearts": "À jamais dans nos cœurs"
     },
     sv: {
+      'Share': 'Dela', 'Share your map': 'Dela din karta', 'Look at the map I made': 'Titta på kartan jag har gjort', 'Link copied. Send it to anyone: they will see your map.': 'Länken är kopierad. Skicka den till vem du vill: de ser din karta direkt.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tryck på kartan för att sätta en nål. Välj en ikon först om du vill.', 'Colour': 'Färg', 'Place a pin by address': 'Sätt en nål via en adress',
       "Orientation": "Orientering", "Portrait": "Stående", "Landscape": "Liggande",
       "Place": "Plats",
@@ -842,6 +846,7 @@
       "Forever in our hearts": "För alltid i våra hjärtan"
     },
     nb: {
+      'Share': 'Del', 'Share your map': 'Del kartet ditt', 'Look at the map I made': 'Se på kartet jeg har laget', 'Link copied. Send it to anyone: they will see your map.': 'Lenken er kopiert. Send den til hvem du vil: de ser kartet ditt med en gang.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Trykk på kartet for å sette en nål. Velg et ikon først om du vil.', 'Colour': 'Farge', 'Place a pin by address': 'Sett en nål via en adresse',
       "Orientation": "Retning", "Portrait": "Stående", "Landscape": "Liggende",
       "Place": "Sted",
@@ -1079,6 +1084,7 @@
       "Forever in our hearts": "For alltid i våre hjerter"
     },
     pl: {
+      'Share': 'Udostępnij', 'Share your map': 'Udostępnij swoją mapę', 'Look at the map I made': 'Zobacz mapę, którą zrobiłem', 'Link copied. Send it to anyone: they will see your map.': 'Link skopiowany. Wyślij go komu chcesz: od razu zobaczy twoją mapę.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Dotknij mapy, aby wstawić pinezkę. Jeśli chcesz, najpierw wybierz ikonę.', 'Colour': 'Kolor', 'Place a pin by address': 'Wstaw pinezkę według adresu',
       "Place": "Miejsce",
       "Colours": "Kolory",
@@ -1320,6 +1326,7 @@
       "Forever in our hearts": "Na zawsze w naszych sercach"
     },
     it: {
+      'Share': 'Condividi', 'Share your map': 'Condividi la tua mappa', 'Look at the map I made': 'Guarda la mappa che ho creato', 'Link copied. Send it to anyone: they will see your map.': 'Link copiato. Mandalo a chi vuoi: vedrà subito la tua mappa.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tocca la mappa per mettere un segnaposto. Se vuoi, scegli prima un\'icona.', 'Colour': 'Colore', 'Place a pin by address': 'Metti un segnaposto tramite indirizzo',
       "Place": "Luogo",
       "Colours": "Colori",
