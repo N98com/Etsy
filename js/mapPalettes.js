@@ -275,6 +275,14 @@ if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
     'tropical-dusk', 'velvet-flame', 'desert-night', 'marigold-night', 'golden-wine', 'golden-dusk', 'gilded-forest',
     'meadow-gold', 'lime-glacier', 'electric-moss', 'spring-moss', 'iris-bay', 'dusky-orchid', 'twilight-bloom',
     'orchid-shadow'].forEach(id => { const p = MAP_PALETTES.find(x => x.id === id); if (p) p.hidden = true; });
+  // five new subtle fades, chosen by Bram from 50 proposals (Dec 2026, tools/palette-previews)
+  MAP_PALETTES.push(
+    {"id": "spruce-night", "name": "Spruce Night", "gradDir": "vertical", "bg": "#0f2421", "bgStops": ["#0f2421", "#1f3a36"], "water": "#091614", "waterStops": ["#091614", "#132421"], "park": "#0f2421", "road": "#d3e2e0", "roadMinor": "#758886", "text": "#d3e2e0"},
+    {"id": "espresso-cocoa", "name": "Espresso Cocoa", "gradDir": "horizontal", "bg": "#1c1410", "bgStops": ["#1c1410", "#3a2a20"], "water": "#110c0a", "waterStops": ["#110c0a", "#241a14"], "park": "#1c1410", "road": "#e0d7d3", "roadMinor": "#867b76", "text": "#e0d7d3"},
+    {"id": "moss-shadow", "name": "Moss Shadow", "gradDir": "vertical", "bg": "#1a2116", "bgStops": ["#1a2116", "#2f3a26"], "water": "#10140e", "waterStops": ["#10140e", "#1d2418"], "park": "#1a2116", "road": "#dde2d9", "roadMinor": "#80887c", "text": "#dde2d9"},
+    {"id": "coral-sand", "name": "Coral Sand", "gradDir": "horizontal", "bg": "#f0c9c2", "bgStops": ["#f0c9c2", "#ebe1cb"], "water": "#ea9a8b", "waterStops": ["#ea9a8b", "#dec99a"], "park": "#f0c9c2", "road": "#57341e", "roadMinor": "#aa8d7a", "text": "#57341e"},
+    {"id": "lemon-mint", "name": "Lemon Mint", "gradDir": "diag", "bg": "#f2f0ca", "bgStops": ["#f2f0ca", "#cbe6d9"], "water": "#ece792", "waterStops": ["#ece792", "#9ed6bb"], "park": "#f2f0ca", "road": "#3b5127", "roadMinor": "#95a685", "text": "#3b5127"}
+  );
   // Ultraviolet: the map as if lit by a black light; the roads fluoresce (glow = halo layers [width x, opacity])
   const uv = MAP_PALETTES.find(x => x.id === 'ultraviolet');
   if (uv) {
