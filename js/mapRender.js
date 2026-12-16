@@ -847,14 +847,15 @@ const MapRender = (() => {
       // lichtste stukken reliëf onleesbaar worden.
       projectedRoads.forEach(r => painter.polyline(r.pts, { stroke: '#0d0d0d', strokeWidth: r.roadW * 2.2, fill: 'none' }));
     }
-    if (nightlightStyle) {
+    if (nightlightStyle || palette.glow) {
+      // (palette.glow: a palette whose roads light up, e.g. the UV palette)
       // Zachte "gloed" onder de scherpe kernlijn — twee steeds bredere,
       // transparantere lagen, zoals lichtvervuiling er op een echte
       // nachtfoto vanuit de ruimte uitziet. Waar veel wegen dicht bij elkaar
       // liggen (een binnenstad) stapelen deze halfdoorzichtige lagen vanzelf
       // op tot een helderder gloeiende cluster, precies zoals op een echte
       // satellietfoto — geen extra code nodig, dat is gewoon alpha-blending.
-      [[4.2, 0.10], [2.1, 0.22]].forEach(([mult, op]) => {
+      (palette.glow || [[4.2, 0.10], [2.1, 0.22]]).forEach(([mult, op]) => {
         projectedRoads.forEach(r => painter.polyline(r.pts, {
           stroke: r.major ? palette.road : palette.roadMinor, strokeWidth: r.roadW * mult, opacity: op, fill: 'none',
         }));

@@ -270,6 +270,22 @@ if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
     const p = MAP_PALETTES.find(x => x.id === id);
     if (p) Object.assign(p, { waterInset: 0.0013, riverScale: 0.55 });
   });
+  // fewer fades: these are left out of the choice (still usable for existing designs and orders)
+  ['royal-wine', 'midnight-rose', 'plum-orchard', 'cherry-cola', 'sangria', 'midnight-ember', 'paprika-dusk',
+    'tropical-dusk', 'velvet-flame', 'desert-night', 'marigold-night', 'golden-wine', 'golden-dusk', 'gilded-forest',
+    'meadow-gold', 'lime-glacier', 'electric-moss', 'spring-moss', 'iris-bay', 'dusky-orchid', 'twilight-bloom',
+    'orchid-shadow'].forEach(id => { const p = MAP_PALETTES.find(x => x.id === id); if (p) p.hidden = true; });
+  // Ultraviolet: the map as if lit by a black light; the roads fluoresce (glow = halo layers [width x, opacity])
+  const uv = MAP_PALETTES.find(x => x.id === 'ultraviolet');
+  if (uv) {
+    Object.keys(uv).forEach(k => { if (k !== 'id' && k !== 'name') delete uv[k]; });
+    Object.assign(uv, {
+      gradDir: 'diag', bg: '#0a0616', bgStops: ['#07040f', '#140a33', '#0a0616'],
+      water: '#100a2c', waterStops: ['#0c0724', '#1b0f4a'], park: '#0f0a22',
+      road: '#6ff7ff', roadMinor: '#b26bff', text: '#d8f9ff',
+      glow: [[6, 0.07], [3.2, 0.14], [1.7, 0.32]],
+    });
+  }
 }
 function getMapPalette(id) {
   return MAP_PALETTES.find(p => p.id === id) || SOLID_PALETTES.find(p => p.id === id) || MAP_PALETTES[0];
