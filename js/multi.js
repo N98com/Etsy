@@ -36,7 +36,7 @@
       '.mx-in:focus { outline:none; border-color:var(--ink); }',
       '.mx-same { display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; }',
       '.mx-same input { width:18px; height:18px; accent-color:var(--accent); margin:0; }',
-      'html.mx-on .ux-say, html.mx-on #shopSlotCaption, html.mx-on #shopSlotLayout, html.mx-stack #shopSlotMask, html.mx-stack .mx-hide-stack, html.mx-on .mx-hide { display:none !important; }'
+      'html.mx-on .ux-say, html.mx-on #shopSlotCaption, html.mx-on #shopSlotMask, html.mx-on #shopSlotLayout, html.mx-on .mx-hide { display:none !important; }'
     ].join('\n');
     document.head.appendChild(css);
 
@@ -68,16 +68,14 @@
     // ---- Step 3: arrangement for three places ----
     var p2 = el('div', 'mx-block mx-only');
     p2.innerHTML = '<h3 class="step-sub">Arrangement</h3><div class="mx-arr" role="group" aria-label="Arrangement">' +
-      '<button type="button" class="orient-card" data-a="trio"><span class="mx-dots"><span class="c"></span><span class="c"></span><span class="c"></span></span><span>Together</span></button>' +
+      '<button type="button" class="orient-card" data-a="trio"><span class="mx-dots"><span class="c"></span><span class="c"></span><span class="c"></span></span><span>Circles</span></button>' +
       '<button type="button" class="orient-card" data-a="stack"><span class="mx-dots" style="flex-direction:column"><span class="s"></span><span class="s"></span><span class="s"></span></span><span>Strips</span></button>' +
       '</div>';
     var l2 = panel(2).querySelector('.step-lede');
     l2.parentNode.insertBefore(p2, l2.nextSibling);
     // "Shape" and "Layout" headings of this step do not apply to a story poster
     [].forEach.call(panel(2).querySelectorAll('.step-sub'), function (h) {
-      var t = h.textContent.trim();
-      if (t === 'Layout') h.classList.add('mx-hide');
-      if (t === 'Shape') h.classList.add('mx-hide-stack');
+      if (/^(Shape|Layout)$/.test(h.textContent.trim())) h.classList.add('mx-hide');
     });
 
     // ---- Step 4: title and subtitle ----
@@ -117,7 +115,6 @@
       info = info || M.info();
       var on = info.count > 1;
       document.documentElement.classList.toggle('mx-on', on);
-      document.documentElement.classList.toggle('mx-stack', on && info.arrangement === 'stack');
       [].forEach.call(p0.querySelectorAll('[data-n]'), function (b) {
         var a = +b.dataset.n === info.count; b.classList.toggle('active', a); b.setAttribute('aria-pressed', a);
       });

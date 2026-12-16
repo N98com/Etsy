@@ -509,8 +509,7 @@ const MapRender = (() => {
     trio: { count: 3, mask: 'circle' },
     stack: { count: 3, mask: 'none' },
   };
-  // shaped: the maps get a shape (circle, heart, ...): duo cells become squares too.
-  function multiRects(arrangement, w, h, shaped) {
+  function multiRects(arrangement, w, h) {
     const a = MULTI_ARRANGEMENTS[arrangement] ? arrangement : 'duo';
     const n = MULTI_ARRANGEMENTS[a].count;
     const landscape = w >= h;
@@ -532,8 +531,8 @@ const MapRender = (() => {
     }
     const labelH = h * (landscape ? 0.11 : 0.085); // place name + line under each map
     const g = w * (landscape ? 0.04 : 0.05);
-    const square = a === 'trio' || !!shaped;
-    if (landscape || a === 'duo' && !square && w / h > 0.62) {
+    const square = a === 'trio';
+    if (landscape || a === 'duo' && w / h > 0.62) {
       // side by side
       const cols = n;
       let pw = (w - 2 * m - (cols - 1) * g) / cols;
@@ -543,12 +542,6 @@ const MapRender = (() => {
       const x0 = (w - totalW) / 2;
       const y0 = top + Math.max(0, (bottom - top - labelH - ph) / 2);
       for (let i = 0; i < cols; i++) rects.push({ x: x0 + i * (pw + g), y: y0, w: pw, h: ph, label: 'below', labelH });
-    } else if (square && n === 2) {
-      // portrait duo with a shape: one above the other, as large as fits
-      const vg = h * 0.02;
-      const sz = Math.min(w - 2 * m, (bottom - top - 2 * labelH - vg) / 2);
-      const y0 = top + Math.max(0, (bottom - top - (2 * (sz + labelH) + vg)) / 2);
-      for (let i = 0; i < 2; i++) rects.push({ x: (w - sz) / 2, y: y0 + i * (sz + labelH + vg), w: sz, h: sz, label: 'below', labelH });
     } else if (square) {
       // portrait trio: two circles on top, one centred under them
       const vg = h * 0.02;
@@ -579,7 +572,7 @@ const MapRender = (() => {
     const ink = mo.textColor || inks.ink, sub = mo.textColor || inks.sub, faint = mo.textColor || inks.faint;
     const font = resolveCaptionFont(false, mo.font);
     painter.setBackground(matColor);
-    const rects = multiRects(mo.arrangement, w, h, mo.shaped);
+    const rects = multiRects(mo.arrangement, w, h);
     const unit = Math.min(w, h);
     rects.forEach((r, i) => {
       const panel = mo.panels[i];
