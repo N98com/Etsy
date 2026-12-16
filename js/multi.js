@@ -36,7 +36,7 @@
       '.mx-in:focus { outline:none; border-color:var(--ink); }',
       '.mx-same { display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; }',
       '.mx-same input { width:18px; height:18px; accent-color:var(--accent); margin:0; }',
-      'html.mx-on .ux-say, html.mx-on #shopSlotCaption, html.mx-on #shopSlotMask, html.mx-on #shopSlotLayout, html.mx-on .mx-hide { display:none !important; }'
+      'html.mx-on .ux-say, html.mx-on #shopSlotCaption, html.mx-on #shopSlotMask, html.mx-on #shopSlotLayout, html.mx-on .b-ideas, html.mx-on .mx-hide { display:none !important; }'
     ].join('\n');
     document.head.appendChild(css);
 
