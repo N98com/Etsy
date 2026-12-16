@@ -1264,7 +1264,7 @@ window.LocationApp = (() => {
     otherRatioRow.hidden = id !== 'other';
     if (id === 'custom') { applyCustomRatio(); return; }
     if (id === 'other') { applyOtherRatio(); return; }
-    const preset = orient(RATIO_PRESETS.find(r => r.id === id));
+    const preset = orient(RATIO_PRESETS.find(r => r.id === id) || RATIO_PRESETS[0]);
     state.ratio = { w: preset.w, h: preset.h };
     resizeCanvasForRatio();
     updateExportSizes(preset);
