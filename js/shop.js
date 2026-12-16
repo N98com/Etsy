@@ -1113,14 +1113,28 @@
       // pins: iconen eerst; een icoon kiezen = meteen een pin plaatsen
       const unitPins = $('unitPins'), iconRow = $('pinIconTabs'), addBtn = $('addPinBtn');
       if (unitPins && iconRow) unitPins.insertBefore(iconRow, unitPins.firstChild);
-      if (iconRow && addBtn) iconRow.addEventListener('click', e => {
-        if (!e.target.closest('button')) return;
-        const pp = window.LocationApp && window.LocationApp.getPins ? window.LocationApp.getPins() : null;
-        const hasSelected = pp && pp.selected != null && pp.selected >= 0;
-        if (!addBtn.classList.contains('active') && !hasSelected) addBtn.click();
-      });
+      // Tapping the map places a pin straight away (window.N98TapPlaces in step Pins), so no
+      // "Place a pin" / "Remove pins" buttons: each pin in the list has its own ×.
+      // Order: icons, one status line, your pins, then colour and size; address search folded away.
       const hint = $('pinsHint');
-      if (hint) { hint.textContent = 'Choose an icon, then tap the spot on the map. You can drag it afterwards.'; hint.dataset.text = hint.textContent; }
+      if (hint) { hint.textContent = 'Tap the map to place a pin. Pick an icon first if you like.'; hint.dataset.text = hint.textContent; hint.classList.add('pin-status'); }
+      if (unitPins) {
+        const txtRow = $('pinTextRow'), list = $('shopPinList');
+        if (txtRow) iconRow.after(txtRow);
+        if (hint) (txtRow || iconRow).after(hint);
+        if (list && hint) hint.after(list);
+        const style = document.createElement('div'); style.className = 'pin-style';
+        const colLab = document.createElement('label'); colLab.className = 'pin-style-col';
+        colLab.innerHTML = '<span>Colour</span>'; colLab.appendChild($('pinColorInput'));
+        style.append(colLab, $('pinSizeRow'));
+        (list || hint).after(style);
+        const more = document.createElement('details'); more.className = 'step-more pin-by-address';
+        more.innerHTML = '<summary>Place a pin by address</summary>';
+        const addrRow = $('pinAddressInput').closest('.row');
+        more.append(addrRow, $('pinAddressResults'));
+        style.after(more);
+        if (addBtn) addBtn.closest('.row').classList.add('pin-old-buttons');
+      }
 
       // kaart vast in Pins, Size en Frame (pins blijven te verslepen)
       const hintEl2 = $('stageHint');
@@ -1129,6 +1143,7 @@
       if (bbtn) bbtn.addEventListener('click', () => goTo(step - 1, true));
       window.N98OnStep = st => {
         const locked = st >= 4;
+        window.N98TapPlaces = st === 4;
         const bb = $('uxBackBtn'); if (bb) bb.hidden = st === 0;
         tabs.forEach((t, k) => t.classList.toggle('past', k < st));
         window.N98MapLocked = locked;

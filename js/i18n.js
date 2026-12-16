@@ -12,6 +12,7 @@
   var lang = m ? m[1] : 'en';
   var DICTS = {
     nl: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Tik op de kaart om een pin te zetten. Kies eerst een icoon als je wilt.', 'Colour': 'Kleur', 'Place a pin by address': 'Zet een pin via een adres',
       // steps
       'Place': 'Plek', 'Colours': 'Kleuren', 'Shape': 'Vorm', 'Text': 'Tekst', 'Pins': 'Pins', 'Size': 'Formaat', 'Style': 'Stijl',
       'Steps': 'Stappen', 'Back': 'Terug', 'Add to cart': 'In winkelwagen', 'Skip, no pins': 'Overslaan, geen pins',
@@ -130,6 +131,7 @@
       'Home is wherever you are': 'Thuis is waar jij bent', 'Forever in our hearts': 'Voor altijd in ons hart'
     },
     de: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Tippe auf die Karte, um einen Pin zu setzen. Wähle vorher ein Symbol, wenn du magst.', 'Colour': 'Farbe', 'Place a pin by address': 'Pin über eine Adresse setzen',
       "Orientation": "Ausrichtung", "Portrait": "Hochformat", "Landscape": "Querformat",
       "Place": "Ort",
       "Colours": "Farben",
@@ -366,6 +368,7 @@
       "Forever in our hearts": "Für immer in unseren Herzen"
     },
     fr: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Touchez la carte pour placer un repère. Choisissez d\'abord une icône si vous le souhaitez.', 'Colour': 'Couleur', 'Place a pin by address': 'Placer un repère par adresse',
       "Orientation": "Orientation", "Portrait": "Portrait", "Landscape": "Paysage",
       "Place": "Lieu",
       "Colours": "Couleurs",
@@ -602,6 +605,7 @@
       "Forever in our hearts": "À jamais dans nos cœurs"
     },
     sv: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Tryck på kartan för att sätta en nål. Välj en ikon först om du vill.', 'Colour': 'Färg', 'Place a pin by address': 'Sätt en nål via en adress',
       "Orientation": "Orientering", "Portrait": "Stående", "Landscape": "Liggande",
       "Place": "Plats",
       "Colours": "Färger",
@@ -838,6 +842,7 @@
       "Forever in our hearts": "För alltid i våra hjärtan"
     },
     nb: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Trykk på kartet for å sette en nål. Velg et ikon først om du vil.', 'Colour': 'Farge', 'Place a pin by address': 'Sett en nål via en adresse',
       "Orientation": "Retning", "Portrait": "Stående", "Landscape": "Liggende",
       "Place": "Sted",
       "Colours": "Farger",
@@ -1074,6 +1079,7 @@
       "Forever in our hearts": "For alltid i våre hjerter"
     },
     pl: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Dotknij mapy, aby wstawić pinezkę. Jeśli chcesz, najpierw wybierz ikonę.', 'Colour': 'Kolor', 'Place a pin by address': 'Wstaw pinezkę według adresu',
       "Place": "Miejsce",
       "Colours": "Kolory",
       "Shape": "Kształt",
@@ -1314,6 +1320,7 @@
       "Forever in our hearts": "Na zawsze w naszych sercach"
     },
     it: {
+      'Tap the map to place a pin. Pick an icon first if you like.': 'Tocca la mappa per mettere un segnaposto. Se vuoi, scegli prima un\'icona.', 'Colour': 'Colore', 'Place a pin by address': 'Metti un segnaposto tramite indirizzo',
       "Place": "Luogo",
       "Colours": "Colori",
       "Shape": "Forma",
@@ -1565,6 +1572,7 @@
   };
   var PATTERNS = {
     nl: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tik' : 'Klik') + ' op de kaart voor nog een pin, of ' + (m[1] === 'Tap' ? 'tik' : 'klik') + ' op een pin om hem aan te passen.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Volgende: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Stap ' + m[1] + ' van ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'Je pins (' + m[1] + ')'; }],
@@ -1578,6 +1586,7 @@
       [/^Fetch failed: .*$/, function () { return 'Laden mislukt. Probeer een kleiner of ander gebied.'; }]
     ],
     de: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tippe' : 'Klicke') + ' auf die Karte für einen weiteren Pin, oder ' + (m[1] === 'Tap' ? 'tippe' : 'klicke') + ' auf einen Pin, um ihn zu ändern.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Weiter: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Schritt ' + m[1] + ' von ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'Deine Pins (' + m[1] + ')'; }],
@@ -1591,6 +1600,7 @@
       [/^Fetch failed: .*$/, function () { return 'Laden fehlgeschlagen. Versuche einen kleineren oder anderen Bereich.'; }]
     ],
     fr: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Touchez' : 'Cliquez sur') + ' la carte pour ajouter un repère, ou ' + (m[1] === 'Tap' ? 'touchez' : 'cliquez sur') + ' un repère pour le modifier.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Suivant : ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Étape ' + m[1] + ' sur ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'Vos repères (' + m[1] + ')'; }],
@@ -1604,6 +1614,7 @@
       [/^Fetch failed: .*$/, function () { return 'Échec du chargement. Essayez une zone plus petite ou différente.'; }]
     ],
     sv: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tryck' : 'Klicka') + ' på kartan för ännu en nål, eller ' + (m[1] === 'Tap' ? 'tryck' : 'klicka') + ' på en nål för att ändra den.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Nästa: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Steg ' + m[1] + ' av ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'Dina nålar (' + m[1] + ')'; }],
@@ -1617,6 +1628,7 @@
       [/^Fetch failed: .*$/, function () { return 'Kunde inte ladda. Prova ett mindre eller annat område.'; }]
     ],
     nb: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Trykk' : 'Klikk') + ' på kartet for enda en nål, eller ' + (m[1] === 'Tap' ? 'trykk' : 'klikk') + ' på en nål for å endre den.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Neste: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Steg ' + m[1] + ' av ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'Nålene dine (' + m[1] + ')'; }],
@@ -1630,6 +1642,7 @@
       [/^Fetch failed: .*$/, function () { return 'Kunne ikke laste. Prøv et mindre eller annet område.'; }]
     ],
     pl: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Dotknij' : 'Kliknij') + ' mapy, aby dodać kolejną pinezkę, albo ' + (m[1] === 'Tap' ? 'dotknij' : 'kliknij') + ' pinezki, aby ją zmienić.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Dalej: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Krok ' + m[1] + ' z ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'Twoje pinezki (' + m[1] + ')'; }],
@@ -1643,6 +1656,7 @@
       [/^Fetch failed: .*$/, function () { return 'Nie udało się wczytać. Spróbuj mniejszego lub innego obszaru.'; }]
     ],
     it: [
+      [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tocca' : 'Clicca') + ' la mappa per aggiungere un segnaposto, oppure ' + (m[1] === 'Tap' ? 'tocca' : 'clicca') + ' un segnaposto per modificarlo.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Avanti: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Passo ' + m[1] + ' di ' + m[2]; }],
       [/^Your pins \((\d+)\)$/, function (m) { return 'I tuoi simboli (' + m[1] + ')'; }],

@@ -917,7 +917,8 @@ window.LocationApp = (() => {
     if (pt.y > mapAreaHeight(VH()) || (multi && (pt.x < 0 || pt.y < 0 || pt.x > VW()))) return; // klik in de mat: negeren
     const hitIdx = pinAt(pt);
     if (hitIdx >= 0 && !state.addingPin) { selectPin(hitIdx); return; }
-    if (!state.addingPin) { if (state.selectedPin != null) selectPin(null); return; }
+    // shop "Pins" step (N98TapPlaces): a tap on an empty spot always places a pin, no mode needed
+    if (!state.addingPin && !window.N98TapPlaces) { if (state.selectedPin != null) selectPin(null); return; }
     const { lat, lon } = inverseProject(pt.x, pt.y);
     state.pins.push(newPin(lat, lon));
     setAddingPin(false);
@@ -965,7 +966,9 @@ window.LocationApp = (() => {
           ? `Letters “${sel.text || ''}”. Drag them to move, or type new letters below.`
           : `${label} pin. Drag it to move it, or pick another icon to change it.`)
         : (state.pins.length
-          ? `${touch ? 'Tap' : 'Click'} a pin to select it, or drag it to move it.`
+          ? (window.N98TapPlaces
+            ? `${touch ? 'Tap' : 'Click'} the map to add another pin, or ${touch ? 'tap' : 'click'} a pin to change it.`
+            : `${touch ? 'Tap' : 'Click'} a pin to select it, or drag it to move it.`)
           : pinsHint.dataset.text);
     }
   }
