@@ -110,7 +110,12 @@
       M.setCount(+b.dataset.n);
       // two or three maps get a random set of matching colours (changeable in step II);
       // 2 -> 3 keeps the set and adds its third colour, as long as the colours were not changed
-      if (+b.dataset.n > 1 && (wasOne || before >= 0)) M.setPalettes(SETS[wasOne ? Math.floor(Math.random() * SETS.length) : before].ids);
+      // map 1 keeps the colours it already had; maps 2 and 3 take theirs from the set
+      if (+b.dataset.n > 1 && (wasOne || before >= 0)) {
+        var ids = SETS[wasOne ? Math.floor(Math.random() * SETS.length) : before].ids.slice();
+        ids[0] = M.info().panels[0].palette;
+        M.setPalettes(ids);
+      }
     });
     p2.querySelector('.mx-arr').addEventListener('click', function (e) {
       var b = e.target.closest('[data-a]'); if (b) M.setArrangement(b.dataset.a);
@@ -137,7 +142,7 @@
       if (on) {
         // the set stays marked only while the maps still carry its colours
         var pals = info.panels.map(function (p) { return p.palette; });
-        var match = info.same ? -1 : SETS.findIndex(function (st) { return pals.every(function (id, i) { return st.ids[i] === id; }); });
+        var match = info.same ? -1 : SETS.findIndex(function (st) { return pals.every(function (id, i) { return i === 0 || st.ids[i] === id; }); });
         curSet = match;
       }
       [p1, p3, p4].forEach(function (x) { x.hidden = !on; });
