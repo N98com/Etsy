@@ -677,7 +677,7 @@ window.LocationApp = (() => {
   // multi mode, otherwise the whole canvas.
   function VR() {
     if (!multi) return { x: 0, y: 0, w: canvas.width, h: canvas.height };
-    return MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
+    return multiRectsNow()[multi.active];
   }
   function VW() { return VR().w; }
   function VH() { return VR().h; }
@@ -689,7 +689,7 @@ window.LocationApp = (() => {
     const t = e.touches && e.touches.length ? e.touches[0] : e;
     const x = (t.clientX - rect.left) * (canvas.width / rect.width);
     const y = (t.clientY - rect.top) * (canvas.height / rect.height);
-    const rects = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height);
+    const rects = multiRectsNow();
     const i = rects.findIndex(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
     if (i < 0 || i === multi.active) return false;
     setMultiActive(i);
@@ -700,7 +700,10 @@ window.LocationApp = (() => {
     { place: 'Paris', lat: 48.8566, lon: 2.3522 },
     { place: 'Rome', lat: 41.9028, lon: 12.4964 },
   ];
-  function multiMask() { return multi.arrangement === 'trio' ? 'circle' : 'none'; }
+  // the shape chosen in step III goes on every map; strips have no shape
+  function multiMask() { return multi.arrangement === 'stack' ? 'none' : state.maskId; }
+  function multiShaped() { return multiMask() !== 'none'; }
+  function multiRectsNow() { return MapRender.multiRects(multi.arrangement, canvas.width, canvas.height, multiShaped()); }
   function panelBounds(center, scale, w, h) {
     const cosLat = Math.cos((center.lat * Math.PI) / 180) || 0.0001;
     const spanLat = h / scale, spanLon = w / (scale * cosLat);
@@ -745,7 +748,7 @@ window.LocationApp = (() => {
   }
   // Map data for a panel that is not active (the active one uses the normal fetch flow).
   async function fetchPanel(p) {
-    const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.panels.indexOf(p)] || VR();
+    const r = multiRectsNow()[multi.panels.indexOf(p)] || VR();
     const b = panelBounds(p.center, p.scale, r.w, r.h);
     const tier = MapGeo.classifyAreaTier(b);
     if (p.streets && p.fetchedTier === tier && p.fetchedBounds && boundsContain(p.fetchedBounds, b)) return;
@@ -815,7 +818,7 @@ window.LocationApp = (() => {
     render(); multiChanged();
   }
   function buildMultiOpts(single) {
-    const rects = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height);
+    const rects = multiRectsNow();
     const mask = multiMask();
     const panels = [], labels = [];
     for (let i = 0; i < multi.count; i++) {
@@ -839,7 +842,7 @@ window.LocationApp = (() => {
       panels.push(o);
     }
     return {
-      arrangement: multi.arrangement, panels, labels,
+      arrangement: multi.arrangement, shaped: multiShaped(), panels, labels,
       title: multi.title, subtitle: multi.subtitle,
       matColor: maskColorInput.value, font: state.captionFontId,
       textColor: captionColorOverrideCheck.checked ? captionColorInput.value : null,
@@ -1321,6 +1324,7 @@ window.LocationApp = (() => {
     state.maskId = id;
     [...maskTabs.children].forEach(b => b.classList.toggle('active', b.dataset.maskId === id));
     render();
+    if (multi) { invalidateFetch(); fetchOtherPanels(); } // the cells change size with a shape
   }
   function selectPinIcon(id) {
     state.pinIconId = id; // ook het type voor de volgende nieuwe pin
