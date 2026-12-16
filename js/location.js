@@ -785,7 +785,7 @@ window.LocationApp = (() => {
     }
     if (!multi) {
       const h0 = canvas.height;
-      multi = { count: n, arrangement: n === 2 ? 'duo' : 'trio', same: true, active: 0, title: 'Our story', subtitle: '', panels: [] };
+      multi = { count: n, arrangement: n === 2 ? 'duo' : 'stack', same: true, active: 0, title: 'Our story', subtitle: '', panels: [] };
       state.scale = clampScale(state.scale * VH() / h0); // keep roughly the same area in the smaller frame
       multi.panels.push(newPanel(0));
       snapActivePanel();
@@ -793,7 +793,7 @@ window.LocationApp = (() => {
       snapActivePanel();
       multi.count = n;
       if (n === 2) multi.arrangement = 'duo';
-      else if (multi.arrangement === 'duo') multi.arrangement = 'trio';
+      else if (multi.arrangement === 'duo') multi.arrangement = 'stack';
     }
     while (multi.panels.length < n) multi.panels.push(newPanel(multi.panels.length));
     if (multi.active >= n) loadPanel(0);
