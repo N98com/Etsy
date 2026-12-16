@@ -1,478 +1,478 @@
 [
  {
-  "id": "f01",
-  "name": "01 Oat Mist",
+  "id": "l01",
+  "name": "L01 Oat to Sage",
   "gradDir": "diag",
-  "bg": "#efe8dc",
+  "bg": "#eee8dd",
   "bgStops": [
-   "#efe8dc",
-   "#dfe4e2"
+   "#eee8dd",
+   "#c1d7c8"
   ],
-  "water": "#e5d8c1",
+  "water": "#dbccaf",
   "waterStops": [
-   "#e5d8c1",
-   "#cbd4d0"
+   "#dbccaf",
+   "#9cc3a8"
   ],
-  "park": "#efe8dc",
-  "road": "#403e31",
-  "roadMinor": "#9c9a91",
-  "text": "#403e31"
+  "park": "#eee8dd",
+  "road": "#394431",
+  "roadMinor": "#909a8a",
+  "text": "#394431"
  },
  {
-  "id": "f02",
-  "name": "02 Blush Sand",
+  "id": "l02",
+  "name": "L02 Blush to Apricot",
   "gradDir": "vertical",
-  "bg": "#f3e3dc",
+  "bg": "#f4d7dc",
   "bgStops": [
-   "#f3e3dc",
-   "#eee6d6"
+   "#f4d7dc",
+   "#eacdb8"
   ],
-  "water": "#ecccbe",
+  "water": "#eba0ad",
   "waterStops": [
-   "#ecccbe",
-   "#e5d7ba"
+   "#eba0ad",
+   "#e3ac85"
   ],
-  "park": "#f3e3dc",
-  "road": "#4f3823",
-  "roadMinor": "#a89787",
-  "text": "#4f3823"
+  "park": "#f4d7dc",
+  "road": "#582b1f",
+  "roadMinor": "#ab877d",
+  "text": "#582b1f"
  },
  {
-  "id": "f03",
-  "name": "03 Powder Lilac",
+  "id": "l03",
+  "name": "L03 Lilac to Powder Blue",
   "gradDir": "diag",
-  "bg": "#e6e9f2",
+  "bg": "#e0d4ed",
   "bgStops": [
-   "#e6e9f2",
-   "#ece2ef"
+   "#e0d4ed",
+   "#bcd1e6"
   ],
-  "water": "#ccd3e6",
+  "water": "#c0a4de",
   "waterStops": [
-   "#ccd3e6",
-   "#ddc9e3"
+   "#c0a4de",
+   "#8cb4db"
   ],
-  "park": "#e6e9f2",
-  "road": "#372c49",
-  "roadMinor": "#9992a5",
-  "text": "#372c49"
+  "park": "#e0d4ed",
+  "road": "#262c51",
+  "roadMinor": "#8287a5",
+  "text": "#262c51"
  },
  {
-  "id": "f04",
-  "name": "04 Pistachio Cream",
+  "id": "l04",
+  "name": "L04 Pistachio to Butter",
   "gradDir": "horizontal",
-  "bg": "#e9eedc",
+  "bg": "#d9e9ce",
   "bgStops": [
-   "#e9eedc",
-   "#f3ecd9"
+   "#d9e9ce",
+   "#f1eac6"
   ],
-  "water": "#dae4c2",
+  "water": "#b7daa0",
   "waterStops": [
-   "#dae4c2",
-   "#ecdfbb"
+   "#b7daa0",
+   "#ebdc8f"
   ],
-  "park": "#e9eedc",
-  "road": "#4c4a27",
-  "roadMinor": "#a5a48a",
-  "text": "#4c4a27"
+  "park": "#d9e9ce",
+  "road": "#4b5224",
+  "roadMinor": "#a0a67f",
+  "text": "#4b5224"
  },
  {
-  "id": "f05",
-  "name": "05 Apricot Haze",
+  "id": "l05",
+  "name": "L05 Peach to Rose",
   "gradDir": "diag",
-  "bg": "#f6e4d2",
+  "bg": "#f3d7c4",
   "bgStops": [
-   "#f6e4d2",
-   "#f3dcd3"
+   "#f3d7c4",
+   "#e9c4cd"
   ],
-  "water": "#f3d2b1",
+  "water": "#efb38a",
   "waterStops": [
-   "#f3d2b1",
-   "#eec4b4"
+   "#efb38a",
+   "#de93a5"
   ],
-  "park": "#f6e4d2",
-  "road": "#58331a",
-  "roadMinor": "#ae927f",
-  "text": "#58331a"
+  "park": "#f3d7c4",
+  "road": "#57271f",
+  "roadMinor": "#aa837c",
+  "text": "#57271f"
  },
  {
-  "id": "f06",
-  "name": "06 Sea Glass",
+  "id": "l06",
+  "name": "L06 Sea Glass to Sky",
   "gradDir": "vertical",
-  "bg": "#dfece8",
+  "bg": "#cfe8e2",
   "bgStops": [
-   "#dfece8",
-   "#e5ebf1"
+   "#cfe8e2",
+   "#c4d9e9"
   ],
-  "water": "#c7dfd8",
+  "water": "#a2d8cb",
   "waterStops": [
-   "#c7dfd8",
-   "#cbd8e5"
+   "#a2d8cb",
+   "#93bdde"
   ],
-  "park": "#dfece8",
-  "road": "#2f4545",
-  "roadMinor": "#91a1a1",
-  "text": "#2f4545"
+  "park": "#cfe8e2",
+  "road": "#28454c",
+  "roadMinor": "#819aa0",
+  "text": "#28454c"
  },
  {
-  "id": "f07",
-  "name": "07 Butter Linen",
+  "id": "l07",
+  "name": "L07 Butter to Peach",
   "gradDir": "diag",
-  "bg": "#f5eed3",
+  "bg": "#f6edcb",
   "bgStops": [
-   "#f5eed3",
-   "#efe6da"
+   "#f6edcb",
+   "#efcebe"
   ],
-  "water": "#f1e4b2",
+  "water": "#f3de8f",
   "waterStops": [
-   "#f1e4b2",
-   "#e6d5bf"
+   "#f3de8f",
+   "#eaa787"
   ],
-  "park": "#f5eed3",
-  "road": "#54441e",
-  "roadMinor": "#ab9f83",
-  "text": "#54441e"
+  "park": "#f6edcb",
+  "road": "#5d4019",
+  "roadMinor": "#af9777",
+  "text": "#5d4019"
  },
  {
-  "id": "f08",
-  "name": "08 Fog Lavender",
+  "id": "l08",
+  "name": "L08 Lavender to Mint",
   "gradDir": "horizontal",
-  "bg": "#e4e2ea",
+  "bg": "#d9cfe8",
   "bgStops": [
-   "#e4e2ea",
-   "#dde4e6"
+   "#d9cfe8",
+   "#d1e6df"
   ],
-  "water": "#d0ccdb",
+  "water": "#b7a2d8",
   "waterStops": [
-   "#d0ccdb",
-   "#c7d4d7"
+   "#b7a2d8",
+   "#a6d3c4"
   ],
-  "park": "#e4e2ea",
-  "road": "#313741",
-  "roadMinor": "#91969d",
-  "text": "#313741"
+  "park": "#d9cfe8",
+  "road": "#313a46",
+  "roadMinor": "#8b939c",
+  "text": "#313a46"
  },
  {
-  "id": "f09",
-  "name": "09 Rose Quartz",
+  "id": "l09",
+  "name": "L09 Rose to Lilac",
   "gradDir": "diag",
-  "bg": "#f1dfe1",
+  "bg": "#edcfd9",
   "bgStops": [
-   "#f1dfe1",
-   "#e9e1ea"
+   "#edcfd9",
+   "#ddcbe6"
   ],
-  "water": "#e7c4c8",
+  "water": "#e09db4",
   "waterStops": [
-   "#e7c4c8",
-   "#dacbdc"
+   "#e09db4",
+   "#c39ed6"
   ],
-  "park": "#f1dfe1",
-  "road": "#472c36",
-  "roadMinor": "#a28f96",
-  "text": "#472c36"
+  "park": "#edcfd9",
+  "road": "#4b2a44",
+  "roadMinor": "#a0849a",
+  "text": "#4b2a44"
  },
  {
-  "id": "f10",
-  "name": "10 Sage Morning",
+  "id": "l10",
+  "name": "L10 Sage to Sand",
   "gradDir": "vertical",
-  "bg": "#e1e7da",
+  "bg": "#caddca",
   "bgStops": [
-   "#e1e7da",
-   "#ece8dd"
+   "#caddca",
+   "#e7dbc6"
   ],
-  "water": "#cfdac3",
+  "water": "#a4c8a4",
   "waterStops": [
-   "#cfdac3",
-   "#e0d9c4"
+   "#a4c8a4",
+   "#dac197"
   ],
-  "park": "#e1e7da",
-  "road": "#40432e",
-  "roadMinor": "#9b9e8e",
-  "text": "#40432e"
+  "park": "#caddca",
+  "road": "#40442d",
+  "roadMinor": "#949882",
+  "text": "#40442d"
  },
  {
-  "id": "f11",
-  "name": "11 Pearl Blue",
+  "id": "l11",
+  "name": "L11 Pearl Blue to Cream",
   "gradDir": "diag",
-  "bg": "#e2eaf1",
+  "bg": "#cbdbeb",
   "bgStops": [
-   "#e2eaf1",
-   "#efece6"
+   "#cbdbeb",
+   "#f2ead9"
   ],
-  "water": "#c7d8e6",
+  "water": "#9abcde",
   "waterStops": [
-   "#c7d8e6",
-   "#e1dbce"
+   "#9abcde",
+   "#e6d1a5"
   ],
-  "park": "#e2eaf1",
-  "road": "#353d40",
-  "roadMinor": "#979d9f",
-  "text": "#353d40"
+  "park": "#cbdbeb",
+  "road": "#394040",
+  "roadMinor": "#949999",
+  "text": "#394040"
  },
  {
-  "id": "f12",
-  "name": "12 Peach Fog",
+  "id": "l12",
+  "name": "L12 Coral to Sand",
   "gradDir": "horizontal",
-  "bg": "#f4e2d8",
+  "bg": "#f0c9c2",
   "bgStops": [
-   "#f4e2d8",
-   "#ece4e4"
+   "#f0c9c2",
+   "#ebe1cb"
   ],
-  "water": "#eeccb9",
+  "water": "#ea9a8b",
   "waterStops": [
-   "#eeccb9",
-   "#ddcdcd"
+   "#ea9a8b",
+   "#dec99a"
   ],
-  "park": "#f4e2d8",
-  "road": "#4d3126",
-  "roadMinor": "#a7938b",
-  "text": "#4d3126"
+  "park": "#f0c9c2",
+  "road": "#57341e",
+  "roadMinor": "#aa8d7a",
+  "text": "#57341e"
  },
  {
-  "id": "f13",
-  "name": "13 Celadon Paper",
+  "id": "l13",
+  "name": "L13 Celadon to Lemon",
   "gradDir": "diag",
-  "bg": "#dde9e1",
+  "bg": "#cae2d6",
   "bgStops": [
-   "#dde9e1",
-   "#eaeedf"
+   "#cae2d6",
+   "#efefc8"
   ],
-  "water": "#c6dccd",
+  "water": "#a0d0b8",
   "waterStops": [
-   "#c6dccd",
-   "#dbe3c6"
+   "#a0d0b8",
+   "#e7e793"
   ],
-  "park": "#dde9e1",
-  "road": "#33462d",
-  "roadMinor": "#94a18f",
-  "text": "#33462d"
+  "park": "#cae2d6",
+  "road": "#3c4e28",
+  "roadMinor": "#94a384",
+  "text": "#3c4e28"
  },
  {
-  "id": "f14",
-  "name": "14 Wheat Field",
+  "id": "l14",
+  "name": "L14 Wheat to Terracotta Mist",
   "gradDir": "vertical",
-  "bg": "#efe3c9",
+  "bg": "#ebddc2",
   "bgStops": [
-   "#efe3c9",
-   "#eadfcf"
+   "#ebddc2",
+   "#e3c1b5"
   ],
-  "water": "#ead6ab",
+  "water": "#e2c58f",
   "waterStops": [
-   "#ead6ab",
-   "#e1cfb4"
+   "#e2c58f",
+   "#d99c86"
   ],
-  "park": "#efe3c9",
-  "road": "#4e3e20",
-  "roadMinor": "#a5987f",
-  "text": "#4e3e20"
+  "park": "#ebddc2",
+  "road": "#513621",
+  "roadMinor": "#a48a76",
+  "text": "#513621"
  },
  {
-  "id": "f15",
-  "name": "15 Mauve Dust",
+  "id": "l15",
+  "name": "L15 Mauve to Fog",
   "gradDir": "diag",
-  "bg": "#eadde3",
+  "bg": "#e0ccda",
   "bgStops": [
-   "#eadde3",
-   "#e2dcd6"
+   "#e0ccda",
+   "#d3dee3"
   ],
-  "water": "#ddc5d0",
+  "water": "#cca4c0",
   "waterStops": [
-   "#ddc5d0",
-   "#d4cac0"
+   "#cca4c0",
+   "#abc3cd"
   ],
-  "park": "#eadde3",
-  "road": "#413030",
-  "roadMinor": "#9c8f8f",
-  "text": "#413030"
+  "park": "#e0ccda",
+  "road": "#3b3441",
+  "roadMinor": "#928d97",
+  "text": "#3b3441"
  },
  {
-  "id": "f16",
-  "name": "16 Ice Mint",
+  "id": "l16",
+  "name": "L16 Ice Mint to Periwinkle",
   "gradDir": "horizontal",
-  "bg": "#e0f0ec",
+  "bg": "#d3eee7",
   "bgStops": [
-   "#e0f0ec",
-   "#e8eef3"
+   "#d3eee7",
+   "#c8cdea"
   ],
-  "water": "#c6e5dd",
+  "water": "#a2e1d0",
   "waterStops": [
-   "#c6e5dd",
-   "#cedce7"
+   "#a2e1d0",
+   "#97a2de"
   ],
-  "park": "#e0f0ec",
-  "road": "#2b474a",
-  "roadMinor": "#91a3a5",
-  "text": "#2b474a"
+  "park": "#d3eee7",
+  "road": "#28404e",
+  "roadMinor": "#8397a3",
+  "text": "#28404e"
  },
  {
-  "id": "f17",
-  "name": "17 Lemon Chalk",
+  "id": "l17",
+  "name": "L17 Lemon to Mint",
   "gradDir": "diag",
-  "bg": "#f2f0d8",
+  "bg": "#f2f0ca",
   "bgStops": [
-   "#f2f0d8",
-   "#e7ece0"
+   "#f2f0ca",
+   "#cbe6d9"
   ],
-  "water": "#ebe7ba",
+  "water": "#ece792",
   "waterStops": [
-   "#ebe7ba",
-   "#d6dfc8"
+   "#ece792",
+   "#9ed6bb"
   ],
-  "park": "#f2f0d8",
-  "road": "#474b27",
-  "roadMinor": "#a2a58b",
-  "text": "#474b27"
+  "park": "#f2f0ca",
+  "road": "#3b5127",
+  "roadMinor": "#95a685",
+  "text": "#3b5127"
  },
  {
-  "id": "f18",
-  "name": "18 Clay Blush",
+  "id": "l18",
+  "name": "L18 Clay to Blush",
   "gradDir": "vertical",
-  "bg": "#ecd9cf",
+  "bg": "#e1c3b7",
   "bgStops": [
-   "#ecd9cf",
-   "#e6dccf"
+   "#e1c3b7",
+   "#ebcbd1"
   ],
-  "water": "#e4c4b3",
+  "water": "#d59f8a",
   "waterStops": [
-   "#e4c4b3",
-   "#dccbb6"
+   "#d59f8a",
+   "#de9aa7"
   ],
-  "park": "#ecd9cf",
-  "road": "#493625",
-  "roadMinor": "#a19183",
-  "text": "#493625"
+  "park": "#e1c3b7",
+  "road": "#4e2825",
+  "roadMinor": "#a27f7c",
+  "text": "#4e2825"
  },
  {
-  "id": "f19",
-  "name": "19 Periwinkle Air",
+  "id": "l19",
+  "name": "L19 Periwinkle to Lavender",
   "gradDir": "diag",
-  "bg": "#e0e4f3",
+  "bg": "#c8cdea",
   "bgStops": [
-   "#e0e4f3",
-   "#e6ecf0"
+   "#c8cdea",
+   "#decdea"
   ],
-  "water": "#c3ccea",
+  "water": "#97a2de",
   "waterStops": [
-   "#c3ccea",
-   "#cedae3"
+   "#97a2de",
+   "#c29edc"
   ],
-  "park": "#e0e4f3",
-  "road": "#27344e",
-  "roadMinor": "#8e97a8",
-  "text": "#27344e"
+  "park": "#c8cdea",
+  "road": "#2e2551",
+  "roadMinor": "#8981a5",
+  "text": "#2e2551"
  },
  {
-  "id": "f20",
-  "name": "20 Almond Milk",
+  "id": "l20",
+  "name": "L20 Almond to Stone Blue",
   "gradDir": "horizontal",
-  "bg": "#f1e9de",
+  "bg": "#ebe2d6",
   "bgStops": [
-   "#f1e9de",
-   "#e9e3d8"
+   "#ebe2d6",
+   "#cdd5df"
   ],
-  "water": "#e8d8c2",
+  "water": "#dac5a9",
   "waterStops": [
-   "#e8d8c2",
-   "#ddd3c0"
+   "#dac5a9",
+   "#a6b6ca"
   ],
-  "park": "#f1e9de",
-  "road": "#4a3d28",
-  "roadMinor": "#a49a8a",
-  "text": "#4a3d28"
+  "park": "#ebe2d6",
+  "road": "#3c3c3b",
+  "roadMinor": "#949493",
+  "text": "#3c3c3b"
  },
  {
-  "id": "f21",
-  "name": "21 Seafoam Sand",
+  "id": "l21",
+  "name": "L21 Seafoam to Sand",
   "gradDir": "diag",
-  "bg": "#e2ede3",
+  "bg": "#c8e4db",
   "bgStops": [
-   "#e2ede3",
-   "#efe7d7"
+   "#c8e4db",
+   "#ebe1cb"
   ],
-  "water": "#cae0cc",
+  "water": "#9cd4c2",
   "waterStops": [
-   "#cae0cc",
-   "#e7d8bb"
+   "#9cd4c2",
+   "#dec99a"
   ],
-  "park": "#e2ede3",
-  "road": "#41452d",
-  "roadMinor": "#9da08e",
-  "text": "#41452d"
+  "park": "#c8e4db",
+  "road": "#3a4630",
+  "roadMinor": "#929c8a",
+  "text": "#3a4630"
  },
  {
-  "id": "f22",
-  "name": "22 Heather Grey",
+  "id": "l22",
+  "name": "L22 Heather to Rose",
   "gradDir": "vertical",
-  "bg": "#e5e1e6",
+  "bg": "#ded0e1",
   "bgStops": [
-   "#e5e1e6",
-   "#dfe1df"
+   "#ded0e1",
+   "#e8cfd3"
   ],
-  "water": "#d4cdd6",
+  "water": "#c5a9cc",
   "waterStops": [
-   "#d4cdd6",
-   "#ccd0cc"
+   "#c5a9cc",
+   "#d8a2ab"
   ],
-  "park": "#e5e1e6",
-  "road": "#393839",
-  "roadMinor": "#969596",
-  "text": "#393839"
+  "park": "#ded0e1",
+  "road": "#482d3b",
+  "roadMinor": "#9d8792",
+  "text": "#482d3b"
  },
  {
-  "id": "f23",
-  "name": "23 Coral Whisper",
+  "id": "l23",
+  "name": "L23 Coral Whisper to Peach",
   "gradDir": "diag",
-  "bg": "#f6e0da",
+  "bg": "#f2cdca",
   "bgStops": [
-   "#f6e0da",
-   "#f2e8de"
+   "#f2cdca",
+   "#f3dec8"
   ],
-  "water": "#f1c6ba",
+  "water": "#ec9992",
   "waterStops": [
-   "#f1c6ba",
-   "#e9d5c2"
+   "#ec9992",
+   "#eec08f"
   ],
-  "park": "#f6e0da",
-  "road": "#55311f",
-  "roadMinor": "#ac9387",
-  "text": "#55311f"
+  "park": "#f2cdca",
+  "road": "#5d301b",
+  "roadMinor": "#af8b7b",
+  "text": "#5d301b"
  },
  {
-  "id": "f24",
-  "name": "24 Glacier Sage",
+  "id": "l24",
+  "name": "L24 Glacier to Sage",
   "gradDir": "horizontal",
-  "bg": "#e1ebea",
+  "bg": "#d4e4e8",
   "bgStops": [
-   "#e1ebea",
-   "#e3e8dc"
+   "#d4e4e8",
+   "#cfe0cc"
   ],
-  "water": "#cadddb",
+  "water": "#a9ccd5",
   "waterStops": [
-   "#cadddb",
-   "#d2dbc5"
+   "#a9ccd5",
+   "#aacca4"
   ],
-  "park": "#e1ebea",
-  "road": "#314233",
-  "roadMinor": "#929e94",
-  "text": "#314233"
+  "park": "#d4e4e8",
+  "road": "#2f463b",
+  "roadMinor": "#899c92",
+  "text": "#2f463b"
  },
  {
-  "id": "f25",
-  "name": "25 Vanilla Rose",
+  "id": "l25",
+  "name": "L25 Vanilla to Rosewood",
   "gradDir": "diag",
-  "bg": "#f4ebe0",
+  "bg": "#f4ebd7",
   "bgStops": [
-   "#f4ebe0",
-   "#f0e0e3"
+   "#f4ebd7",
+   "#e3c4c7"
   ],
-  "water": "#ecd9c2",
+  "water": "#ebd4a0",
   "waterStops": [
-   "#ecd9c2",
-   "#e5c6cc"
+   "#ebd4a0",
+   "#d4989e"
   ],
-  "park": "#f4ebe0",
-  "road": "#4f2e26",
-  "roadMinor": "#a9938d",
-  "text": "#4f2e26"
+  "park": "#f4ebd7",
+  "road": "#533325",
+  "roadMinor": "#a78e83",
+  "text": "#533325"
  },
  {
   "id": "f26",
