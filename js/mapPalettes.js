@@ -284,7 +284,11 @@ if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
     {"id": "cognac-night", "name": "Cognac Night", "gradDir": "horizontal", "bg": "#1e130b", "bgStops": ["#1e130b", "#4a331c"], "water": "#120b07", "waterStops": ["#120b07", "#2c1f11"], "park": "#1e130b", "road": "#e7e0db", "roadMinor": "#8e8278", "text": "#e7e0db"},
     {"id": "umber-gold", "name": "Umber Gold", "gradDir": "vertical", "bg": "#1c140d", "bgStops": ["#1c140d", "#51451f"], "water": "#110c08", "waterStops": ["#110c08", "#312913"], "park": "#1c140d", "road": "#e8e5dd", "roadMinor": "#8f887a", "text": "#e8e5dd"},
     {"id": "smoky-burgundy", "name": "Smoky Burgundy", "gradDir": "vertical", "bg": "#1c0d10", "bgStops": ["#1c0d10", "#3c2720"], "water": "#11080a", "waterStops": ["#11080a", "#241713"], "park": "#1c0d10", "road": "#e3dbda", "roadMinor": "#887a79", "text": "#e3dbda"},
-    {"id": "copper-teal", "name": "Copper Teal", "gradDir": "vertical", "bg": "#0e2020", "bgStops": ["#0e2020", "#40271c"], "water": "#081313", "waterStops": ["#081313", "#261711"], "park": "#0e2020", "road": "#e1e0dd", "roadMinor": "#84827e", "text": "#e1e0dd"}
+    {"id": "copper-teal", "name": "Copper Teal", "gradDir": "vertical", "bg": "#0e2020", "bgStops": ["#0e2020", "#40271c"], "water": "#081313", "waterStops": ["#081313", "#261711"], "park": "#0e2020", "road": "#e1e0dd", "roadMinor": "#84827e", "text": "#e1e0dd"},
+    {"id": "mint-sky", "name": "Mint Sky", "gradDir": "vertical", "bg": "#c8eadc", "bgStops": ["#c8eadc", "#c8e2ef"], "water": "#97dec1", "waterStops": ["#97dec1", "#93cbe7"], "park": "#c8eadc", "road": "#264e4e", "roadMinor": "#7fa2a2", "text": "#264e4e"},
+    {"id": "peach-lemon", "name": "Peach Lemon", "gradDir": "horizontal", "bg": "#f5d1bc", "bgStops": ["#f5d1bc", "#f4f0c2"], "water": "#f5ab80", "waterStops": ["#f5ab80", "#f2e987"], "park": "#f5d1bc", "road": "#604415", "roadMinor": "#b19a72", "text": "#604415"},
+    {"id": "melon-mint", "name": "Melon Mint", "gradDir": "diag", "bg": "#f4cfc2", "bgStops": ["#f4cfc2", "#cdeadb"], "water": "#f2a387", "waterStops": ["#f2a387", "#9edcbc"], "park": "#f4cfc2", "road": "#46412e", "roadMinor": "#9b9686", "text": "#46412e"},
+    {"id": "sorbet", "name": "Sorbet", "gradDir": "vertical", "bg": "#f3c4d4", "bgStops": ["#f3c4d4", "#f5d4bc"], "water": "#ef8aad", "waterStops": ["#ef8aad", "#f5b180"], "park": "#f3c4d4", "road": "#601f18", "roadMinor": "#b17e79", "text": "#601f18"}
   );
   // Ultraviolet: the map as if lit by a black light; the roads fluoresce (glow = halo layers [width x, opacity])
   const uv = MAP_PALETTES.find(x => x.id === 'ultraviolet');
@@ -377,7 +381,7 @@ const PALETTE_CATEGORIES = [
 if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
   const fade = PALETTE_CATEGORIES.find(c => c.id === 'fade');
   const after = { 'rose-hour': ['smoky-burgundy'], 'champagne-dusk': ['espresso-cocoa', 'cognac-night'], 'golden-hour': ['umber-gold'], 'forest-mist': ['spruce-night'], 'jade-halo': ['copper-teal'] };
-  const ids = ['coral-sand', 'lemon-mint'];
+  const ids = ['sorbet', 'coral-sand', 'melon-mint', 'peach-lemon', 'lemon-mint', 'mint-sky']; // light fades first, warm to cool
   fade.ids.forEach(id => { ids.push(id); (after[id] || []).forEach(x => ids.push(x)); });
   fade.ids = ids;
 }
