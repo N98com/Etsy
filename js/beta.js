@@ -164,7 +164,15 @@
     // search bar only on step I
     var prev = window.N98OnStep;
     var step = 0;
+    // While someone types, the page must not change shape: the phone scrolls the field into view,
+    // and switching the search bar (plus the resize it fires) made the page jump back and forth.
+    function editing() {
+      var a = document.activeElement;
+      return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|range|color|button|submit|date)$/.test(a.type)));
+    }
+    document.addEventListener('focusout', function () { setTimeout(searchBar, 350); });
     function searchBar() {
+      if (editing()) return;
       var on = !!pill && step === 0 && (window.scrollY || document.documentElement.scrollTop || 0) < 12;
       if (document.documentElement.classList.contains('b-has-search') !== on) {
         document.documentElement.classList.toggle('b-has-search', on);

@@ -689,6 +689,10 @@
       const vh = window.innerHeight, vw = window.innerWidth;
       // adresbalk van de telefoon die in- en uitschuift: niet opnieuw meten
       if (!force && M && vw === lastVw && Math.abs(vh - lastVh) < 140) return;
+      // keyboard open (someone is typing): keep the measured layout, or the page jumps while the
+      // phone scrolls the field into view; measure again once the keyboard is gone
+      const a = document.activeElement;
+      if (!force && M && vw === lastVw && a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|range|color|button|submit|date)$/.test(a.type)))) return;
       lastVh = vh; lastVw = vw;
       if (!compactMq.matches) {
         M = null;
@@ -739,6 +743,7 @@
     function relayout(force) { measure(force); update(); }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', () => relayout(false));
+    document.addEventListener('focusout', () => setTimeout(() => relayout(false), 400));
     compactMq.addEventListener && compactMq.addEventListener('change', () => relayout(true));
     // de muurweergave en de lijstrand volgen de krimpende kaart
     if (window.ResizeObserver) {
