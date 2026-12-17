@@ -1,0 +1,179 @@
+[
+ {
+  "id": "story-z55",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "trace": true,
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.55,
+   "title": "Our story",
+   "subtitle": "Emma & Lucas",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.387,
+     "lon": 2.1735,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "story-z55-notitle",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.55,
+   "title": "",
+   "subtitle": "",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.387,
+     "lon": 2.1735,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "story-z75",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "trace": true,
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.75,
+   "title": "Our story",
+   "subtitle": "Emma & Lucas",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.387,
+     "lon": 2.1735,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "story-z75-notitle",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.75,
+   "title": "",
+   "subtitle": "",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.387,
+     "lon": 2.1735,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "story-z40",
+  "w": 2100,
+  "h": 1500,
+  "orientation": "landscape",
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.4,
+   "title": "Our story",
+   "subtitle": "Emma & Lucas",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.387,
+     "lon": 2.1735,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ }
+]
