@@ -3,7 +3,7 @@
 //   1. Step counter (runs in the shop and on the test link): which steps people reach, so we see
 //      where they stop. Anonymous: a random id per page load, nothing stored in the browser.
 //      Supabase table designer_events via rpc log_designer_event.
-// Test link only (?multi=1), until Bram approves:
+// Live since 17 Dec 2026 (were on the test link first):
 //   2. Step VI opens "On the wall" by itself.
 //   3. Two or three maps: text suggestions under the line of each map, plus "Add a date".
 //   4. Undo for the map view, next to the share button.
@@ -11,7 +11,8 @@
 (function () {
   'use strict';
   var q = location.search;
-  var TEST = /[?&]multi=1\b/.test(q);
+  var TEST = /[?&]multi=1\b/.test(q); // old test link: counted apart
+  var STUDIO = /[?&]studio=1\b/.test(q);
   var inFrame = window.parent !== window;
   var lang = ((/[?&]lang=([a-z]{2})/.exec(q) || [])[1]) || 'en';
   var T = function (s) { return window.N98T ? window.N98T(s) : s; };
@@ -51,7 +52,7 @@
       if (st === current) return;
       current = st;
       if (st >= 0) log('step', st);
-      if (TEST) stepChanged(st);
+      if (!STUDIO) stepChanged(st);
     }
     [].forEach.call(panels, function (p) { new MutationObserver(onStep).observe(p, { attributes: true, attributeFilter: ['hidden'] }); });
     onStep();
@@ -61,7 +62,7 @@
       if (current === panels.length - 1) log('buy', current);
     });
 
-    if (!TEST) return;
+    if (STUDIO) return; // the Studio exports print files: no wall view, hints or warnings there
     var css = document.createElement('style');
     css.textContent = [
       '.stage-undo { left: 2px; right: auto; top: 56px; }',

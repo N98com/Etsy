@@ -1,5 +1,5 @@
 /*! N°98 Maps. Copyright (c) 2026 N°98. All rights reserved. Not licensed for use outside n98maps.com. */
-// "Our story": two or three places on one poster. Test flag ?multi=1 only.
+// "Our story": two or three places on one poster (live since 17 Dec 2026).
 // Kept deliberately small: one choice per step, everything else stays the normal designer.
 //   Place:   how many places (1 · 2 · 3), which map you are editing, its name and one line.
 //   Colours: "Same colours for every map" (on by default); off = pick the map, then a palette.
@@ -8,7 +8,6 @@
 // Tapping a map on the poster also makes it the one you edit.
 (function () {
   'use strict';
-  if (!/[?&]multi=1\b/.test(location.search)) return;
 
   function start() {
     var app = window.LocationApp;

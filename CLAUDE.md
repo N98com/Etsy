@@ -48,3 +48,9 @@
 - "On the wall" (designer): eleven fixed walls in `img/rooms/` (forest = `img/room-wall-empty.jpg`). Each palette is linked
   to a wall in `PALETTE_WALLS` (end of `js/mapPalettes.js`); a new palette without an entry gets one automatically from
   `paletteWall()` (same rules, from its background colours). Add an entry only to override that choice.
+- Live since 17 Dec 2026 (first tested on `?multi=1`, that flag no longer does anything): two or three places on one
+  poster (`js/multi.js` + `multi` state in location.js, `MapRender.renderMulti`), share links (`js/share.js`,
+  Supabase `shared_maps`, shop page passes `?map=` on as `#map=`, needs V6 or newer), new pins step (tap to place),
+  round palette swatches, 12 new fades + UV Ultraviolet (end of mapPalettes.js), and `js/extras.js` (undo, wall view
+  in the last step, print warning, line suggestions). Step counter: Supabase `designer_events`, read the view
+  `designer_funnel` (visits per step per day).

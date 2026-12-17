@@ -5,7 +5,7 @@
 // below fetches the design (get_shared_map) and opens it. If storing fails, the link carries the
 // whole design instead (#design=, see hero.js).
 // The loader runs for everyone (people open shared links in the live shop); the share button is on
-// the test link only for now (?multi=1), until Bram approves.
+// everyone too since 17 Dec 2026.
 (function () {
   'use strict';
   var SB = 'https://tzhzyprycgpnhxkmexkh.supabase.co/rest/v1/rpc/';
@@ -34,7 +34,6 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   }
 
-  if (!/[?&]multi=1\b/.test(location.search)) return;
   var SHOP = 'https://n98maps.com';
   var PATH = '/products/design-your-map';
   var LANGS = ['nl', 'de', 'fr', 'sv', 'nb', 'pl', 'it'];

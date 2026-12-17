@@ -263,9 +263,9 @@ const SOLID_PALETTES = [
     bg: '#8a2a52', water: '#5b1834', park: '#8a2a52', road: '#f6f3ec', roadMinor: '#c599a7', text: '#f6f3ec' },
 ];
 
-// Test version only (?multi=1, Bram Dec 2026): thinner water on the palettes where rivers and canals
+// Dec 2026 (Bram, tested on the test link, live since 17 Dec): thinner water on the palettes where rivers and canals
 // read too wide (strong water colour). Goes live once Bram approves; until then prints are unchanged.
-if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
+{
   ['chalk-harbor', 'graphite-harbor', 'mint-etching', 'sandstone-lagoon', 'emerald-gold-noir'].forEach(id => {
     const p = MAP_PALETTES.find(x => x.id === id);
     if (p) Object.assign(p, { waterInset: 0.0013, riverScale: 0.55 });
@@ -377,8 +377,8 @@ const PALETTE_CATEGORIES = [
   { id: 'fade', label: 'Fade', noI18n: true, ids: ['royal-wine', 'midnight-rose', 'rose-hour', 'plum-orchard', 'cherry-cola', 'sangria', 'midnight-ember', 'tuscan-sunset', 'paprika-dusk', 'tropical-dusk', 'velvet-flame', 'sunset-boulevard', 'ocean-drive', 'desert-night', 'ember-glow', 'fire-opal', 'amber-halo', 'marigold-night', 'champagne-dusk', 'desert-mirage', 'golden-wine', 'golden-hour', 'berry-gold', 'golden-dusk', 'gilded-forest', 'meadow-gold', 'lime-dusk', 'forest-mist', 'lime-glacier', 'electric-moss', 'spring-moss', 'emerald-halo', 'jade-halo', 'iris-bay', 'ultraviolet', 'northern-lights', 'orchid-spice', 'dusky-orchid', 'twilight-bloom', 'orchid-shadow'] },
 ];
 
-// Test version (?multi=1): the new fades in the Fade group, in colour order (light first, then dark by hue)
-if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
+// The new fades in the Fade group, in colour order (light first, then dark by hue)
+{
   const fade = PALETTE_CATEGORIES.find(c => c.id === 'fade');
   const after = { 'rose-hour': ['smoky-burgundy'], 'champagne-dusk': ['espresso-cocoa', 'cognac-night'], 'golden-hour': ['umber-gold'], 'forest-mist': ['spruce-night'], 'jade-halo': ['copper-teal'] };
   const ids = ['sorbet', 'coral-sand', 'melon-mint', 'peach-lemon', 'lemon-mint', 'mint-sky']; // light fades first, warm to cool

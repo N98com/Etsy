@@ -12,6 +12,7 @@
   var lang = m ? m[1] : 'en';
   var DICTS = {
     nl: {
+      'How many places?': 'Hoeveel plekken?', 'Place name': 'Plaatsnaam', 'A line, e.g. Where we met · 2016': 'Een regel, bijv. Waar we elkaar ontmoetten · 2016', 'A line under it': 'Een regel eronder', 'Same colours for every map': 'Dezelfde kleuren voor alle kaarten', 'Arrangement': 'Indeling', 'Circles': 'Cirkels', 'Strips': 'Stroken', 'Our story': 'Ons verhaal', 'Small line under it': 'Kleine regel eronder', 'Small line under the title': 'Kleine regel onder de titel',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Met twee of drie kaarten worden de straten op dit formaat te fijn. Kies een groter formaat.',
       'Show coordinates under each place': 'Toon coördinaten onder elke plek',
       'Add a date': 'Datum toevoegen', 'Undo': 'Ongedaan maken', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'De straten worden erg fijn op dit formaat. Kies een groter formaat of zoom iets in.',
@@ -135,6 +136,7 @@
       'Home is wherever you are': 'Thuis is waar jij bent', 'Forever in our hearts': 'Voor altijd in ons hart'
     },
     de: {
+      'How many places?': 'Wie viele Orte?', 'Place name': 'Ortsname', 'A line, e.g. Where we met · 2016': 'Eine Zeile, z. B. Wo wir uns kennenlernten · 2016', 'A line under it': 'Eine Zeile darunter', 'Same colours for every map': 'Gleiche Farben für alle Karten', 'Arrangement': 'Anordnung', 'Circles': 'Kreise', 'Strips': 'Streifen', 'Our story': 'Unsere Geschichte', 'Small line under it': 'Kleine Zeile darunter', 'Small line under the title': 'Kleine Zeile unter dem Titel',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Mit zwei oder drei Karten werden die Straßen in dieser Größe zu fein. Wähle ein größeres Format.',
       'Show coordinates under each place': 'Koordinaten unter jedem Ort zeigen',
       'Add a date': 'Datum hinzufügen', 'Undo': 'Rückgängig', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Die Straßen werden in dieser Größe sehr fein. Wähle ein größeres Format oder zoome etwas hinein.',
@@ -376,6 +378,7 @@
       "Forever in our hearts": "Für immer in unseren Herzen"
     },
     fr: {
+      'How many places?': 'Combien de lieux ?', 'Place name': 'Nom du lieu', 'A line, e.g. Where we met · 2016': 'Une ligne, ex. Là où on s\'est rencontrés · 2016', 'A line under it': 'Une ligne dessous', 'Same colours for every map': 'Mêmes couleurs pour toutes les cartes', 'Arrangement': 'Disposition', 'Circles': 'Cercles', 'Strips': 'Bandes', 'Our story': 'Notre histoire', 'Small line under it': 'Petite ligne dessous', 'Small line under the title': 'Petite ligne sous le titre',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Avec deux ou trois cartes, les rues deviennent trop fines à ce format. Choisissez un format plus grand.',
       'Show coordinates under each place': 'Afficher les coordonnées sous chaque lieu',
       'Add a date': 'Ajouter une date', 'Undo': 'Annuler', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Les rues deviennent très fines à ce format. Choisissez un format plus grand ou zoomez un peu.',
@@ -617,6 +620,7 @@
       "Forever in our hearts": "À jamais dans nos cœurs"
     },
     sv: {
+      'How many places?': 'Hur många platser?', 'Place name': 'Platsnamn', 'A line, e.g. Where we met · 2016': 'En rad, t.ex. Där vi träffades · 2016', 'A line under it': 'En rad under', 'Same colours for every map': 'Samma färger för alla kartor', 'Arrangement': 'Uppställning', 'Circles': 'Cirklar', 'Strips': 'Remsor', 'Our story': 'Vår historia', 'Small line under it': 'Liten rad under', 'Small line under the title': 'Liten rad under titeln',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Med två eller tre kartor blir gatorna för tunna i den här storleken. Välj en större storlek.',
       'Show coordinates under each place': 'Visa koordinater under varje plats',
       'Add a date': 'Lägg till ett datum', 'Undo': 'Ångra', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Gatorna blir väldigt tunna i den här storleken. Välj en större storlek eller zooma in lite.',
@@ -858,6 +862,7 @@
       "Forever in our hearts": "För alltid i våra hjärtan"
     },
     nb: {
+      'How many places?': 'Hvor mange steder?', 'Place name': 'Stedsnavn', 'A line, e.g. Where we met · 2016': 'En linje, f.eks. Der vi møttes · 2016', 'A line under it': 'En linje under', 'Same colours for every map': 'Samme farger for alle kart', 'Arrangement': 'Oppsett', 'Circles': 'Sirkler', 'Strips': 'Striper', 'Our story': 'Vår historie', 'Small line under it': 'Liten linje under', 'Small line under the title': 'Liten linje under tittelen',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Med to eller tre kart blir gatene for tynne i denne størrelsen. Velg en større størrelse.',
       'Show coordinates under each place': 'Vis koordinater under hvert sted',
       'Add a date': 'Legg til en dato', 'Undo': 'Angre', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Gatene blir veldig tynne i denne størrelsen. Velg en større størrelse eller zoom litt inn.',
@@ -1099,6 +1104,7 @@
       "Forever in our hearts": "For alltid i våre hjerter"
     },
     pl: {
+      'How many places?': 'Ile miejsc?', 'Place name': 'Nazwa miejsca', 'A line, e.g. Where we met · 2016': 'Jedna linijka, np. Tu się poznaliśmy · 2016', 'A line under it': 'Linijka pod spodem', 'Same colours for every map': 'Te same kolory dla wszystkich map', 'Arrangement': 'Układ', 'Circles': 'Koła', 'Strips': 'Pasy', 'Our story': 'Nasza historia', 'Small line under it': 'Mała linijka pod spodem', 'Small line under the title': 'Mała linijka pod tytułem',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Przy dwóch lub trzech mapach ulice są w tym formacie zbyt cienkie. Wybierz większy format.',
       'Show coordinates under each place': 'Pokaż współrzędne pod każdym miejscem',
       'Add a date': 'Dodaj datę', 'Undo': 'Cofnij', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Ulice są w tym formacie bardzo cienkie. Wybierz większy format albo trochę przybliż.',
@@ -1344,6 +1350,7 @@
       "Forever in our hearts": "Na zawsze w naszych sercach"
     },
     it: {
+      'How many places?': 'Quanti luoghi?', 'Place name': 'Nome del luogo', 'A line, e.g. Where we met · 2016': 'Una riga, es. Dove ci siamo conosciuti · 2016', 'A line under it': 'Una riga sotto', 'Same colours for every map': 'Stessi colori per tutte le mappe', 'Arrangement': 'Disposizione', 'Circles': 'Cerchi', 'Strips': 'Strisce', 'Our story': 'La nostra storia', 'Small line under it': 'Piccola riga sotto', 'Small line under the title': 'Piccola riga sotto il titolo',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Con due o tre mappe le strade diventano troppo sottili in questo formato. Scegli un formato più grande.',
       'Show coordinates under each place': 'Mostra le coordinate sotto ogni luogo',
       'Add a date': 'Aggiungi una data', 'Undo': 'Annulla', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Le strade diventano molto sottili in questo formato. Scegli un formato più grande o ingrandisci un po\'.',

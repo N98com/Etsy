@@ -1121,7 +1121,7 @@
       // Tapping the map places a pin straight away (window.N98TapPlaces in step Pins), so no
       // "Place a pin" / "Remove pins" buttons: each pin in the list has its own ×.
       // Order: icons, one status line, your pins, then colour and size; address search folded away.
-      const PINS2 = /[?&]multi=1\b/.test(window.location.search); // test link only, until Bram approves
+      const PINS2 = true; // new pins step (tap to place), live since 17 Dec 2026
       if (PINS2) document.documentElement.classList.add('pins2');
       if (!PINS2 && iconRow && addBtn) iconRow.addEventListener('click', e => {
         if (!e.target.closest('button')) return;

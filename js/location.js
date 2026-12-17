@@ -210,12 +210,12 @@ window.LocationApp = (() => {
   };
 
   let canvas = null, ctx = null;
-  // "Our story": two or three places on one poster (test flag ?multi=1). null = the normal single map.
+  // "Our story": two or three places on one poster (live since 17 Dec 2026). null = the normal single map.
   // { count, arrangement, same, active, title, subtitle, panels: [{ center, scale, palette, pins, place,
   //   line, autoPlace, autoRegion, autoCountry, streets, buildings, fetchedBounds, fetchedTier, tier }] }
   // The active panel lives in `state` (so search, pan, zoom and pins work as before); the others are snapshots.
   let multi = null;
-  const MULTI_OK = /[?&]multi=1\b/.test(location.search);
+  const MULTI_OK = true;
   let pinColorTouched = false;
   let fetchTimer = null;
   let placeNameTimer = null;
@@ -786,7 +786,7 @@ window.LocationApp = (() => {
     }
     if (!multi) {
       const h0 = canvas.height;
-      multi = { count: n, arrangement: n === 2 ? 'duo' : 'stack', same: true, active: 0, title: 'Our story', subtitle: '', panels: [] };
+      multi = { count: n, arrangement: n === 2 ? 'duo' : 'stack', same: true, active: 0, title: window.N98T ? window.N98T('Our story') : 'Our story', subtitle: '', panels: [] };
       state.scale = clampScale(state.scale * VH() / h0); // keep roughly the same area in the smaller frame
       multi.panels.push(newPanel(0));
       snapActivePanel();
