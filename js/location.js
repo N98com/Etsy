@@ -834,7 +834,7 @@ window.LocationApp = (() => {
       let o;
       if (i === multi.active) {
         o = Object.assign({}, single, { layout: 'fade', mask });
-        labels.push({ place: o.caption.place, line: p.line || '' });
+        labels.push({ place: o.caption.place, line: p.line || '', lat: state.center.lat, lon: state.center.lon });
       } else {
         const r = rects[i];
         const place = p.place || p.autoPlace || '';
@@ -845,12 +845,12 @@ window.LocationApp = (() => {
           pins: p.pins || [], pinColor: pinColorInput.value, pinIcon: state.pinIconId, pinScale: p.pinScale || 1,
           caption: { place, lat: p.center.lat, lon: p.center.lon, font: state.captionFontId },
         };
-        labels.push({ place, line: p.line || '' });
+        labels.push({ place, line: p.line || '', lat: p.center.lat, lon: p.center.lon });
       }
       panels.push(o);
     }
     return {
-      arrangement: multi.arrangement, panels, labels,
+      arrangement: multi.arrangement, panels, labels, coords: !!multi.coords,
       // the text size sliders: Title = poster title, Subtitle = place names, Coordinates = the small lines
       textScale: { title: state.placeFontScale, names: state.countryFontScale, lines: state.coordsFontScale },
       title: multi.title, subtitle: multi.subtitle,
@@ -863,7 +863,7 @@ window.LocationApp = (() => {
     const opts = buildRenderOpts().multi;
     return {
       count: multi.count, arrangement: multi.arrangement, same: multi.same, active: multi.active,
-      title: multi.title, subtitle: multi.subtitle,
+      title: multi.title, subtitle: multi.subtitle, coords: !!multi.coords,
       panels: multi.panels.slice(0, multi.count).map((p, i) => ({
         place: opts.labels[i].place, line: p.line || '',
         palette: i === multi.active || multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId),
@@ -878,7 +878,7 @@ window.LocationApp = (() => {
     snapActivePanel();
     return {
       count: multi.count, arrangement: multi.arrangement, same: multi.same, active: multi.active,
-      title: multi.title, subtitle: multi.subtitle,
+      title: multi.title, subtitle: multi.subtitle, coords: !!multi.coords,
       panels: multi.panels.slice(0, multi.count).map(p => ({
         center: { lat: +p.center.lat.toFixed(7), lon: +p.center.lon.toFixed(7) }, scale: p.scale,
         palette: p.palette || state.mapPaletteId, place: p.place || p.autoPlace || '', line: p.line || '', pinScale: p.pinScale || 1,
@@ -891,7 +891,7 @@ window.LocationApp = (() => {
     multi = {
       count: m.panels.length, arrangement: MapRender.MULTI_ARRANGEMENTS[m.arrangement] ? m.arrangement : (m.panels.length === 2 ? 'duo' : 'trio'),
       same: m.same !== false, active: Math.min(m.active | 0, m.panels.length - 1),
-      title: m.title || '', subtitle: m.subtitle || '',
+      title: m.title || '', subtitle: m.subtitle || '', coords: !!m.coords,
       panels: m.panels.map(p => ({
         center: { lat: +p.center.lat, lon: +p.center.lon }, scale: +p.scale, palette: p.palette, place: p.place || '', line: p.line || '', pinScale: +p.pinScale || 1,
         pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat, lon: +q.lon, icon: q.icon || 'basic' }, q.icon === 'letters' ? { text: MapRender.cleanPinText(q.text) || 'A' } : {})),
@@ -2185,6 +2185,7 @@ window.LocationApp = (() => {
       },
       setTitle: s => { if (multi) { multi.title = String(s || '').slice(0, 40); requestRender(); } },
       setSubtitle: s => { if (multi) { multi.subtitle = String(s || '').slice(0, 60); requestRender(); } },
+      setCoords: on => { if (multi) { multi.coords = !!on; requestRender(); multiChanged(); } },
     },
     renderPrintFile: scale => renderPrintBlob(scale),
     applyDesign: d => applyDesignState(d),

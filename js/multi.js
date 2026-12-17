@@ -106,7 +106,8 @@
     p3.innerHTML = '<h3 class="step-sub">Title</h3><div class="mx-fields">' +
       '<input class="mx-in" data-f="title" maxlength="40" aria-label="Title" placeholder="Our story">' +
       '<input class="mx-in" data-f="subtitle" maxlength="60" aria-label="Small line under the title" placeholder="Small line under it">' +
-      '</div>';
+      '</div>' +
+      '<label class="mx-same" style="margin-top:10px"><input type="checkbox" data-coords><span>Show coordinates under each place</span></label>';
     var l3 = panel(3).querySelector('.step-lede');
     l3.parentNode.insertBefore(p3, l3.nextSibling);
 
@@ -143,6 +144,8 @@
     var fTitle = p3.querySelector('[data-f="title"]'), fSub = p3.querySelector('[data-f="subtitle"]');
     fTitle.addEventListener('input', function () { M.setTitle(fTitle.value); });
     fSub.addEventListener('input', function () { M.setSubtitle(fSub.value); });
+    var fCoords = p3.querySelector('[data-coords]');
+    fCoords.addEventListener('change', function () { M.setCoords(fCoords.checked); });
 
     function sync(info) {
       info = info || M.info();
@@ -176,6 +179,7 @@
       if (document.activeElement !== fLine) fLine.value = cur.line || '';
       if (document.activeElement !== fTitle) fTitle.value = info.title || '';
       if (document.activeElement !== fSub) fSub.value = info.subtitle || '';
+      fCoords.checked = !!info.coords;
     }
     M.onChange(sync);
     sync();

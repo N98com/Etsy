@@ -565,6 +565,10 @@ const MapRender = (() => {
     return rects;
   }
 
+  function coordText(l) {
+    if (l.lat == null || l.lon == null) return '';
+    return `${Math.abs(l.lat).toFixed(4)}°${l.lat >= 0 ? 'N' : 'S'} / ${Math.abs(l.lon).toFixed(4)}°${l.lon >= 0 ? 'E' : 'W'}`;
+  }
   function renderMultiContent(painter, w, h, opts) {
     const mo = opts.multi;
     const matColor = mo.matColor || '#f7f4ee';
@@ -590,7 +594,7 @@ const MapRender = (() => {
       const line = lab.line || '';
       if (r.label === 'inside') {
         // a small cream tag in the lower left corner of the strip
-        const txt = [place, line].filter(Boolean).join('  ·  ').toUpperCase();
+        const txt = [place, line, mo.coords ? coordText(lab) : ''].filter(Boolean).join('  ·  ').toUpperCase();
         if (!txt) return;
         let fs = unit * 0.017 * sNames;
         const maxTw = r.w - unit * 0.04;
@@ -610,6 +614,12 @@ const MapRender = (() => {
         drawPlaceName(painter, cx, y, placeText(place, font), {
           fill: ink, fontSize: nameFs, fontFamily: font.family, weight: font.placeWeight, fontStyle: font.style,
           align: 'center', letterSpacing: placeSpacing(nameFs * 0.16, font), maxWidth: Math.max(r.w, unit * 0.25) * 1.05,
+        });
+      }
+      if (mo.coords && lab.lat != null) {
+        const cfs = nameFs / sNames * 0.34 * sLines;
+        painter.text(cx, y + r.labelH * (line ? 0.54 : 0.3), coordText(lab), {
+          fill: faint, fontSize: cfs, fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic', letterSpacing: cfs * 0.18,
         });
       }
       if (line) {
