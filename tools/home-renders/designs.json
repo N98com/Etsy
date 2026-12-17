@@ -30987,5 +30987,101 @@
     }
    ]
   }
+ },
+ {
+  "id": "g-las-vegas",
+  "place": "Las Vegas",
+  "country": "United States",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--nl",
+  "place": "Las Vegas",
+  "country": "Verenigde Staten",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--de",
+  "place": "Las Vegas",
+  "country": "Vereinigte Staaten",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--fr",
+  "place": "Las Vegas",
+  "country": "États-Unis",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--sv",
+  "place": "Las Vegas",
+  "country": "USA",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--nb",
+  "place": "Las Vegas",
+  "country": "USA",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--pl",
+  "place": "Las Vegas",
+  "country": "Stany Zjednoczone",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
+ },
+ {
+  "id": "g-las-vegas--it",
+  "place": "Las Vegas",
+  "country": "Stati Uniti",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "palette": "peach-lemon",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.12,
+  "layout": "fade"
  }
 ]
