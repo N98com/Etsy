@@ -58,7 +58,7 @@ async function renderOnce(d) {
   }, { w: d.w, h: d.h, crop: d.crop || null });
 }
 
-for (const d of designs) {
+for (let d of designs) {
   const key = JSON.stringify(d);
   newManifest[d.id] = key;
   const have = fs.existsSync(path.join(OUT, d.id + '.jpg')) && (!d.trace || fs.existsSync(path.join(OUT, d.id + '.trace.json')));
@@ -75,6 +75,20 @@ for (const d of designs) {
     show: { place: true, region: false, country: true, coords: true },
     pins: d.pins || [],
   });
+  if (d.multi) {
+    // two or three places on one poster: the first map is the "active" one at the top level
+    const m = d.multi, p0 = m.panels[0], zoom = m.zoom || 0.55;
+    Object.assign(state, {
+      center: { lat: p0.lat, lon: p0.lon }, scale: base.scale * zoom, palette: p0.palette,
+      layout: 'fade', mask: 'none', pins: [],
+      text: { place: p0.place, region: '', country: '' },
+      multi: {
+        arrangement: m.arrangement, same: false, active: 0, title: m.title || '', subtitle: m.subtitle || '', coords: !!m.coords,
+        panels: m.panels.map(p => ({ center: { lat: p.lat, lon: p.lon }, scale: base.scale * zoom, palette: p.palette, place: p.place, line: p.line || '', pins: [] })),
+      },
+    });
+    d = Object.assign({}, d, { lat: p0.lat, lon: p0.lon });
+  }
   if (d.pinColor) state.pinColor = d.pinColor;
   if (d.mask) state.mask = d.mask;
   if (d.layout) state.layout = d.layout;

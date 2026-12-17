@@ -2042,7 +2042,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "trace": true,
@@ -2054,7 +2054,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2065,7 +2065,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2076,7 +2076,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2087,7 +2087,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2098,7 +2098,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2109,7 +2109,7 @@
   "country": "Portugalia",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2120,7 +2120,7 @@
   "country": "Portogallo",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2495,7 +2495,7 @@
   "country": "Spain",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "trace": true,
@@ -2507,7 +2507,7 @@
   "country": "Spanje",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2518,7 +2518,7 @@
   "country": "Spanien",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2529,7 +2529,7 @@
   "country": "Espagne",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2540,7 +2540,7 @@
   "country": "Spanien",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2551,7 +2551,7 @@
   "country": "Spania",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2562,7 +2562,7 @@
   "country": "Hiszpania",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2573,7 +2573,7 @@
   "country": "Spagna",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "paprika-dusk",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -2681,7 +2681,7 @@
   "country": "Germany",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2694,7 +2694,7 @@
   "country": "Duitsland",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2706,7 +2706,7 @@
   "country": "Deutschland",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2718,7 +2718,7 @@
   "country": "Allemagne",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2730,7 +2730,7 @@
   "country": "Tyskland",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2742,7 +2742,7 @@
   "country": "Tyskland",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2754,7 +2754,7 @@
   "country": "Niemcy",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2766,7 +2766,7 @@
   "country": "Germania",
   "lat": 48.1374,
   "lon": 11.5755,
-  "palette": "spring-moss",
+  "palette": "lemon-mint",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2972,7 +2972,7 @@
   "country": "Poland",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2985,7 +2985,7 @@
   "country": "Polen",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -2997,7 +2997,7 @@
   "country": "Polen",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -3009,7 +3009,7 @@
   "country": "Pologne",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -3021,7 +3021,7 @@
   "country": "Polen",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -3033,7 +3033,7 @@
   "country": "Polen",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -3045,7 +3045,7 @@
   "country": "Polska",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -3057,7 +3057,7 @@
   "country": "Polonia",
   "lat": 52.2297,
   "lon": 21.0122,
-  "palette": "orchid-shadow",
+  "palette": "orchid-spice",
   "w": 1680,
   "h": 1200,
   "orientation": "landscape",
@@ -22496,7 +22496,7 @@
   "country": "United States",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22507,7 +22507,7 @@
   "country": "Verenigde Staten",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22518,7 +22518,7 @@
   "country": "Vereinigte Staaten",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22529,7 +22529,7 @@
   "country": "États-Unis",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22540,7 +22540,7 @@
   "country": "USA",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22551,7 +22551,7 @@
   "country": "USA",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22562,7 +22562,7 @@
   "country": "Stany Zjednoczone",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22573,7 +22573,7 @@
   "country": "Stati Uniti",
   "lat": 40.7484,
   "lon": -73.9857,
-  "palette": "midnight-ember",
+  "palette": "cognac-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22762,7 +22762,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22773,7 +22773,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22784,7 +22784,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22795,7 +22795,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22806,7 +22806,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22817,7 +22817,7 @@
   "country": "Portugal",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22828,7 +22828,7 @@
   "country": "Portugalia",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -22839,7 +22839,7 @@
   "country": "Portogallo",
   "lat": 38.7139,
   "lon": -9.1394,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23125,7 +23125,7 @@
   "country": "Germany",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "trace": true,
@@ -23137,7 +23137,7 @@
   "country": "Duitsland",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23148,7 +23148,7 @@
   "country": "Deutschland",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23159,7 +23159,7 @@
   "country": "Allemagne",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23170,7 +23170,7 @@
   "country": "Tyskland",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23181,7 +23181,7 @@
   "country": "Tyskland",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23192,7 +23192,7 @@
   "country": "Niemcy",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23203,7 +23203,7 @@
   "country": "Germania",
   "lat": 52.517,
   "lon": 13.395,
-  "palette": "twilight-bloom",
+  "palette": "copper-teal",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23214,7 +23214,7 @@
   "country": "Spain",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23225,7 +23225,7 @@
   "country": "Spanje",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23236,7 +23236,7 @@
   "country": "Spanien",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23247,7 +23247,7 @@
   "country": "Espagne",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23258,7 +23258,7 @@
   "country": "Spanien",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23269,7 +23269,7 @@
   "country": "Spania",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23280,7 +23280,7 @@
   "country": "Hiszpania",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23291,7 +23291,7 @@
   "country": "Spagna",
   "lat": 40.418,
   "lon": -3.7,
-  "palette": "cherry-cola",
+  "palette": "smoky-burgundy",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23390,7 +23390,7 @@
   "country": "Norway",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23401,7 +23401,7 @@
   "country": "Noorwegen",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23412,7 +23412,7 @@
   "country": "Norwegen",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23423,7 +23423,7 @@
   "country": "Norvège",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23434,7 +23434,7 @@
   "country": "Norge",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23445,7 +23445,7 @@
   "country": "Norge",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23456,7 +23456,7 @@
   "country": "Norwegia",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23467,7 +23467,7 @@
   "country": "Norvegia",
   "lat": 59.9127,
   "lon": 10.7461,
-  "palette": "marigold-night",
+  "palette": "spruce-night",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23478,7 +23478,7 @@
   "country": "United States",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23489,7 +23489,7 @@
   "country": "Verenigde Staten",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23500,7 +23500,7 @@
   "country": "Vereinigte Staaten",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23511,7 +23511,7 @@
   "country": "États-Unis",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23522,7 +23522,7 @@
   "country": "USA",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23533,7 +23533,7 @@
   "country": "USA",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23544,7 +23544,7 @@
   "country": "Stany Zjednoczone",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23555,7 +23555,7 @@
   "country": "Stati Uniti",
   "lat": 37.7793,
   "lon": -122.4193,
-  "palette": "velvet-flame",
+  "palette": "sorbet",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -23662,7 +23662,7 @@
   "country": "Belgium",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23674,7 +23674,7 @@
   "country": "België",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23686,7 +23686,7 @@
   "country": "Belgien",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23698,7 +23698,7 @@
   "country": "Belgique",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23710,7 +23710,7 @@
   "country": "Belgien",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23722,7 +23722,7 @@
   "country": "Belgia",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23734,7 +23734,7 @@
   "country": "Belgia",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -23746,7 +23746,7 @@
   "country": "Belgio",
   "lat": 50.8467,
   "lon": 4.3525,
-  "palette": "golden-wine",
+  "palette": "espresso-cocoa",
   "w": 1200,
   "h": 1680,
   "zoom": 1.1,
@@ -24497,7 +24497,7 @@
   "country": "Netherlands",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24509,7 +24509,7 @@
   "country": "Nederland",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24521,7 +24521,7 @@
   "country": "Niederlande",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24533,7 +24533,7 @@
   "country": "Pays-Bas",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24545,7 +24545,7 @@
   "country": "Nederländerna",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24557,7 +24557,7 @@
   "country": "Nederland",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24569,7 +24569,7 @@
   "country": "Holandia",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24581,7 +24581,7 @@
   "country": "Paesi Bassi",
   "lat": 52.094,
   "lon": 4.295,
-  "palette": "plum-orchard",
+  "palette": "coral-sand",
   "w": 1200,
   "h": 1680,
   "zoom": 0.85,
@@ -24882,7 +24882,7 @@
   "country": "Denmark",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24893,7 +24893,7 @@
   "country": "Denemarken",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24904,7 +24904,7 @@
   "country": "Dänemark",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24915,7 +24915,7 @@
   "country": "Danemark",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24926,7 +24926,7 @@
   "country": "Danmark",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24937,7 +24937,7 @@
   "country": "Danmark",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24948,7 +24948,7 @@
   "country": "Dania",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24959,7 +24959,7 @@
   "country": "Danimarca",
   "lat": 55.6786,
   "lon": 12.5753,
-  "palette": "iris-bay",
+  "palette": "mint-sky",
   "w": 1200,
   "h": 1680,
   "layout": "default"
@@ -24970,7 +24970,7 @@
   "country": "United States",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -24982,7 +24982,7 @@
   "country": "Verenigde Staten",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -24994,7 +24994,7 @@
   "country": "Vereinigte Staaten",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -25006,7 +25006,7 @@
   "country": "États-Unis",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -25018,7 +25018,7 @@
   "country": "USA",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -25030,7 +25030,7 @@
   "country": "USA",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -25042,7 +25042,7 @@
   "country": "Stany Zjednoczone",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -25054,7 +25054,7 @@
   "country": "Stati Uniti",
   "lat": 36.1147,
   "lon": -115.1728,
-  "palette": "tropical-dusk",
+  "palette": "peach-lemon",
   "w": 1200,
   "h": 1680,
   "zoom": 0.9,
@@ -29983,7 +29983,7 @@
   "country": "United States",
   "lat": 34.0522,
   "lon": -118.2437,
-  "palette": "golden-dusk",
+  "palette": "umber-gold",
   "w": 1200,
   "h": 1680,
   "trace": true,
@@ -30275,5 +30275,717 @@
   "trace": true,
   "zoom": 1.4,
   "layout": "default"
+ },
+ {
+  "id": "s-duo",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Our story",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Where we said yes · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--nl",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Ons verhaal",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Waar we elkaar ontmoetten · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Parijs",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Waar we ja zeiden · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--de",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Unsere Geschichte",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Wo wir uns kennenlernten · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Wo wir Ja sagten · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--fr",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Notre histoire",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Là où on s’est rencontrés · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Là où on s’est dit oui · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--sv",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Vår historia",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Där vi träffades · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Där vi sa ja · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--nb",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Vår historie",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Der vi møttes · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Der vi sa ja · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--pl",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "Nasza historia",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Tu się poznaliśmy · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Paryż",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Tu powiedzieliśmy tak · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-duo--it",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "duo",
+   "title": "La nostra storia",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Dove ci siamo conosciuti · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "Parigi",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "line": "Dove ci siamo detti sì · 2021",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Our places",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Where we met · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Our honeymoon · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Home · since 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--nl",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Onze plekken",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Waar we elkaar ontmoetten · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Onze huwelijksreis · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Thuis · sinds 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--de",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Unsere Orte",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Wo wir uns kennenlernten · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Unsere Flitterwochen · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Zuhause · seit 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--fr",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Nos lieux",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Là où on s’est rencontrés · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelone",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Notre lune de miel · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Chez nous · depuis 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--sv",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Våra platser",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Där vi träffades · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Vår smekmånad · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Hemma · sedan 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--nb",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Våre steder",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Der vi møttes · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Vår bryllupsreise · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Hjemme · siden 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--pl",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "Nasze miejsca",
+   "panels": [
+    {
+     "place": "Nowy Jork",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Tu się poznaliśmy · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Nasza podróż poślubna · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Dom · od 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-strips--it",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "stack",
+   "title": "I nostri luoghi",
+   "panels": [
+    {
+     "place": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "line": "Dove ci siamo conosciuti · 2014",
+     "palette": "parchment-sepia"
+    },
+    {
+     "place": "Barcellona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Il nostro viaggio di nozze · 2018",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Casa · dal 2019",
+     "palette": "deep-teal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Three cities, one love",
+   "panels": [
+    {
+     "place": "London",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Where we met",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Where we said yes",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Copenhagen",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Home",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--nl",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Drie steden, één liefde",
+   "panels": [
+    {
+     "place": "Londen",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Waar we elkaar ontmoetten",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Waar we ja zeiden",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Kopenhagen",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Thuis",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--de",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Drei Städte, eine Liebe",
+   "panels": [
+    {
+     "place": "London",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Wo wir uns kennenlernten",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Rom",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Wo wir Ja sagten",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Kopenhagen",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Zuhause",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--fr",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Trois villes, un amour",
+   "panels": [
+    {
+     "place": "Londres",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Là où on s’est rencontrés",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Là où on s’est dit oui",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Copenhague",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Chez nous",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--sv",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Tre städer, en kärlek",
+   "panels": [
+    {
+     "place": "London",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Där vi träffades",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Rom",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Där vi sa ja",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Köpenhamn",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Hemma",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--nb",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Tre byer, én kjærlighet",
+   "panels": [
+    {
+     "place": "London",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Der vi møttes",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Roma",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Der vi sa ja",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "København",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Hjemme",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--pl",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Trzy miasta, jedna miłość",
+   "panels": [
+    {
+     "place": "Londyn",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Tu się poznaliśmy",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Rzym",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Tu powiedzieliśmy tak",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Kopenhaga",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Dom",
+     "palette": "forest-brass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s-circles--it",
+  "w": 1200,
+  "h": 1680,
+  "multi": {
+   "arrangement": "trio",
+   "title": "Tre città, un amore",
+   "panels": [
+    {
+     "place": "Londra",
+     "lat": 51.509,
+     "lon": -0.11,
+     "line": "Dove ci siamo conosciuti",
+     "palette": "old-navy"
+    },
+    {
+     "place": "Roma",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Dove ci siamo detti sì",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Copenaghen",
+     "lat": 55.6786,
+     "lon": 12.5753,
+     "line": "Casa",
+     "palette": "forest-brass"
+    }
+   ]
+  }
  }
 ]
