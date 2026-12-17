@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N°98 reel</title>
+<!-- Social video renderer. Draws a poster of one, two or three places street by street from
+     the line traces in tools/reel (assets.mjs), reveals the real print, then pulls back onto
+     a wall. film.mjs steps it frame by frame and encodes the result. Config: ?cfg=<json>. -->
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="v"></canvas>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const CFG = await (await fetch(q.get('cfg') || 'story.json')).json();
+  const W = CFG.w || 1080, H = CFG.h || 1920, FPS = CFG.fps || 30;
+  const v = document.getElementById('v');
+  v.width = W; v.height = H;
+  const ctx = v.getContext('2d');
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
+  const [poster, room, trace] = await Promise.all([img(CFG.poster), img(CFG.room), fetch(CFG.trace).then(r => r.json())]);
+  await Promise.all([
+    '400 100px "IBM Plex Mono"', 'italic 400 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"', 'italic 300 100px "Cormorant Garamond"', '400 100px "Cormorant Garamond"',
+  ].map(f => document.fonts.load(f)));
+
+  // ---------- world = the print in pixels (trace.w × trace.h) ----------
+  const PW = trace.w, PH = trace.h, QQ = trace.q || 1;
+  const MAT = CFG.mat || trace.bg || '#f7f4ee';
+  const pcv = document.createElement('canvas'); pcv.width = PW; pcv.height = PH;
+  const pctx = pcv.getContext('2d');
+  pctx.fillStyle = MAT; pctx.fillRect(0, 0, PW, PH);
+
+  // seeded random, so every render is identical
+  let seed = 98;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const ease = u => (u = clamp(u, 0, 1), u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+  const easeOut = u => (u = clamp(u, 0, 1), 1 - Math.pow(1 - u, 3));
+  const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+
+  // ---------- lines per panel (like the homepage pencil): big roads in travel order, small streets as a wave ----------
+  const panels = trace.panels.map((p, pi) => {
+    const lines = p.lines.map(l => {
+      const f = l[1], pts = [], seg = [0]; let len = 0;
+      for (let i = 0; i < f.length; i += 2) {
+        const x = p.x + f[i] / QQ, y = p.y + f[i + 1] / QQ;
+        if (pts.length) { const a = pts[pts.length - 1]; len += Math.hypot(x - a[0], y - a[1]); seg.push(len); }
+        pts.push([x, y]);
+      }
+      const st = p.styles[l[0]];
+      return { w: st[1], a: st[2], water: typeof st[0] !== 'string', pts, len, seg };
+    });
+    const widths = lines.map(l => l.w).sort((a, b) => b - a);
+    const cut = widths[Math.min(widths.length - 1, Math.floor(widths.length * 0.12))];
+    const majors = lines.filter(l => l.w >= cut && l.w > 0).sort((a, b) => b.len - a.len).slice(0, CFG.majors || 460);
+    const mset = new Set(majors);
+    const fx = p.x + p.w * (CFG.focus ? CFG.focus[0] : 0.5), fy = p.y + p.h * (CFG.focus ? CFG.focus[1] : 0.46);
+    const order = []; const left = majors.slice(); let cur = [fx, fy];
+    while (left.length) {
+      let bi = 0, bd = Infinity, flip = false;
+      for (let i = 0; i < left.length; i++) {
+        const a = left[i].pts[0], b = left[i].pts[left[i].pts.length - 1];
+        const da = (a[0] - cur[0]) ** 2 + (a[1] - cur[1]) ** 2, db = (b[0] - cur[0]) ** 2 + (b[1] - cur[1]) ** 2;
+        if (da < bd) { bd = da; bi = i; flip = false; }
+        if (db < bd) { bd = db; bi = i; flip = true; }
+      }
+      const L = left.splice(bi, 1)[0];
+      if (flip) { L.pts = L.pts.slice().reverse(); const s = [0]; let acc = 0; for (let k = 1; k < L.pts.length; k++) { acc += Math.hypot(L.pts[k][0] - L.pts[k - 1][0], L.pts[k][1] - L.pts[k - 1][1]); s.push(acc); } L.seg = s; }
+      order.push(L); cur = L.pts[L.pts.length - 1];
+    }
+    const wave = lines.filter(l => !mset.has(l)).map(l => {
+      const m = l.pts[Math.floor(l.pts.length / 2)];
+      return { l, d: Math.hypot(m[0] - fx, m[1] - fy) + rnd() * p.w * 0.07 };
+    }).sort((a, b) => a.d - b.d).map(x => x.l);
+    const majorTotal = order.reduce((s, l) => s + l.len, 0);
+    return { ...p, idx: pi, majors: order, wave, majorTotal, mi: 0, mDone: 0, wi: 0, revealed: 0, baked: false, fx, fy };
+  });
+
+  // ---------- timeline (seconds) ----------
+  const TL = CFG.timeline;
+  const STRIPS = TL.strips;            // [{dur, maj:[a,b], wave:[a,b], rev:[a,b]}] per panel, times relative to the strip
+  const PAN = TL.pan;
+  const starts = []; { let t = 0; STRIPS.forEach((s, i) => { starts.push(t); t += s.dur + (i < STRIPS.length - 1 ? PAN : 0); }); }
+  const PB = starts[STRIPS.length - 1] + STRIPS[STRIPS.length - 1].dur; // pull back starts
+  const WALL = PB + TL.pull, END = WALL + TL.wall;
+  const FRAMES = Math.round(END * FPS);
+
+  // ---------- camera ----------
+  const S_DRAW = Math.max(W / panels[0].w, H / panels[0].h) * (CFG.drawZoom || 1);
+  const CY = panels[0].y + panels[0].h / 2;
+  const camStrip = (i, tau) => ({ x: panels[i].x + panels[i].w / 2, y: CY, s: S_DRAW * (1 + (CFG.pushIn || 0.035) * clamp(tau / STRIPS[i].dur, 0, 1)) });
+  // the wall: room photo at real scale (img/rooms: 8 px per cm, see js/shop.js), print centred on the hang point
+  const CM = PW / CFG.posterCm[0];                  // world px per cm
+  const RS = CM / 8;                                // world px per room px
+  const HANG = CFG.hang || [540, 579];              // room px
+  const RX = PW / 2 - HANG[0] * RS, RY = PH / 2 - HANG[1] * RS, RW = room.width * RS, RH = room.height * RS;
+  const FR = (CFG.frame ? CFG.frame.cm : 2.2) * CM;
+  const S_WALL = H / RH * 1.012;
+  const camWall = (u) => ({ x: PW / 2 + (CFG.wallShift ? CFG.wallShift[0] * CM : 0), y: RY + RH / 2 + (CFG.wallShift ? CFG.wallShift[1] * CM : 0), s: S_WALL * (1 + 0.035 * u) });
+  function camAt(t) {
+    for (let i = 0; i < STRIPS.length; i++) {
+      const a = starts[i], b = a + STRIPS[i].dur;
+      if (t < b || i === STRIPS.length - 1 && t < PB) return camStrip(i, t - a);
+      if (i < STRIPS.length - 1 && t < starts[i + 1]) {
+        const u = ease((t - b) / PAN), c0 = camStrip(i, STRIPS[i].dur), c1 = camStrip(i + 1, 0);
+        return { x: lerp(c0.x, c1.x, u), y: c0.y, s: lerp(c0.s, c1.s, u) * (1 - (CFG.panDip || 0.1) * Math.sin(Math.PI * u)), pan: true };
+      }
+    }
+    if (t < WALL) {
+      const u = ease((t - PB) / TL.pull), c0 = camStrip(STRIPS.length - 1, STRIPS[STRIPS.length - 1].dur), c1 = camWall(0);
+      const s = Math.exp(lerp(Math.log(c0.s), Math.log(c1.s), u));
+      const k = (1 / s - 1 / c0.s) / (1 / c1.s - 1 / c0.s); // move with the visible width, so nothing drifts
+      return { x: lerp(c0.x, c1.x, k), y: lerp(c0.y, c1.y, k), s };
+    }
+    return camWall(clamp((t - WALL) / TL.wall, 0, 1));
+  }
+  const setCam = (c2, c) => c2.setTransform(c.s, 0, 0, c.s, W / 2 - c.x * c.s, H / 2 - c.y * c.s);
+
+  // ---------- pencil ----------
+  const INK = CFG.ink || '#2B2A27';
+  function lineStyle(c2, l) {
+    // stroke widths in the trace are print pixels: on screen they get the width they have in the print
+    const sw = clamp(l.w * S_DRAW * (CFG.lineScale || 1), 0.8, CFG.maxLine || 3.8);
+    c2.globalAlpha = clamp(0.42 + l.w * 0.15, 0.42, 0.92) * l.a * (l.water ? 0.42 : 1);
+    c2.strokeStyle = INK; c2.lineWidth = sw / S_DRAW; c2.lineCap = 'round'; c2.lineJoin = 'round';
+  }
+  function stroke(c2, l, until) {
+    lineStyle(c2, l);
+    c2.beginPath(); c2.moveTo(l.pts[0][0], l.pts[0][1]);
+    for (let i = 1; i < l.pts.length; i++) {
+      if (until != null && l.seg[i] > until) {
+        const f = (until - l.seg[i - 1]) / ((l.seg[i] - l.seg[i - 1]) || 1);
+        c2.lineTo(l.pts[i - 1][0] + (l.pts[i][0] - l.pts[i - 1][0]) * f, l.pts[i - 1][1] + (l.pts[i][1] - l.pts[i - 1][1]) * f); break;
+      }
+      c2.lineTo(l.pts[i][0], l.pts[i][1]);
+    }
+    c2.stroke(); c2.globalAlpha = 1;
+  }
+  function clipPanel(c2, p) { c2.save(); c2.beginPath(); c2.rect(p.x, p.y, p.w, p.h); c2.clip(); }
+
+  // advance the drawing of panel p to time tau (relative to its strip); finished lines are baked into the print
+  function advance(p, tau) {
+    const S = STRIPS[p.idx];
+    if (p.baked) return null;
+    const mf = clamp((tau - S.maj[0]) / (S.maj[1] - S.maj[0]), 0, 1);
+    const target = p.majorTotal * (1 - Math.pow(1 - mf, 1.6));
+    clipPanel(pctx, p);
+    let drawn = p.majors.slice(0, p.mi).reduce((s, l) => s + l.len, 0) + p.mDone;
+    let partial = null;
+    while (drawn < target - 1e-6 && p.mi < p.majors.length) {
+      const L = p.majors[p.mi], rest = L.len - p.mDone, need = target - drawn;
+      if (need >= rest) { stroke(pctx, L); drawn += rest; p.mi++; p.mDone = 0; }
+      else { p.mDone += need; drawn = target; }
+    }
+    if (p.mi < p.majors.length && p.mDone > 0) partial = { l: p.majors[p.mi], until: p.mDone };
+    const wf = smooth(S.wave[0], S.wave[1], tau);
+    const upto = Math.floor(p.wave.length * wf);
+    while (p.wi < upto) stroke(pctx, p.wave[p.wi++]);
+    pctx.restore();
+    p.revealed = ease((tau - S.rev[0]) / (S.rev[1] - S.rev[0]));
+    if (p.revealed >= 1 && !p.baked) {
+      pctx.drawImage(poster, p.x, p.y, p.w, p.h, p.x, p.y, p.w, p.h);
+      p.baked = true; partial = null;
+    }
+    return partial;
+  }
+
+  // ---------- room light on the print (soft, from the photo itself) ----------
+  const light = document.createElement('canvas'); light.width = 24; light.height = 18;
+  { const lc = light.getContext('2d'), fw = PW + 2 * FR, fh = PH + 2 * FR;
+    lc.filter = 'blur(2px)';
+    lc.drawImage(room, (-FR - RX) / RS, (-FR - RY) / RS, fw / RS, fh / RS, 0, 0, 24, 18);
+    const d = lc.getImageData(0, 0, 24, 18), px = d.data; let max = 0;
+    for (let i = 0; i < px.length; i += 4) max = Math.max(max, 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]);
+    const st = CFG.lightStrength == null ? 0.35 : CFG.lightStrength;
+    for (let i = 0; i < px.length; i += 4) { const lum = (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) / max; const g = 255 * (1 - st + st * lum); px[i] = px[i + 1] = px[i + 2] = g; px[i + 3] = 255; }
+    lc.putImageData(d, 0, 0); }
+
+  // ---------- one picture of the world through camera c ----------
+  const rev = document.createElement('canvas'); rev.width = W; rev.height = H; const rctx = rev.getContext('2d');
+  function world(c2, c, t, partials) {
+    c2.setTransform(1, 0, 0, 1, 0, 0);
+    c2.fillStyle = MAT; c2.fillRect(0, 0, W, H);
+    setCam(c2, c);
+    c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = 'high';
+    const wallOn = c.s < S_DRAW * 0.98;
+    if (wallOn) {
+      c2.drawImage(room, RX, RY, RW, RH);
+      // frame with a soft shadow on the wall
+      c2.save();
+      c2.shadowColor = 'rgba(28,24,18,0.42)'; c2.shadowBlur = 110 * c.s; c2.shadowOffsetY = 55 * c.s; c2.shadowOffsetX = 12 * c.s;
+      c2.fillStyle = CFG.frame && CFG.frame.color || '#1d1c1a';
+      c2.fillRect(-FR, -FR, PW + 2 * FR, PH + 2 * FR);
+      c2.restore();
+      // a little depth on the frame moulding
+      c2.save();
+      const g = c2.createLinearGradient(-FR, -FR, PW + FR, PH + FR);
+      g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0.02)'); g.addColorStop(1, 'rgba(0,0,0,0.12)');
+      c2.fillStyle = g; c2.fillRect(-FR, -FR, PW + 2 * FR, PH + 2 * FR);
+      c2.restore();
+    }
+    c2.drawImage(pcv, 0, 0);
+    // a strip that is turning into the print: the real print grows from the middle outwards
+    panels.forEach(p => {
+      if (p.baked || p.revealed <= 0) return;
+      rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.clearRect(0, 0, W, H);
+      setCam(rctx, c);
+      rctx.drawImage(poster, p.x, p.y, p.w, p.h, p.x, p.y, p.w, p.h);
+      rctx.setTransform(1, 0, 0, 1, 0, 0);
+      const cx = W / 2 + (p.fx - c.x) * c.s, cy = H / 2 + (p.fy - c.y) * c.s;
+      const R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.25 * p.revealed + 1;
+      const g = rctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.78, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      rctx.globalCompositeOperation = 'destination-in'; rctx.fillStyle = g; rctx.fillRect(0, 0, W, H);
+      rctx.globalCompositeOperation = 'source-over';
+      c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); c2.drawImage(rev, 0, 0); c2.restore();
+    });
+    setCam(c2, c);
+    (partials || []).forEach(pp => { if (pp) { clipPanel(c2, pp.p); stroke(c2, pp.l, pp.until); c2.restore(); } });
+    // title and names under the strips fade in during the pull back
+    const ta = smooth(PB + TL.titleIn[0], PB + TL.titleIn[1], t);
+    if (ta > 0) {
+      const y0 = panels[0].y + panels[0].h + 4;
+      c2.globalAlpha = ta; c2.drawImage(poster, 0, y0, PW, PH - y0, 0, y0, PW, PH - y0); c2.globalAlpha = 1;
+    }
+    if (wallOn) {
+      const la = smooth(S_DRAW * 0.6, S_DRAW * 0.3, c.s);
+      if (la > 0) {
+        c2.save(); c2.globalAlpha = la; c2.globalCompositeOperation = 'multiply';
+        c2.drawImage(light, -FR, -FR, PW + 2 * FR, PH + 2 * FR); c2.restore();
+        // glass
+        c2.save(); c2.globalAlpha = la;
+        const g = c2.createLinearGradient(0, 0, PW, PH * 0.8);
+        g.addColorStop(0.15, 'rgba(255,255,255,0)'); g.addColorStop(0.38, 'rgba(255,255,255,0.07)'); g.addColorStop(0.55, 'rgba(255,255,255,0)');
+        c2.fillStyle = g; c2.fillRect(0, 0, PW, PH); c2.restore();
+      }
+      c2.save(); c2.strokeStyle = 'rgba(0,0,0,0.22)'; c2.lineWidth = 9; c2.strokeRect(4.5, 4.5, PW - 9, PH - 9); c2.restore();
+    }
+    c2.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // ---------- words on screen ----------
+  function words(c2, t) {
+    (CFG.texts || []).forEach(T => {
+      const fin = T.fade == null ? 0.28 : T.fade, fout = 0.22;
+      let a = T.from <= 0 && t < T.to ? 1 : smooth(T.from, T.from + fin, t);
+      if (T.to != null) a *= 1 - smooth(T.to - fout, T.to, t);
+      if (a <= 0) return;
+      const rise = (1 - easeOut((t - T.from) / (fin * 1.4))) * (T.from <= 0 ? 0 : 26);
+      (T.lines || []).forEach(L => {
+        c2.save();
+        c2.globalAlpha = a;
+        c2.font = L.font; c2.textAlign = L.align || 'center'; c2.textBaseline = 'alphabetic';
+        if ('letterSpacing' in c2) c2.letterSpacing = (L.ls || 0) + 'px';
+        const x = L.x == null ? W / 2 : L.x, y = L.y + rise;
+        if (T.glow !== false) {
+          c2.shadowColor = T.glowColor || 'rgba(247,244,238,0.92)'; c2.shadowBlur = L.glow || 26;
+          c2.fillStyle = T.glowColor || 'rgba(247,244,238,0.92)';
+          c2.fillText(L.text, x, y); c2.fillText(L.text, x, y);
+          c2.shadowBlur = 0; c2.shadowColor = 'transparent';
+        }
+        c2.fillStyle = L.color || '#1f1c19';
+        c2.fillText(L.text, x, y);
+        c2.restore();
+      });
+    });
+  }
+
+  // ---------- frames ----------
+  let last = -1;
+  const acc = document.createElement('canvas'); acc.width = W; acc.height = H; const actx = acc.getContext('2d');
+  function step(i) {
+    if (i !== last + 1) throw new Error('frames go in order: expected ' + (last + 1) + ', got ' + i);
+    last = i;
+    const t = i / FPS;
+    const partials = panels.map(p => {
+      const tau = t - starts[p.idx];
+      if (tau < STRIPS[p.idx].maj[0]) return null;
+      const r = advance(p, tau);
+      return r ? { p, l: r.l, until: r.until } : null;
+    });
+    const c = camAt(t);
+    if (c.pan && CFG.blur !== 0) {
+      // motion blur: average a few moments within this frame
+      const n = CFG.blur || 12;
+      for (let k = 0; k < n; k++) {
+        const ck = camAt(t - (k / n) * (1 / FPS));
+        world(actx, ck, t, partials);
+        ctx.globalAlpha = 1 / (k + 1); ctx.drawImage(acc, 0, 0); ctx.globalAlpha = 1;
+      }
+    } else world(ctx, c, t, partials);
+    words(ctx, t);
+  }
+  window.REEL = {
+    frames: FRAMES, fps: FPS, end: END, starts, PB, WALL,
+    step,
+    jpeg: (qual) => v.toDataURL('image/jpeg', qual || 0.92).split(',')[1],
+    // a still without running the timeline: the finished print on the wall with other words
+    cover: (texts) => {
+      panels.forEach(p => { if (!p.baked) { pctx.drawImage(poster, p.x, p.y, p.w, p.h, p.x, p.y, p.w, p.h); p.baked = true; } });
+      const c = camWall(0.5);
+      world(ctx, c, END, []);
+      const keep = CFG.texts; CFG.texts = texts; words(ctx, 99); CFG.texts = keep;
+      return v.toDataURL('image/jpeg', 0.92).split(',')[1];
+    },
+  };
+  window.REEL_READY = true;
+})().catch(e => { window.REEL_ERROR = String(e && e.stack || e); });
+</script>
+</body>
+</html>
