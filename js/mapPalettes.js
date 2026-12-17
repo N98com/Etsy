@@ -370,6 +370,15 @@ const PALETTE_CATEGORIES = [
   { id: 'fade', label: 'Fade', noI18n: true, ids: ['royal-wine', 'midnight-rose', 'rose-hour', 'plum-orchard', 'cherry-cola', 'sangria', 'midnight-ember', 'tuscan-sunset', 'paprika-dusk', 'tropical-dusk', 'velvet-flame', 'sunset-boulevard', 'ocean-drive', 'desert-night', 'ember-glow', 'fire-opal', 'amber-halo', 'marigold-night', 'champagne-dusk', 'desert-mirage', 'golden-wine', 'golden-hour', 'berry-gold', 'golden-dusk', 'gilded-forest', 'meadow-gold', 'lime-dusk', 'forest-mist', 'lime-glacier', 'electric-moss', 'spring-moss', 'emerald-halo', 'jade-halo', 'iris-bay', 'ultraviolet', 'northern-lights', 'orchid-spice', 'dusky-orchid', 'twilight-bloom', 'orchid-shadow'] },
 ];
 
+// Test version (?multi=1): the new fades in the Fade group, in colour order (light first, then dark by hue)
+if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
+  const fade = PALETTE_CATEGORIES.find(c => c.id === 'fade');
+  const after = { 'forest-mist': ['moss-shadow', 'spruce-night'], 'champagne-dusk': ['espresso-cocoa'] };
+  const ids = ['coral-sand', 'lemon-mint'];
+  fade.ids.forEach(id => { ids.push(id); (after[id] || []).forEach(x => ids.push(x)); });
+  fade.ids = ids;
+}
+
 // Vaste muurkleur per palet voor "On the wall" (img/rooms/<naam>.jpg, forest = img/room-wall-empty.jpg).
 // Elf muren: forest, linen, sand, blush, sage, eucalyptus, dusty-blue, ochre, terracotta, navy, charcoal.
 // Nieuw palet zonder regel hier: paletteWall() kiest er zelf een (zelfde regels, één keer per palet).
