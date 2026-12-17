@@ -1001,6 +1001,7 @@ window.LocationApp = (() => {
     // afstand tussen vinger en pinpunt als bij het oppakken); anders pant de kaart.
     function startDrag(pt) {
       const pinIdx = state.addingPin ? -1 : pinAt(pt);
+      if (pinIdx < 0) rememberView();
       drag = { x: pt.x, y: pt.y, moved: false, center: { ...state.center }, pinIdx };
       if (pinIdx >= 0) {
         const [px, py] = forwardProject(state.pins[pinIdx].lat, state.pins[pinIdx].lon);
@@ -1055,6 +1056,8 @@ window.LocationApp = (() => {
       if (window.N98MapLocked === true) return; // vaste kaart: gewoon de pagina laten scrollen
       e.preventDefault();
       if (panLocked()) return;
+      if (Date.now() - wheelRemembered > 800) rememberView(); // one undo step per scroll gesture
+      wheelRemembered = Date.now();
       state.scale = clampScale(state.scale * Math.exp(-e.deltaY * 0.0016));
       requestRender();
       scheduleFetch();
@@ -1072,6 +1075,7 @@ window.LocationApp = (() => {
         startDrag(pt);
       } else if (e.touches.length === 2) {
         drag = null;
+        rememberView();
         pinchDist = touchDist(e);
       }
     }, { passive: true });
@@ -1129,7 +1133,40 @@ window.LocationApp = (() => {
     const spanLonDeg = Math.max(bounds.east - bounds.west, 0.0005) / RESULT_FIT_MARGIN;
     return clampScale(Math.min(mapH / spanLatDeg, VW() / (spanLonDeg * cosLat)));
   }
+  // ---- undo for the map view: every drag, zoom or search first remembers where the map was ----
+  const viewHistory = [];
+  const viewHistoryListeners = [];
+  function viewKey() { return (multi ? multi.active : -1) + ':' + state.center.lat.toFixed(6) + ',' + state.center.lon.toFixed(6) + ',' + state.scale.toFixed(3); }
+  function rememberView() {
+    const k = viewKey();
+    if (viewHistory.length && viewHistory[viewHistory.length - 1].k === k) return;
+    viewHistory.push({ k, center: { ...state.center }, scale: state.scale, active: multi ? multi.active : -1 });
+    if (viewHistory.length > 40) viewHistory.shift();
+    viewHistoryListeners.forEach(f => { try { f(viewHistory.length); } catch (e) { /* listener only */ } });
+  }
+  let wheelRemembered = 0;
+  function undoView() {
+    while (viewHistory.length) {
+      const v = viewHistory.pop();
+      if (v.k === viewKey()) continue; // nothing changed since: take the one before
+      if (multi && v.active >= 0 && v.active !== multi.active && v.active < multi.count) setMultiActive(v.active);
+      state.center = { ...v.center };
+      state.scale = clampScale(v.scale);
+      render();
+      scheduleFetch(0);
+      break;
+    }
+    viewHistoryListeners.forEach(f => { try { f(viewHistory.length); } catch (e) { /* listener only */ } });
+  }
+  // width and height of the map view in km (print quality warning)
+  function viewSpanKm() {
+    const b = liveViewBounds();
+    const lat = (b.north + b.south) / 2;
+    return { w: (b.east - b.west) * 111.32 * Math.cos(lat * Math.PI / 180), h: (b.north - b.south) * 110.57 };
+  }
+
   function jumpTo(lat, lon, bounds) {
+    rememberView();
     state.center = { lat, lon };
     state.scale = bounds ? scaleForBounds(bounds) : clampScale(mapAreaHeight(VH()) / 0.02);
     placeNameInput.value = ''; regionNameInput.value = ''; countryNameInput.value = '';
@@ -2124,6 +2161,11 @@ window.LocationApp = (() => {
       // een wit randje tussen lijst en kaart. Zonder lijst: witte rand aan.
       printBorderCheck.checked = false; // geen witte rand meer: altijd rand-tot-rand (lijst of eigen lijst valt ~5 mm over de rand)
     },
+    undoView: () => undoView(),
+    rememberView: () => rememberView(),
+    onViewHistory: f => { viewHistoryListeners.push(f); },
+    viewSpanKm: () => viewSpanKm(),
+    getRatioPreset: () => RATIO_PRESETS.find(r => r.id === state.ratioId) || RATIO_PRESETS[0],
     isDataReady: () => !exportPNGBtn.disabled && (!multi || multi.panels.slice(0, multi.count).every((p, i) => i === multi.active || (p.streets && p.streets.length))),
     multi: {
       available: MULTI_OK,

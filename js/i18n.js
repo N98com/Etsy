@@ -12,6 +12,7 @@
   var lang = m ? m[1] : 'en';
   var DICTS = {
     nl: {
+      'Add a date': 'Datum toevoegen', 'Undo': 'Ongedaan maken', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'De straten worden erg fijn op dit formaat. Kies een groter formaat of zoom iets in.',
       'Share': 'Delen', 'Share your map': 'Deel je kaart', 'Look at the map I made': 'Kijk eens naar de kaart die ik heb gemaakt', 'Link copied. Send it to anyone: they will see your map.': 'Link gekopieerd. Stuur hem naar wie je wilt: die ziet meteen je kaart.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tik op de kaart om een pin te zetten. Kies eerst een icoon als je wilt.', 'Colour': 'Kleur', 'Place a pin by address': 'Zet een pin via een adres',
       // steps
@@ -132,6 +133,7 @@
       'Home is wherever you are': 'Thuis is waar jij bent', 'Forever in our hearts': 'Voor altijd in ons hart'
     },
     de: {
+      'Add a date': 'Datum hinzufügen', 'Undo': 'Rückgängig', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Die Straßen werden in dieser Größe sehr fein. Wähle ein größeres Format oder zoome etwas hinein.',
       'Share': 'Teilen', 'Share your map': 'Teile deine Karte', 'Look at the map I made': 'Schau dir die Karte an, die ich gemacht habe', 'Link copied. Send it to anyone: they will see your map.': 'Link kopiert. Schick ihn, wem du willst: man sieht sofort deine Karte.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tippe auf die Karte, um einen Pin zu setzen. Wähle vorher ein Symbol, wenn du magst.', 'Colour': 'Farbe', 'Place a pin by address': 'Pin über eine Adresse setzen',
       "Orientation": "Ausrichtung", "Portrait": "Hochformat", "Landscape": "Querformat",
@@ -370,6 +372,7 @@
       "Forever in our hearts": "Für immer in unseren Herzen"
     },
     fr: {
+      'Add a date': 'Ajouter une date', 'Undo': 'Annuler', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Les rues deviennent très fines à ce format. Choisissez un format plus grand ou zoomez un peu.',
       'Share': 'Partager', 'Share your map': 'Partagez votre carte', 'Look at the map I made': 'Regarde la carte que j\'ai créée', 'Link copied. Send it to anyone: they will see your map.': 'Lien copié. Envoyez-le à qui vous voulez : on verra tout de suite votre carte.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Touchez la carte pour placer un repère. Choisissez d\'abord une icône si vous le souhaitez.', 'Colour': 'Couleur', 'Place a pin by address': 'Placer un repère par adresse',
       "Orientation": "Orientation", "Portrait": "Portrait", "Landscape": "Paysage",
@@ -608,6 +611,7 @@
       "Forever in our hearts": "À jamais dans nos cœurs"
     },
     sv: {
+      'Add a date': 'Lägg till ett datum', 'Undo': 'Ångra', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Gatorna blir väldigt tunna i den här storleken. Välj en större storlek eller zooma in lite.',
       'Share': 'Dela', 'Share your map': 'Dela din karta', 'Look at the map I made': 'Titta på kartan jag har gjort', 'Link copied. Send it to anyone: they will see your map.': 'Länken är kopierad. Skicka den till vem du vill: de ser din karta direkt.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tryck på kartan för att sätta en nål. Välj en ikon först om du vill.', 'Colour': 'Färg', 'Place a pin by address': 'Sätt en nål via en adress',
       "Orientation": "Orientering", "Portrait": "Stående", "Landscape": "Liggande",
@@ -846,6 +850,7 @@
       "Forever in our hearts": "För alltid i våra hjärtan"
     },
     nb: {
+      'Add a date': 'Legg til en dato', 'Undo': 'Angre', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Gatene blir veldig tynne i denne størrelsen. Velg en større størrelse eller zoom litt inn.',
       'Share': 'Del', 'Share your map': 'Del kartet ditt', 'Look at the map I made': 'Se på kartet jeg har laget', 'Link copied. Send it to anyone: they will see your map.': 'Lenken er kopiert. Send den til hvem du vil: de ser kartet ditt med en gang.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Trykk på kartet for å sette en nål. Velg et ikon først om du vil.', 'Colour': 'Farge', 'Place a pin by address': 'Sett en nål via en adresse',
       "Orientation": "Retning", "Portrait": "Stående", "Landscape": "Liggende",
@@ -1084,6 +1089,7 @@
       "Forever in our hearts": "For alltid i våre hjerter"
     },
     pl: {
+      'Add a date': 'Dodaj datę', 'Undo': 'Cofnij', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Ulice są w tym formacie bardzo cienkie. Wybierz większy format albo trochę przybliż.',
       'Share': 'Udostępnij', 'Share your map': 'Udostępnij swoją mapę', 'Look at the map I made': 'Zobacz mapę, którą zrobiłem', 'Link copied. Send it to anyone: they will see your map.': 'Link skopiowany. Wyślij go komu chcesz: od razu zobaczy twoją mapę.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Dotknij mapy, aby wstawić pinezkę. Jeśli chcesz, najpierw wybierz ikonę.', 'Colour': 'Kolor', 'Place a pin by address': 'Wstaw pinezkę według adresu',
       "Place": "Miejsce",
@@ -1326,6 +1332,7 @@
       "Forever in our hearts": "Na zawsze w naszych sercach"
     },
     it: {
+      'Add a date': 'Aggiungi una data', 'Undo': 'Annulla', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Le strade diventano molto sottili in questo formato. Scegli un formato più grande o ingrandisci un po\'.',
       'Share': 'Condividi', 'Share your map': 'Condividi la tua mappa', 'Look at the map I made': 'Guarda la mappa che ho creato', 'Link copied. Send it to anyone: they will see your map.': 'Link copiato. Mandalo a chi vuoi: vedrà subito la tua mappa.',
       'Tap the map to place a pin. Pick an icon first if you like.': 'Tocca la mappa per mettere un segnaposto. Se vuoi, scegli prima un\'icona.', 'Colour': 'Colore', 'Place a pin by address': 'Metti un segnaposto tramite indirizzo',
       "Place": "Luogo",
