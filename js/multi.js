@@ -20,7 +20,8 @@
 
     var css = el('style');
     css.textContent = [
-      '.b-pop { display:none !important; }', // test version: no popular places under the search
+      '.b-pop { display:none !important; }',
+      '#maskColorRow[hidden] { display:none !important; }', // test version: no popular places under the search
       // test version: smaller, round colour swatches (6 per row), Studio pick as a small star
       '.map-palette-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px 6px; }',
       '@media (min-width:900px) { .map-palette-grid { grid-template-columns:repeat(7,minmax(0,1fr)); } }',
@@ -178,6 +179,22 @@
     }
     M.onChange(sync);
     sync();
+
+    // Background colour only where it shows: hidden with Fade and no shape (the map fills the whole
+    // poster). With a shape, another layout, or two or three maps (the paper around the maps) it stays.
+    var bgRow = document.getElementById('maskColorRow');
+    function syncBg() {
+      if (!bgRow) return;
+      var lay = document.querySelector('#layoutTabs .active'), mask = document.querySelector('#maskTabs .active');
+      var fade = lay && lay.dataset.layoutId === 'fade', noShape = !mask || mask.dataset.maskId === 'none';
+      bgRow.hidden = fade && noShape && M.info().count === 1;
+    }
+    ['layoutTabs', 'maskTabs'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) new MutationObserver(syncBg).observe(el, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
+    });
+    M.onChange(syncBg);
+    syncBg();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
