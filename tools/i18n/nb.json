@@ -300,7 +300,6 @@
     "Stockholm": "Stockholm",
     "Rotterdam map print in Fire Opal": "Kartplakat over Rotterdam i Fire Opal",
     "Rotterdam": "Rotterdam",
-    "Las Vegas map print in Tropical Dusk": "Kartplakat over Las Vegas i Tropical Dusk",
     "Las Vegas": "Las Vegas",
     "Ghent map print in Emerald Halo": "Kartplakat over Gent i Emerald Halo",
     "Ghent": "Gent",
@@ -416,7 +415,18 @@
     "Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.": "Meld deg på for nye paletter, nåler og en og annen historie fra studioet, og få 5 % rabatt på neste bestilling.",
     "Get my 5%": "Gi meg 5 %",
     "One letter now and then. Unsubscribe any time. See our": "Et brev nå og da. Meld deg av når som helst. Se vår",
-    "privacy policy": "personvernerklæring"
+    "privacy policy": "personvernerklæring",
+    "New": "Nytt",
+    "Two or three places on one poster": "To eller tre steder på én plakat",
+    "Search any city, street or address. Or combine up to three.": "Søk etter en by, gate eller adresse. Eller kombiner opptil tre.",
+    "Two or three places,": "To eller tre steder,",
+    "one poster.": "én plakat.",
+    "Where you met, where you said yes, where you live now. Side by side on one print, each map in its own colours, with your own words beneath.": "Der dere møttes, der dere sa ja, der dere bor nå. Side om side på ett trykk, hvert kart i sine egne farger, med deres egne ord under.",
+    "Combine your places": "Kombiner stedene deres",
+    "Map print with New York, Barcelona and Amsterdam as three strips": "Kartplakat med New York, Barcelona og Amsterdam som tre striper",
+    "Map print with Amsterdam and Paris side by side": "Kartplakat med Amsterdam og Paris side om side",
+    "Map print with London, Rome and Copenhagen in three circles": "Kartplakat med London, Roma og København i tre sirkler",
+    "Las Vegas map print in Peach Lemon": "Kartplakat over Las Vegas i Peach Lemon"
   },
   "raw": {
     "n98-maps-home.liquid": [

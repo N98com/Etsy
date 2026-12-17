@@ -300,7 +300,6 @@
     "Stockholm": "Stockholm",
     "Rotterdam map print in Fire Opal": "Kaartprint van Rotterdam in Fire Opal",
     "Rotterdam": "Rotterdam",
-    "Las Vegas map print in Tropical Dusk": "Kaartprint van Las Vegas in Tropical Dusk",
     "Las Vegas": "Las Vegas",
     "Ghent map print in Emerald Halo": "Kaartprint van Gent in Emerald Halo",
     "Ghent": "Gent",
@@ -416,7 +415,18 @@
     "Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.": "Schrijf je in voor nieuwe paletten, pins en af en toe een verhaal uit de studio, en krijg 5% korting op je volgende bestelling.",
     "Get my 5%": "Geef mij 5%",
     "One letter now and then. Unsubscribe any time. See our": "Af en toe een brief. Uitschrijven kan altijd. Lees ons",
-    "privacy policy": "privacybeleid"
+    "privacy policy": "privacybeleid",
+    "New": "Nieuw",
+    "Two or three places on one poster": "Twee of drie plekken op één poster",
+    "Search any city, street or address. Or combine up to three.": "Zoek een stad, straat of adres. Of combineer er tot drie.",
+    "Two or three places,": "Twee of drie plekken,",
+    "one poster.": "één poster.",
+    "Where you met, where you said yes, where you live now. Side by side on one print, each map in its own colours, with your own words beneath.": "Waar je elkaar ontmoette, waar je ja zei, waar je nu woont. Naast elkaar op één print, elke kaart in zijn eigen kleuren, met je eigen woorden eronder.",
+    "Combine your places": "Combineer je plekken",
+    "Map print with New York, Barcelona and Amsterdam as three strips": "Kaartprint met New York, Barcelona en Amsterdam als drie stroken",
+    "Map print with Amsterdam and Paris side by side": "Kaartprint met Amsterdam en Parijs naast elkaar",
+    "Map print with London, Rome and Copenhagen in three circles": "Kaartprint met Londen, Rome en Kopenhagen in drie cirkels",
+    "Las Vegas map print in Peach Lemon": "Kaartprint van Las Vegas in Peach Lemon"
   },
   "raw": {
     "n98-maps-home.liquid": [

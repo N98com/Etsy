@@ -300,7 +300,6 @@
     "Stockholm": "Stoccolma",
     "Rotterdam map print in Fire Opal": "Stampa con mappa di Rotterdam in Fire Opal",
     "Rotterdam": "Rotterdam",
-    "Las Vegas map print in Tropical Dusk": "Stampa con mappa di Las Vegas in Tropical Dusk",
     "Las Vegas": "Las Vegas",
     "Ghent map print in Emerald Halo": "Stampa con mappa di Gand in Emerald Halo",
     "Ghent": "Gand",
@@ -416,7 +415,18 @@
     "Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.": "Iscriviti per nuove palette, pin e qualche storia dallo studio, e ricevi il 5% di sconto sul tuo prossimo ordine.",
     "Get my 5%": "Voglio il 5%",
     "One letter now and then. Unsubscribe any time. See our": "Una lettera ogni tanto. Puoi annullare l’iscrizione quando vuoi. Leggi la nostra",
-    "privacy policy": "informativa sulla privacy"
+    "privacy policy": "informativa sulla privacy",
+    "New": "Novità",
+    "Two or three places on one poster": "Due o tre luoghi su un solo poster",
+    "Search any city, street or address. Or combine up to three.": "Cerca una città, una via o un indirizzo. Oppure combinane fino a tre.",
+    "Two or three places,": "Due o tre luoghi,",
+    "one poster.": "un solo poster.",
+    "Where you met, where you said yes, where you live now. Side by side on one print, each map in its own colours, with your own words beneath.": "Dove vi siete conosciuti, dove vi siete detti sì, dove vivete adesso. Uno accanto all’altro su una sola stampa, ogni mappa nei suoi colori, con le vostre parole sotto.",
+    "Combine your places": "Combina i tuoi luoghi",
+    "Map print with New York, Barcelona and Amsterdam as three strips": "Stampa con New York, Barcellona e Amsterdam in tre strisce",
+    "Map print with Amsterdam and Paris side by side": "Stampa con Amsterdam e Parigi una accanto all’altra",
+    "Map print with London, Rome and Copenhagen in three circles": "Stampa con Londra, Roma e Copenaghen in tre cerchi",
+    "Las Vegas map print in Peach Lemon": "Stampa con mappa di Las Vegas in Peach Lemon"
   },
   "raw": {
     "n98-maps-home.liquid": [

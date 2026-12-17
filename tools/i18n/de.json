@@ -301,7 +301,6 @@
     "Stockholm": "Stockholm",
     "Rotterdam map print in Fire Opal": "Kartendruck von Rotterdam in Fire Opal",
     "Rotterdam": "Rotterdam",
-    "Las Vegas map print in Tropical Dusk": "Kartendruck von Las Vegas in Tropical Dusk",
     "Las Vegas": "Las Vegas",
     "Ghent map print in Emerald Halo": "Kartendruck von Gent in Emerald Halo",
     "Ghent": "Gent",
@@ -417,7 +416,18 @@
     "Sign up for new palettes, pins and the odd story from the studio, and get 5% off your next order.": "Melde dich an für neue Paletten, Pins und ab und zu eine Geschichte aus dem Studio, und erhalte 5% Rabatt auf deine nächste Bestellung.",
     "Get my 5%": "Meine 5% sichern",
     "One letter now and then. Unsubscribe any time. See our": "Ab und zu ein Brief. Abmeldung jederzeit möglich. Siehe unsere",
-    "privacy policy": "Datenschutzerklärung"
+    "privacy policy": "Datenschutzerklärung",
+    "New": "Neu",
+    "Two or three places on one poster": "Zwei oder drei Orte auf einem Poster",
+    "Search any city, street or address. Or combine up to three.": "Suche eine Stadt, Straße oder Adresse. Oder kombiniere bis zu drei.",
+    "Two or three places,": "Zwei oder drei Orte,",
+    "one poster.": "ein Poster.",
+    "Where you met, where you said yes, where you live now. Side by side on one print, each map in its own colours, with your own words beneath.": "Wo ihr euch kennengelernt habt, wo ihr Ja gesagt habt, wo ihr jetzt wohnt. Nebeneinander auf einem Druck, jede Karte in ihren eigenen Farben, mit euren eigenen Worten darunter.",
+    "Combine your places": "Kombiniere deine Orte",
+    "Map print with New York, Barcelona and Amsterdam as three strips": "Kartendruck mit New York, Barcelona und Amsterdam als drei Streifen",
+    "Map print with Amsterdam and Paris side by side": "Kartendruck mit Amsterdam und Paris nebeneinander",
+    "Map print with London, Rome and Copenhagen in three circles": "Kartendruck mit London, Rom und Kopenhagen in drei Kreisen",
+    "Las Vegas map print in Peach Lemon": "Kartendruck von Las Vegas in Peach Lemon"
   },
   "raw": {
     "n98-maps-home.liquid": [
