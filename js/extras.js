@@ -154,18 +154,31 @@
     var placard = document.querySelector('.stage-placard');
     var warn = document.createElement('p');
     warn.className = 'stage-warn'; warn.hidden = true;
-    warn.textContent = 'The streets get very fine at this size. Choose a larger size or zoom in a little.';
+    var MSG_FAR = 'The streets get very fine at this size. Choose a larger size or zoom in a little.';
+    var MSG_SMALL = 'With two or three maps the streets get too fine at this size. Choose a larger size.';
     if (placard) placard.after(warn);
     function checkPrint() {
       try {
         var p = app.getRatioPreset && app.getRatioPreset();
-        var span = app.viewSpanKm();
-        var info = app.multi ? app.multi.info() : { count: 1 };
-        if (!p || !span || info.count > 1) { warn.hidden = true; return; }
-        // km of map per cm of poster; from about 0.9 the streets turn into a fine grey mesh.
-        // Beyond ~80 km the map shows only main roads, so no warning there.
-        var kmPerCm = Math.min(span.w, span.h) / Math.min(p.cmW, p.cmH);
-        warn.hidden = !(kmPerCm > 0.9 && Math.max(span.w, span.h) < 80);
+        var spans = app.viewSpans ? app.viewSpans() : [];
+        if (!p || !spans.length) { warn.hidden = true; return; }
+        // km of map per cm of print, per map (with two or three maps each map is a part of the poster);
+        // from about 0.9 the streets turn into a fine grey mesh. Beyond ~80 km the map shows only
+        // main roads, so no warning there.
+        var land = (app.isLandscape && app.isLandscape());
+        var cmW = land ? Math.max(p.cmW, p.cmH) : Math.min(p.cmW, p.cmH), cmH = land ? Math.min(p.cmW, p.cmH) : Math.max(p.cmW, p.cmH);
+        var small = false, far = false;
+        spans.forEach(function (s) {
+          var pw = cmW * s.fw, ph = cmH * s.fh; // this map on paper, in cm
+          var kmPerCm = Math.min(s.w / pw, s.h / ph);
+          if (kmPerCm > 0.9 && Math.max(s.w, s.h) < 80) far = true;
+          // street lines are drawn relative to the map's short side: below ~12 cm (two or three maps
+          // on a small poster) they print too thin, however far you zoom in
+          if (Math.min(pw, ph) < 12) small = true;
+        });
+        var msg = small ? MSG_SMALL : MSG_FAR;
+        if (warn.dataset.msg !== msg) { warn.dataset.msg = msg; warn.textContent = T(msg); }
+        warn.hidden = !(small || far);
       } catch (e) { warn.hidden = true; }
     }
     setInterval(checkPrint, 700);

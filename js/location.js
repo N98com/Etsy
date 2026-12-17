@@ -2165,6 +2165,13 @@ window.LocationApp = (() => {
     rememberView: () => rememberView(),
     onViewHistory: f => { viewHistoryListeners.push(f); },
     viewSpanKm: () => viewSpanKm(),
+    // per map: its size in km and the share of the poster it takes (print quality warning)
+    viewSpans: () => {
+      const one = b => { const lat = (b.north + b.south) / 2; return { w: (b.east - b.west) * 111.32 * Math.cos(lat * Math.PI / 180), h: (b.north - b.south) * 110.57 }; };
+      if (!multi) { const s = viewSpanKm(); return [{ w: s.w, h: s.h, fw: 1, fh: 1 }]; }
+      const rects = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height);
+      return buildRenderOpts().multi.panels.map((o, i) => Object.assign(one(o.bounds), { fw: rects[i].w / canvas.width, fh: rects[i].h / canvas.height }));
+    },
     getRatioPreset: () => RATIO_PRESETS.find(r => r.id === state.ratioId) || RATIO_PRESETS[0],
     isDataReady: () => !exportPNGBtn.disabled && (!multi || multi.panels.slice(0, multi.count).every((p, i) => i === multi.active || (p.streets && p.streets.length))),
     multi: {

@@ -12,6 +12,7 @@
   var lang = m ? m[1] : 'en';
   var DICTS = {
     nl: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Met twee of drie kaarten worden de straten op dit formaat te fijn. Kies een groter formaat.',
       'Show coordinates under each place': 'Toon coördinaten onder elke plek',
       'Add a date': 'Datum toevoegen', 'Undo': 'Ongedaan maken', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'De straten worden erg fijn op dit formaat. Kies een groter formaat of zoom iets in.',
       'Share': 'Delen', 'Share your map': 'Deel je kaart', 'Look at the map I made': 'Kijk eens naar de kaart die ik heb gemaakt', 'Link copied. Send it to anyone: they will see your map.': 'Link gekopieerd. Stuur hem naar wie je wilt: die ziet meteen je kaart.',
@@ -134,6 +135,7 @@
       'Home is wherever you are': 'Thuis is waar jij bent', 'Forever in our hearts': 'Voor altijd in ons hart'
     },
     de: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Mit zwei oder drei Karten werden die Straßen in dieser Größe zu fein. Wähle ein größeres Format.',
       'Show coordinates under each place': 'Koordinaten unter jedem Ort zeigen',
       'Add a date': 'Datum hinzufügen', 'Undo': 'Rückgängig', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Die Straßen werden in dieser Größe sehr fein. Wähle ein größeres Format oder zoome etwas hinein.',
       'Share': 'Teilen', 'Share your map': 'Teile deine Karte', 'Look at the map I made': 'Schau dir die Karte an, die ich gemacht habe', 'Link copied. Send it to anyone: they will see your map.': 'Link kopiert. Schick ihn, wem du willst: man sieht sofort deine Karte.',
@@ -374,6 +376,7 @@
       "Forever in our hearts": "Für immer in unseren Herzen"
     },
     fr: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Avec deux ou trois cartes, les rues deviennent trop fines à ce format. Choisissez un format plus grand.',
       'Show coordinates under each place': 'Afficher les coordonnées sous chaque lieu',
       'Add a date': 'Ajouter une date', 'Undo': 'Annuler', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Les rues deviennent très fines à ce format. Choisissez un format plus grand ou zoomez un peu.',
       'Share': 'Partager', 'Share your map': 'Partagez votre carte', 'Look at the map I made': 'Regarde la carte que j\'ai créée', 'Link copied. Send it to anyone: they will see your map.': 'Lien copié. Envoyez-le à qui vous voulez : on verra tout de suite votre carte.',
@@ -614,6 +617,7 @@
       "Forever in our hearts": "À jamais dans nos cœurs"
     },
     sv: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Med två eller tre kartor blir gatorna för tunna i den här storleken. Välj en större storlek.',
       'Show coordinates under each place': 'Visa koordinater under varje plats',
       'Add a date': 'Lägg till ett datum', 'Undo': 'Ångra', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Gatorna blir väldigt tunna i den här storleken. Välj en större storlek eller zooma in lite.',
       'Share': 'Dela', 'Share your map': 'Dela din karta', 'Look at the map I made': 'Titta på kartan jag har gjort', 'Link copied. Send it to anyone: they will see your map.': 'Länken är kopierad. Skicka den till vem du vill: de ser din karta direkt.',
@@ -854,6 +858,7 @@
       "Forever in our hearts": "För alltid i våra hjärtan"
     },
     nb: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Med to eller tre kart blir gatene for tynne i denne størrelsen. Velg en større størrelse.',
       'Show coordinates under each place': 'Vis koordinater under hvert sted',
       'Add a date': 'Legg til en dato', 'Undo': 'Angre', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Gatene blir veldig tynne i denne størrelsen. Velg en større størrelse eller zoom litt inn.',
       'Share': 'Del', 'Share your map': 'Del kartet ditt', 'Look at the map I made': 'Se på kartet jeg har laget', 'Link copied. Send it to anyone: they will see your map.': 'Lenken er kopiert. Send den til hvem du vil: de ser kartet ditt med en gang.',
@@ -1094,6 +1099,7 @@
       "Forever in our hearts": "For alltid i våre hjerter"
     },
     pl: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Przy dwóch lub trzech mapach ulice są w tym formacie zbyt cienkie. Wybierz większy format.',
       'Show coordinates under each place': 'Pokaż współrzędne pod każdym miejscem',
       'Add a date': 'Dodaj datę', 'Undo': 'Cofnij', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Ulice są w tym formacie bardzo cienkie. Wybierz większy format albo trochę przybliż.',
       'Share': 'Udostępnij', 'Share your map': 'Udostępnij swoją mapę', 'Look at the map I made': 'Zobacz mapę, którą zrobiłem', 'Link copied. Send it to anyone: they will see your map.': 'Link skopiowany. Wyślij go komu chcesz: od razu zobaczy twoją mapę.',
@@ -1338,6 +1344,7 @@
       "Forever in our hearts": "Na zawsze w naszych sercach"
     },
     it: {
+      'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Con due o tre mappe le strade diventano troppo sottili in questo formato. Scegli un formato più grande.',
       'Show coordinates under each place': 'Mostra le coordinate sotto ogni luogo',
       'Add a date': 'Aggiungi una data', 'Undo': 'Annulla', 'The streets get very fine at this size. Choose a larger size or zoom in a little.': 'Le strade diventano molto sottili in questo formato. Scegli un formato più grande o ingrandisci un po\'.',
       'Share': 'Condividi', 'Share your map': 'Condividi la tua mappa', 'Look at the map I made': 'Guarda la mappa che ho creato', 'Link copied. Send it to anyone: they will see your map.': 'Link copiato. Mandalo a chi vuoi: vedrà subito la tua mappa.',
