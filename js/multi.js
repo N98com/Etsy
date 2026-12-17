@@ -21,6 +21,17 @@
     var css = el('style');
     css.textContent = [
       '.b-pop { display:none !important; }', // test version: no popular places under the search
+      // test version: smaller, round colour swatches (6 per row), Studio pick as a small star
+      '.map-palette-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px 6px; }',
+      '@media (min-width:900px) { .map-palette-grid { grid-template-columns:repeat(7,minmax(0,1fr)); } }',
+      '.map-palette-card { gap:5px; min-height:0; align-items:center; text-align:center; position:relative; }',
+      '.map-palette-card .swatch-strip { aspect-ratio:1/1; width:100%; border-radius:50%; }',
+      '.map-palette-card .swatch-strip span:first-child { flex:2; }',
+      '.map-palette-card:hover .swatch-strip { transform:none; box-shadow:none; }',
+      '.map-palette-card.active .swatch-strip { box-shadow:0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }',
+      '.map-palette-card .map-palette-name { font-size:10.5px; line-height:1.1; }',
+      '.map-palette-card .b-badge { position:absolute !important; top:-2px !important; right:2px !important; left:auto !important; width:16px; height:16px; padding:0 !important; border-radius:50%; font-size:0 !important; background:var(--ink) !important; display:flex; align-items:center; justify-content:center; }',
+      '.map-palette-card .b-badge::after { content:"\\2605"; font-size:9px; color:#d9b56a; }',
       '.mx-block { display:flex; flex-direction:column; gap:10px; margin:2px 0 14px; }',
       '.mx-count { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }',
       '.mx-count .orient-card, .mx-arr .orient-card { justify-content:center; min-height:46px; padding:8px 10px; gap:10px; }',
