@@ -279,7 +279,6 @@ if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
   MAP_PALETTES.push(
     {"id": "spruce-night", "name": "Spruce Night", "gradDir": "vertical", "bg": "#0f2421", "bgStops": ["#0f2421", "#1f3a36"], "water": "#091614", "waterStops": ["#091614", "#132421"], "park": "#0f2421", "road": "#d3e2e0", "roadMinor": "#758886", "text": "#d3e2e0"},
     {"id": "espresso-cocoa", "name": "Espresso Cocoa", "gradDir": "horizontal", "bg": "#1c1410", "bgStops": ["#1c1410", "#3a2a20"], "water": "#110c0a", "waterStops": ["#110c0a", "#241a14"], "park": "#1c1410", "road": "#e0d7d3", "roadMinor": "#867b76", "text": "#e0d7d3"},
-    {"id": "moss-shadow", "name": "Moss Shadow", "gradDir": "vertical", "bg": "#1a2116", "bgStops": ["#1a2116", "#2f3a26"], "water": "#10140e", "waterStops": ["#10140e", "#1d2418"], "park": "#1a2116", "road": "#dde2d9", "roadMinor": "#80887c", "text": "#dde2d9"},
     {"id": "coral-sand", "name": "Coral Sand", "gradDir": "horizontal", "bg": "#f0c9c2", "bgStops": ["#f0c9c2", "#ebe1cb"], "water": "#ea9a8b", "waterStops": ["#ea9a8b", "#dec99a"], "park": "#f0c9c2", "road": "#57341e", "roadMinor": "#aa8d7a", "text": "#57341e"},
     {"id": "lemon-mint", "name": "Lemon Mint", "gradDir": "diag", "bg": "#f2f0ca", "bgStops": ["#f2f0ca", "#cbe6d9"], "water": "#ece792", "waterStops": ["#ece792", "#9ed6bb"], "park": "#f2f0ca", "road": "#3b5127", "roadMinor": "#95a685", "text": "#3b5127"}
   );
@@ -373,7 +372,7 @@ const PALETTE_CATEGORIES = [
 // Test version (?multi=1): the new fades in the Fade group, in colour order (light first, then dark by hue)
 if (typeof location !== 'undefined' && /[?&]multi=1\b/.test(location.search)) {
   const fade = PALETTE_CATEGORIES.find(c => c.id === 'fade');
-  const after = { 'forest-mist': ['moss-shadow', 'spruce-night'], 'champagne-dusk': ['espresso-cocoa'] };
+  const after = { 'forest-mist': ['spruce-night'], 'champagne-dusk': ['espresso-cocoa'] };
   const ids = ['coral-sand', 'lemon-mint'];
   fade.ids.forEach(id => { ids.push(id); (after[id] || []).forEach(x => ids.push(x)); });
   fade.ids = ids;
