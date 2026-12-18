@@ -59,7 +59,7 @@ async function renderOnce(d) {
 }
 
 // Bump when the map engine draws differently, so every image is rendered again.
-const ENGINE = ' engine:2 (no ferries, metro or station corridors)';
+const ENGINE = ' engine:3 (no ferries, metro, station corridors or sidewalks)';
 for (let d of designs) {
   const key = JSON.stringify(d) + ENGINE;
   newManifest[d.id] = key;
