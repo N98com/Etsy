@@ -17,24 +17,29 @@ const designs = JSON.parse(fs.readFileSync('reel.json', 'utf8'));
 const browser = await chromium.launch({ channel: process.env.CHROME_PATH ? undefined : 'chrome', executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.on('pageerror', e => console.log('page error:', e.message));
-await page.goto(`${SITE_URL}/shop.html?render=1`, { waitUntil: 'load', timeout: 120000 });
-await page.waitForFunction(() => window.LocationApp && window.LocationApp.applyDesign, null, { timeout: 60000 });
 page.on('console', m => { if (m.text().startsWith('[reel]')) console.log(m.text()); });
-// Ferry routes come in the roads layer and would be drawn as thin streets across the water: leave them out
-// (and log which road kinds were seen, to check that).
-await page.evaluate(() => {
-  const orig = ProtomapsAdapter.translateTile, seen = {};
-  ProtomapsAdapter.translateTile = function () {
-    return orig.apply(this, arguments).filter(e => {
-      const k = e.tags && e.tags.highway;
-      if (k) seen[k] = (seen[k] || 0) + 1;
-      return k !== 'ferry';
-    });
-  };
-  window.__reelKinds = seen;
-});
-await page.evaluate(() => document.fonts && document.fonts.ready);
-await page.waitForTimeout(1500);
+// Opens the map engine. skip: road kinds to leave out of this render (e.g. ['sidewalk'] to compare a style);
+// a different skip list loads the page again, because fetched tiles are kept in memory.
+let skipNow = null;
+async function openEngine(skip) {
+  skipNow = JSON.stringify(skip || []);
+  await page.goto(`${SITE_URL}/shop.html?render=1`, { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => window.LocationApp && window.LocationApp.applyDesign, null, { timeout: 60000 });
+  await page.evaluate(skip => {
+    const orig = ProtomapsAdapter.translateTile, seen = {}, drop = new Set(skip);
+    ProtomapsAdapter.translateTile = function () {
+      return orig.apply(this, arguments).filter(e => {
+        const k = e.tags && e.tags.highway;
+        if (k) seen[k] = (seen[k] || 0) + 1;
+        return !drop.has(k);
+      });
+    };
+    window.__reelKinds = seen;
+  }, skip || []);
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+  await page.waitForTimeout(1500);
+}
+await openEngine([]);
 const base = await page.evaluate(() => window.LocationApp.getDesignState());
 
 function stateFor(d) {
@@ -146,6 +151,7 @@ async function traceMulti(d) {
 }
 
 for (const d of designs) {
+  if (JSON.stringify(d.skip || []) !== skipNow) await openEngine(d.skip);
   const state = stateFor(d);
   const p0 = d.multi ? d.multi.panels[0] : d;
   let b64 = null, blank = true;
