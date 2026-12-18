@@ -104,7 +104,11 @@ for (let d of designs) {
     const st = attempt ? Object.assign({}, state, { center: { lat: d.lat + 0.0001 * attempt, lon: d.lon } }) : state;
     await page.evaluate(s => window.LocationApp.applyDesign(s), st);
     await page.waitForTimeout(400 + attempt * 3000);
-    if (process.env.TEST_SKIP_DATA !== '1') await page.waitForFunction(() => window.LocationApp.isDataReady(), null, { timeout: 240000, polling: 500 });
+    // a fetch that hangs must not stop the whole run: treat it as an empty map (retried, else next run)
+    if (process.env.TEST_SKIP_DATA !== '1') {
+      try { await page.waitForFunction(() => window.LocationApp.isDataReady(), null, { timeout: 120000, polling: 500 }); }
+      catch (e) { console.log('data timeout', d.id, 'attempt', attempt + 1); }
+    }
     await page.waitForTimeout(900 + attempt * 2000);
     ({ b64, blank } = await renderOnce(d));
     if (blank) console.log('empty map', d.id, 'attempt', attempt + 1, consoleErrors.length, 'errors:', [...new Set(consoleErrors)].slice(0, 4).join(' | '));
