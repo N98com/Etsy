@@ -21,6 +21,10 @@
   const ctx = v.getContext('2d');
   const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
   const [poster, room, trace] = await Promise.all([img(CFG.poster), img(CFG.room), fetch(CFG.trace).then(r => r.json())]);
+  // optional: after the reveal, the print wipes through other versions of the same map (other colours)
+  const CYC = CFG.cycle || null;
+  const cycImgs = CYC ? await Promise.all(CYC.images.map(img)) : [];
+  let cycBaked = false;
   await Promise.all([
     '400 100px "IBM Plex Mono"', 'italic 400 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"', 'italic 300 100px "Cormorant Garamond"', '400 100px "Cormorant Garamond"',
   ].map(f => document.fonts.load(f)));
@@ -203,6 +207,20 @@
       c2.restore();
     }
     c2.drawImage(pcv, 0, 0);
+    if (CYC && t >= CYC.from && !cycBaked) {
+      const n = cycImgs.length, k = Math.floor((t - CYC.from) / CYC.step);
+      if (k >= n) { pctx.drawImage(cycImgs[n - 1], 0, 0, PW, PH); cycBaked = true; c2.drawImage(pcv, 0, 0); }
+      else {
+        const prev = k === 0 ? poster : cycImgs[k - 1], cur = cycImgs[k];
+        const u = ease((t - CYC.from - k * CYC.step) / (CYC.wipe || 0.2));
+        c2.drawImage(prev, 0, 0, PW, PH);
+        // slanted wipe from left to right
+        const sl = PH * 0.18, x = -sl + (PW + 2 * sl) * u;
+        c2.save(); c2.beginPath(); c2.moveTo(-10, -10); c2.lineTo(x + sl, -10); c2.lineTo(x - sl, PH + 10); c2.lineTo(-10, PH + 10); c2.closePath(); c2.clip();
+        c2.drawImage(cur, 0, 0, PW, PH); c2.restore();
+        if (u > 0 && u < 1) { c2.save(); c2.strokeStyle = 'rgba(255,255,255,0.85)'; c2.lineWidth = 6 / c.s; c2.beginPath(); c2.moveTo(x + sl, 0); c2.lineTo(x - sl, PH); c2.stroke(); c2.restore(); }
+      }
+    }
     // a strip that is turning into the print: the real print grows from the middle outwards
     panels.forEach(p => {
       if (p.baked || p.revealed <= 0) return;

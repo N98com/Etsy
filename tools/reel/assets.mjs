@@ -155,11 +155,13 @@ for (const d of designs) {
   const state = stateFor(d);
   const p0 = d.multi ? d.multi.panels[0] : d;
   let b64 = null, blank = true;
-  for (let attempt = 0; attempt < 4 && blank; attempt++) {
+  for (let attempt = 0; attempt < 6 && blank; attempt++) {
     const st = attempt ? Object.assign({}, state, { center: { lat: p0.lat + 0.0001 * attempt, lon: p0.lon } }) : state;
     await page.evaluate(s => window.LocationApp.applyDesign(s), st);
-    await page.waitForTimeout(400 + attempt * 3000);
-    await page.waitForFunction(() => window.LocationApp.isDataReady(), null, { timeout: 240000, polling: 500 });
+    await page.waitForTimeout(400 + attempt * 5000);
+    // the tile server sometimes answers 503 for a while: wait, then try again rather than stop
+    try { await page.waitForFunction(() => window.LocationApp.isDataReady(), null, { timeout: 120000, polling: 500 }); }
+    catch (e) { console.log('data timeout', d.id, 'attempt', attempt + 1); }
     await page.waitForTimeout(1500 + attempt * 2000);
     ({ b64, blank } = await renderOnce(d));
     if (blank) console.log('empty map', d.id, 'attempt', attempt + 1);
