@@ -19,6 +19,20 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.on('pageerror', e => console.log('page error:', e.message));
 await page.goto(`${SITE_URL}/shop.html?render=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => window.LocationApp && window.LocationApp.applyDesign, null, { timeout: 60000 });
+page.on('console', m => { if (m.text().startsWith('[reel]')) console.log(m.text()); });
+// Ferry routes come in the roads layer and would be drawn as thin streets across the water: leave them out
+// (and log which road kinds were seen, to check that).
+await page.evaluate(() => {
+  const orig = ProtomapsAdapter.translateTile, seen = {};
+  ProtomapsAdapter.translateTile = function () {
+    return orig.apply(this, arguments).filter(e => {
+      const k = e.tags && e.tags.highway;
+      if (k) seen[k] = (seen[k] || 0) + 1;
+      return k !== 'ferry';
+    });
+  };
+  window.__reelKinds = seen;
+});
 await page.evaluate(() => document.fonts && document.fonts.ready);
 await page.waitForTimeout(1500);
 const base = await page.evaluate(() => window.LocationApp.getDesignState());
@@ -152,5 +166,6 @@ for (const d of designs) {
     console.log('traced', d.id, (t.length / 1024).toFixed(0) + ' KB');
   }
 }
+console.log('[reel] road kinds seen', JSON.stringify(await page.evaluate(() => window.__reelKinds)));
 fs.writeFileSync(path.join(OUT, 'reel.json'), JSON.stringify(designs, null, 1));
 await browser.close();
