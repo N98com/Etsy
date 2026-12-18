@@ -52,6 +52,10 @@ const ProtomapsAdapter = (() => {
     grass: { landuse: 'grass' },
   };
 
+  const NOT_STREETS = new Set(['ferry', 'subway', 'corridor', 'platform', 'ventilation_shaft', 'elevator', 'station',
+    'bus_stop', 'street_lamp', 'proposed', 'construction', 'abandoned', 'disused', 'razed', 'no']);
+  const RAIL_KINDS = new Set(['rail', 'light_rail', 'tram', 'narrow_gauge', 'monorail', 'funicular', 'miniature', 'subway']);
+
   // Zet één gedecodeerde MVT-feature om in 0+ entries in onze interne vorm.
   // Geeft een lege array terug voor lagen/features die we niet gebruiken
   // (earth, places, pois, boundaries, landuse-kinds buiten LANDUSE_KIND_MAP).
@@ -64,8 +68,10 @@ const ProtomapsAdapter = (() => {
       if (feature.type !== GEOM_LINESTRING) return [];
       const highway = props.kind_detail || props.kind;
       if (!highway) return [];
-      // veerroutes zitten in dezelfde laag als straten, maar horen niet als lijnen over het water
-      if (highway === 'ferry' || props.kind === 'ferry') return [];
+      // Deze laag bevat meer dan straten: veerroutes (lijnen over het water), metro's en
+      // andere sporen onder de grond, gangen en perrons in stations. Die horen niet op de kaart.
+      if (NOT_STREETS.has(highway) || NOT_STREETS.has(props.kind)) return [];
+      if (props.is_tunnel && RAIL_KINDS.has(highway)) return [];
       return parts.map(coords => ({ tags: { highway, name: props.name || undefined }, coords }));
     }
 

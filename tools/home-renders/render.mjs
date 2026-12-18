@@ -58,8 +58,10 @@ async function renderOnce(d) {
   }, { w: d.w, h: d.h, crop: d.crop || null });
 }
 
+// Bump when the map engine draws differently, so every image is rendered again.
+const ENGINE = ' engine:2 (no ferries, metro or station corridors)';
 for (let d of designs) {
-  const key = JSON.stringify(d);
+  const key = JSON.stringify(d) + ENGINE;
   newManifest[d.id] = key;
   const have = fs.existsSync(path.join(OUT, d.id + '.jpg')) && (!d.trace || fs.existsSync(path.join(OUT, d.id + '.trace.json')));
   if (process.env.FULL !== '1' && manifest[d.id] === key && have && prevStates[d.id]) {
