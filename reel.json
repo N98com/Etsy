@@ -1,35 +1,38 @@
 [
  {
-  "id": "palma-z25",
-  "place": "Palmanova",
-  "lat": 45.9055,
-  "lon": 13.3097,
-  "zoom": 2.5,
-  "palette": "cognac-night",
+  "id": "venice-q",
+  "place": "Venice",
+  "lat": 45.4372,
+  "lon": 12.333,
+  "zoom": 1.15,
+  "palette": "coral-sand",
   "country": "Italy",
-  "w": 1000,
-  "h": 1400
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "palma-z35",
-  "place": "Palmanova",
-  "lat": 45.9055,
-  "lon": 13.3097,
-  "zoom": 3.5,
-  "palette": "cognac-night",
-  "country": "Italy",
-  "w": 1000,
-  "h": 1400
+  "id": "london-q",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.1,
+  "palette": "old-navy",
+  "country": "United Kingdom",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "palma-z50",
+  "id": "palma-q",
   "place": "Palmanova",
   "lat": 45.9055,
   "lon": 13.3097,
-  "zoom": 5,
+  "zoom": 2.1,
   "palette": "cognac-night",
   "country": "Italy",
-  "w": 1000,
-  "h": 1400
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  }
 ]
