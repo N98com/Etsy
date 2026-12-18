@@ -263,11 +263,11 @@
   // ---------- words on screen ----------
   function words(c2, t) {
     (CFG.texts || []).forEach(T => {
-      const fin = T.fade == null ? 0.28 : T.fade, fout = 0.22;
+      const fin = T.fade == null ? 0.28 : T.fade, fout = T.fadeOut == null ? 0.22 : T.fadeOut;
       let a = T.from <= 0 && t < T.to ? 1 : smooth(T.from, T.from + fin, t);
       if (T.to != null) a *= 1 - smooth(T.to - fout, T.to, t);
       if (a <= 0) return;
-      const rise = (1 - easeOut((t - T.from) / (fin * 1.4))) * (T.from <= 0 ? 0 : 26);
+      const rise = (1 - easeOut((t - T.from) / (fin * 1.4))) * (T.from <= 0 || T.rise === false ? 0 : 26);
       (T.lines || []).forEach(L => {
         c2.save();
         c2.globalAlpha = a;

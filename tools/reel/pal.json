@@ -79,15 +79,15 @@
    ]
   },
   {
-   "from": 2.0,
-   "to": 2.66,
-   "fade": 0.1,
+   "from": 2.05,
+   "to": 2.75,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "01",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -95,21 +95,23 @@
      "text": "SORBET",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 2.66,
-   "to": 3.2100000000000004,
-   "fade": 0.1,
+   "from": 2.71,
+   "to": 3.3000000000000003,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "02",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -117,21 +119,23 @@
      "text": "CORAL SAND",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 3.2100000000000004,
-   "to": 3.7600000000000002,
-   "fade": 0.1,
+   "from": 3.2600000000000002,
+   "to": 3.85,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "03",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -139,21 +143,23 @@
      "text": "PEACH LEMON",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 3.7600000000000002,
-   "to": 4.31,
-   "fade": 0.1,
+   "from": 3.81,
+   "to": 4.4,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "04",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -161,21 +167,23 @@
      "text": "LEMON MINT",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 4.31,
-   "to": 4.86,
-   "fade": 0.1,
+   "from": 4.36,
+   "to": 4.950000000000001,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "05",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -183,21 +191,23 @@
      "text": "MELON MINT",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 4.86,
-   "to": 5.409999999999999,
-   "fade": 0.1,
+   "from": 4.910000000000001,
+   "to": 5.5,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "06",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -205,21 +215,23 @@
      "text": "MINT SKY",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 5.409999999999999,
-   "to": 5.96,
-   "fade": 0.1,
+   "from": 5.46,
+   "to": 6.050000000000001,
+   "fade": 0.05,
    "glowColor": "rgba(247,244,238,0.92)",
    "lines": [
     {
      "text": "07",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#1f1c19",
      "glow": 30
     },
@@ -227,21 +239,23 @@
      "text": "PARCHMENT SEPIA",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#1f1c19"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 5.96,
-   "to": 6.510000000000001,
-   "fade": 0.1,
+   "from": 6.010000000000001,
+   "to": 6.600000000000001,
+   "fade": 0.05,
    "glowColor": "rgba(15,12,20,0.8)",
    "lines": [
     {
      "text": "08",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#f6efe3",
      "glow": 30
     },
@@ -249,21 +263,23 @@
      "text": "LAPIS GOLD",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#f6efe3"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 6.510000000000001,
-   "to": 7.06,
-   "fade": 0.1,
+   "from": 6.560000000000001,
+   "to": 7.15,
+   "fade": 0.05,
    "glowColor": "rgba(15,12,20,0.8)",
    "lines": [
     {
      "text": "09",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#f6efe3",
      "glow": 30
     },
@@ -271,21 +287,23 @@
      "text": "SMOKY BURGUNDY",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#f6efe3"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 7.06,
-   "to": 7.61,
-   "fade": 0.1,
+   "from": 7.11,
+   "to": 7.700000000000001,
+   "fade": 0.05,
    "glowColor": "rgba(15,12,20,0.8)",
    "lines": [
     {
      "text": "10",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#f6efe3",
      "glow": 30
     },
@@ -293,21 +311,23 @@
      "text": "SPRUCE NIGHT",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#f6efe3"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 7.61,
-   "to": 8.16,
-   "fade": 0.1,
+   "from": 7.660000000000001,
+   "to": 8.249999999999998,
+   "fade": 0.05,
    "glowColor": "rgba(15,12,20,0.8)",
    "lines": [
     {
      "text": "11",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#f6efe3",
      "glow": 30
     },
@@ -315,21 +335,23 @@
      "text": "COGNAC NIGHT",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#f6efe3"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
-   "from": 8.16,
+   "from": 8.209999999999999,
    "to": 9.700000000000001,
-   "fade": 0.1,
+   "fade": 0.05,
    "glowColor": "rgba(15,12,20,0.8)",
    "lines": [
     {
      "text": "12",
-     "font": "400 150px 'IBM Plex Mono'",
-     "y": 360,
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
      "color": "#f6efe3",
      "glow": 30
     },
@@ -337,10 +359,12 @@
      "text": "ULTRAVIOLET",
      "font": "400 34px 'IBM Plex Mono'",
      "ls": 8,
-     "y": 430,
+     "y": 452,
      "color": "#f6efe3"
     }
-   ]
+   ],
+   "fadeOut": 0.04,
+   "rise": false
   },
   {
    "from": 10.700000000000001,
