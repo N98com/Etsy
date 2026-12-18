@@ -64,6 +64,8 @@ const ProtomapsAdapter = (() => {
       if (feature.type !== GEOM_LINESTRING) return [];
       const highway = props.kind_detail || props.kind;
       if (!highway) return [];
+      // veerroutes zitten in dezelfde laag als straten, maar horen niet als lijnen over het water
+      if (highway === 'ferry' || props.kind === 'ferry') return [];
       return parts.map(coords => ({ tags: { highway, name: props.name || undefined }, coords }));
     }
 
