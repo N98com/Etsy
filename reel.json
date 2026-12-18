@@ -1,179 +1,196 @@
 [
  {
-  "id": "story-z55",
-  "w": 4200,
-  "h": 3000,
-  "orientation": "landscape",
-  "trace": true,
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.55,
-   "title": "Our story",
-   "subtitle": "Emma & Lucas",
-   "panels": [
-    {
-     "place": "Amsterdam",
-     "lat": 52.3702,
-     "lon": 4.8952,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "Paris",
-     "lat": 48.8566,
-     "lon": 2.3522,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Barcelona",
-     "lat": 41.387,
-     "lon": 2.1735,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "id": "venice-115",
+  "place": "Venice",
+  "lat": 45.4372,
+  "lon": 12.333,
+  "zoom": 1.15,
+  "palette": "melon-mint",
+  "country": "Italy",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "story-z55-notitle",
-  "w": 4200,
-  "h": 3000,
-  "orientation": "landscape",
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.55,
-   "title": "",
-   "subtitle": "",
-   "panels": [
-    {
-     "place": "Amsterdam",
-     "lat": 52.3702,
-     "lon": 4.8952,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "Paris",
-     "lat": 48.8566,
-     "lon": 2.3522,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Barcelona",
-     "lat": 41.387,
-     "lon": 2.1735,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "id": "venice-135",
+  "place": "Venice",
+  "lat": 45.4372,
+  "lon": 12.333,
+  "zoom": 1.35,
+  "palette": "melon-mint",
+  "country": "Italy",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "story-z75",
-  "w": 4200,
-  "h": 3000,
-  "orientation": "landscape",
-  "trace": true,
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.75,
-   "title": "Our story",
-   "subtitle": "Emma & Lucas",
-   "panels": [
-    {
-     "place": "Amsterdam",
-     "lat": 52.3702,
-     "lon": 4.8952,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "Paris",
-     "lat": 48.8566,
-     "lon": 2.3522,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Barcelona",
-     "lat": 41.387,
-     "lon": 2.1735,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "id": "london-110",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.1,
+  "palette": "copper-teal",
+  "country": "United Kingdom",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "story-z75-notitle",
-  "w": 4200,
-  "h": 3000,
-  "orientation": "landscape",
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.75,
-   "title": "",
-   "subtitle": "",
-   "panels": [
-    {
-     "place": "Amsterdam",
-     "lat": 52.3702,
-     "lon": 4.8952,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "Paris",
-     "lat": 48.8566,
-     "lon": 2.3522,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Barcelona",
-     "lat": 41.387,
-     "lon": 2.1735,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "id": "london-140",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.4,
+  "palette": "copper-teal",
+  "country": "United Kingdom",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "story-z40",
-  "w": 2100,
-  "h": 1500,
-  "orientation": "landscape",
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.4,
-   "title": "Our story",
-   "subtitle": "Emma & Lucas",
-   "panels": [
-    {
-     "place": "Amsterdam",
-     "lat": 52.3702,
-     "lon": 4.8952,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "Paris",
-     "lat": 48.8566,
-     "lon": 2.3522,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Barcelona",
-     "lat": 41.387,
-     "lon": 2.1735,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "id": "palma-070",
+  "place": "Palmanova",
+  "lat": 45.9055,
+  "lon": 13.3097,
+  "zoom": 0.7,
+  "palette": "cognac-night",
+  "country": "Italy",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
+ },
+ {
+  "id": "palma-090",
+  "place": "Palmanova",
+  "lat": 45.9055,
+  "lon": 13.3097,
+  "zoom": 0.9,
+  "palette": "cognac-night",
+  "country": "Italy",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
+ },
+ {
+  "id": "palma-115",
+  "place": "Palmanova",
+  "lat": 45.9055,
+  "lon": 13.3097,
+  "zoom": 1.15,
+  "palette": "cognac-night",
+  "country": "Italy",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
+ },
+ {
+  "id": "alt-venice-coral-sand",
+  "place": "Venice",
+  "lat": 45.4372,
+  "lon": 12.333,
+  "zoom": 1.15,
+  "palette": "coral-sand",
+  "country": "Italy",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-venice-sorbet",
+  "place": "Venice",
+  "lat": 45.4372,
+  "lon": 12.333,
+  "zoom": 1.15,
+  "palette": "sorbet",
+  "country": "Italy",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-venice-peach-lemon",
+  "place": "Venice",
+  "lat": 45.4372,
+  "lon": 12.333,
+  "zoom": 1.15,
+  "palette": "peach-lemon",
+  "country": "Italy",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-london-smoky-burgundy",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.1,
+  "palette": "smoky-burgundy",
+  "country": "United Kingdom",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-london-spruce-night",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.1,
+  "palette": "spruce-night",
+  "country": "United Kingdom",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-london-old-navy",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.1,
+  "palette": "old-navy",
+  "country": "United Kingdom",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-london-lapis-gold",
+  "place": "London",
+  "lat": 51.509,
+  "lon": -0.11,
+  "zoom": 1.1,
+  "palette": "lapis-gold",
+  "country": "United Kingdom",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-palma-umber-gold",
+  "place": "Palmanova",
+  "lat": 45.9055,
+  "lon": 13.3097,
+  "zoom": 0.9,
+  "palette": "umber-gold",
+  "country": "Italy",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-palma-spruce-night",
+  "place": "Palmanova",
+  "lat": 45.9055,
+  "lon": 13.3097,
+  "zoom": 0.9,
+  "palette": "spruce-night",
+  "country": "Italy",
+  "w": 1000,
+  "h": 1400
+ },
+ {
+  "id": "alt-palma-espresso-cocoa",
+  "place": "Palmanova",
+  "lat": 45.9055,
+  "lon": 13.3097,
+  "zoom": 0.9,
+  "palette": "espresso-cocoa",
+  "country": "Italy",
+  "w": 1000,
+  "h": 1400
  }
 ]
