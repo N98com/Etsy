@@ -17,8 +17,8 @@
  },
  "lineScale": 1.8,
  "pushIn": 0.06,
- "poster": "assets/palma-090.jpg",
- "trace": "assets/palma-090.trace.json",
+ "poster": "assets/palma-q.jpg",
+ "trace": "assets/palma-q.trace.json",
  "timeline": {
   "strips": [
    {

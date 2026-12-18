@@ -1,0 +1,64 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "room": "../../img/rooms/linen.jpg",
+ "posterCm": [
+  50,
+  70
+ ],
+ "hang": [
+  540,
+  540
+ ],
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "lineScale": 1.8,
+ "pushIn": 0.06,
+ "poster": "assets/palma-q.jpg",
+ "trace": "assets/palma-q.trace.json",
+ "timeline": {
+  "strips": [
+   {
+    "dur": 3.9,
+    "maj": [
+     -0.45,
+     1.3
+    ],
+    "wave": [
+     0.2,
+     2.35
+    ],
+    "rev": [
+     2.5,
+     3.1
+    ]
+   }
+  ],
+  "pan": 0,
+  "pull": 2.1,
+  "wall": 3.0
+ },
+ "texts": [
+  {
+   "from": -1,
+   "lines": [
+    {
+     "text": "3 ROUNDS · EASY TO EXPERT",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 265,
+     "color": "#3a332c"
+    },
+    {
+     "text": "Guess the city",
+     "font": "500 128px 'Cormorant Garamond'",
+     "y": 400
+    }
+   ]
+  }
+ ],
+ "bars": []
+}

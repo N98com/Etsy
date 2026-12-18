@@ -15,10 +15,10 @@
   "cm": 2.2,
   "color": "#1d1c1a"
  },
- "lineScale": 1.8,
+ "lineScale": 1.1,
  "pushIn": 0.06,
- "poster": "assets/london-110.jpg",
- "trace": "assets/london-110.trace.json",
+ "poster": "assets/london-q.jpg",
+ "trace": "assets/london-q.trace.json",
  "timeline": {
   "strips": [
    {
@@ -52,7 +52,8 @@
      "y": 265,
      "color": "#3a332c"
     }
-   ]
+   ],
+   "to": 2.5500000000000003
   },
   {
    "from": -1,
@@ -71,9 +72,11 @@
     {
      "text": "London",
      "font": "italic 400 176px 'Cormorant Garamond'",
-     "y": 420
+     "y": 420,
+     "color": "#f6efe3"
     }
-   ]
+   ],
+   "glowColor": "rgba(12,18,34,0.85)"
   }
  ],
  "bars": [
@@ -84,5 +87,6 @@
    "w": 440,
    "h": 10
   }
- ]
+ ],
+ "maxLine": 3.0
 }

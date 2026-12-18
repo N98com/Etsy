@@ -15,10 +15,10 @@
   "cm": 2.2,
   "color": "#1d1c1a"
  },
- "lineScale": 1.8,
+ "lineScale": 1.5,
  "pushIn": 0.06,
- "poster": "assets/venice-115.jpg",
- "trace": "assets/venice-115.trace.json",
+ "poster": "assets/venice-q.jpg",
+ "trace": "assets/venice-q.trace.json",
  "timeline": {
   "strips": [
    {
