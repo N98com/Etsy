@@ -33,12 +33,13 @@ jobs:
         working-directory: tools/reel
         timeout-minutes: 80
         run: node assets.mjs
-      - name: Publish to the reel-assets branch
+      - name: Publish to the reel-assets branch (adds to what is there)
         if: always()
         run: |
-          cd tools/reel/out
-          git init -q -b reel-assets
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
+          if git clone -q --depth 1 --branch reel-assets "$REPO" pub; then :; else mkdir pub && git -C pub init -q -b reel-assets; fi
+          cp -r tools/reel/out/. pub/
+          cd pub
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -A && git commit -qm "Reel assets for ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" reel-assets
+          git add -A && git commit -qm "Reel assets for ${GITHUB_SHA}" && git push -q "$REPO" HEAD:reel-assets
