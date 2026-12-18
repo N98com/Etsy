@@ -221,7 +221,7 @@
     setCam(c2, c);
     (partials || []).forEach(pp => { if (pp) { clipPanel(c2, pp.p); stroke(c2, pp.l, pp.until); c2.restore(); } });
     // title and names under the strips fade in during the pull back
-    const ta = smooth(PB + TL.titleIn[0], PB + TL.titleIn[1], t);
+    const ta = TL.titleIn ? smooth(PB + TL.titleIn[0], PB + TL.titleIn[1], t) : 0;
     if (ta > 0) {
       const y0 = panels[0].y + panels[0].h + 4;
       c2.globalAlpha = ta; c2.drawImage(poster, 0, y0, PW, PH - y0, 0, y0, PW, PH - y0); c2.globalAlpha = 1;
@@ -266,6 +266,21 @@
         c2.fillText(L.text, x, y);
         c2.restore();
       });
+    });
+    // countdown bars: shrink to the middle between from and to
+    (CFG.bars || []).forEach(B => {
+      let a = B.from <= 0 ? 1 : smooth(B.from, B.from + 0.25, t);
+      a *= 1 - smooth(B.to, B.to + 0.18, t);
+      if (a <= 0) return;
+      const left = 1 - clamp((t - Math.max(0, B.from)) / (B.to - Math.max(0, B.from)), 0, 1);
+      const w = B.w || 520, h = B.h || 10, x = (B.x == null ? W / 2 : B.x), y = B.y;
+      const pill = (ww, col) => { c2.beginPath(); c2.roundRect(x - ww / 2, y - h / 2, ww, h, h / 2); c2.fillStyle = col; c2.fill(); };
+      c2.save(); c2.globalAlpha = a;
+      if (B.glow !== false) { c2.shadowColor = 'rgba(247,244,238,0.95)'; c2.shadowBlur = 18; }
+      pill(w, B.track || 'rgba(31,28,25,0.16)');
+      c2.shadowBlur = 0; c2.shadowColor = 'transparent';
+      if (left > 0) pill(Math.max(h, w * left), B.color || '#1f1c19');
+      c2.restore();
     });
   }
 
