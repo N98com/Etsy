@@ -1,83 +1,135 @@
 [
  {
-  "id": "stoep-amsterdam-met",
-  "place": "Amsterdam",
-  "lat": 52.3702,
-  "lon": 4.8952,
+  "id": "pal-paris-01",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
   "zoom": 1.35,
   "palette": "sorbet",
-  "country": "Netherlands",
-  "w": 2400,
-  "h": 3360
+  "country": "France",
+  "w": 3000,
+  "h": 4200,
+  "trace": true
  },
  {
-  "id": "stoep-amsterdam-zonder",
-  "place": "Amsterdam",
-  "lat": 52.3702,
-  "lon": 4.8952,
+  "id": "pal-paris-02",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
   "zoom": 1.35,
-  "palette": "sorbet",
-  "country": "Netherlands",
-  "w": 2400,
-  "h": 3360,
-  "skip": [
-   "sidewalk",
-   "crossing",
-   "traffic_island"
-  ]
+  "palette": "coral-sand",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
  },
  {
-  "id": "stoep-paris-met",
+  "id": "pal-paris-03",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "peach-lemon",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
+ },
+ {
+  "id": "pal-paris-04",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "lemon-mint",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
+ },
+ {
+  "id": "pal-paris-05",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "melon-mint",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
+ },
+ {
+  "id": "pal-paris-06",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "mint-sky",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
+ },
+ {
+  "id": "pal-paris-07",
   "place": "Paris",
   "lat": 48.8576,
   "lon": 2.3448,
   "zoom": 1.35,
   "palette": "parchment-sepia",
   "country": "France",
-  "w": 2400,
-  "h": 3360
+  "w": 3000,
+  "h": 4200
  },
  {
-  "id": "stoep-paris-zonder",
+  "id": "pal-paris-08",
   "place": "Paris",
   "lat": 48.8576,
   "lon": 2.3448,
   "zoom": 1.35,
-  "palette": "parchment-sepia",
+  "palette": "lapis-gold",
   "country": "France",
-  "w": 2400,
-  "h": 3360,
-  "skip": [
-   "sidewalk",
-   "crossing",
-   "traffic_island"
-  ]
+  "w": 3000,
+  "h": 4200
  },
  {
-  "id": "stoep-london-met",
-  "place": "London",
-  "lat": 51.509,
-  "lon": -0.11,
-  "zoom": 1.4,
-  "palette": "old-navy",
-  "country": "United Kingdom",
-  "w": 2400,
-  "h": 3360
+  "id": "pal-paris-09",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "smoky-burgundy",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
  },
  {
-  "id": "stoep-london-zonder",
-  "place": "London",
-  "lat": 51.509,
-  "lon": -0.11,
-  "zoom": 1.4,
-  "palette": "old-navy",
-  "country": "United Kingdom",
-  "w": 2400,
-  "h": 3360,
-  "skip": [
-   "sidewalk",
-   "crossing",
-   "traffic_island"
-  ]
+  "id": "pal-paris-10",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "spruce-night",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
+ },
+ {
+  "id": "pal-paris-11",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "cognac-night",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
+ },
+ {
+  "id": "pal-paris-12",
+  "place": "Paris",
+  "lat": 48.8576,
+  "lon": 2.3448,
+  "zoom": 1.35,
+  "palette": "ultraviolet",
+  "country": "France",
+  "w": 3000,
+  "h": 4200
  }
 ]
