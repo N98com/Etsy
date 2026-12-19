@@ -155,7 +155,6 @@
     var placard = document.querySelector('.stage-placard');
     var warn = document.createElement('p');
     warn.className = 'stage-warn'; warn.hidden = true;
-    var MSG_FAR = 'The streets get very fine at this size. Choose a larger size or zoom in a little.';
     var MSG_SMALL = 'With two or three maps the streets get too fine at this size. Choose a larger size.';
     if (placard) placard.after(warn);
     function checkPrint() {
@@ -163,24 +162,20 @@
         var p = app.getRatioPreset && app.getRatioPreset();
         var spans = app.viewSpans ? app.viewSpans() : [];
         if (!p || !spans.length) { warn.hidden = true; return; }
-        // km of map per cm of print, per map (with two or three maps each map is a part of the poster);
-        // from about 0.9 the streets turn into a fine grey mesh. Beyond ~80 km the map shows only
-        // main roads, so no warning there.
+        // per map: its size on paper (with two or three maps each map is a part of the poster)
         var land = (app.isLandscape && app.isLandscape());
         var cmW = land ? Math.max(p.cmW, p.cmH) : Math.min(p.cmW, p.cmH), cmH = land ? Math.min(p.cmW, p.cmH) : Math.max(p.cmW, p.cmH);
-        var small = false, far = false;
+        var small = false;
         spans.forEach(function (s) {
           var pw = cmW * s.fw, ph = cmH * s.fh; // this map on paper, in cm
-          var kmPerCm = Math.min(s.w / pw, s.h / ph);
-          if (kmPerCm > 0.9 && Math.max(s.w, s.h) < 80) far = true;
           // street lines are drawn relative to the map's short side: below ~12 cm (two or three maps
           // on a small poster) they print too thin, however far you zoom in
           if (Math.min(pw, ph) < 12) small = true;
         });
-        var msg = small ? MSG_SMALL : MSG_FAR;
+        var msg = MSG_SMALL;
         if (warn.dataset.msg !== msg) { warn.dataset.msg = msg; warn.textContent = T(msg); }
         // only in the last step (size): earlier it gets in the way while people are still choosing
-        warn.hidden = !(small || far) || current !== panels.length - 1;
+        warn.hidden = !small || current !== panels.length - 1;
       } catch (e) { warn.hidden = true; }
     }
     setInterval(checkPrint, 700);
