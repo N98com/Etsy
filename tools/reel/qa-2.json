@@ -1,0 +1,92 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "room": "../../img/rooms/linen.jpg",
+ "posterCm": [
+  50,
+  70
+ ],
+ "hang": [
+  540,
+  540
+ ],
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "lineScale": 1.1,
+ "pushIn": 0.06,
+ "poster": "assets/london-v2.jpg",
+ "trace": "assets/london-v2.trace.json",
+ "timeline": {
+  "strips": [
+   {
+    "dur": 4.0,
+    "maj": [
+     -0.45,
+     1.35
+    ],
+    "wave": [
+     0.2,
+     2.45
+    ],
+    "rev": [
+     2.6,
+     3.15
+    ]
+   }
+  ],
+  "pan": 0,
+  "pull": 0,
+  "wall": 0
+ },
+ "texts": [
+  {
+   "from": -1,
+   "lines": [
+    {
+     "text": "ROUND 2 OF 3",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 265,
+     "color": "#3a332c"
+    }
+   ],
+   "to": 2.5500000000000003
+  },
+  {
+   "from": -1,
+   "to": 2.65,
+   "lines": [
+    {
+     "text": "And this one?",
+     "font": "500 128px 'Cormorant Garamond'",
+     "y": 400
+    }
+   ]
+  },
+  {
+   "from": 2.8000000000000003,
+   "lines": [
+    {
+     "text": "London",
+     "font": "italic 400 176px 'Cormorant Garamond'",
+     "y": 420,
+     "color": "#f6efe3"
+    }
+   ],
+   "glowColor": "rgba(12,18,34,0.85)"
+  }
+ ],
+ "bars": [
+  {
+   "from": -1,
+   "to": 2.6,
+   "y": 470,
+   "w": 440,
+   "h": 10
+  }
+ ],
+ "maxLine": 3.0
+}

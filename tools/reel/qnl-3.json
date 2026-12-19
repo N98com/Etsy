@@ -1,0 +1,135 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "room": "../../img/rooms/linen.jpg",
+ "posterCm": [
+  50,
+  70
+ ],
+ "hang": [
+  540,
+  540
+ ],
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "lineScale": 1.8,
+ "pushIn": 0.06,
+ "poster": "assets/naarden-30.jpg",
+ "trace": "assets/naarden-30.trace.json",
+ "timeline": {
+  "strips": [
+   {
+    "dur": 3.9,
+    "maj": [
+     -0.45,
+     1.3
+    ],
+    "wave": [
+     0.2,
+     2.35
+    ],
+    "rev": [
+     2.5,
+     3.1
+    ]
+   }
+  ],
+  "pan": 0,
+  "pull": 2.1,
+  "wall": 3.0
+ },
+ "texts": [
+  {
+   "from": -1,
+   "to": 2.45,
+   "lines": [
+    {
+     "text": "RONDE 3 VAN 3",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 265,
+     "color": "#3a332c"
+    }
+   ]
+  },
+  {
+   "from": -1,
+   "to": 2.55,
+   "lines": [
+    {
+     "text": "Alleen voor kenners.",
+     "font": "500 128px 'Cormorant Garamond'",
+     "y": 400
+    }
+   ]
+  },
+  {
+   "from": 2.7,
+   "to": 4.25,
+   "glowColor": "rgba(30,20,12,0.85)",
+   "lines": [
+    {
+     "text": "Naarden",
+     "font": "italic 400 176px 'Cormorant Garamond'",
+     "y": 420,
+     "color": "#f6efe3"
+    }
+   ]
+  },
+  {
+   "from": 2.9,
+   "to": 4.25,
+   "glowColor": "rgba(30,20,12,0.85)",
+   "lines": [
+    {
+     "text": "VESTINGSTAD, ONTWORPEN IN 1676",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 6,
+     "y": 500,
+     "color": "#f6efe3"
+    }
+   ]
+  },
+  {
+   "from": 5.45,
+   "glow": false,
+   "lines": [
+    {
+     "text": "Hoeveel had jij goed?",
+     "font": "italic 400 104px 'Cormorant Garamond'",
+     "y": 250
+    }
+   ]
+  },
+  {
+   "from": 6.1,
+   "glow": false,
+   "lines": [
+    {
+     "text": "MAAK JE EIGEN KAART OP",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 1330,
+     "color": "#2c2924"
+    },
+    {
+     "text": "n98maps.com",
+     "font": "500 84px 'Cormorant Garamond'",
+     "y": 1412
+    }
+   ]
+  }
+ ],
+ "bars": [
+  {
+   "from": -1,
+   "to": 2.5,
+   "y": 470,
+   "w": 440,
+   "h": 10
+  }
+ ]
+}

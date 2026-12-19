@@ -1,0 +1,167 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "poster": "assets/duo-ld.jpg",
+ "trace": "assets/duo-ld.trace.json",
+ "room": "../../img/rooms/sage.jpg",
+ "posterCm": [
+  50,
+  70
+ ],
+ "hang": [
+  540,
+  540
+ ],
+ "timeline": {
+  "strips": [
+   {
+    "dur": 3.5,
+    "maj": [
+     -0.6,
+     1.2
+    ],
+    "wave": [
+     0.15,
+     2.0
+    ],
+    "rev": [
+     2.15,
+     2.8
+    ]
+   },
+   {
+    "dur": 3.0,
+    "maj": [
+     -0.2,
+     1.0
+    ],
+    "wave": [
+     0.2,
+     1.75
+    ],
+    "rev": [
+     1.85,
+     2.45
+    ]
+   }
+  ],
+  "pan": 0.4,
+  "pull": 2.2,
+  "wall": 3.2,
+  "titleIn": [
+   0.6,
+   1.4
+  ]
+ },
+ "texts": [
+  {
+   "from": -1,
+   "to": 1.75,
+   "lines": [
+    {
+     "text": "Long distance,",
+     "font": "500 118px 'Cormorant Garamond'",
+     "y": 330
+    },
+    {
+     "text": "same story.",
+     "font": "500 118px 'Cormorant Garamond'",
+     "y": 455
+    }
+   ]
+  },
+  {
+   "from": 1.8,
+   "to": 3.45,
+   "lines": [
+    {
+     "text": "01 · WHERE I WAS",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 285,
+     "color": "#3a332c"
+    },
+    {
+     "text": "Lisbon",
+     "font": "italic 400 172px 'Cormorant Garamond'",
+     "y": 440
+    }
+   ]
+  },
+  {
+   "from": 4.0,
+   "to": 7.0,
+   "lines": [
+    {
+     "text": "02 · WHERE YOU WERE",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 285,
+     "color": "#3a332c"
+    },
+    {
+     "text": "Copenhagen",
+     "font": "italic 400 172px 'Cormorant Garamond'",
+     "y": 440
+    }
+   ]
+  },
+  {
+   "from": 8.600000000000001,
+   "glow": false,
+   "lines": [
+    {
+     "text": "2,477 km apart.",
+     "font": "italic 400 108px 'Cormorant Garamond'",
+     "y": 210
+    },
+    {
+     "text": "One poster.",
+     "font": "italic 400 108px 'Cormorant Garamond'",
+     "y": 320
+    }
+   ]
+  },
+  {
+   "from": 9.400000000000002,
+   "glow": false,
+   "lines": [
+    {
+     "text": "DESIGN YOURS AT",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 1330,
+     "color": "#2c2924"
+    },
+    {
+     "text": "n98maps.com",
+     "font": "500 84px 'Cormorant Garamond'",
+     "y": 1412
+    }
+   ]
+  }
+ ],
+ "cover": [
+  {
+   "from": -1,
+   "glow": false,
+   "lines": [
+    {
+     "text": "Long distance,",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 210
+    },
+    {
+     "text": "same story.",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 320
+    }
+   ]
+  }
+ ]
+}

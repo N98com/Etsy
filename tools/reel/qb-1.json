@@ -1,0 +1,88 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "room": "../../img/rooms/linen.jpg",
+ "posterCm": [
+  50,
+  70
+ ],
+ "hang": [
+  540,
+  540
+ ],
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "lineScale": 1.5,
+ "pushIn": 0.06,
+ "poster": "assets/bcn-g2.jpg",
+ "trace": "assets/bcn-g2.trace.json",
+ "timeline": {
+  "strips": [
+   {
+    "dur": 4.2,
+    "maj": [
+     -0.55,
+     1.45
+    ],
+    "wave": [
+     0.2,
+     2.6
+    ],
+    "rev": [
+     2.75,
+     3.3
+    ]
+   }
+  ],
+  "pan": 0,
+  "pull": 0,
+  "wall": 0
+ },
+ "texts": [
+  {
+   "from": -1,
+   "lines": [
+    {
+     "text": "ROUND 1 OF 3",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 265,
+     "color": "#3a332c"
+    }
+   ]
+  },
+  {
+   "from": -1,
+   "to": 2.8,
+   "lines": [
+    {
+     "text": "Guess the city",
+     "font": "500 128px 'Cormorant Garamond'",
+     "y": 400
+    }
+   ]
+  },
+  {
+   "from": 2.95,
+   "lines": [
+    {
+     "text": "Barcelona",
+     "font": "italic 400 176px 'Cormorant Garamond'",
+     "y": 420
+    }
+   ]
+  }
+ ],
+ "bars": [
+  {
+   "from": -1,
+   "to": 2.75,
+   "y": 470,
+   "w": 440,
+   "h": 10
+  }
+ ]
+}

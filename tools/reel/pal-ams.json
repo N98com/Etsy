@@ -1,0 +1,422 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "poster": "assets/pal-ams-01.jpg",
+ "trace": "assets/pal-ams-01.trace.json",
+ "room": "../../img/rooms/sand.jpg",
+ "posterCm": [
+  50,
+  70
+ ],
+ "hang": [
+  540,
+  540
+ ],
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "lineScale": 1.4,
+ "pushIn": 0.05,
+ "cycle": {
+  "images": [
+   "assets/pal-ams-02.jpg",
+   "assets/pal-ams-03.jpg",
+   "assets/pal-ams-04.jpg",
+   "assets/pal-ams-05.jpg",
+   "assets/pal-ams-06.jpg",
+   "assets/pal-ams-07.jpg",
+   "assets/pal-ams-08.jpg",
+   "assets/pal-ams-09.jpg",
+   "assets/pal-ams-10.jpg",
+   "assets/pal-ams-11.jpg",
+   "assets/pal-ams-12.jpg"
+  ],
+  "from": 2.6,
+  "step": 0.55,
+  "wipe": 0.22
+ },
+ "timeline": {
+  "strips": [
+   {
+    "dur": 9.4,
+    "maj": [
+     -0.5,
+     1.1
+    ],
+    "wave": [
+     0.15,
+     1.75
+    ],
+    "rev": [
+     1.85,
+     2.35
+    ]
+   }
+  ],
+  "pan": 0,
+  "pull": 2.0,
+  "wall": 3.0
+ },
+ "texts": [
+  {
+   "from": -1,
+   "to": 1.85,
+   "lines": [
+    {
+     "text": "SAME CITY · 12 COLOURS",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 265,
+     "color": "#3a332c"
+    },
+    {
+     "text": "Pick a number.",
+     "font": "500 132px 'Cormorant Garamond'",
+     "y": 405
+    }
+   ]
+  },
+  {
+   "from": 2.05,
+   "to": 2.75,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "01",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "SORBET",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 2.71,
+   "to": 3.3000000000000003,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "02",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "CORAL SAND",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 3.2600000000000002,
+   "to": 3.85,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "03",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "PEACH LEMON",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 3.81,
+   "to": 4.4,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "04",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "LEMON MINT",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 4.36,
+   "to": 4.950000000000001,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "05",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "MELON MINT",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 4.910000000000001,
+   "to": 5.5,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "06",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "MINT SKY",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 5.46,
+   "to": 6.050000000000001,
+   "fade": 0.05,
+   "glowColor": "rgba(247,244,238,0.92)",
+   "lines": [
+    {
+     "text": "07",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#1f1c19",
+     "glow": 30
+    },
+    {
+     "text": "PARCHMENT SEPIA",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#1f1c19"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 6.010000000000001,
+   "to": 6.600000000000001,
+   "fade": 0.05,
+   "glowColor": "rgba(15,12,20,0.8)",
+   "lines": [
+    {
+     "text": "08",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#f6efe3",
+     "glow": 30
+    },
+    {
+     "text": "LAPIS GOLD",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#f6efe3"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 6.560000000000001,
+   "to": 7.15,
+   "fade": 0.05,
+   "glowColor": "rgba(15,12,20,0.8)",
+   "lines": [
+    {
+     "text": "09",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#f6efe3",
+     "glow": 30
+    },
+    {
+     "text": "SMOKY BURGUNDY",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#f6efe3"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 7.11,
+   "to": 7.700000000000001,
+   "fade": 0.05,
+   "glowColor": "rgba(15,12,20,0.8)",
+   "lines": [
+    {
+     "text": "10",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#f6efe3",
+     "glow": 30
+    },
+    {
+     "text": "SPRUCE NIGHT",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#f6efe3"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 7.660000000000001,
+   "to": 8.249999999999998,
+   "fade": 0.05,
+   "glowColor": "rgba(15,12,20,0.8)",
+   "lines": [
+    {
+     "text": "11",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#f6efe3",
+     "glow": 30
+    },
+    {
+     "text": "COGNAC NIGHT",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#f6efe3"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 8.209999999999999,
+   "to": 9.700000000000001,
+   "fade": 0.05,
+   "glowColor": "rgba(15,12,20,0.8)",
+   "lines": [
+    {
+     "text": "12",
+     "font": "400 180px 'IBM Plex Mono'",
+     "y": 380,
+     "color": "#f6efe3",
+     "glow": 30
+    },
+    {
+     "text": "ULTRAVIOLET",
+     "font": "400 34px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 452,
+     "color": "#f6efe3"
+    }
+   ],
+   "fadeOut": 0.04,
+   "rise": false
+  },
+  {
+   "from": 10.700000000000001,
+   "glow": false,
+   "lines": [
+    {
+     "text": "Which number goes",
+     "font": "italic 400 100px 'Cormorant Garamond'",
+     "y": 200
+    },
+    {
+     "text": "on your wall?",
+     "font": "italic 400 100px 'Cormorant Garamond'",
+     "y": 300
+    }
+   ]
+  },
+  {
+   "from": 11.3,
+   "glow": false,
+   "lines": [
+    {
+     "text": "ANY CITY, ANY COLOUR AT",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 1330,
+     "color": "#2c2924"
+    },
+    {
+     "text": "n98maps.com",
+     "font": "500 84px 'Cormorant Garamond'",
+     "y": 1412
+    }
+   ]
+  }
+ ],
+ "cover": [
+  {
+   "from": -1,
+   "glow": false,
+   "lines": [
+    {
+     "text": "Same city,",
+     "font": "italic 400 104px 'Cormorant Garamond'",
+     "y": 200
+    },
+    {
+     "text": "12 colours.",
+     "font": "italic 400 104px 'Cormorant Garamond'",
+     "y": 300
+    }
+   ]
+  }
+ ]
+}
