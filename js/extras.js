@@ -179,7 +179,8 @@
         });
         var msg = small ? MSG_SMALL : MSG_FAR;
         if (warn.dataset.msg !== msg) { warn.dataset.msg = msg; warn.textContent = T(msg); }
-        warn.hidden = !(small || far);
+        // only in the last step (size): earlier it gets in the way while people are still choosing
+        warn.hidden = !(small || far) || current !== panels.length - 1;
       } catch (e) { warn.hidden = true; }
     }
     setInterval(checkPrint, 700);
