@@ -103,6 +103,13 @@
   // Zes stappen, één keuze per scherm (uxTwoEarly/uxTwoLate), in de webshop
   // én de Studio. ?ux=1 toont de oude vier stappen nog, voor vergelijking.
   const UX2 = !/[?&]ux=1\b/.test(window.location.search);
+  // Eenvoudige versie (?easy=1, preview dec 2026): vier stappen, grote letters en knoppen,
+  // acht kleuren en vier formaten. Voor wie geen zin heeft in alle opties (de Meta
+  // advertentie in de VS bereikte vooral mannen van 55+).
+  const EASY = UX2 && !STUDIO && /[?&]easy=1\b/.test(window.location.search);
+  const EASY_PALETTES = ['parchment-sepia', 'old-navy', 'lapis-gold', 'forest-brass', 'terracotta-sun', 'spruce-night', 'mono', 'sorbet'];
+  const EASY_SIZES = ['in8x10', 'in12x16', 'in18x24', 'in24x36'];
+  if (EASY) document.documentElement.classList.add('easy');
   if (STUDIO) document.documentElement.classList.add('is-studio');
   // Printbestand: basis 300 dpi, met 50% meer pixels per zijde (1,5×, dus
   // effectief 450 pixels per inch). Zie PRINT_SCALE_DEFAULT in location.js.
@@ -272,6 +279,7 @@
     // Pins, Size en Frame staat hij vast (pins plaatsen en slepen kan wel).
     if (UX2) (function uxTwoEarly() {
       document.documentElement.classList.add('ux2');
+      if (EASY) return easyEarly();
       STEP_NAMES.splice(0, STEP_NAMES.length, 'Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size');
       const old = [0, 1, 2, 3].map(i => document.querySelector('.step-panel[data-panel="' + i + '"]'));
       const host = old[0].parentNode;
@@ -336,6 +344,65 @@
         bar.insertBefore(b, ind);
       });
     })();
+
+    // De eenvoudige versie: Place, Colours, Words, Size. Wat wegvalt (vorm, indeling,
+    // lettertype, pins, effen kleuren) blijft geparkeerd bestaan, zodat location.js werkt.
+    function easyEarly() {
+      STEP_NAMES.splice(0, STEP_NAMES.length, 'Place', 'Colours', 'Words', 'Size');
+      const old = [0, 1, 2, 3].map(i => document.querySelector('.step-panel[data-panel="' + i + '"]'));
+      const host = old[0].parentNode;
+      const park = document.createElement('div'); park.hidden = true; park.id = 'easyPark';
+      document.body.appendChild(park);
+      const TITLES = [
+        ['Where is your <em>place?</em>', 'Type a town, a street or a full address. We draw the map for you.'],
+        ['Pick a <em>colour</em>', 'Eight favourites. Tap one and your map changes straight away.'],
+        ['Add your <em>words</em>', 'We filled in the place for you. Keep it, or write a name, a date or a few words that matter.'],
+        ['Size &amp; <em>frame</em>', 'Pick a size. With a frame it arrives ready to hang.']
+      ];
+      const panels = TITLES.map(([t, l], i) => {
+        const el = document.createElement('div');
+        el.className = 'step-panel' + (i === 0 ? ' active' : '');
+        el.dataset.panel = String(i); el.setAttribute('role', 'tabpanel');
+        if (i) el.hidden = true;
+        el.innerHTML = '<p class="step-eyebrow">Step ' + (i + 1) + ' of 4</p><h2 class="step-title">' + t + '</h2><p class="step-lede">' + l + '</p>';
+        return el;
+      });
+      [...$('mapPaletteGrid').children].forEach(c => c.classList.toggle('easy-pick', EASY_PALETTES.includes(c.dataset.paletteId)));
+      const add = (i, ...els) => els.filter(Boolean).forEach(e => panels[i].appendChild(e));
+      add(0, $('shopSlotSearch'));
+      add(1, $('shopSlotPalettes'));
+      add(2, $('shopSlotCaption'));
+      const sizeHead = document.createElement('h3'); sizeHead.className = 'step-sub'; sizeHead.textContent = 'Size';
+      add(3, sizeHead, $('shopSizeGrid'));
+      const fhd = old[3].querySelector('.frame-head'); if (fhd) fhd.innerHTML = 'Frame <span class="optional">solid pine, ready to hang</span>';
+      [...old[3].children].forEach(c => { if (!c.matches('.step-eyebrow, .step-title, .step-lede, #shopSizeGrid, .orient-head, #shopOrient')) panels[3].appendChild(c); });
+      const help = document.createElement('p'); help.className = 'easy-help';
+      help.innerHTML = 'Questions? Email us at <a href="mailto:info@n98maps.com">info@n98maps.com</a>. A real person answers.';
+      panels[3].appendChild(help);
+      ['paletteCats', 'paletteSolidHead', 'shopSlotSolid', 'shopOrient', 'shopSlotMask', 'shopSlotLayout', 'shopSlotFont', 'shopSlotTextSizes', 'shopSlotPins', 'shopPinList']
+        .forEach(id => { const e = $(id); if (e) park.appendChild(e); });
+      // formaten worden later gebouwd: zie de easy-regels in css/shop.css (EASY_SIZES)
+      old.forEach(o => o.remove());
+      const navEl = host.querySelector('.step-nav');
+      panels.forEach(pn => host.insertBefore(pn, navEl));
+      if (navEl) navEl.hidden = true;
+      const back = document.createElement('button');
+      back.type = 'button'; back.className = 'ux-back'; back.id = 'uxBackBtn'; back.hidden = true;
+      back.setAttribute('aria-label', 'Back');
+      back.innerHTML = '<svg width="20" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M22 5H2M6 1L2 5l4 4"></path></svg><span>Back</span>';
+      document.querySelector('.buy-row').insertBefore(back, document.querySelector('.buy-row').firstChild);
+      const bar = document.querySelector('.steps');
+      bar.querySelectorAll('.step-tab').forEach(t => t.remove());
+      const ind = bar.querySelector('.step-indicator');
+      STEP_NAMES.forEach((n, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'step-tab' + (i === 0 ? ' active' : '');
+        b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.dataset.step = String(i);
+        b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + n);
+        b.innerHTML = '<span class="ux-dot"><svg class="ux-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.4"/></svg><span class="ux-num">' + (i + 1) + '</span></span><span class="step-tab-label">' + n + '</span>';
+        bar.insertBefore(b, ind);
+      });
+    }
 
     // ---- Stappen ----
     const tabs = [...document.querySelectorAll('.step-tab')];
