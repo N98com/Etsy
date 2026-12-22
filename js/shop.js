@@ -370,6 +370,8 @@
 
     function goTo(i, focusPanel) {
       step = Math.max(0, Math.min(STEP_NAMES.length - 1, i));
+      // N98Sub (multi.js, simple version): two or three maps are designed one map at a time
+      if (window.N98Sub) window.N98Sub.onStep(step);
       stepsBar.style.setProperty('--step', step);
       tabs.forEach((t, k) => {
         const on = k === step;
@@ -1054,6 +1056,8 @@
         const pp = window.LocationApp && window.LocationApp.getPins ? window.LocationApp.getPins() : null;
         if (!pp || !pp.pins || !pp.pins.length) label = 'Skip, no pins';
       }
+      const subLabel = !last && window.N98Sub && window.N98Sub.label(step);
+      if (subLabel) label = subLabel;
       buyLabel.textContent = label;
       buyBtn.classList.toggle('is-next', !last);
       nextBtn.hidden = true; // de knop onderin neemt het over
@@ -1068,7 +1072,7 @@
 
     buyBtn.addEventListener('click', () => {
       if (STUDIO) { exportPrint(); return; }
-      if (!onLastStep()) { goTo(step + 1, true); return; }
+      if (!onLastStep()) { const t = window.N98Sub ? window.N98Sub.next(step) : null; goTo(t != null ? t : step + 1, true); return; }
       if (confirmBtn.disabled) { toast('Your map is still being drawn, one moment please.'); return; }
       if (adding) return;
       confirmBtn.click(); // location.js: bouwt ontwerp-samenvatting + preview en stuurt die naar Shopify
@@ -1177,11 +1181,11 @@
       const hintEl2 = $('stageHint');
       const freeHint = hintEl2 ? hintEl2.textContent : '';
       const bbtn = $('uxBackBtn');
-      if (bbtn) bbtn.addEventListener('click', () => goTo(step - 1, true));
+      if (bbtn) bbtn.addEventListener('click', () => { const t = window.N98Sub ? window.N98Sub.back(step) : null; goTo(t != null ? t : step - 1, true); });
       window.N98OnStep = st => {
         const locked = st >= 4;
         window.N98TapPlaces = st === 4 && document.documentElement.classList.contains('pins2');
-        const bb = $('uxBackBtn'); if (bb) bb.hidden = st === 0;
+        const bb = $('uxBackBtn'); if (bb) bb.hidden = st === 0 && !(window.N98Sub && window.N98Sub.canBack());
         tabs.forEach((t, k) => t.classList.toggle('past', k < st));
         window.N98MapLocked = locked;
         document.documentElement.classList.toggle('map-locked', locked);

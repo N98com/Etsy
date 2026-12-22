@@ -182,6 +182,140 @@
     }
     M.onChange(sync);
     sync();
+    if (document.documentElement.classList.contains('easy')) easyFlow();
+
+    // ---- Simple version (?easy=1): one map at a time ----
+    // Step I first asks how many places and how they sit on the poster. Then each map gets its own
+    // round: place and words, colours, pins ("Map 1 of 2"). After the last map: shape, text, size.
+    function easyFlow() {
+      var NAMES = ['Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size'];
+      var root = document.documentElement;
+      var pos = 0, cur = 0;
+      css.textContent += '\n' + [
+        'html.easy .mx-tabs, html.easy .ez-hide { display:none !important; }',
+        'html.ez-count #shopSlotSearch, html.ez-count .ez-fields, html.ez-count .step-panel[data-panel="0"] > .step-lede { display:none !important; }',
+        'html.ez-map .ez-countblk, html.ez-count .b-search, html.ez-map .step-panel[data-panel="0"] > .step-lede, html.ez-map .ez-p0 { display:none !important; }',
+        'html.easy .mx-block { gap:14px; }',
+        'html.easy .ez-intro { font-size:18px; line-height:1.45; margin:0; color:var(--ink); }',
+        'html.easy .mx-count { gap:10px; }',
+        'html.easy .mx-count .orient-card, html.easy .ez-arr .orient-card { flex-direction:column; min-height:104px; gap:10px; padding:14px 8px; font-size:15px; border-width:1.5px; }',
+        'html.easy .mx-count .orient-card b { font-family:var(--sans, system-ui); font-size:30px; font-weight:500; line-height:1; }',
+        'html.easy .mx-count .orient-card.active, html.easy .ez-arr .orient-card.active { border-color:var(--accent); background:#e6eee8; box-shadow:0 0 0 1.5px var(--accent) inset; }',
+        '.ez-arr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }',
+        '.ez-pic { width:44px; height:56px; border:1.5px solid currentColor; display:flex; gap:3px; padding:5px; box-sizing:border-box; opacity:.8; }',
+        '.ez-pic i { flex:1; background:currentColor; opacity:.35; }',
+        '.ez-pic.col { flex-direction:column; } .ez-pic.trio { flex-wrap:wrap; align-content:center; justify-content:center; gap:3px; }',
+        '.ez-pic.trio i { flex:none; width:14px; height:14px; border-radius:50%; }',
+        '.ez-head { display:flex; align-items:center; gap:14px; margin:2px 0 18px; padding:14px 16px; background:#e6eee8; border-left:3px solid var(--accent); }',
+        '.ez-head[hidden] { display:none; }',
+        '.ez-num { flex:none; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--sans, system-ui); font-size:21px; font-weight:500; line-height:1; }',
+        '.ez-kick { margin:0; font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }',
+        '.ez-what { margin:3px 0 0; font-size:18px; line-height:1.3; color:var(--ink); }',
+        '.ez-dots { margin-left:auto; display:flex; gap:6px; } .ez-dots i { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); }',
+        '.ez-dots i.on { background:var(--accent); }',
+        '.ez-fields { margin-top:22px; } html.easy .ez-fields .mx-fields { grid-template-columns:1fr; gap:10px; }',
+        'html.easy .mx-in { font-size:19px; min-height:56px; padding:12px 14px; }'
+      ].join('\n');
+
+      // Step I, first screen: how many places, then how they sit
+      var countH = p0.querySelector('h3'), countRow = p0.querySelector('.mx-count');
+      p0.classList.add('ez-p0');
+      var intro = el('p', 'ez-intro ez-countblk', 'Choose how many places you want on your poster. With two or three, we go through them one by one.');
+      p0.insertBefore(intro, countH);
+      countH.classList.add('ez-countblk'); countRow.classList.add('ez-countblk');
+      [].forEach.call(countRow.querySelectorAll('[data-n]'), function (b) {
+        var n = +b.dataset.n;
+        b.innerHTML = '<b>' + n + '</b><span>' + (n === 1 ? 'One place' : n === 2 ? 'Two places' : 'Three places') + '</span>';
+      });
+      var arr = el('div', 'ez-countblk');
+      arr.innerHTML = '<h3 class="step-sub" style="margin-top:12px">How should they sit?</h3><div class="ez-arr" role="group" aria-label="How should they sit?"></div>';
+      p0.insertBefore(arr, countRow.nextSibling);
+      var arrRow = arr.querySelector('.ez-arr');
+      arrRow.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) M.setArrangement(b.dataset.a); });
+      p2.classList.add('ez-hide'); p1.classList.add('ez-hide'); // arrangement now in step I; colours per map
+      // name and line under the search, after the place is found
+      var fields = el('div', 'ez-fields');
+      fields.innerHTML = '<h3 class="step-sub">What it says under this map</h3>';
+      fields.appendChild(p0.querySelector('.mx-fields'));
+      var search = document.getElementById('shopSlotSearch');
+      search.parentNode.insertBefore(fields, search.nextSibling);
+
+      // the "Map 1 of 2" bar on the steps of each map
+      var heads = {};
+      [0, 1, 4].forEach(function (i) {
+        var h = el('div', 'ez-head'); h.hidden = true;
+        var t = panel(i).querySelector('.step-title');
+        t.parentNode.insertBefore(h, t.nextSibling);
+        heads[i] = h;
+      });
+      var WHAT = { 0: 'Search the place, then drag and zoom until it looks right', 1: 'Choose the colours for this map', 4: 'Add a pin to this map, if you like' };
+
+      function seq() {
+        var n = M.info().count;
+        if (n < 2) return null;
+        var s = [{ s: 0, k: -1 }];
+        for (var k = 0; k < n; k++) s.push({ s: 0, k: k }, { s: 1, k: k }, { s: 4, k: k });
+        return s.concat([{ s: 2 }, { s: 3 }, { s: 5 }]);
+      }
+      function fits(p, st, act) { return p.s === st && (p.k == null || p.k === -1 || p.k === act); }
+      function align(st) {
+        var q = seq();
+        if (!q) { pos = 0; return; }
+        if (pos >= q.length) pos = q.length - 1;
+        var act = M.info().active;
+        if (fits(q[pos], st, act)) return;
+        for (var i = 0; i < q.length; i++) if (q[i].s === st && (q[i].k == null || q[i].k === act)) { pos = i; return; }
+      }
+      function go(i) {
+        var t = seq()[i];
+        pos = i;
+        if (t.k != null && t.k >= 0 && t.k !== M.info().active) M.setActive(t.k);
+        return t.s;
+      }
+      function view() {
+        var q = seq(), p = q ? q[pos] : null, info = M.info();
+        root.classList.toggle('ez-count', !!p && cur === 0 && p.k === -1);
+        root.classList.toggle('ez-map', !!p && cur === 0 && p.k >= 0);
+        Object.keys(heads).forEach(function (i) {
+          var h = heads[i], on = !!p && +i === cur && p.k >= 0;
+          h.hidden = !on;
+          if (!on) return;
+          var place = (info.panels[p.k] || {}).place || '';
+          var dots = '';
+          for (var j = 0; j < info.count; j++) dots += '<i class="' + (j <= p.k ? 'on' : '') + '"></i>';
+          h.innerHTML = '<span class="ez-num">' + (p.k + 1) + '</span><div><p class="ez-kick">Map ' + (p.k + 1) + ' of ' + info.count + (place && cur ? ' · ' + esc(place) : '') + '</p>' +
+            '<p class="ez-what">' + WHAT[cur] + '</p></div><span class="ez-dots" aria-hidden="true">' + dots + '</span>';
+        });
+        if (info.count > 1) {
+          var opts = info.count === 2 ? [['duo', 'Side by side', '']] : [['trio', 'Three circles', 'trio'], ['stack', 'Three strips', 'col']];
+          var html = opts.map(function (o) {
+            var on = o[0] === info.arrangement || opts.length === 1;
+            var n = info.count, cells = '';
+            for (var j = 0; j < n; j++) cells += '<i></i>';
+            return '<button type="button" class="orient-card' + (on ? ' active' : '') + '" data-a="' + o[0] + '" aria-pressed="' + on + '"><span class="ez-pic ' + o[2] + '" aria-hidden="true">' + cells + '</span><span>' + o[1] + '</span></button>';
+          }).join('');
+          if (arrRow.innerHTML !== html) arrRow.innerHTML = html;
+        }
+        arr.hidden = info.count < 2;
+      }
+      window.N98Sub = {
+        onStep: function (st) { cur = st; align(st); view(); },
+        next: function () { var q = seq(); if (!q || pos >= q.length - 1) return null; return go(pos + 1); },
+        back: function () { var q = seq(); if (!q || pos <= 0) return null; return go(pos - 1); },
+        canBack: function () { return !!seq() && pos > 0; },
+        label: function () {
+          var q = seq(); if (!q || pos >= q.length - 1) return null;
+          var t = q[pos + 1];
+          return t.s === 0 && t.k >= 0 ? 'Next: map ' + (t.k + 1) : 'Next: ' + NAMES[t.s];
+        }
+      };
+      M.onChange(function (info) {
+        info = info || M.info();
+        if (info.count > 1 && info.same) { M.setSame(false); return; } // colours are chosen per map
+        align(cur); view(); if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
+      });
+      view();
+    }
 
     // Background colour only where it shows: hidden with Fade and no shape (the map fills the whole
     // poster). With a shape, another layout, or two or three maps (the paper around the maps) it stays.

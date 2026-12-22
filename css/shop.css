@@ -760,7 +760,7 @@ html.easy .size-card { min-height: 72px; padding: 12px 18px; }
 html.easy .size-cm { font-size: 22px; }
 html.easy .size-in { font-size: 14px; }
 html.easy .size-price { font-size: 18px; }
-html.easy .btn-buy { min-height: 60px; font-size: 16px; }
+html.easy .btn-buy { min-height: 60px; font-size: 15px; letter-spacing: 0.14em; gap: 12px; padding: 0 12px; white-space: nowrap; }
 html.easy .buy-amount { font-size: 34px; }
 html.easy .buy-note { font-size: 14px; }
 html.easy .ux-back { font-size: 15px; }
