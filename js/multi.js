@@ -186,13 +186,19 @@
 
     // ---- Simple version (?easy=1): one map at a time ----
     // Step I first asks how many places and how they sit on the poster. Then each map gets its own
-    // round: place and words, colours, pins ("Map 1 of 2"). After the last map: shape, text, size.
+    // round: place and words, then pins ("Map 1 of 2"). After the last map: colours (same for every map,
+    // or per map), shape, text, size.
     function easyFlow() {
       var NAMES = ['Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size'];
       var root = document.documentElement;
       var pos = 0, cur = 0;
       css.textContent += '\n' + [
-        'html.easy .mx-tabs, html.easy .ez-hide { display:none !important; }',
+        'html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide { display:none !important; }',
+        'html.easy .mx-same { font-size:17px; gap:12px; } html.easy .mx-same input { width:24px; height:24px; }',
+        'html.easy .ez-keep { gap:10px; }',
+        'html.easy .mx-same span { text-transform:none; letter-spacing:0; font-family:var(--sans, system-ui); font-size:17px; color:var(--ink); }',
+        'html.easy .ez-keep .palette-cat { border-radius:4px; min-height:54px; padding:0 18px; font-size:14px; background:var(--card); color:var(--ink); border:1.5px solid var(--line-strong); box-shadow:none; }',
+        'html.easy .ez-keep .palette-cat.on, html.easy .ez-keep .palette-cat[aria-pressed="true"] { background:#e6eee8; color:var(--accent); border-color:var(--accent); box-shadow:0 0 0 1.5px var(--accent) inset; }',
         'html.ez-count #shopSlotSearch, html.ez-count .ez-fields, html.ez-count .step-panel[data-panel="0"] > .step-lede { display:none !important; }',
         'html.ez-map .ez-countblk, html.ez-count .b-search, html.ez-map .step-panel[data-panel="0"] > .step-lede, html.ez-map .ez-p0 { display:none !important; }',
         'html.easy .mx-block { gap:14px; }',
@@ -234,7 +240,11 @@
       p0.insertBefore(arr, countRow.nextSibling);
       var arrRow = arr.querySelector('.ez-arr');
       arrRow.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) M.setArrangement(b.dataset.a); });
-      p2.classList.add('ez-hide'); p1.classList.add('ez-hide'); // arrangement now in step I; colours per map
+      p2.classList.add('ez-hide'); // arrangement now in step I
+      var colTabs = p1.querySelector('[data-tabs]');
+      colTabs.classList.add('ez-keep');
+      var colHead = el('h3', 'step-sub', 'Colours for');
+      p1.insertBefore(colHead, colTabs);
       // name and line under the search, after the place is found
       var fields = el('div', 'ez-fields');
       fields.innerHTML = '<h3 class="step-sub">What it says under this map</h3>';
@@ -244,20 +254,20 @@
 
       // the "Map 1 of 2" bar on the steps of each map
       var heads = {};
-      [0, 1, 4].forEach(function (i) {
+      [0, 4].forEach(function (i) {
         var h = el('div', 'ez-head'); h.hidden = true;
         var t = panel(i).querySelector('.step-title');
         t.parentNode.insertBefore(h, t.nextSibling);
         heads[i] = h;
       });
-      var WHAT = { 0: 'Search the place, then drag and zoom until it looks right', 1: 'Choose the colours for this map', 4: 'Add a pin to this map, if you like' };
+      var WHAT = { 0: 'Search the place, then drag and zoom until it looks right', 4: 'Add a pin to this map, if you like' };
 
       function seq() {
         var n = M.info().count;
         if (n < 2) return null;
         var s = [{ s: 0, k: -1 }];
-        for (var k = 0; k < n; k++) s.push({ s: 0, k: k }, { s: 1, k: k }, { s: 4, k: k });
-        return s.concat([{ s: 2 }, { s: 3 }, { s: 5 }]);
+        for (var k = 0; k < n; k++) s.push({ s: 0, k: k }, { s: 4, k: k });
+        return s.concat([{ s: 1 }, { s: 2 }, { s: 3 }, { s: 5 }]);
       }
       function fits(p, st, act) { return p.s === st && (p.k == null || p.k === -1 || p.k === act); }
       function align(st) {
@@ -271,7 +281,8 @@
       function go(i) {
         var t = seq()[i];
         pos = i;
-        if (t.k != null && t.k >= 0 && t.k !== M.info().active) M.setActive(t.k);
+        var want = t.k != null && t.k >= 0 ? t.k : t.s === 1 ? 0 : -1; // colours start with map 1
+        if (want >= 0 && want !== M.info().active) M.setActive(want);
         return t.s;
       }
       function view() {
@@ -313,7 +324,7 @@
             t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
           });
         } else if (p) {
-          tabs.forEach(function (t, i) { if (i === 4 && cur > 1) t.classList.add('past'); }); // pins were done per map
+          if (tabs[4] && cur !== 4) tabs[4].classList.add('past'); // the pins were done map by map
         }
       }
       window.N98Sub = {
@@ -330,9 +341,10 @@
       };
       M.onChange(function (info) {
         info = info || M.info();
-        if (info.count > 1 && info.same) { M.setSame(false); return; } // colours are chosen per map
         align(cur); view(); bar(); if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
       });
+      p1.addEventListener('change', function () { setTimeout(function () { colHead.hidden = M.info().same; }, 0); });
+      M.onChange(function (info) { colHead.hidden = !!(info || M.info()).same; });
       view();
     }
 
