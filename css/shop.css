@@ -747,8 +747,8 @@ html.easy .map-palette-card.active .swatch-strip { box-shadow: 0 0 0 3px var(--p
 html.easy .map-palette-card .map-palette-name { font-size: 15px; line-height: 1.15; }
 html.easy .map-palette-card .b-badge { position: absolute !important; top: 0 !important; right: 8% !important; left: auto !important; width: 20px; height: 20px; padding: 0 !important; border-radius: 50%; font-size: 0 !important; background: var(--ink) !important; display: flex; align-items: center; justify-content: center; }
 html.easy .map-palette-card .b-badge::after { content: "\2605"; font-size: 11px; color: #d9b56a; }
-/* kleurgroepen: duidelijke knoppen, op meerdere regels in plaats van verborgen zijwaarts scrollen */
-html.easy .palette-cats { flex-wrap: wrap; overflow: visible; gap: 8px; margin: 0 0 6px; padding: 2px 0 4px; }
+/* kleurgroepen: duidelijke knoppen, naast elkaar zoals in de gewone designer */
+html.easy .palette-cats { gap: 8px; padding-top: 4px; padding-bottom: 10px; }
 html.easy .palette-cat {
   font-size: 13px; min-height: 44px; padding: 0 16px; border-radius: 22px; letter-spacing: 0.1em;
   border: 1.5px solid var(--ink); background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(20, 20, 20, 0.10);
