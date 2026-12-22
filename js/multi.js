@@ -10,7 +10,6 @@
   'use strict';
 
   function start() {
-    if (document.documentElement.classList.contains('easy')) return; // eenvoudige versie: één plek
     var app = window.LocationApp;
     if (!app || !app.multi || !document.querySelector('.step-panel[data-panel="0"]')) return setTimeout(start, 200);
     var M = app.multi;
