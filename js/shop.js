@@ -185,14 +185,27 @@
       [...grid.children]
         .sort((a, b) => ((catOf[a.dataset.paletteId] || { order: 9999 }).order) - ((catOf[b.dataset.paletteId] || { order: 9999 }).order))
         .forEach(el => grid.appendChild(el));
+      // Eenvoudige versie: de effen kleuren in hetzelfde raster, vóór de fades, op kleur
+      // (rood, oranje/goud, groen, blauw, zwart) net als de fades zelf.
+      if (EASY && solidGrid) {
+        const firstFade = [...grid.children].find(el => (catOf[el.dataset.paletteId] || {}).cat === 'fade') || null;
+        const order = ['claret', 'pomegranate', 'raspberry-velvet', 'bronze', 'saffron-silk', 'olive-leaf', 'woodland',
+          'steel-blue', 'slate', 'cobalt', 'sapphire-night', 'onyx'];
+        const cards = [...solidGrid.children].sort((a, b) => {
+          const ia = order.indexOf(a.dataset.paletteId), ib = order.indexOf(b.dataset.paletteId);
+          return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        });
+        cards.forEach(el => { catOf[el.dataset.paletteId] = { cat: 'solid' }; grid.insertBefore(el, firstFade); });
+        if (solidHead) solidHead.remove();
+      }
       const groups = [{ id: 'all', label: 'All' }, { id: 'solid', label: 'Solid colours' }].concat(cats);
       bar.innerHTML = groups.map(g => `<button type="button" class="palette-cat" data-cat="${g.id}" aria-pressed="${g.id === 'all'}"${g.noI18n ? ' data-no-i18n' : ''}>${g.label}</button>`).join('');
       function show(cat) {
         bar.querySelectorAll('.palette-cat').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
-        grid.hidden = cat === 'solid';
+        grid.hidden = cat === 'solid' && !EASY;
         [...grid.children].forEach(el => { el.hidden = !(cat === 'all' || (catOf[el.dataset.paletteId] || {}).cat === cat); });
         const showSolid = cat === 'all' || cat === 'solid';
-        if (solidGrid) solidGrid.hidden = !showSolid;
+        if (solidGrid) solidGrid.hidden = EASY || !showSolid;
         if (solidHead) solidHead.hidden = cat !== 'all';
       }
       bar.addEventListener('click', e => {
