@@ -751,10 +751,10 @@ html.easy .map-palette-card .b-badge::after { content: "\2605"; font-size: 11px;
 html.easy .palette-cats { gap: 8px; padding-top: 4px; padding-bottom: 10px; }
 html.easy .palette-cat {
   font-size: 13px; min-height: 44px; padding: 0 16px; border-radius: 22px; letter-spacing: 0.1em;
-  border: 1.5px solid var(--ink); background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(20, 20, 20, 0.10);
+  border: 1.5px solid var(--accent); background: #e6eee8; color: var(--accent); box-shadow: 0 2px 6px rgba(30, 53, 41, 0.14);
 }
-html.easy .palette-cat:hover { background: var(--ink); color: var(--paper); }
-html.easy .palette-cat[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+html.easy .palette-cat:hover { background: #d3e2d7; }
+html.easy .palette-cat[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: none; }
 html.easy .map-palette-card.active .swatch-strip { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
 html.easy .size-grid { grid-template-columns: 1fr; gap: 10px; }
 html.easy .size-card:not([data-size-id="in8x10"]):not([data-size-id="in12x16"]):not([data-size-id="in18x24"]):not([data-size-id="in24x36"]) { display: none; }
