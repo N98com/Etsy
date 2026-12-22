@@ -738,8 +738,15 @@ html.easy #locationSearchInput, html.easy #unitCaption input[type=text], html.ea
 }
 html.easy #unitCaption label, html.easy .caption-field > span, html.easy .checkbox-row { font-size: 13px !important; letter-spacing: 0.1em !important; }
 html.easy .checkbox-row input { width: 22px; height: 22px; }
-html.easy .map-palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
-html.easy .map-palette-card .map-palette-name { font-size: 16px; }
+html.easy .map-palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+html.easy .map-palette-card { gap: 8px; min-height: 0; align-items: center; text-align: center; position: relative; }
+html.easy .map-palette-card .swatch-strip { aspect-ratio: 1 / 1; width: 78%; border-radius: 50%; }
+html.easy .map-palette-card .swatch-strip span:first-child { flex: 2; }
+html.easy .map-palette-card:hover .swatch-strip { transform: none; box-shadow: none; }
+html.easy .map-palette-card.active .swatch-strip { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+html.easy .map-palette-card .map-palette-name { font-size: 15px; line-height: 1.15; }
+html.easy .map-palette-card .b-badge { position: absolute !important; top: 0 !important; right: 8% !important; left: auto !important; width: 20px; height: 20px; padding: 0 !important; border-radius: 50%; font-size: 0 !important; background: var(--ink) !important; display: flex; align-items: center; justify-content: center; }
+html.easy .map-palette-card .b-badge::after { content: "\2605"; font-size: 11px; color: #d9b56a; }
 html.easy .palette-cat { font-size: 13px; min-height: 40px; }
 html.easy .map-palette-card.active .swatch-strip { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
 html.easy .size-grid { grid-template-columns: 1fr; gap: 10px; }
