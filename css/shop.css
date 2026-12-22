@@ -725,22 +725,22 @@ html.pins2 .pin-by-address .row { margin-top: 10px; }
 html.pins2 .pin-style #pinSizeRow label { white-space: nowrap; }
 html.pins2 .pin-style #pinColorInput { width: 34px !important; height: 34px !important; min-height: 0 !important; flex: none; }
 
-/* ===== Eenvoudige versie (?easy=1): grote letters, grote knoppen, zestien kleuren, vier formaten ===== */
+/* ===== Eenvoudige versie (?easy=1): grote letters, grote knoppen, alle kleuren, vier formaten ===== */
 html.easy .step-eyebrow { font-size: 13px; color: var(--ink-2); }
 html.easy .step-title { font-size: 42px; font-weight: 400; }
 html.easy .step-lede { font-size: 18px; line-height: 1.45; font-weight: 400; color: var(--ink); max-width: 34ch; }
 html.easy .step-sub { font-size: 13px; color: var(--ink); }
 html.easy .step-tab-label { font-size: 12px; letter-spacing: 0.12em; }
-html.easy .b-ideas, html.easy .b-pop, html.easy #paletteCats, html.easy #paletteSolidHead, html.easy #shopSlotSolid { display: none !important; }
+html.easy .b-ideas, html.easy .b-pop { display: none !important; }
 html.easy .b-here { font-size: 17px; padding: 6px 0; }
 html.easy #locationSearchInput, html.easy #unitCaption input[type=text], html.easy #unitCaption input:not([type]) {
   font-size: 19px !important; min-height: 56px; padding: 12px 14px !important;
 }
 html.easy #unitCaption label, html.easy .caption-field > span, html.easy .checkbox-row { font-size: 13px !important; letter-spacing: 0.1em !important; }
 html.easy .checkbox-row input { width: 22px; height: 22px; }
-html.easy .map-palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
-html.easy .map-palette-card:not(.easy-pick) { display: none; }
-html.easy .map-palette-card .map-palette-name { font-size: 18px; }
+html.easy .map-palette-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+html.easy .map-palette-card .map-palette-name { font-size: 16px; }
+html.easy .palette-cat { font-size: 13px; min-height: 40px; }
 html.easy .map-palette-card.active .swatch-strip { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
 html.easy .size-grid { grid-template-columns: 1fr; gap: 10px; }
 html.easy .size-card:not([data-size-id="in8x10"]):not([data-size-id="in12x16"]):not([data-size-id="in18x24"]):not([data-size-id="in24x36"]) { display: none; }

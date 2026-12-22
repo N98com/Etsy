@@ -103,13 +103,10 @@
   // Zes stappen, één keuze per scherm (uxTwoEarly/uxTwoLate), in de webshop
   // én de Studio. ?ux=1 toont de oude vier stappen nog, voor vergelijking.
   const UX2 = !/[?&]ux=1\b/.test(window.location.search);
-  // Eenvoudige versie (?easy=1, preview dec 2026): de zes stappen met grote letters en knoppen,
-  // zestien kleuren en vier formaten. Voor wie geen zin heeft in alle opties (de Meta
+  // Eenvoudige versie (?easy=1, preview dec 2026): de zes stappen en alle kleuren, met grote
+  // letters en knoppen en vier formaten (zie de easy-regels in css/shop.css). Voor wie geen zin heeft in alle opties (de Meta
   // advertentie in de VS bereikte vooral mannen van 55+).
   const EASY = UX2 && !STUDIO && /[?&]easy=1\b/.test(window.location.search);
-  // zestien kleuren in plaats van alle paletten; formaten: zie de easy-regels in css/shop.css
-  const EASY_PALETTES = ['mono', 'graphite-line', 'parchment-sepia', 'sepia-noir', 'terracotta-sun', 'forest-brass', 'deep-teal', 'old-navy',
-    'lapis-gold', 'bordeaux-gold', 'emerald-city', 'spruce-night', 'cognac-night', 'sorbet', 'mint-sky', 'peach-lemon'];
   if (EASY) document.documentElement.classList.add('easy');
   if (STUDIO) document.documentElement.classList.add('is-studio');
   // Printbestand: basis 300 dpi, met 50% meer pixels per zijde (1,5×, dus
@@ -299,7 +296,6 @@
         el.innerHTML = '<p class="step-eyebrow">Step ' + (i + 1) + ' of ' + TITLES.length + '</p><h2 class="step-title">' + t + '</h2><p class="step-lede">' + l + '</p>';
         return el;
       });
-      if (EASY) [...$('mapPaletteGrid').children].forEach(c => c.classList.toggle('easy-pick', EASY_PALETTES.includes(c.dataset.paletteId)));
       const add = (i, ...els) => els.filter(Boolean).forEach(e => panels[i].appendChild(e));
       const sub = (txt, cls) => { const h = document.createElement('h3'); h.className = 'step-sub' + (cls ? ' ' + cls : ''); h.innerHTML = txt; return h; };
       // 1 Place: zoeken + meteen de tekst
