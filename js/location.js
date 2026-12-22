@@ -715,6 +715,8 @@ window.LocationApp = (() => {
       autoPlace: state.autoPlace, autoRegion: state.autoRegion, autoCountry: state.autoCountry,
       streets: state.streets, buildings: state.buildings,
       fetchedBounds: state.fetchedBounds, fetchedTier: state.fetchedTier, tier: state.tier,
+      // pin colour per map: only a colour the customer picked; otherwise it follows that map's palette
+      pinColor: pinColorTouched ? pinColorInput.value : null,
     });
     if (!multi.same) p.palette = state.mapPaletteId;
   }
@@ -733,7 +735,9 @@ window.LocationApp = (() => {
     state.autoPlace = p.autoPlace || ''; state.autoRegion = p.autoRegion || ''; state.autoCountry = p.autoCountry || '';
     state.streets = p.streets || []; state.buildings = p.buildings || [];
     state.fetchedBounds = p.fetchedBounds || null; state.fetchedTier = p.fetchedTier || null; state.tier = p.tier || 'street';
-    if (!multi.same && p.palette) { state.mapPaletteId = p.palette; markPalette(p.palette); refreshAutoPinColor(); }
+    if (!multi.same && p.palette) { state.mapPaletteId = p.palette; markPalette(p.palette); }
+    pinColorTouched = !!p.pinColor;
+    pinColorInput.value = p.pinColor || autoPinColor(getActivePalette());
     refreshPinControls();
   }
   function setMultiActive(i) {
@@ -768,7 +772,7 @@ window.LocationApp = (() => {
   }
   function newPanel(i) {
     const d = MULTI_DEFAULTS[i];
-    const base = { center: { ...state.center }, scale: state.scale, palette: state.mapPaletteId, pins: [], pinScale: state.pinScale, place: '', line: '' };
+    const base = { center: { ...state.center }, scale: state.scale, palette: state.mapPaletteId, pins: [], pinScale: state.pinScale, place: '', line: '', pinColor: pinColorTouched ? pinColorInput.value : null };
     if (d) Object.assign(base, { center: { lat: d.lat, lon: d.lon }, place: '', autoPlace: d.place });
     return base;
   }
@@ -832,6 +836,7 @@ window.LocationApp = (() => {
     for (let i = 0; i < multi.count; i++) {
       const p = multi.panels[i];
       let o;
+      const pal = getMapPalette(multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId));
       if (i === multi.active) {
         o = Object.assign({}, single, { layout: 'fade', mask });
         labels.push({ place: o.caption.place, line: p.line || '', lat: state.center.lat, lon: state.center.lon });
@@ -840,9 +845,9 @@ window.LocationApp = (() => {
         const place = p.place || p.autoPlace || '';
         o = {
           bounds: panelBounds(p.center, p.scale, r.w, r.h), streets: p.streets || [], buildings: [],
-          palette: getMapPalette(multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId)), tier: p.tier || 'street',
+          palette: pal, tier: p.tier || 'street',
           layout: 'fade', mask, matColor: maskColorInput.value,
-          pins: p.pins || [], pinColor: pinColorInput.value, pinIcon: state.pinIconId, pinScale: p.pinScale || 1,
+          pins: p.pins || [], pinColor: p.pinColor || autoPinColor(pal), pinIcon: state.pinIconId, pinScale: p.pinScale || 1,
           caption: { place, lat: p.center.lat, lon: p.center.lon, font: state.captionFontId },
         };
         labels.push({ place, line: p.line || '', lat: p.center.lat, lon: p.center.lon });
@@ -882,11 +887,13 @@ window.LocationApp = (() => {
       panels: multi.panels.slice(0, multi.count).map(p => ({
         center: { lat: +p.center.lat.toFixed(7), lon: +p.center.lon.toFixed(7) }, scale: p.scale,
         palette: p.palette || state.mapPaletteId, place: p.place || p.autoPlace || '', line: p.line || '', pinScale: p.pinScale || 1,
+        pinColor: p.pinColor || autoPinColor(getMapPalette(multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId))),
         pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat.toFixed(7), lon: +q.lon.toFixed(7), icon: q.icon || state.pinIconId }, q.icon === 'letters' ? { text: q.text || 'A' } : {})),
       })),
     };
   }
-  function applyMultiState(m) {
+  // pinColor: the design's top-level pin colour, for designs saved before each map had its own
+  function applyMultiState(m, pinColor) {
     if (!m || !m.panels || m.panels.length < 2) { multi = null; return; }
     multi = {
       count: m.panels.length, arrangement: MapRender.MULTI_ARRANGEMENTS[m.arrangement] ? m.arrangement : (m.panels.length === 2 ? 'duo' : 'trio'),
@@ -894,6 +901,7 @@ window.LocationApp = (() => {
       title: m.title || '', subtitle: m.subtitle || '', coords: !!m.coords,
       panels: m.panels.map(p => ({
         center: { lat: +p.center.lat, lon: +p.center.lon }, scale: +p.scale, palette: p.palette, place: p.place || '', line: p.line || '', pinScale: +p.pinScale || 1,
+        pinColor: /^#[0-9a-f]{6}$/i.test(p.pinColor || '') ? p.pinColor : (pinColor || null),
         pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat, lon: +q.lon, icon: q.icon || 'basic' }, q.icon === 'letters' ? { text: MapRender.cleanPinText(q.text) || 'A' } : {})),
       })),
     };
@@ -1724,7 +1732,7 @@ window.LocationApp = (() => {
     printBorderCheck.checked = d.printBorder !== false;
     // uitsnede als laatste, zodat niets hem nog verschuift
     if (d.center) state.center = { lat: +d.center.lat, lon: +d.center.lon };
-    applyMultiState(d.multi);
+    applyMultiState(d.multi, d.pinColor);
     if (d.scale) state.scale = clampScale(+d.scale);
     if (multi) {
       // the top level of the design is the active map; the panel list carries every map
