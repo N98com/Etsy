@@ -107,6 +107,7 @@
   // letters en knoppen en vier formaten (zie de easy-regels in css/shop.css). Voor wie geen zin heeft in alle opties (de Meta
   // advertentie in de VS bereikte vooral mannen van 55+).
   const EASY = UX2 && !STUDIO && /[?&]easy=1\b/.test(window.location.search);
+  window.N98_SUB_API = 2; // multi.js only takes over the step order when this shop.js knows the N98Sub hooks
   if (EASY) document.documentElement.classList.add('easy');
   if (STUDIO) document.documentElement.classList.add('is-studio');
   // Printbestand: basis 300 dpi, met 50% meer pixels per zijde (1,5×, dus
@@ -387,6 +388,7 @@
       if (last) updateSummary();
       if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
       if (window.N98OnStep) window.N98OnStep(step);
+      if (window.N98Sub && window.N98Sub.after) window.N98Sub.after(step);
       if (focusPanel) {
         // Op telefoon staat het paneel onder de (sticky) kaart: scroll terug
         // naar het begin van de stappen, zodat je niet halverwege een lijst

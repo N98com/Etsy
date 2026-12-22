@@ -182,7 +182,7 @@
     }
     M.onChange(sync);
     sync();
-    if (document.documentElement.classList.contains('easy')) easyFlow();
+    if (document.documentElement.classList.contains('easy') && window.N98_SUB_API >= 2) easyFlow();
 
     // ---- Simple version (?easy=1): one map at a time ----
     // Step I first asks how many places and how they sit on the poster. Then each map gets its own
@@ -214,7 +214,9 @@
         '.ez-dots { margin-left:auto; display:flex; gap:6px; } .ez-dots i { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); }',
         '.ez-dots i.on { background:var(--accent); }',
         '.ez-fields { margin-top:22px; } html.easy .ez-fields .mx-fields { grid-template-columns:1fr; gap:10px; }',
-        'html.easy .mx-in { font-size:19px; min-height:56px; padding:12px 14px; }'
+        'html.easy .mx-in { font-size:19px; min-height:56px; padding:12px 14px; }',
+        // the line from step I to II fills map by map (1 of 3 = a third, 2 of 3 = two thirds, ...)
+        'html.ez-rounds.ux2 .step-tab[data-step="1"]::before { top:12px; height:3px; border-radius:2px; background:linear-gradient(var(--accent), var(--accent)) no-repeat left center / var(--ez-fill, 0%) 100%, var(--line-strong); transition:background-size .7s var(--ease); }'
       ].join('\n');
 
       // Step I, first screen: how many places, then how they sit
@@ -298,7 +300,24 @@
         }
         arr.hidden = info.count < 2;
       }
+      // step bar: during the maps the dot on step I stays current and the line to II shows how far you are
+      function bar() {
+        var q = seq(), p = q ? q[pos] : null, info = M.info();
+        var tabs = [].slice.call(document.querySelectorAll('.steps .step-tab'));
+        var rounds = !!p && p.k != null;
+        root.classList.toggle('ez-rounds', rounds);
+        if (tabs[1]) tabs[1].style.setProperty('--ez-fill', rounds && p.k >= 0 ? ((p.k + 1) / info.count * 100).toFixed(1) + '%' : '0%');
+        if (rounds) {
+          tabs.forEach(function (t, i) {
+            t.classList.toggle('active', i === 0); t.classList.remove('past');
+            t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+          });
+        } else if (p) {
+          tabs.forEach(function (t, i) { if (i === 4 && cur > 1) t.classList.add('past'); }); // pins were done per map
+        }
+      }
       window.N98Sub = {
+        after: function () { bar(); },
         onStep: function (st) { cur = st; align(st); view(); },
         next: function () { var q = seq(); if (!q || pos >= q.length - 1) return null; return go(pos + 1); },
         back: function () { var q = seq(); if (!q || pos <= 0) return null; return go(pos - 1); },
@@ -312,7 +331,7 @@
       M.onChange(function (info) {
         info = info || M.info();
         if (info.count > 1 && info.same) { M.setSame(false); return; } // colours are chosen per map
-        align(cur); view(); if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
+        align(cur); view(); bar(); if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
       });
       view();
     }
