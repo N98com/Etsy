@@ -14,6 +14,8 @@
     if (!app || !app.multi || !document.querySelector('.step-panel[data-panel="0"]')) return setTimeout(start, 200);
     var M = app.multi;
     var panel = function (i) { return document.querySelector('.step-panel[data-panel="' + i + '"]'); };
+    // the simple version orders its tabs differently: find a panel by what it holds (data-roles)
+    var byRole = function (r, i) { return document.querySelector('.step-panel[data-roles~="' + r + '"]') || panel(i); };
     var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
@@ -84,7 +86,7 @@
     var p1 = el('div', 'mx-block mx-only');
     p1.innerHTML = '<label class="mx-same"><input type="checkbox" data-same checked><span>Same colours for every map</span></label>' +
       '<div class="mx-tabs" data-tabs hidden></div>';
-    var l1 = panel(1).querySelector('.step-lede');
+    var l1 = byRole('colours', 1).querySelector('.step-lede');
     l1.parentNode.insertBefore(p1, l1.nextSibling);
 
     // ---- Step 3: arrangement for three places ----
@@ -93,10 +95,10 @@
       '<button type="button" class="orient-card" data-a="trio"><span class="mx-dots"><span class="c"></span><span class="c"></span><span class="c"></span></span><span>Circles</span></button>' +
       '<button type="button" class="orient-card" data-a="stack"><span class="mx-dots" style="flex-direction:column"><span class="s"></span><span class="s"></span><span class="s"></span></span><span>Strips</span></button>' +
       '</div>';
-    var l2 = panel(2).querySelector('.step-lede');
+    var l2 = byRole('shape', 2).querySelector('.step-lede');
     l2.parentNode.insertBefore(p2, l2.nextSibling);
     // "Shape" and "Layout" headings of this step do not apply to a story poster
-    [].forEach.call(panel(2).querySelectorAll('.step-sub'), function (h) {
+    [].forEach.call(byRole('shape', 2).querySelectorAll('.step-sub'), function (h) {
       if (/^(Shape|Layout)$/.test(h.textContent.trim())) h.classList.add('mx-hide');
     });
 
@@ -107,13 +109,13 @@
       '<input class="mx-in" data-f="subtitle" maxlength="60" aria-label="Small line under the title" placeholder="Small line under it">' +
       '</div>' +
       '<label class="mx-same" style="margin-top:10px"><input type="checkbox" data-coords><span>Show coordinates under each place</span></label>';
-    var l3 = panel(3).querySelector('.step-lede');
+    var l3 = byRole('text', 3).querySelector('.step-lede');
     l3.parentNode.insertBefore(p3, l3.nextSibling);
 
     // ---- Step 5: which map the pins go on ----
     var p4 = el('div', 'mx-block mx-only');
     p4.innerHTML = '<div class="mx-tabs" data-tabs></div>';
-    var l4 = panel(4).querySelector('.step-lede');
+    var l4 = byRole('pins', 4).querySelector('.step-lede');
     l4.parentNode.insertBefore(p4, l4.nextSibling);
 
     // ---- wiring ----
@@ -182,16 +184,13 @@
     }
     M.onChange(sync);
     sync();
-    if (document.documentElement.classList.contains('easy') && window.N98_SUB_API >= 2) easyFlow();
+    if (document.documentElement.classList.contains('easy') && window.N98_SUB_API >= 3) easyFlow();
 
-    // ---- Simple version (?easy=1): one map at a time ----
-    // Step I first asks how many places and how they sit on the poster. Then each map gets its own
-    // round: place and words, then pins ("Map 1 of 2"). After the last map: colours (same for every map,
-    // or per map), shape, text, size.
+    // ---- Simple version (?easy=1): free tabs, one map at a time in the Map tab ----
+    // The Map tab first asks how many places and how they sit on the poster, then goes through the
+    // maps one by one ("Map 1 of 2": place and words). Colours and pins have a choice per map.
     function easyFlow() {
-      var NAMES = ['Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size'];
       var root = document.documentElement;
-      var pos = 0, cur = 0;
       css.textContent += '\n' + [
         'html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide { display:none !important; }',
         'html.easy .mx-same { font-size:17px; gap:12px; } html.easy .mx-same input { width:24px; height:24px; }',
@@ -221,8 +220,9 @@
         '.ez-dots i.on { background:var(--accent); }',
         '.ez-fields { margin-top:22px; } html.easy .ez-fields .mx-fields { grid-template-columns:1fr; gap:10px; }',
         'html.easy .mx-in { font-size:19px; min-height:56px; padding:12px 14px; }',
-        // the line from step I to II fills map by map (1 of 3 = a third, 2 of 3 = two thirds, ...)
-        'html.ez-rounds.ux2 .step-tab[data-step="1"]::before { top:12px; height:3px; border-radius:2px; background:linear-gradient(var(--accent), var(--accent)) no-repeat left center / var(--ez-fill, 0%) 100%, var(--line-strong); transition:background-size .7s var(--ease); }'
+        '.ez-nav { display:flex; gap:10px; margin-top:22px; } .ez-nav:empty { display:none; }',
+        '.ez-btn { flex:1 1 auto; min-height:58px; padding:0 16px; border:1.5px solid var(--accent); background:var(--card); color:var(--accent); font:inherit; font-size:16px; font-weight:500; cursor:pointer; }',
+        '.ez-btn.is-main { flex:2 1 auto; background:var(--accent); color:#fff; }'
       ].join('\n');
 
       // Step I, first screen: how many places, then how they sit
@@ -252,96 +252,73 @@
       var search = document.getElementById('shopSlotSearch');
       search.parentNode.insertBefore(fields, search.nextSibling);
 
-      // the "Map 1 of 2" bar on the steps of each map
-      var heads = {};
-      [0, 4].forEach(function (i) {
-        var h = el('div', 'ez-head'); h.hidden = true;
-        var t = panel(i).querySelector('.step-title');
-        t.parentNode.insertBefore(h, t.nextSibling);
-        heads[i] = h;
-      });
-      var WHAT = { 0: 'Search the place, then drag and zoom until it looks right', 4: 'Add a pin to this map, if you like' };
+      // pins: which map they go on (the Icons tab)
+      var pinTabs = p4.querySelector('[data-tabs]');
+      pinTabs.classList.add('ez-keep');
+      p4.insertBefore(el('h3', 'step-sub', 'Pins on'), pinTabs);
 
-      function seq() {
-        var n = M.info().count;
-        if (n < 2) return null;
-        var s = [{ s: 0, k: -1 }];
-        for (var k = 0; k < n; k++) s.push({ s: 0, k: k }, { s: 4, k: k });
-        return s.concat([{ s: 1 }, { s: 2 }, { s: 3 }, { s: 5 }]);
+      // the "Map 1 of 2" bar at the top of the Map tab, and the buttons to go from map to map
+      var head = el('div', 'ez-head'); head.hidden = true;
+      var t0 = panel(0).querySelector('.step-title');
+      t0.parentNode.insertBefore(head, t0.nextSibling);
+      var nav = el('div', 'ez-nav');
+      fields.parentNode.insertBefore(nav, fields.nextSibling);
+      var navTop = el('div', 'ez-nav ez-countblk');
+      p0.appendChild(navTop);
+
+      var sub = -1; // -1: how many places; 0, 1, 2: that map
+      function goMap(k) {
+        sub = k;
+        if (k >= 0 && k !== M.info().active) M.setActive(k);
+        view();
+        if (window.N98GoTo) window.N98GoTo(0); // back to the top of the Map tab
       }
-      function fits(p, st, act) { return p.s === st && (p.k == null || p.k === -1 || p.k === act); }
-      function align(st) {
-        var q = seq();
-        if (!q) { pos = 0; return; }
-        if (pos >= q.length) pos = q.length - 1;
-        var act = M.info().active;
-        if (fits(q[pos], st, act)) return;
-        for (var i = 0; i < q.length; i++) if (q[i].s === st && (q[i].k == null || q[i].k === act)) { pos = i; return; }
-      }
-      function go(i) {
-        var t = seq()[i];
-        pos = i;
-        var want = t.k != null && t.k >= 0 ? t.k : t.s === 1 ? 0 : -1; // colours start with map 1
-        if (want >= 0 && want !== M.info().active) M.setActive(want);
-        return t.s;
-      }
+      function btn(label, act, main) { return '<button type="button" class="ez-btn' + (main ? ' is-main' : '') + '" data-go="' + act + '">' + label + '</button>'; }
       function view() {
-        var q = seq(), p = q ? q[pos] : null, info = M.info();
-        root.classList.toggle('ez-count', !!p && cur === 0 && p.k === -1);
-        root.classList.toggle('ez-map', !!p && cur === 0 && p.k >= 0);
-        Object.keys(heads).forEach(function (i) {
-          var h = heads[i], on = !!p && +i === cur && p.k >= 0;
-          h.hidden = !on;
-          if (!on) return;
-          var place = (info.panels[p.k] || {}).place || '';
+        var info = M.info(), multi = info.count > 1;
+        if (!multi) sub = -1;
+        if (sub >= info.count) sub = info.count - 1;
+        root.classList.toggle('ez-count', multi && sub < 0);
+        root.classList.toggle('ez-map', multi && sub >= 0);
+        // the Map tab underline fills map by map (a half, then full; a third, two thirds, full)
+        var tab0 = document.querySelector('.steps .step-tab[data-step="0"]');
+        if (tab0) tab0.style.setProperty('--ez-fill', multi && sub >= 0 ? ((sub + 1) / info.count * 100).toFixed(1) + '%' : '100%');
+        head.hidden = !(multi && sub >= 0);
+        if (!head.hidden) {
           var dots = '';
-          for (var j = 0; j < info.count; j++) dots += '<i class="' + (j <= p.k ? 'on' : '') + '"></i>';
-          h.innerHTML = '<span class="ez-num">' + (p.k + 1) + '</span><div><p class="ez-kick">Map ' + (p.k + 1) + ' of ' + info.count + (place && cur ? ' · ' + esc(place) : '') + '</p>' +
-            '<p class="ez-what">' + WHAT[cur] + '</p></div><span class="ez-dots" aria-hidden="true">' + dots + '</span>';
-        });
-        if (info.count > 1) {
+          for (var j = 0; j < info.count; j++) dots += '<i class="' + (j <= sub ? 'on' : '') + '"></i>';
+          head.innerHTML = '<span class="ez-num">' + (sub + 1) + '</span><div><p class="ez-kick">Map ' + (sub + 1) + ' of ' + info.count + '</p>' +
+            '<p class="ez-what">Search the place, then drag and zoom until it looks right</p></div><span class="ez-dots" aria-hidden="true">' + dots + '</span>';
+        }
+        navTop.innerHTML = multi ? btn('Start with map 1 \u2192', 0, true) : '';
+        if (multi && sub >= 0) {
+          var last = sub === info.count - 1;
+          nav.innerHTML = btn('\u2190 ' + (sub ? 'Map ' + sub : 'Back'), sub - 1) +
+            (last ? btn('Done: choose colours \u2192', 'style', true) : btn('Next: map ' + (sub + 2) + ' \u2192', sub + 1, true));
+        } else nav.innerHTML = '';
+        if (multi) {
           var opts = info.count === 2 ? [['duo', 'Side by side', '']] : [['trio', 'Three circles', 'trio'], ['stack', 'Three strips', 'col']];
           var html = opts.map(function (o) {
             var on = o[0] === info.arrangement || opts.length === 1;
-            var n = info.count, cells = '';
-            for (var j = 0; j < n; j++) cells += '<i></i>';
+            var cells = '';
+            for (var j = 0; j < info.count; j++) cells += '<i></i>';
             return '<button type="button" class="orient-card' + (on ? ' active' : '') + '" data-a="' + o[0] + '" aria-pressed="' + on + '"><span class="ez-pic ' + o[2] + '" aria-hidden="true">' + cells + '</span><span>' + o[1] + '</span></button>';
           }).join('');
           if (arrRow.innerHTML !== html) arrRow.innerHTML = html;
         }
-        arr.hidden = info.count < 2;
+        arr.hidden = !multi;
       }
-      // step bar: during the maps the dot on step I stays current and the line to II shows how far you are
-      function bar() {
-        var q = seq(), p = q ? q[pos] : null, info = M.info();
-        var tabs = [].slice.call(document.querySelectorAll('.steps .step-tab'));
-        var rounds = !!p && p.k != null;
-        root.classList.toggle('ez-rounds', rounds);
-        if (tabs[1]) tabs[1].style.setProperty('--ez-fill', rounds && p.k >= 0 ? ((p.k + 1) / info.count * 100).toFixed(1) + '%' : '0%');
-        if (rounds) {
-          tabs.forEach(function (t, i) {
-            t.classList.toggle('active', i === 0); t.classList.remove('past');
-            t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-          });
-        } else if (p) {
-          if (tabs[4] && cur !== 4) tabs[4].classList.add('past'); // the pins were done map by map
-        }
-      }
-      window.N98Sub = {
-        after: function () { bar(); },
-        onStep: function (st) { cur = st; align(st); view(); },
-        next: function () { var q = seq(); if (!q || pos >= q.length - 1) return null; return go(pos + 1); },
-        back: function () { var q = seq(); if (!q || pos <= 0) return null; return go(pos - 1); },
-        canBack: function () { return !!seq() && pos > 0; },
-        label: function () {
-          var q = seq(); if (!q || pos >= q.length - 1) return null;
-          var t = q[pos + 1];
-          return t.s === 0 && t.k >= 0 ? 'Next: map ' + (t.k + 1) : 'Next: ' + NAMES[t.s];
-        }
-      };
+      panel(0).addEventListener('click', function (e) {
+        var b = e.target.closest('[data-go]'); if (!b) return;
+        if (b.dataset.go === 'style') { if (window.N98GoTo) window.N98GoTo(2); return; }
+        goMap(+b.dataset.go);
+      });
+      var lastCount = M.info().count;
       M.onChange(function (info) {
         info = info || M.info();
-        align(cur); view(); bar(); if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
+        if (info.count !== lastCount) { lastCount = info.count; sub = -1; } // new number of places: start over
+        else if (sub >= 0 && info.active !== sub) sub = info.active;      // a tap on another map on the poster
+        view();
       });
       p1.addEventListener('change', function () { setTimeout(function () { colHead.hidden = M.info().same; }, 0); });
       M.onChange(function (info) { colHead.hidden = !!(info || M.info()).same; });

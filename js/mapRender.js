@@ -679,9 +679,20 @@ const MapRender = (() => {
     const mapH = fullBleed ? h : h - layout.total;
     const mapW = w;
 
-    const project = isolate
+    const baseProject = isolate
       ? MapGeo.makeContainProjector(bounds, mapW, mapH)
       : MapGeo.makeCoverProjector(bounds, mapW, mapH);
+    // opts.rotate (degrees, clockwise): the map turns around the middle of the map area; texts,
+    // pin icons and the poster itself stay upright. The data is fetched wide enough for the corners.
+    const rotDeg = !isolate && opts.rotate ? +opts.rotate : 0;
+    const rotA = rotDeg * Math.PI / 180, rotC = Math.cos(rotA), rotS = Math.sin(rotA);
+    const rcx = mapW / 2, rcy = mapH / 2;
+    const project = rotDeg
+      ? (lat, lon) => { const [x, y] = baseProject(lat, lon); const dx = x - rcx, dy = y - rcy; return [rcx + dx * rotC - dy * rotS, rcy + dx * rotS + dy * rotC]; }
+      : baseProject;
+    const unrot = rotDeg
+      ? p => { const dx = p[0] - rcx, dy = p[1] - rcy; return [rcx + dx * rotC + dy * rotS, rcy - dx * rotS + dy * rotC]; }
+      : p => p;
 
     // "Masks" knippen tot een vaste vorm i.p.v. de volle rechthoek — ook
     // hier gaat isoleren (een echte geo-grens) altijd voor.
@@ -793,7 +804,8 @@ const MapRender = (() => {
         const flush = () => { if (run.length > 1) painter.polyline(run, { stroke: fills.bg, strokeWidth: sw, fill: 'none' }); run = []; };
         for (let i = 0; i < ring.length; i++) {
           const p = ring[i], q = ring[(i + 1) % ring.length];
-          const seam = Math.abs(p[0] - q[0]) < 0.05 || Math.abs(p[1] - q[1]) < 0.05;
+          const up = unrot(p), uq = unrot(q); // tile seams run straight on the unturned map
+          const seam = Math.abs(up[0] - uq[0]) < 0.05 || Math.abs(up[1] - uq[1]) < 0.05;
           if (seam) { flush(); continue; }
           if (!run.length) run.push(p);
           run.push(q);

@@ -107,7 +107,7 @@
   // letters en knoppen en vier formaten (zie de easy-regels in css/shop.css). Voor wie geen zin heeft in alle opties (de Meta
   // advertentie in de VS bereikte vooral mannen van 55+).
   const EASY = UX2 && !STUDIO && /[?&]easy=1\b/.test(window.location.search);
-  window.N98_SUB_API = 2; // multi.js only takes over the step order when this shop.js knows the N98Sub hooks
+  window.N98_SUB_API = 3; // multi.js builds the simple flow only with a shop.js that matches it (tabs, N98GoTo)
   if (EASY) document.documentElement.classList.add('easy');
   if (STUDIO) document.documentElement.classList.add('is-studio');
   // Printbestand: basis 300 dpi, met 50% meer pixels per zijde (1,5×, dus
@@ -289,12 +289,34 @@
     // Place (+ tekst controleren) · Colours · Shape & layout · Text · Pins ·
     // Size · Frame. De kaart is te verslepen in stap 1 tot en met 4; bij
     // Pins, Size en Frame staat hij vast (pins plaatsen en slepen kan wel).
+    // line icons for the tab bar of the simple version (own drawings)
+    const EASY_ICONS = [
+      '<path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
+      '<path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M14 6.8l3.2 3.2"/>',
+      '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.8 0-1.3-1.1-1.6-1.1-2.7 0-1 .8-1.6 1.8-1.6h2.1a3.8 3.8 0 0 0 3.8-3.8C20.5 6.6 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11" r="1.1"/><circle cx="10" cy="7.3" r="1.1"/><circle cx="14.6" cy="7.3" r="1.1"/>',
+      '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M4 4l5.5 5.5M20 4l-5.5 5.5M4 20l5.5-5.5M20 20l-5.5-5.5"/>',
+      '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+      '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 3.6v4.2h-4.2"/><path d="M12 8.5v3.5l2.4 1.6"/>'
+    ];
     if (UX2) (function uxTwoEarly() {
       document.documentElement.classList.add('ux2');
-      STEP_NAMES.splice(0, STEP_NAMES.length, 'Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size');
+      // Simple version (?easy=1, Dec 2026, after Mapiful): free tabs in a black icon bar,
+      // Map · Labels · Style · Size · Icons · Advanced, and "Add to cart" always at the bottom.
+      // The pins stay panel 4 (tap to place). data-roles tells multi.js and extras.js what is where.
+      STEP_NAMES.splice(0, STEP_NAMES.length, ...(EASY
+        ? ['Map', 'Labels', 'Style', 'Size', 'Icons', 'Advanced']
+        : ['Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size']));
+      const ROLES = EASY ? ['place', 'text', 'colours shape', 'size', 'pins', 'advanced'] : ['place', 'colours', 'shape', 'text', 'pins', 'size'];
       const old = [0, 1, 2, 3].map(i => document.querySelector('.step-panel[data-panel="' + i + '"]'));
       const host = old[0].parentNode;
-      const TITLES = [
+      const TITLES = EASY ? [
+        ['Your <em>place</em>', 'Search a city, a street or an address. Drag and zoom the map until it looks right.'],
+        ['Your <em>words</em>', 'Change the words under the map, then choose a typeface and a size.'],
+        ['Colours &amp; <em>shape</em>', 'Pick the colours you like best. You can also give the map a shape.'],
+        ['Size &amp; <em>frame</em>', 'Eight sizes, as a print or in a solid wood frame that arrives ready to hang.'],
+        ['Mark a <em>spot</em>', 'Optional. Choose an icon, then tap the spot on the map. You can drag it afterwards.'],
+        ['Turn the <em>map</em>', 'Turn the map so your street, river or coast runs the way you like.']
+      ] : [
         ['Where shall we <em>draw?</em>', 'Search a city, a street or an address, then drag and zoom until the framing feels right. Check the words below: you can change them right here.'],
         ['Choose your <em>colours</em>', 'Each palette is composed to live on a wall. You can still drag the map.'],
         ['Shape &amp; <em>layout</em>', 'Give your map a shape and a layout. Drag the map so nothing important falls away.'],
@@ -305,38 +327,53 @@
       const panels = TITLES.map(([t, l], i) => {
         const el = document.createElement('div');
         el.className = 'step-panel' + (i === 0 ? ' active' : '');
-        el.dataset.panel = String(i); el.setAttribute('role', 'tabpanel');
+        el.dataset.panel = String(i); el.dataset.roles = ROLES[i]; el.setAttribute('role', 'tabpanel');
         if (i) el.hidden = true;
         el.innerHTML = '<p class="step-eyebrow">Step ' + (i + 1) + ' of ' + TITLES.length + '</p><h2 class="step-title">' + t + '</h2><p class="step-lede">' + l + '</p>';
         return el;
       });
       const add = (i, ...els) => els.filter(Boolean).forEach(e => panels[i].appendChild(e));
       const sub = (txt, cls) => { const h = document.createElement('h3'); h.className = 'step-sub' + (cls ? ' ' + cls : ''); h.innerHTML = txt; return h; };
-      // 1 Place: zoeken + meteen de tekst
       const sayHead = sub('Your map will say', 'ux-say');
       const captionSlot = $('shopSlotCaption');
-      add(0, $('shopSlotSearch'), sayHead, captionSlot);
+      const orientHead = sub('Orientation'); orientHead.classList.add('orient-head');
+      const fhd = old[3].querySelector('.frame-head'); if (fhd) fhd.innerHTML = 'Frame <span class="optional">solid pine, ready to hang</span>';
+      const sizeRest = [...old[3].children].filter(c => !c.matches('.step-eyebrow, .step-title, .step-lede, #shopSizeGrid, .orient-head, #shopOrient'));
+      if (EASY) {
+        add(0, $('shopSlotSearch'));
+        add(1, sayHead, captionSlot, sub('Typeface'), $('shopSlotFont'), sub('Text size'), $('shopSlotTextSizes'));
+        // shape and layout are short rows: first, so they are not lost under 84 colours
+        add(2, sub('Shape'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'), sub('Colours', 'ez-colhead'), $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'));
+        add(3, orientHead, $('shopOrient'), sub('Size'), $('shopSizeGrid'), ...sizeRest);
+        add(4, $('shopSlotPins'), $('shopPinList'));
+        const rot = document.createElement('div');
+        rot.className = 'ez-rot'; rot.id = 'easyRotate';
+        rot.innerHTML = '<h3 class="step-sub">Rotate map</h3>' +
+          '<div class="ez-rot-row"><input type="range" id="ezRot" min="-180" max="180" step="1" value="0" aria-label="Rotate map">' +
+          '<button type="button" class="ez-rot-reset" id="ezRotReset">Reset</button></div>' +
+          '<div class="ez-rot-steps"><button type="button" data-turn="-15">\u21BA Turn left</button><span id="ezRotVal">0\u00B0</span><button type="button" data-turn="15">Turn right \u21BB</button></div>' +
+          '<p class="ez-rot-note" id="ezRotNote" hidden>Turning works on a poster with one map.</p>';
+        add(5, rot);
+        const help = document.createElement('p'); help.className = 'easy-help';
+        help.innerHTML = 'Questions? Email us at <a href="mailto:info@n98maps.com">info@n98maps.com</a>. A real person answers.';
+        panels[3].appendChild(help);
+      } else {
+        // 1 Place: zoeken + meteen de tekst
+        add(0, $('shopSlotSearch'), sayHead, captionSlot);
+        // 2 Colours
+        add(1, $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'));
+        // 3 Shape & layout
+        add(2, orientHead, $('shopOrient'), sub('Shape'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'));
+        // 4 Text
+        add(3, sub('Typeface'), $('shopSlotFont'), sub('Text size'), $('shopSlotTextSizes'));
+        // 5 Pins
+        add(4, $('shopSlotPins'), $('shopPinList'));
+        // 6 Size & frame: formaten, dan de lijst en de rest van de oude stap IV
+        add(5, sub('Size'), $('shopSizeGrid'), ...sizeRest);
+      }
       // pas tonen zodra de klant een plek heeft gekozen (of een ontwerp is geladen)
       sayHead.hidden = true; captionSlot.hidden = true;
       document.addEventListener('mapgen:place', () => { sayHead.hidden = false; captionSlot.hidden = false; });
-      // 2 Colours
-      add(1, $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'));
-      // 3 Shape & layout
-      const orientHead = sub('Orientation'); orientHead.classList.add('orient-head');
-      add(2, orientHead, $('shopOrient'), sub('Shape'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'));
-      // 4 Text
-      add(3, sub('Typeface'), $('shopSlotFont'), sub('Text size'), $('shopSlotTextSizes'));
-      // 5 Pins
-      add(4, $('shopSlotPins'), $('shopPinList'));
-      // 6 Size & frame: formaten, dan de lijst en de rest van de oude stap IV
-      add(5, sub('Size'), $('shopSizeGrid'));
-      const fhd = old[3].querySelector('.frame-head'); if (fhd) fhd.innerHTML = 'Frame <span class="optional">solid pine, ready to hang</span>';
-      [...old[3].children].forEach(c => { if (!c.matches('.step-eyebrow, .step-title, .step-lede, #shopSizeGrid, .orient-head')) panels[5].appendChild(c); });
-      if (EASY) {
-        const help = document.createElement('p'); help.className = 'easy-help';
-        help.innerHTML = 'Questions? Email us at <a href="mailto:info@n98maps.com">info@n98maps.com</a>. A real person answers.';
-        panels[5].appendChild(help);
-      }
       old.forEach(o => o.remove());
       const navEl = host.querySelector('.step-nav');
       panels.forEach(pn => host.insertBefore(pn, navEl));
@@ -355,7 +392,8 @@
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'step-tab' + (i === 0 ? ' active' : '');
         b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.dataset.step = String(i);
-        b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + n);
+        b.setAttribute('aria-label', EASY ? n : 'Step ' + (i + 1) + ': ' + n);
+        if (EASY) { b.innerHTML = '<svg class="ez-ico" viewBox="0 0 24 24" aria-hidden="true">' + EASY_ICONS[i] + '</svg><span class="step-tab-label">' + n + '</span>'; bar.insertBefore(b, ind); return; }
         b.innerHTML = '<span class="ux-dot"><svg class="ux-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4l2.6 2.6L12 5.4"/></svg><span class="ux-num">' + ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i] + '</span></span><span class="step-tab-label">' + n + '</span>';
         bar.insertBefore(b, ind);
       });
@@ -368,6 +406,7 @@
     const backBtn = $('stepBackBtn');
     const nextBtn = $('stepNextBtn');
     let step = 0;
+    let sizeSeen = false; // simple version: the first "Add to cart" shows the sizes first
 
     function goTo(i, focusPanel) {
       step = Math.max(0, Math.min(STEP_NAMES.length - 1, i));
@@ -385,7 +424,8 @@
       const last = step === STEP_NAMES.length - 1;
       nextBtn.hidden = last;
       if (!last) nextBtn.textContent = 'Next: ' + STEP_NAMES[step + 1];
-      if (last) updateSummary();
+      if (last || (EASY && step === 3)) updateSummary();
+      if (EASY && step === 3) sizeSeen = true;
       if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
       if (window.N98OnStep) window.N98OnStep(step);
       if (window.N98Sub && window.N98Sub.after) window.N98Sub.after(step);
@@ -400,7 +440,9 @@
         if (window.scrollY > top) { if (window.N98Compact) window.N98Compact.ignore(900); window.scrollTo({ top, behavior: 'smooth' }); }
       }
     }
+    window.N98GoTo = i => goTo(i, true);
     function stageOffset() {
+      if (EASY) return 0; // simple version: the map scrolls away with the page, the tab bar sticks
       const m = window.N98Compact && window.N98Compact.metrics();
       return window.innerWidth < 900 ? (m ? m.min : document.querySelector('.shop-stage').offsetHeight) : 0;
     }
@@ -482,6 +524,8 @@
       btn.type = 'button'; btn.className = 'frame-card' + (f.id === frameId ? ' active' : '');
       btn.dataset.frameId = f.id; btn.setAttribute('aria-pressed', f.id === frameId ? 'true' : 'false');
       btn.innerHTML = '<span class="frame-swatch" aria-hidden="true"></span><span class="frame-text"><span class="frame-name"></span><span class="frame-price"></span></span>';
+      // simple version: a drawn corner of the frame on a wall, like a photo
+      if (EASY) btn.insertAdjacentHTML('afterbegin', '<span class="ez-corner-tile" aria-hidden="true"><span class="ez-corner"></span></span>');
       const sw = btn.querySelector('.frame-swatch');
       if (f.swatch) sw.style.setProperty('--sw', f.swatch); else sw.classList.add('is-none');
       btn.querySelector('.frame-name').textContent = f.label;
@@ -721,7 +765,7 @@
       const a = document.activeElement;
       if (!force && M && vw === lastVw && a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|range|color|button|submit|date)$/.test(a.type)))) return;
       lastVh = vh; lastVw = vw;
-      if (!compactMq.matches) {
+      if (!compactMq.matches || EASY) { // simple version: the map stays in the page (big, scrolls away)
         M = null;
         hostSpacer.style.height = '0px';
         root.style.removeProperty('--stage-full'); root.style.removeProperty('--stage-min'); root.style.removeProperty('--panel-min');
@@ -1049,7 +1093,7 @@
     // Webshop: in stap I tot III leidt de knop onderin naar de volgende stap,
     // zodat niemand een half gepersonaliseerde kaart of het verkeerde formaat
     // in het mandje legt. Pas in stap IV wordt het 'Add to cart'.
-    function onLastStep() { return step === STEP_NAMES.length - 1; }
+    function onLastStep() { return EASY || step === STEP_NAMES.length - 1; } // simple version: free tabs
     function syncBuyBtn() {
       if (STUDIO || adding) return;
       const last = onLastStep();
@@ -1075,6 +1119,7 @@
     buyBtn.addEventListener('click', () => {
       if (STUDIO) { exportPrint(); return; }
       if (!onLastStep()) { const t = window.N98Sub ? window.N98Sub.next(step) : null; goTo(t != null ? t : step + 1, true); return; }
+      if (EASY && !sizeSeen) { goTo(3, true); toast('Choose your size and frame, then add to cart.'); return; }
       if (confirmBtn.disabled) { toast('Your map is still being drawn, one moment please.'); return; }
       if (adding) return;
       confirmBtn.click(); // location.js: bouwt ontwerp-samenvatting + preview en stuurt die naar Shopify
@@ -1201,6 +1246,24 @@
       window.N98OnStep(step);
     }
     if (UX2) uxTwoLate();
+    // Simple version, Advanced: turn the map (also on the print, see location.js rotDeg)
+    if (EASY) (function easyRotate() {
+      const A = window.LocationApp, r = $('ezRot'), val = $('ezRotVal'), note = $('ezRotNote'), box = $('easyRotate');
+      if (!r || !A || !A.setRotation) return;
+      const show = d => { r.value = d; val.textContent = d + '\u00B0'; };
+      const set = d => { d = Math.max(-180, Math.min(180, Math.round(d))); A.setRotation(d); show(d); };
+      r.addEventListener('input', () => set(+r.value));
+      $('ezRotReset').addEventListener('click', () => set(0));
+      box.addEventListener('click', e => { const b = e.target.closest('[data-turn]'); if (b && !b.disabled) set((A.getRotation() || 0) + +b.dataset.turn); });
+      const sync = () => {
+        const ok = A.canRotate();
+        box.querySelectorAll('input, button').forEach(x => { x.disabled = !ok; });
+        note.hidden = ok; box.classList.toggle('is-off', !ok);
+        show(A.getRotation() || 0);
+      };
+      tabs.forEach(t => t.addEventListener('click', () => setTimeout(sync, 0)));
+      sync();
+    })();
     // ---- Cadeaus (test): gelegenheden + tekstsuggesties ----
     // #occasion=wedding (vanaf de homepage) zet woorden, pin, palet en vorm
     // klaar; zodra de klant een plek kiest, komen de woorden erop. De pin

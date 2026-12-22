@@ -766,3 +766,83 @@ html.easy .buy-note { font-size: 14px; }
 html.easy .ux-back { font-size: 15px; }
 html.easy .easy-help { margin: 22px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
 html.easy .easy-help a { color: var(--ink); }
+
+/* ===== Simple version, new look (Dec 2026, after Mapiful): a big map in the page, a black icon tab
+   bar (Map · Labels · Style · Size · Icons · Advanced), free tabs and "Add to cart" always below. ===== */
+@media (max-width: 899px) {
+  html.easy .shop-stage { position: relative; transform: none !important; height: min(76svh, 132vw) !important; }
+  html.easy .shop-panel { margin-top: 0; min-height: 0; }
+  html.easy .steps { top: 0; }
+}
+html.easy .ux2 .steps, html.easy.ux2 .steps {
+  position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0; padding: 0; background: #151515; border: 0;
+}
+html.easy .ux-stepper-head { display: none; }
+html.easy.ux2 .step-tab {
+  position: relative; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 76px; padding: 10px 0 10px; color: rgba(255, 255, 255, 0.5); background: transparent; border: 0;
+}
+html.easy.ux2 .step-tab::before { display: none !important; }
+html.easy.ux2 .step-tab::after {
+  content: ''; position: absolute; left: 20%; bottom: 0; height: 3px; width: 0; background: #fff;
+  transition: width 0.5s var(--ease);
+}
+/* Map tab with two or three maps: the line fills map by map (multi.js sets --ez-fill) */
+html.easy.ux2 .step-tab.active::after { width: calc(0.6 * var(--ez-fill, 100%)); }
+html.easy.ux2 .step-tab.active { color: #fff; }
+html.easy .ez-ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+html.easy.ux2 .step-tab .step-tab-label {
+  font-family: var(--sans, system-ui); font-size: 11.5px; letter-spacing: 0.01em; text-transform: none; color: inherit !important;
+}
+html.easy .ux-back { display: none !important; }
+html.easy .step-panel { padding-top: 26px; }
+html.easy .step-title { font-size: 34px; }
+html.easy .step-lede { font-size: 17px; margin-bottom: 6px; }
+
+/* rotate (Advanced) */
+.ez-rot { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.ez-rot-row { display: flex; align-items: center; gap: 16px; }
+.ez-rot-row input[type=range] { flex: 1 1 auto; min-width: 0; height: 36px; accent-color: var(--accent); }
+.ez-rot-reset { flex: none; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink-2); text-decoration: underline; cursor: pointer; padding: 8px 0; }
+.ez-rot-steps { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.ez-rot-steps button { min-height: 56px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
+#ezRotVal { min-width: 56px; text-align: center; font-family: var(--mono); font-size: 16px; color: var(--ink); }
+.ez-rot.is-off { opacity: 0.45; }
+.ez-rot-note { margin: 0; font-size: 16px; color: var(--ink-2); }
+
+/* frames: a drawn corner of each frame on a wall */
+html.easy .frame-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+html.easy .frame-card, html.easy .frame-card:first-child { grid-column: auto; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0 0 10px; text-align: center; }
+html.easy .frame-card .frame-swatch { display: none; }
+html.easy .frame-card .frame-text, html.easy .frame-card:first-child .frame-text { flex-direction: column; align-items: center; padding: 0 4px; }
+html.easy .frame-name { font-size: 16px; white-space: normal; line-height: 1.15; }
+html.easy .frame-price { font-size: 14px; }
+.ez-corner-tile { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(145deg, #f1eee9, #dedad3); }
+.ez-corner {
+  position: absolute; left: 30%; top: 30%; right: -12%; bottom: -12%; background: #fbfaf7;
+  box-shadow: 8px 10px 16px rgba(30, 24, 16, 0.22), inset 3px 3px 6px rgba(30, 24, 16, 0.14);
+}
+.ez-corner::before, .ez-corner::after { content: ''; position: absolute; left: -16px; top: -16px; }
+.ez-corner::before { right: 0; height: 16px; clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%); background: var(--fr-top); }
+.ez-corner::after { bottom: 0; width: 16px; clip-path: polygon(0 0, 100% 16px, 100% 100%, 0 100%); background: var(--fr-side); }
+.frame-card[data-frame-id="none"] .ez-corner { left: 26%; top: 26%; box-shadow: 4px 6px 12px rgba(30, 24, 16, 0.2); }
+.frame-card[data-frame-id="none"] .ez-corner::before, .frame-card[data-frame-id="none"] .ez-corner::after { display: none; }
+.frame-card[data-frame-id="black"] { --fr-top: linear-gradient(#3a3734, #1e1d1b); --fr-side: linear-gradient(90deg, #2a2826, #141312); }
+.frame-card[data-frame-id="white"] { --fr-top: linear-gradient(#ffffff, #ebe8e2); --fr-side: linear-gradient(90deg, #f3f1ec, #dcd8d0); }
+.frame-card[data-frame-id="natural"] {
+  --fr-top: repeating-linear-gradient(180deg, #d9bf98 0 2px, #c9a87c 2px 5px, #d2b48a 5px 6px, #bf9c6e 6px 8px);
+  --fr-side: repeating-linear-gradient(90deg, #cfb187 0 2px, #bf9c6e 2px 5px, #c9a87c 5px 6px, #b28f62 6px 8px);
+}
+.frame-card[data-frame-id="darkwood"] {
+  --fr-top: repeating-linear-gradient(180deg, #6b4c35 0 2px, #5b3f2c 2px 5px, #654631 5px 6px, #4c3424 6px 8px);
+  --fr-side: repeating-linear-gradient(90deg, #5f432f 0 2px, #4e3626 2px 5px, #573c2a 5px 6px, #412c1e 6px 8px);
+}
+html.easy .size-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.easy .size-card { padding: 12px 14px; }
+html.easy .size-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 0; }
+html.easy .size-shape { display: none; }
+html.easy .size-text { width: 100%; }
+html.easy .size-meta { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 6px; }
+html.easy .size-in { font-size: 12px; white-space: nowrap; }
+html.easy .ez-colhead { margin-top: 26px; }

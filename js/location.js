@@ -196,6 +196,7 @@ window.LocationApp = (() => {
     scale: 0, // px per graad breedtegraad ("zoom") — gezet in init()
     ratioId: 'in10x12', ratio: { w: 5, h: 6 },
     landscape: false, // liggend: dezelfde Gelato-maat, breedte en hoogte omgedraaid
+    rotation: 0, // degrees, clockwise (single-map posters only; see rotDeg)
     layoutId: 'fade', maskId: 'none', pinIconId: 'basic', pinScale: 1,
     mapPaletteId: MAP_PALETTES[0].id,
     captionFontId: CAPTION_FONT_PRESETS[0].id,
@@ -447,7 +448,8 @@ window.LocationApp = (() => {
       return [m.offsetX + (lon - bounds.west) * m.lonScale * m.scale, m.offsetY + (bounds.north - lat) * m.scale];
     }
     const cosLat = Math.cos((state.center.lat * Math.PI) / 180) || 0.0001;
-    return [(lon - bounds.west) * state.scale * cosLat, (bounds.north - lat) * state.scale];
+    const x = (lon - bounds.west) * state.scale * cosLat, y = (bounds.north - lat) * state.scale;
+    return rotDeg() ? rotPt(x, y, rotDeg()) : [x, y];
   }
   function inverseProject(x, y) {
     const bounds = effectiveBounds();
@@ -457,7 +459,32 @@ window.LocationApp = (() => {
       return { lat: bounds.north - (y - m.offsetY) / m.scale, lon: bounds.west + (x - m.offsetX) / (m.lonScale * m.scale) };
     }
     const cosLat = Math.cos((state.center.lat * Math.PI) / 180) || 0.0001;
+    if (rotDeg()) [x, y] = rotPt(x, y, -rotDeg());
     return { lat: bounds.north - y / state.scale, lon: bounds.west + x / (state.scale * cosLat) };
+  }
+  // Turned map (Advanced): only for a single map that is not isolated. MapRender turns the map
+  // around the middle of the map area by the same angle (opts.rotate).
+  function rotDeg() { return (!multi && !isolating() && state.rotation) ? state.rotation : 0; }
+  function rotPt(x, y, deg) {
+    const cx = VW() / 2, cy = mapAreaHeight(VH()) / 2;
+    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - cx, dy = y - cy;
+    return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+  }
+  // a drag on the screen, turned back to the direction on the unturned map
+  function unrotDelta(dx, dy) {
+    const deg = rotDeg(); if (!deg) return [dx, dy];
+    const a = -deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return [dx * c - dy * s, dx * s + dy * c];
+  }
+  // the area a turned map shows: the box around the turned view (for fetching map data)
+  function coverBounds(b) {
+    const deg = rotDeg(); if (!deg) return b;
+    const a = deg * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a));
+    const cosLat = Math.cos((state.center.lat * Math.PI) / 180) || 0.0001;
+    const W = (b.east - b.west) * cosLat, H = b.north - b.south;
+    const W2 = W * c + H * s, H2 = W * s + H * c;
+    const lat = (b.north + b.south) / 2, lon = (b.east + b.west) / 2;
+    return { north: lat + H2 / 2, south: lat - H2 / 2, east: lon + W2 / cosLat / 2, west: lon - W2 / cosLat / 2 };
   }
   // minScale was 55 (uitgezoomd tot "een groot land/regio") totdat
   // scaleForBounds ook een heel land/continent op het canvas moest passen —
@@ -546,7 +573,7 @@ window.LocationApp = (() => {
 
   async function maybeFetch() {
     if (state.fetching) { scheduleFetch(200); return; }
-    const bounds = effectiveBounds();
+    const bounds = coverBounds(effectiveBounds());
     const tier = MapGeo.classifyAreaTier(bounds);
     const haveEnough = state.fetchedBounds && state.fetchedTier === tier && boundsContain(state.fetchedBounds, bounds);
     if (haveEnough) return;
@@ -641,6 +668,7 @@ window.LocationApp = (() => {
       layout: state.layoutId, mask: state.maskId, matColor: maskColorInput.value,
       captionTextColor: captionColorOverrideCheck.checked ? captionColorInput.value : null,
       pins: state.pins, pinColor: pinColorInput.value, pinIcon: state.pinIconId, pinScale: state.pinScale,
+      rotate: rotDeg(),
       caption: {
         showPlace: state.showPlace, showRegion: state.showRegion, showCountry: state.showCountry, showCoords: state.showCoords,
         place: placeNameInput.value.trim() || pc.place,
@@ -1051,7 +1079,8 @@ window.LocationApp = (() => {
       if (drag.pinIdx >= 0) { if (drag.moved) dragPin(pt); return; }
       if (!panLocked()) {
         const cosLat = Math.cos((drag.center.lat * Math.PI) / 180) || 0.0001;
-        state.center = { lat: drag.center.lat + dy / state.scale, lon: drag.center.lon - dx / (state.scale * cosLat) };
+        const [ux, uy] = unrotDelta(dx, dy);
+        state.center = { lat: drag.center.lat + uy / state.scale, lon: drag.center.lon - ux / (state.scale * cosLat) };
         requestRender();
         scheduleFetch();
       }
@@ -1096,7 +1125,8 @@ window.LocationApp = (() => {
         if (window.N98MapLocked === true) return; // vaste kaart: de vinger scrolt de pagina
         if (!panLocked()) {
           const cosLat = Math.cos((drag.center.lat * Math.PI) / 180) || 0.0001;
-          state.center = { lat: drag.center.lat + dy / state.scale, lon: drag.center.lon - dx / (state.scale * cosLat) };
+          const [ux, uy] = unrotDelta(dx, dy);
+          state.center = { lat: drag.center.lat + uy / state.scale, lon: drag.center.lon - ux / (state.scale * cosLat) };
           requestRender();
           scheduleFetch();
         }
@@ -1670,6 +1700,7 @@ window.LocationApp = (() => {
       scale: state.scale,
       ratioId: state.ratioId,
       ...(state.landscape ? { orientation: 'landscape' } : {}),
+      ...(rotDeg() ? { rotation: rotDeg() } : {}),
       palette: state.mapPaletteId,
       layout: state.layoutId,
       mask: state.maskId,
@@ -1694,6 +1725,7 @@ window.LocationApp = (() => {
     if (d.v !== DESIGN_STATE_VERSION) throw new Error('Unknown design version');
     // formaat eerst: dat bepaalt de canvasgrootte (en dus de uitsnede)
     state.landscape = d.orientation === 'landscape';
+    state.rotation = Math.max(-180, Math.min(180, +d.rotation || 0));
     if (d.ratioId && [...ratioTabs.options].some(o => o.value === d.ratioId)) {
       ratioTabs.value = d.ratioId;
       selectRatio(d.ratioId);
@@ -2202,6 +2234,10 @@ window.LocationApp = (() => {
       setSubtitle: s => { if (multi) { multi.subtitle = String(s || '').slice(0, 60); requestRender(); } },
       setCoords: on => { if (multi) { multi.coords = !!on; requestRender(); multiChanged(); } },
     },
+    // Advanced: turn the map (degrees, -180..180). Single-map posters only (canRotate).
+    setRotation: deg => { state.rotation = Math.max(-180, Math.min(180, Math.round(+deg || 0))); requestRender(); scheduleFetch(120); },
+    getRotation: () => state.rotation,
+    canRotate: () => !multi && !isolating(),
     renderPrintFile: scale => renderPrintBlob(scale),
     applyDesign: d => applyDesignState(d),
     setOrientation: on => setOrientation(on),

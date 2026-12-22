@@ -46,6 +46,8 @@
     log('open');
     // step changes: watch which panel is visible
     var current = -1;
+    // the size step (the last step, or the panel marked data-role="size" in the simple version)
+    function sizeIdx() { var p = document.querySelector('.step-panel[data-roles~="size"]'); return p ? +p.dataset.panel : panels.length - 1; }
     function onStep() {
       var vis = document.querySelector('.step-panel[data-panel]:not([hidden])');
       var st = vis ? +vis.dataset.panel : -1;
@@ -59,7 +61,7 @@
     document.addEventListener('mapgen:place', function () { log('place'); });
     var buy = document.getElementById('buyBtn');
     if (buy) buy.addEventListener('click', function () {
-      if (current === panels.length - 1) log('buy', current);
+      if (current === sizeIdx()) log('buy', current);
     });
 
     if (STUDIO) return; // the Studio exports print files: no wall view, hints or warnings there
@@ -80,10 +82,10 @@
     // ---------- 2. "On the wall" in the last step ----------
     var userPickedStudio = false;
     [].forEach.call(document.querySelectorAll('.view-btn'), function (b) {
-      b.addEventListener('click', function (e) { if (e.isTrusted && current === panels.length - 1) userPickedStudio = b.dataset.view === 'studio'; });
+      b.addEventListener('click', function (e) { if (e.isTrusted && current === sizeIdx()) userPickedStudio = b.dataset.view === 'studio'; });
     });
     function stepChanged(st) {
-      if (st === panels.length - 1 && !userPickedStudio) {
+      if (st === sizeIdx() && !userPickedStudio) {
         var room = document.querySelector('.view-btn[data-view="room"]');
         if (room && !room.classList.contains('active')) room.click();
       }
@@ -175,7 +177,7 @@
         var msg = MSG_SMALL;
         if (warn.dataset.msg !== msg) { warn.dataset.msg = msg; warn.textContent = T(msg); }
         // only in the last step (size): earlier it gets in the way while people are still choosing
-        warn.hidden = !small || current !== panels.length - 1;
+        warn.hidden = !small || current !== sizeIdx();
       } catch (e) { warn.hidden = true; }
     }
     setInterval(checkPrint, 700);
