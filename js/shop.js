@@ -209,10 +209,56 @@
         if (solidGrid) solidGrid.hidden = EASY || !showSolid;
         if (solidHead) solidHead.hidden = cat !== 'all';
       }
+      // Simple version: the row of colours goes round and round. Copies of the whole row sit before
+      // and after it (a tap on a copy taps the real card); once the row stops moving it jumps by
+      // exactly one row length back to the middle, which looks the same, so there is never an end.
+      let loop = null;
+      if (EASY) loop = (function () {
+        const COPIES = 3; // on each side
+        const originals = [...grid.children];
+        const copy = () => originals.map(o => {
+          const c = o.cloneNode(true);
+          c.classList.add('ez-clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
+          c.addEventListener('click', () => o.click());
+          return c;
+        });
+        for (let i = 0; i < COPIES; i++) {
+          const before = document.createDocumentFragment(); copy().forEach(c => before.appendChild(c));
+          grid.insertBefore(before, grid.firstChild);
+          const after = document.createDocumentFragment(); copy().forEach(c => after.appendChild(c));
+          grid.appendChild(after);
+        }
+        const firstVisible = from => { for (let i = from; i < from + originals.length; i++) if (!grid.children[i].hidden) return grid.children[i]; return null; };
+        // start of the middle row and the length of one row (only the colours of the chosen group count)
+        function metrics() {
+          const n = originals.length, a = firstVisible(COPIES * n), b = firstVisible((COPIES + 1) * n);
+          if (!a || !b) return null;
+          const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), rg = grid.getBoundingClientRect();
+          return { start: ra.left - rg.left + grid.scrollLeft - (parseFloat(getComputedStyle(grid).paddingLeft) || 0), len: rb.left - ra.left };
+        }
+        function recenter() {
+          const m = metrics(); if (!m || m.len <= 0) return;
+          let x = (grid.scrollLeft - m.start) % m.len; if (x < 0) x += m.len;
+          const want = m.start + x;
+          if (Math.abs(want - grid.scrollLeft) > 1) grid.scrollLeft = want;
+        }
+        let idle = 0;
+        grid.addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(recenter, 160); }, { passive: true });
+        let placed = false;
+        const api = {
+          home() { const m = metrics(); if (m && m.len > 0) { grid.scrollLeft = m.start; placed = true; } },
+          // when the Style tab opens: start at the middle row (once; later keep where you were)
+          show() { if (!placed) api.home(); else recenter(); },
+          recenter
+        };
+        window.N98PaletteLoop = api;
+        return api;
+      })();
       bar.addEventListener('click', e => {
         const b = e.target.closest('.palette-cat');
         if (!b) return;
         show(b.dataset.cat);
+        if (loop) loop.home();
         b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
       });
       show('all');
@@ -427,6 +473,7 @@
       if (!last) nextBtn.textContent = 'Next: ' + STEP_NAMES[step + 1];
       if (last || (EASY && step === 3)) updateSummary();
       if (EASY && step === 3) sizeSeen = true;
+      if (EASY && step === 2 && window.N98PaletteLoop) requestAnimationFrame(() => window.N98PaletteLoop.show());
       if (window.N98SyncBuyBtn) window.N98SyncBuyBtn();
       if (window.N98OnStep) window.N98OnStep(step);
       if (window.N98Sub && window.N98Sub.after) window.N98Sub.after(step);

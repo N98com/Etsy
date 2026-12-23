@@ -152,8 +152,10 @@
     }
     // 6. studio picks on the palette cards
     ['midnight-copper', 'bordeaux-gold', 'parchment-sepia'].forEach(function (id) {
-      var card = document.querySelector('.map-palette-card[data-palette-id="' + id + '"]');
-      if (card && !card.querySelector('.b-badge')) { var b = document.createElement('span'); b.className = 'b-badge'; b.textContent = t.pick; card.appendChild(b); }
+      // every copy of the card (the simple version repeats the row of colours)
+      [].forEach.call(document.querySelectorAll('.map-palette-card[data-palette-id="' + id + '"]'), function (card) {
+        if (!card.querySelector('.b-badge')) { var b = document.createElement('span'); b.className = 'b-badge'; b.textContent = t.pick; card.appendChild(b); }
+      });
     });
     // 2. delivery estimate in the buy bar
     var bar = document.querySelector('.buy-bar');
@@ -203,8 +205,9 @@
       var bar2 = document.querySelector('.buy-bar');
       if (eta && bar2 && !bar2.contains(eta)) bar2.insertBefore(eta, bar2.querySelector('.buy-row'));
       ['midnight-copper', 'bordeaux-gold', 'parchment-sepia'].forEach(function (id) {
-        var card = document.querySelector('.map-palette-card[data-palette-id="' + id + '"]');
-        if (card && !card.querySelector('.b-badge')) { var b = document.createElement('span'); b.className = 'b-badge'; b.textContent = t.pick; card.appendChild(b); }
+        [].forEach.call(document.querySelectorAll('.map-palette-card[data-palette-id="' + id + '"]'), function (card) {
+          if (!card.querySelector('.b-badge')) { var b = document.createElement('span'); b.className = 'b-badge'; b.textContent = t.pick; card.appendChild(b); }
+        });
       });
     }
     var n = 0, iv = setInterval(function () { ensure(); if (++n > 60) clearInterval(iv); }, 1000);

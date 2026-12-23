@@ -851,7 +851,7 @@ html.easy .step-panel[data-roles~="colours"] > .step-title, html.easy .step-pane
 html.easy .step-panel[data-roles~="colours"] .map-palette-grid {
   display: grid; grid-auto-flow: column; grid-template-rows: auto; grid-template-columns: none; grid-auto-columns: 92px;
   gap: 14px 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
-  margin: 0 -22px; padding: 4px 22px 12px; scrollbar-width: none;
+  margin: 0 -22px; padding: 4px 22px 12px; scroll-padding-inline: 22px; scrollbar-width: none;
 }
 html.easy .step-panel[data-roles~="colours"] .map-palette-grid::-webkit-scrollbar { display: none; }
 html.easy .step-panel[data-roles~="colours"] .map-palette-card { scroll-snap-align: start; }
@@ -862,5 +862,5 @@ html.easy .step-panel[data-roles~="colours"] .map-palette-name {
 html.easy .step-panel[data-roles~="colours"] .palette-cats { padding-bottom: 12px; }
 html.easy .ez-shapehead { margin-top: 26px; }
 @media (min-width: 900px) {
-  html.easy .step-panel[data-roles~="colours"] .map-palette-grid { margin: 0 -44px; padding: 4px 44px 12px; }
+  html.easy .step-panel[data-roles~="colours"] .map-palette-grid { margin: 0 -44px; padding: 4px 44px 12px; scroll-padding-inline: 44px; }
 }
