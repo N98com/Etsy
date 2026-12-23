@@ -216,11 +216,9 @@
       if (EASY) loop = (function () {
         const COPIES = 3; // on each side
         const originals = [...grid.children];
-        // every colour gets a fixed number in Roman numerals (I, II, III ...), small at the bottom left
-        const roman = n => [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]
-          .reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
+        // every colour gets a fixed number (1, 2, 3 ...), small at the bottom left
         originals.forEach((o, i) => {
-          const r = document.createElement('span'); r.className = 'ez-rn'; r.textContent = roman(i + 1); r.setAttribute('aria-hidden', 'true');
+          const r = document.createElement('span'); r.className = 'ez-rn'; r.textContent = String(i + 1); r.setAttribute('aria-hidden', 'true');
           o.appendChild(r);
         });
         const copy = () => originals.map(o => {
