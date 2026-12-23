@@ -71,6 +71,7 @@
       pill.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg><span></span>';
       pill.querySelector('span').textContent = t.search;
       pill.addEventListener('click', function () {
+        if (step !== 0 && window.N98GoTo) window.N98GoTo(0); // simple version: the search sits in the Map tab
         input.scrollIntoView({ block: 'center', behavior: 'smooth' });
         setTimeout(function () { input.focus(); }, 350);
       });
@@ -173,7 +174,10 @@
     document.addEventListener('focusout', function () { setTimeout(searchBar, 350); });
     function searchBar() {
       if (editing()) return;
-      var on = !!pill && step === 0 && (window.scrollY || document.documentElement.scrollTop || 0) < 12;
+      // simple version: the map scrolls with the page, so the search bar simply stays on it; switching
+      // it on and off while scrolling made the whole page jump
+      var easy = document.documentElement.classList.contains('easy');
+      var on = !!pill && (easy || (step === 0 && (window.scrollY || document.documentElement.scrollTop || 0) < 12));
       if (document.documentElement.classList.contains('b-has-search') !== on) {
         document.documentElement.classList.toggle('b-has-search', on);
         window.dispatchEvent(new Event('resize'));
