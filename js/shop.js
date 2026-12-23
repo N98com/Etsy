@@ -687,7 +687,10 @@
       if (b) setOrient(b.dataset.orient === 'landscape');
     });
     function selectSize(id) {
-      if (ratioSelect.value !== id) {
+      // a size that no longer exists (old designs said in10x12 while the shop showed 20×25): the opening size
+      if (!sizeOptions.some(o => o.value === id)) id = PRICES[DEFAULT_SIZE] ? DEFAULT_SIZE : sizeOptions[0].value;
+      const st = window.LocationApp && window.LocationApp.getDesignState ? window.LocationApp.getDesignState() : null;
+      if (ratioSelect.value !== id || (st && st.ratioId !== id)) {
         ratioSelect.value = id;
         ratioSelect.dispatchEvent(new Event('change'));
       }

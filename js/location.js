@@ -194,7 +194,7 @@ window.LocationApp = (() => {
   const state = {
     center: { lat: 52.3676, lon: 4.9041 },
     scale: 0, // px per graad breedtegraad ("zoom") — gezet in init()
-    ratioId: 'in10x12', ratio: { w: 5, h: 6 },
+    ratioId: 'in8x10', ratio: { w: 4, h: 5 }, // 20×25 cm, the shop's opening size (a 10×12 size no longer exists)
     landscape: false, // liggend: dezelfde Gelato-maat, breedte en hoogte omgedraaid
     rotation: 0, // degrees, clockwise (single-map posters only; see rotDeg)
     layoutId: 'fade', maskId: 'none', pinIconId: 'basic', pinScale: 1,
