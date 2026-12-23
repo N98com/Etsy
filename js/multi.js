@@ -384,12 +384,44 @@
       }
       M.onFocus(focusView);
       M.onChange(focusView);
+      // ---- lock: with one map the customer can fix the map so a finger only scrolls the page ----
+      var userLocked = false, lastSt = 0;
+      var LOCK_OPEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"></rect><path d="M8 11V7.5a4 4 0 017.6-1.7"></path></svg>';
+      var LOCK_SHUT = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"></rect><path d="M8 11V7.5a4 4 0 018 0V11"></path></svg>';
+      var lockBtn = document.createElement('button');
+      lockBtn.type = 'button'; lockBtn.className = 'stage-zoom stage-lock';
+      var zoomBtn = document.getElementById('stageZoomBtn');
+      if (zoomBtn) zoomBtn.parentNode.insertBefore(lockBtn, zoomBtn.nextSibling);
+      lockBtn.addEventListener('click', function () {
+        userLocked = !userLocked;
+        window.N98OnStep(lastSt);
+      });
+      function applyLock() {
+        var one = M.info().count === 1;
+        if (!one) userLocked = false;
+        lockBtn.hidden = !one;
+        root.classList.toggle('ez-nolock', !one);
+        lockBtn.innerHTML = userLocked ? LOCK_SHUT : LOCK_OPEN;
+        lockBtn.classList.toggle('is-on', userLocked);
+        lockBtn.setAttribute('aria-pressed', userLocked ? 'true' : 'false');
+        lockBtn.setAttribute('aria-label', userLocked ? 'Unlock the map' : 'Lock the map');
+        lockBtn.title = lockBtn.getAttribute('aria-label');
+        if (userLocked) {
+          window.N98MapLocked = true;
+          root.classList.add('map-locked');
+          if (hint && lastSt < 4 && !document.querySelector('.shop-stage.is-room')) hint.textContent = 'Map locked · Tap the lock to move it again';
+        }
+      }
       var prevStep = window.N98OnStep;
       window.N98OnStep = function (st) {
+        lastSt = st;
         if (prevStep) prevStep(st);
         if (st === 3) M.setFocus(false); // Size: the whole poster
         focusView();
+        applyLock();
       };
+      M.onChange(function () { var was = userLocked; applyLock(); if (was && !userLocked) window.N98OnStep(lastSt); });
+      applyLock();
       document.querySelectorAll('.view-btn').forEach(function (b) {
         b.addEventListener('click', function () { if (b.dataset.view === 'room') M.setFocus(false); });
       });

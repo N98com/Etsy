@@ -925,3 +925,16 @@ html.easy #stageZoomBtn { display: none !important; }
   html.easy .stage-undo { left: 18px; right: auto; top: 2px; }
   html.easy .shop-stage:not(.is-full) .stage-views { top: 70px; }
 }
+@media (max-width: 899px) {
+  html.easy .stage-lock {
+    position: absolute; left: 18px; right: auto; top: 2px; z-index: 6;
+    width: 44px; height: 44px; min-width: 0; padding: 0; border: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(78, 76, 72, 0.72); color: #fff;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  }
+  html.easy .stage-lock.is-on { background: var(--ink); color: var(--paper); }
+  html.easy .stage-lock[hidden], html.easy .shop-stage.is-full .stage-lock, html.easy .shop-stage.is-room .stage-lock { display: none; }
+  html.easy:not(.ez-nolock) .stage-undo { top: 56px; }
+}
+@media (min-width: 900px) { html.easy .stage-lock { position: absolute; left: 2px; top: 56px; } }
