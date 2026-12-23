@@ -370,8 +370,12 @@
           fbar.querySelector('.ez-num').textContent = info.active + 1;
           fbar.querySelector('.ez-focus-name').textContent = pl;
         }
-        if (hint && !window.N98MapLocked && !document.querySelector('.shop-stage.is-room')) {
-          hint.textContent = on ? 'Drag to move · Pinch or scroll to zoom' : info.count > 1 ? 'Tap a map to make it bigger' : 'Drag to move · Pinch or scroll to zoom';
+        if (hint && !document.querySelector('.shop-stage.is-room')) {
+          if (window.N98TapPlaces) { // pins step
+            if (info.count > 1) hint.textContent = on ? 'Tap the map to place a pin' : 'Tap a map to make it bigger, then place your pin';
+          } else if (!window.N98MapLocked) {
+            hint.textContent = on ? 'Drag to move · Pinch or scroll to zoom' : info.count > 1 ? 'Tap a map to make it bigger' : 'Drag to move · Pinch or scroll to zoom';
+          }
         }
       }
       M.onFocus(focusView);

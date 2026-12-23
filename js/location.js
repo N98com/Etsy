@@ -722,6 +722,11 @@ window.LocationApp = (() => {
     const w = r.w * focusK, h = r.h * focusK;
     return { x: (canvas.width - w) / 2, y: (canvas.height - h) / 2, w, h, circle: multiMask() === 'circle' };
   }
+  function inFocusWindow(pt) {
+    const f = focusWindow();
+    if (f.circle) { const r = Math.min(f.w, f.h) / 2; return Math.hypot(pt.x - (f.x + f.w / 2), pt.y - (f.y + f.h / 2)) <= r; }
+    return pt.x >= f.x && pt.x <= f.x + f.w && pt.y >= f.y && pt.y <= f.y + f.h;
+  }
   function focusPrintBounds() {
     const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
     return panelBounds(state.center, realScale(), r.w, r.h);
@@ -1024,6 +1029,7 @@ window.LocationApp = (() => {
     if (pt.y > mapAreaHeight(VH()) || (multi && (pt.x < 0 || pt.y < 0 || pt.x > VW()))) return; // klik in de mat: negeren
     const hitIdx = pinAt(pt);
     if (hitIdx >= 0 && !state.addingPin) { selectPin(hitIdx); return; }
+    if (multi && mFocus && !inFocusWindow(pt)) return; // the dimmed part is not on the print: no pin there
     // shop "Pins" step (N98TapPlaces): a tap on an empty spot always places a pin, no mode needed
     if (!state.addingPin && !window.N98TapPlaces) { if (state.selectedPin != null) selectPin(null); return; }
     const { lat, lon } = inverseProject(pt.x, pt.y);
@@ -1117,21 +1123,24 @@ window.LocationApp = (() => {
       const d = drag; drag = null;
       if (!d) return;
       if (d.pinIdx >= 0) { if (d.moved) selectPin(d.pinIdx); else handleCanvasClick(pt); return; }
-      if (!d.moved) handleCanvasClick(pt);
+      if (!d.moved && Date.now() > noClickUntil) handleCanvasClick(pt);
     }
 
     // simple designer (N98TapFocus): a short tap on a map of a two or three map poster shows it
     // large (setFocus). Not on a pin, and not while a tap places a pin.
     let tapStart = null;
+    let noClickUntil = 0;
     canvas.addEventListener('pointerdown', e => {
       tapStart = multi && !mFocus && window.N98TapFocus === true ? { x: e.clientX, y: e.clientY, t: Date.now() } : null;
     });
     canvas.addEventListener('pointerup', e => {
       const t = tapStart; tapStart = null;
-      if (!t || !multi || mFocus || state.addingPin || window.N98TapPlaces) return;
+      if (!t || !multi || mFocus || state.addingPin) return;
       if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 8 || Date.now() - t.t > 600) return;
       const pt = canvasPoint(e);
       if (!inView(pt) || pinAt(pt) >= 0) return;
+      // in the pins step this tap only enlarges the map; the next tap places the pin
+      noClickUntil = Date.now() + 700;
       setFocus(true);
     });
     canvas.addEventListener('mousedown', e => {
