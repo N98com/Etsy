@@ -614,7 +614,9 @@ window.LocationApp = (() => {
     // versie laten zien, die de volledige kaart daarna vervangt. Niet bij een kleine verschuiving
     // binnen wat er al staat: daar blijft de scherpe kaart gewoon staan tot het nieuwe stuk er is.
     const token = ++fetchToken;
-    const fresh = !state.fetchedBounds || state.fetchedTier !== tier || !boundsIntersect(state.fetchedBounds, bounds);
+    // alleen als er nog niets bruikbaars in beeld staat: bij in- of uitzoomen blijft de kaart met alle
+    // details staan tot de nieuwe volledige kaart er is (een grove tussenversie liet details verdwijnen)
+    const fresh = !state.fetchedBounds || !state.streets || !state.streets.length || !boundsIntersect(state.fetchedBounds, bounds);
     const pz = PREVIEW_OK && fresh && !state.mw2Style && !fixedBounds && ProtomapsFetch.previewZoom ? ProtomapsFetch.previewZoom(padded, tier) : null;
     if (pz != null) {
       ProtomapsFetch.fetchStreets(padded, tier, styleHint, pz).then(s => {
