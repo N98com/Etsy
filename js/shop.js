@@ -1246,6 +1246,24 @@
       window.N98OnStep(step);
     }
     if (UX2) uxTwoLate();
+    // Simple version on a phone: the map fills the screen above the tab bar and the buy bar, so on
+    // opening both bars sit right under the map and nothing overlaps (like Mapiful). Measured once per
+    // width: the phone's address bar sliding in and out must not make the map jump.
+    if (EASY) (function easyFit() {
+      const stage = document.querySelector('.shop-stage'), bar = document.querySelector('.steps'), buy = document.querySelector('.buy-bar');
+      let lastW = 0;
+      function fit(force) {
+        if (window.innerWidth >= 900) { stage.style.removeProperty('--ez-stage-h'); lastW = 0; return; }
+        if (!force && window.innerWidth === lastW) return;
+        lastW = window.innerWidth;
+        const top = stage.getBoundingClientRect().top + window.scrollY;
+        const h = window.innerHeight - top - bar.offsetHeight - (buy ? buy.offsetHeight : 0);
+        stage.style.setProperty('--ez-stage-h', Math.max(420, Math.round(h)) + 'px');
+      }
+      window.addEventListener('resize', () => fit(false));
+      window.addEventListener('orientationchange', () => setTimeout(() => fit(true), 300));
+      fit(true); setTimeout(() => fit(true), 600); // again once the delivery line under the buy button is there
+    })();
     // Simple version, Advanced: turn the map (also on the print, see location.js rotDeg)
     if (EASY) (function easyRotate() {
       const A = window.LocationApp, r = $('ezRot'), val = $('ezRotVal'), note = $('ezRotNote'), box = $('easyRotate');

@@ -770,12 +770,12 @@ html.easy .easy-help a { color: var(--ink); }
 /* ===== Simple version, new look (Dec 2026, after Mapiful): a big map in the page, a black icon tab
    bar (Map · Labels · Style · Size · Icons · Advanced), free tabs and "Add to cart" always below. ===== */
 @media (max-width: 899px) {
-  html.easy .shop-stage { position: relative; transform: none !important; height: min(76svh, 132vw) !important; }
+  html.easy .shop-stage { position: relative; transform: none !important; height: var(--ez-stage-h, min(70svh, 124vw)) !important; }
   html.easy .shop-panel { margin-top: 0; min-height: 0; }
   html.easy .steps { top: 0; }
 }
 html.easy .ux2 .steps, html.easy.ux2 .steps {
-  position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  position: sticky; top: 0; z-index: 8; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); /* under the buy bar (10) */
   gap: 0; padding: 0; background: #151515; border: 0;
 }
 html.easy .ux-stepper-head { display: none; }
