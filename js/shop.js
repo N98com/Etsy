@@ -342,8 +342,9 @@
       if (EASY) {
         add(0, $('shopSlotSearch'));
         add(1, sayHead, captionSlot, sub('Typeface'), $('shopSlotFont'), sub('Text size'), $('shopSlotTextSizes'));
-        // shape and layout are short rows: first, so they are not lost under 84 colours
-        add(2, sub('Shape'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'), sub('Colours', 'ez-colhead'), $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'));
+        // the colours right under the tab bar, in two rows you swipe through sideways (css), so the map
+        // stays in view while choosing; shape and layout below
+        add(2, $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'), sub('Shape', 'ez-shapehead'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'));
         add(3, orientHead, $('shopOrient'), sub('Size'), $('shopSizeGrid'), ...sizeRest);
         add(4, $('shopSlotPins'), $('shopPinList'));
         const rot = document.createElement('div');
@@ -1264,6 +1265,15 @@
       window.addEventListener('orientationchange', () => setTimeout(() => fit(true), 300));
       fit(true); setTimeout(() => fit(true), 600); // again once the delivery line under the buy button is there
     })();
+    // Simple version on a phone, Style tab: scroll just far enough that the row of colours sits above
+    // the buy bar, so the map stays (mostly) in view while you swipe through the colours
+    if (EASY) tabs[2].addEventListener('click', () => setTimeout(() => {
+      if (window.innerWidth >= 900) return;
+      const grid = $('mapPaletteGrid'), buy = document.querySelector('.buy-bar');
+      if (!grid) return;
+      const target = window.scrollY + grid.getBoundingClientRect().bottom - (window.innerHeight - (buy ? buy.offsetHeight : 0)) + 10;
+      if (target > window.scrollY + 4) window.scrollTo({ top: target, behavior: 'smooth' });
+    }, 30));
     // Simple version, Advanced: turn the map (also on the print, see location.js rotDeg)
     if (EASY) (function easyRotate() {
       const A = window.LocationApp, r = $('ezRot'), val = $('ezRotVal'), note = $('ezRotNote'), box = $('easyRotate');

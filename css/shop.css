@@ -845,4 +845,22 @@ html.easy .size-shape { display: none; }
 html.easy .size-text { width: 100%; }
 html.easy .size-meta { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 6px; }
 html.easy .size-in { font-size: 12px; white-space: nowrap; }
-html.easy .ez-colhead { margin-top: 26px; }
+/* Style tab: colours straight under the tab bar, in one row you swipe through sideways */
+html.easy .step-panel[data-roles~="colours"] { padding-top: 14px; }
+html.easy .step-panel[data-roles~="colours"] > .step-title, html.easy .step-panel[data-roles~="colours"] > .step-lede { display: none; }
+html.easy .step-panel[data-roles~="colours"] .map-palette-grid {
+  display: grid; grid-auto-flow: column; grid-template-rows: auto; grid-template-columns: none; grid-auto-columns: 92px;
+  gap: 14px 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  margin: 0 -22px; padding: 4px 22px 12px; scrollbar-width: none;
+}
+html.easy .step-panel[data-roles~="colours"] .map-palette-grid::-webkit-scrollbar { display: none; }
+html.easy .step-panel[data-roles~="colours"] .map-palette-card { scroll-snap-align: start; }
+html.easy .step-panel[data-roles~="colours"] .map-palette-card .swatch-strip { width: 74px; }
+html.easy .step-panel[data-roles~="colours"] .map-palette-name {
+  font-size: 13.5px; line-height: 1.15; height: 2.3em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+html.easy .step-panel[data-roles~="colours"] .palette-cats { padding-bottom: 12px; }
+html.easy .ez-shapehead { margin-top: 26px; }
+@media (min-width: 900px) {
+  html.easy .step-panel[data-roles~="colours"] .map-palette-grid { margin: 0 -44px; padding: 4px 44px 12px; }
+}
