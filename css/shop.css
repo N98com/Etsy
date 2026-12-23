@@ -904,3 +904,4 @@ html.easy .step-panel[data-roles~="text"] > .ez-fonthead { margin-top: 4px; }
 
 /* simple preview: the stage is already large, so no enlarge button on the map */
 html.easy #stageZoomBtn { display: none !important; }
+@media (max-width: 899px) { html.easy .shop-stage:not(.is-full) .stage-views { top: 16px; } }
