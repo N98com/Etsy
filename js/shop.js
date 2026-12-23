@@ -384,6 +384,32 @@
         return el;
       });
       const add = (i, ...els) => els.filter(Boolean).forEach(e => panels[i].appendChild(e));
+      // simple preview: each typeface a round "Aa" sample with its number and name; the text colour
+      // switch moves below the text sizes
+      let fontTries = 0;
+      function easyFonts() {
+        const tabs = $('fontTabs');
+        if (tabs && tabs.dataset.ez) return;
+        // the designer moves the typeface buttons in and fills them a moment later
+        if (!tabs || !tabs.children.length) { if (fontTries++ < 100) setTimeout(easyFonts, 60); return; }
+        tabs.dataset.ez = '1';
+        [...tabs.children].forEach((b, i) => {
+          const name = b.textContent;
+          b.textContent = '';
+          b.setAttribute('aria-label', name);
+          const aa = document.createElement('span'); aa.className = 'ez-aa'; aa.textContent = 'Aa';
+          const nm = document.createElement('span'); nm.className = 'ez-fname'; nm.textContent = name === 'Default' ? 'Classic' : name;
+          const n = document.createElement('span'); n.className = 'ez-rn'; n.textContent = String(i + 1); n.setAttribute('aria-hidden', 'true');
+          b.append(aa, n, nm);
+        });
+        const own = $('captionColorOverrideCheck'), col = $('captionColorInput'), sizes = $('shopSlotTextSizes');
+        if (own && sizes) {
+          const box = document.createElement('div'); box.className = 'ez-fontcolour';
+          box.append(own.closest('label') || own);
+          if (col) box.append(col);
+          sizes.after(box);
+        }
+      }
       const sub = (txt, cls) => { const h = document.createElement('h3'); h.className = 'step-sub' + (cls ? ' ' + cls : ''); h.innerHTML = txt; return h; };
       const sayHead = sub('Your map will say', 'ux-say');
       const captionSlot = $('shopSlotCaption');
@@ -392,7 +418,9 @@
       const sizeRest = [...old[3].children].filter(c => !c.matches('.step-eyebrow, .step-title, .step-lede, #shopSizeGrid, .orient-head, #shopOrient'));
       if (EASY) {
         add(0, $('shopSlotSearch'));
-        add(1, sayHead, captionSlot, sub('Typeface'), $('shopSlotFont'), sub('Text size'), $('shopSlotTextSizes'));
+        // typefaces first, as numbered circles with "Aa" in each face (easyFonts below)
+        add(1, sub('Typeface', 'ez-fonthead'), $('shopSlotFont'), sayHead, captionSlot, sub('Text size'), $('shopSlotTextSizes'));
+        easyFonts();
         // the colours right under the tab bar, in two rows you swipe through sideways (css), so the map
         // stays in view while choosing; shape and layout below
         add(2, $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'), sub('Shape', 'ez-shapehead'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'));

@@ -179,10 +179,10 @@
     document.addEventListener('focusout', function () { setTimeout(searchBar, 350); });
     function searchBar() {
       if (editing()) return;
-      // simple version: the map scrolls with the page, so the search bar simply stays on it; switching
-      // it on and off while scrolling made the whole page jump
+      // simple version: no search bar on the map at all (each map has its own bar in the Map tab), and
+      // never switched while scrolling, which made the whole page jump
       var easy = document.documentElement.classList.contains('easy');
-      var on = !!pill && (easy || (step === 0 && (window.scrollY || document.documentElement.scrollTop || 0) < 12));
+      var on = !!pill && !easy && step === 0 && (window.scrollY || document.documentElement.scrollTop || 0) < 12;
       if (document.documentElement.classList.contains('b-has-search') !== on) {
         document.documentElement.classList.toggle('b-has-search', on);
         window.dispatchEvent(new Event('resize'));

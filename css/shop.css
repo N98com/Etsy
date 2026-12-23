@@ -869,3 +869,35 @@ html.easy .ez-rn {
   font-family: var(--sans, system-ui); font-size: 11px; font-weight: 500; line-height: 1.3; min-width: 12px; text-align: center;
   color: var(--ink-2); background: rgba(251, 250, 247, 0.94); border: 1px solid var(--line);
 }
+
+/* simple preview: typefaces as numbered round "Aa" samples, swiped sideways like the colours */
+html.easy #fontTabs {
+  display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74px; gap: 8px;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  margin: 0 -22px; padding: 6px 22px 10px; scroll-padding-inline: 22px;
+}
+html.easy #fontTabs::-webkit-scrollbar { display: none; }
+html.easy #fontTabs button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); scroll-snap-align: start; cursor: pointer;
+}
+html.easy #fontTabs button.active { background: none; color: var(--ink); }
+html.easy #fontTabs .ez-aa {
+  width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 25px; line-height: 1; background: var(--card); border: 1px solid var(--line); color: var(--ink);
+}
+html.easy #fontTabs button.active .ez-aa { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); border-color: transparent; }
+html.easy #fontTabs .ez-fname {
+  font-family: var(--sans, system-ui); font-style: normal; font-weight: 400; font-size: 12px; line-height: 1.15;
+  color: var(--ink-2); max-width: 74px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.easy #fontTabs button.active .ez-fname { color: var(--ink); font-weight: 500; }
+html.easy #fontTabs .ez-rn { top: 46px; left: 2px; font-style: normal; font-weight: 500; letter-spacing: 0; }
+html.easy .ez-fontcolour { margin-top: 18px; }
+@media (min-width: 900px) {
+  html.easy #fontTabs { margin: 0 -44px; padding: 6px 44px 10px; scroll-padding-inline: 44px; }
+}
+/* Labels tab: the typeface circles straight under the tab bar, like the colours */
+html.easy .step-panel[data-roles~="text"] { padding-top: 14px; }
+html.easy .step-panel[data-roles~="text"] > .step-title, html.easy .step-panel[data-roles~="text"] > .step-lede { display: none; }
+html.easy .step-panel[data-roles~="text"] > .ez-fonthead { margin-top: 4px; }

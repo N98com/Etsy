@@ -261,6 +261,10 @@
       var wordsHead = el('h3', 'step-sub', 'Under each map');
       p3.insertBefore(words, p3.firstChild);
       p3.insertBefore(wordsHead, words);
+      // the typeface circles stay on top, above the words
+      var fontSlot = document.getElementById('shopSlotFont'), fontPanel = p3.parentNode;
+      var fontHead = fontPanel && fontPanel.querySelector('.ez-fonthead');
+      if (fontHead && fontSlot && fontPanel.contains(fontSlot)) { fontPanel.insertBefore(fontHead, p3); fontPanel.insertBefore(fontSlot, p3); }
 
       // the search runs through the designer's own search (location.js): the bar makes its map the
       // active one, hands over the words and shows the results under itself
