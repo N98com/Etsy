@@ -1246,11 +1246,11 @@
         };
         const line = (x1, x2, y, o) => '<path d="M' + x1 + ' ' + y + 'H' + x2 + '"' + (o ? ' stroke-width="2.4"' : '') + '/>';
         const LAYOUTS = {
-          default: map(10, 9, 80, 92) + line(28, 72, 117, 1) + line(38, 62, 128),
-          fade: map(0, 0, 100, 140) + '<rect x="0" y="92" width="100" height="48" fill="currentColor" fill-opacity=".55" stroke="none"/>' + '<g stroke="var(--paper, #fbfaf7)">' + line(28, 72, 115, 1) + line(38, 62, 126) + '</g>',
-          gallery: '<rect x="5" y="5" width="90" height="130" fill="none"/>' + map(12, 12, 76, 80) + line(20, 80, 103) + line(30, 70, 115, 1) + line(20, 80, 127),
-          stamp: map(0, 0, 100, 140) + '<rect x="8" y="104" width="44" height="26" fill="var(--paper, #fbfaf7)"/>' + line(15, 45, 114, 1) + line(15, 37, 122),
-          ledger: map(0, 0, 100, 140) + '<rect x="0" y="118" width="100" height="22" fill="var(--paper, #fbfaf7)" stroke="none"/>' + line(8, 42, 129, 1) + line(60, 92, 129),
+          default: map(12, 12, 76, 92) + line(34, 66, 122, 1),
+          fade: map(0, 0, 100, 140) + '<rect x="0" y="100" width="100" height="40" fill="currentColor" fill-opacity=".45" stroke="none"/>' + '<g stroke="var(--paper, #fbfaf7)">' + line(34, 66, 122, 1) + '</g>',
+          gallery: '<rect x="6" y="6" width="88" height="128" fill="none"/>' + map(14, 14, 72, 86) + line(34, 66, 118, 1),
+          stamp: map(0, 0, 100, 140) + '<rect x="10" y="108" width="36" height="22" fill="var(--paper, #fbfaf7)" stroke="none"/>',
+          ledger: map(0, 0, 100, 140) + '<rect x="0" y="118" width="100" height="22" fill="var(--paper, #fbfaf7)" stroke="none"/>',
         };
         const poster = inner => '<svg viewBox="0 0 100 140" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><g vector-effect="non-scaling-stroke">' + inner + '</g></svg>';
         const round = (box, getIcon) => {
