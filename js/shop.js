@@ -1314,13 +1314,14 @@
       const bbtn = $('uxBackBtn');
       if (bbtn) bbtn.addEventListener('click', () => { const t = window.N98Sub ? window.N98Sub.back(step) : null; goTo(t != null ? t : step - 1, true); });
       window.N98OnStep = st => {
-        const locked = st >= 4;
+        // simple preview: only Icons fixes the map; in Advanced you rotate it and still drag and zoom
+        const locked = EASY ? st === 4 : st >= 4;
         window.N98TapPlaces = st === 4 && document.documentElement.classList.contains('pins2');
         const bb = $('uxBackBtn'); if (bb) bb.hidden = st === 0 && !(window.N98Sub && window.N98Sub.canBack());
         tabs.forEach((t, k) => t.classList.toggle('past', k < st));
         window.N98MapLocked = locked;
         document.documentElement.classList.toggle('map-locked', locked);
-        document.documentElement.classList.toggle('map-scrolls', st >= 5);
+        document.documentElement.classList.toggle('map-scrolls', !EASY && st >= 5);
         if (hintEl2 && !stageEl.classList.contains('is-room')) {
           hintEl2.textContent = st === 4 ? 'Map fixed · Tap the map to place a pin' : locked ? 'Map fixed · Go back to step 1 to move it' : freeHint;
         }
