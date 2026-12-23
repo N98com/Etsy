@@ -80,14 +80,23 @@
     document.head.appendChild(css);
 
     // ---------- 2. "On the wall" in the last step ----------
-    var userPickedStudio = false;
+    // and back to the poster when leaving that step, unless the customer chose the wall themselves
+    var userPickedStudio = false, autoRoom = false;
     [].forEach.call(document.querySelectorAll('.view-btn'), function (b) {
-      b.addEventListener('click', function (e) { if (e.isTrusted && current === sizeIdx()) userPickedStudio = b.dataset.view === 'studio'; });
+      b.addEventListener('click', function (e) {
+        if (!e.isTrusted) return;
+        autoRoom = false;
+        if (current === sizeIdx()) userPickedStudio = b.dataset.view === 'studio';
+      });
     });
     function stepChanged(st) {
       if (st === sizeIdx() && !userPickedStudio) {
         var room = document.querySelector('.view-btn[data-view="room"]');
-        if (room && !room.classList.contains('active')) room.click();
+        if (room && !room.classList.contains('active')) { room.click(); autoRoom = true; }
+      } else if (st !== sizeIdx() && autoRoom) {
+        autoRoom = false;
+        var studio = document.querySelector('.view-btn[data-view="studio"]');
+        if (studio && !studio.classList.contains('active')) studio.click();
       }
     }
     stepChanged(current);

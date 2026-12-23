@@ -355,7 +355,7 @@
       // Map · Labels · Style · Size · Icons · Advanced, and "Add to cart" always at the bottom.
       // The pins stay panel 4 (tap to place). data-roles tells multi.js and extras.js what is where.
       STEP_NAMES.splice(0, STEP_NAMES.length, ...(EASY
-        ? ['Map', 'Labels', 'Style', 'Size', 'Icons', 'Advanced']
+        ? ['Map', 'Labels', 'Style', 'Size', 'Pins', 'Advanced']
         : ['Place', 'Colours', 'Shape', 'Text', 'Pins', 'Size']));
       const ROLES = EASY ? ['place', 'text', 'colours shape', 'size', 'pins', 'advanced'] : ['place', 'colours', 'shape', 'text', 'pins', 'size'];
       const old = [0, 1, 2, 3].map(i => document.querySelector('.step-panel[data-panel="' + i + '"]'));
@@ -1233,6 +1233,50 @@
         b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' + ICONS[key] + '</svg><span></span>';
         b.querySelector('span').textContent = label;
       });
+      if (EASY) easyRounds();
+
+      // simple preview: shapes and layouts as numbered round samples in a sideways row, like the
+      // colours; frames the same, in squares
+      function easyRounds() {
+        const svg = inner => '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' + inner + '</svg>';
+        // a little poster for each layout: outline, map area (hatched) and where the caption sits
+        const map = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="currentColor" fill-opacity=".16" stroke="none"/>';
+        const LAYOUTS = {
+          default: '<rect x="6" y="2.5" width="12" height="19"/>' + map(7.6, 4.1, 8.8, 11) + '<path d="M9.5 18.2h5"/>',
+          fade: '<rect x="6" y="2.5" width="12" height="19"/>' + map(6, 2.5, 12, 19) + '<rect x="6" y="15" width="12" height="6.5" fill="currentColor" fill-opacity=".45" stroke="none"/><path d="M9.5 18.4h5" stroke-opacity=".9"/>',
+          gallery: '<rect x="6" y="2.5" width="12" height="19"/><rect x="7.6" y="4.1" width="8.8" height="11"/>' + map(7.6, 4.1, 8.8, 11) + '<path d="M8.5 17.2h7M9.8 19h4.4"/>',
+          stamp: '<rect x="6" y="2.5" width="12" height="19"/>' + map(6, 2.5, 12, 19) + '<rect x="7.4" y="16.2" width="5" height="3.8" fill="var(--paper, #fbfaf7)"/>',
+          ledger: '<rect x="6" y="2.5" width="12" height="19"/>' + map(6, 2.5, 12, 19) + '<rect x="6" y="18.4" width="12" height="3.1" fill="var(--paper, #fbfaf7)"/><path d="M7.4 20h4"/>',
+        };
+        const round = (box, getIcon) => {
+          if (!box || box.dataset.ezRound) return;
+          box.dataset.ezRound = '1';
+          box.classList.add('ez-row');
+          [...box.children].forEach((b, i) => {
+            const label = (b.querySelector('span') || b).textContent.trim();
+            const icon = getIcon(b);
+            b.textContent = '';
+            b.setAttribute('aria-label', label);
+            const aa = document.createElement('span'); aa.className = 'ez-aa'; aa.innerHTML = icon;
+            const n = document.createElement('span'); n.className = 'ez-rn'; n.textContent = String(i + 1); n.setAttribute('aria-hidden', 'true');
+            const nm = document.createElement('span'); nm.className = 'ez-fname'; nm.textContent = label;
+            b.append(aa, n, nm);
+          });
+        };
+        round($('maskTabs'), b => (b.querySelector('svg') || {}).outerHTML || '');
+        round($('layoutTabs'), b => svg(LAYOUTS[b.dataset.layoutId] || LAYOUTS.default));
+        const fg = $('shopFrameGrid');
+        if (fg && !fg.dataset.ezRound) {
+          fg.dataset.ezRound = '1';
+          fg.classList.add('ez-row', 'ez-row-sq');
+          [...fg.children].forEach((b, i) => {
+            const t = b.querySelector('.ez-corner-tile');
+            if (!t) return;
+            const n = document.createElement('span'); n.className = 'ez-rn'; n.textContent = String(i + 1); n.setAttribute('aria-hidden', 'true');
+            t.after(n);
+          });
+        }
+      }
 
       // tekstgrootte: Small · Medium · Large, fijnafstelling eronder
       const sizeSlot = $('shopSlotTextSizes');

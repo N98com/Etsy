@@ -938,3 +938,46 @@ html.easy #stageZoomBtn { display: none !important; }
   html.easy:not(.ez-nolock) .stage-undo { top: 56px; }
 }
 @media (min-width: 900px) { html.easy .stage-lock { position: absolute; left: 2px; top: 56px; } }
+
+/* simple preview: shapes and layouts as numbered round samples, frames as squares, all swiped sideways */
+html.easy .ratio-tabs.ez-row, html.easy .frame-grid.ez-row {
+  display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74px; gap: 8px;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  margin: 0 -22px; padding: 6px 22px 10px; scroll-padding-inline: 22px; border: 0;
+}
+html.easy .ez-row::-webkit-scrollbar { display: none; }
+html.easy .ratio-tabs.ez-row > button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  min-height: 0; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); scroll-snap-align: start; cursor: pointer;
+}
+html.easy .ratio-tabs.ez-row > button.active { background: none; color: var(--ink); }
+html.easy .ratio-tabs.ez-row .ez-aa {
+  width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink);
+}
+html.easy .ratio-tabs.ez-row .ez-aa svg { width: 32px; height: 32px; }
+html.easy .ratio-tabs.ez-row > button.active .ez-aa { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); border-color: transparent; }
+html.easy .ez-row .ez-fname {
+  font-family: var(--sans, system-ui); font-style: normal; font-weight: 400; font-size: 12px; line-height: 1.15;
+  color: var(--ink-2); max-width: 86px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.easy .ez-row > .active .ez-fname { color: var(--ink); font-weight: 500; }
+html.easy .ratio-tabs.ez-row .ez-rn { top: 46px; left: 2px; font-style: normal; font-weight: 500; letter-spacing: 0; }
+
+/* frames: square tiles with the drawn corner, name and price below */
+html.easy .frame-grid.ez-row { grid-auto-columns: 88px; gap: 10px; }
+html.easy .frame-grid.ez-row .frame-card, html.easy .frame-grid.ez-row .frame-card:first-child {
+  position: relative; padding: 0; border: 0; background: none; gap: 6px; scroll-snap-align: start; box-shadow: none;
+}
+html.easy .frame-grid.ez-row .ez-corner-tile { width: 84px; margin: 2px auto 0; border: 1px solid var(--line); }
+html.easy .frame-grid.ez-row .frame-card.active .ez-corner-tile { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); border-color: transparent; }
+html.easy .frame-grid.ez-row .ez-corner::before { left: -11px; top: -11px; height: 11px; clip-path: polygon(0 0, 100% 0, 100% 100%, 11px 100%); }
+html.easy .frame-grid.ez-row .ez-corner::after { left: -11px; top: -11px; width: 11px; clip-path: polygon(0 0, 100% 11px, 100% 100%, 0 100%); }
+html.easy .frame-grid.ez-row .ez-rn { top: 68px; left: 0; font-style: normal; font-weight: 500; letter-spacing: 0; }
+html.easy .frame-grid.ez-row .frame-name { font-size: 13px; }
+html.easy .frame-grid.ez-row .frame-price { font-size: 12px; }
+@media (min-width: 900px) {
+  html.easy .ratio-tabs.ez-row, html.easy .frame-grid.ez-row { margin: 0 -44px; padding: 6px 44px 10px; scroll-padding-inline: 44px; }
+}
+html.easy #layoutTabs.ez-row, html.easy #maskTabs.ez-row { grid-template-columns: none; grid-auto-columns: 74px; }
+html.easy #maskTabs.ez-row button, html.easy #layoutTabs.ez-row button { min-height: 0; padding: 0; justify-content: flex-start; font-size: inherit; }
