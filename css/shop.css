@@ -988,3 +988,8 @@ html.easy #layoutTabs.ez-row-rect .ez-aa svg { width: 100%; height: 100%; }
 html.easy #layoutTabs.ez-row-rect .ez-aa svg * { vector-effect: non-scaling-stroke; }
 html.easy #layoutTabs.ez-row-rect .ez-rn { top: 70px; left: 0; }
 html.easy #layoutHint { display: none; }
+/* Style tab: layouts close under the colours */
+html.easy #shopSlotSolid:empty, html.easy #shopSlotSolid:not(:has(*:not([hidden]))) { display: none; }
+html.easy .step-panel[data-roles~="colours"] #mapPaletteGrid { padding-bottom: 4px; }
+html.easy .step-panel[data-roles~="colours"] #shopSlotPalettes + * , html.easy .step-panel[data-roles~="colours"] #shopSlotLayout { margin-top: 0; }
+html.easy .step-panel[data-roles~="colours"] > .step-sub { margin-top: 2px; }
