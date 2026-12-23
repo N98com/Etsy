@@ -153,10 +153,49 @@ const ProtomapsFetch = (() => {
       : pickZoomForBounds(bounds, TIER_ZOOM.country);
   }
 
-  async function fetchArea(bounds, tier) {
-    const z = zoomForFetch(bounds, tier);
+  // Tegelgeheugen: een tegel die we al hebben (bij een kleine verschuiving overlapt het nieuwe
+  // gebied grotendeels met het vorige) wordt niet opnieuw gedownload en omgerekend. Dezelfde
+  // objecten als voorheen, dus de kaart ziet er precies hetzelfde uit. Begrensd op het aantal
+  // coördinaten (geheugen op telefoons); de tegels van de lopende aanvraag blijven altijd staan.
+  const TILE_POINT_BUDGET = 1500000;
+  const tileCache = new Map(); // 'z/x/y' -> { promise, points }
+  let tilePoints = 0;
+  function countPoints(features) {
+    let n = 0;
+    for (const f of features) {
+      if (f.coords) n += f.coords.length;
+      else if (f.rings) for (const r of f.rings) n += r.length;
+    }
+    return n;
+  }
+  function cachedTile(z, x, y) {
+    const k = z + '/' + x + '/' + y;
+    const hit = tileCache.get(k);
+    if (hit) { tileCache.delete(k); tileCache.set(k, hit); return hit.promise; } // LRU: weer achteraan
+    const entry = { promise: null, points: 0 };
+    entry.promise = fetchTileFeatures(z, x, y).then(r => {
+      if (r.error) { if (tileCache.get(k) === entry) tileCache.delete(k); return r; }
+      entry.points = countPoints(r.features);
+      if (tileCache.get(k) === entry) tilePoints += entry.points;
+      return r;
+    });
+    tileCache.set(k, entry);
+    return entry.promise;
+  }
+  function trimTileCache(keep) {
+    for (const [k, e] of tileCache) {
+      if (tilePoints <= TILE_POINT_BUDGET) break;
+      if (keep.has(k)) break; // alles hierna is nieuwer of hoort bij de lopende aanvraag
+      tileCache.delete(k);
+      tilePoints -= e.points;
+    }
+  }
+
+  async function fetchArea(bounds, tier, zoom) {
+    const z = zoom != null ? zoom : zoomForFetch(bounds, tier);
     const tiles = tilesForBounds(bounds, z);
-    const perTile = await Promise.all(tiles.map(t => fetchTileFeatures(t.z, t.x, t.y)));
+    const perTile = await Promise.all(tiles.map(t => cachedTile(t.z, t.x, t.y)));
+    trimTileCache(new Set(tiles.map(t => t.z + '/' + t.x + '/' + t.y)));
     const errorCount = perTile.reduce((n, r) => n + (r.error ? 1 : 0), 0);
     // Eén of een paar mislukte tegels tussen verder geslaagde (bv. een
     // kortstondige netwerkhapering) mogen genegeerd worden — maar als
@@ -186,10 +225,20 @@ const ProtomapsFetch = (() => {
   // Style eerst fetchStreets en vlak daarna fetchBuildings voor hetzelfde
   // gebied aanroept) de tegels twee keer ophaalt/decodeert.
   let lastAreaKey = null, lastAreaPromise = null;
-  function fetchAreaCached(bounds, tier) {
-    const key = tier + ':' + [bounds.south, bounds.west, bounds.north, bounds.east].map(n => n.toFixed(4)).join(',');
-    if (key !== lastAreaKey) { lastAreaKey = key; lastAreaPromise = fetchArea(bounds, tier); }
+  function fetchAreaCached(bounds, tier, zoom) {
+    const key = tier + ':' + (zoom != null ? zoom : '') + ':' + [bounds.south, bounds.west, bounds.north, bounds.east].map(n => n.toFixed(4)).join(',');
+    if (key !== lastAreaKey) { lastAreaKey = key; lastAreaPromise = fetchArea(bounds, tier, zoom); }
     return lastAreaPromise;
+  }
+
+  // Snelle eerste blik: bij een nieuw gebied met veel tegels eerst dezelfde kaart op twee
+  // zoomniveaus grover (een zestiende van het aantal tegels), meteen getoond, terwijl de
+  // volledige kaart nog binnenkomt. Die vervangt hem daarna; het eindresultaat is ongewijzigd.
+  const PREVIEW_MIN_TILES = 48;
+  function previewZoom(bounds, tier) {
+    const z = zoomForFetch(bounds, tier);
+    if (z < 11 || tileCountAtZoom(bounds, z) < PREVIEW_MIN_TILES) return null;
+    return z - 2;
   }
 
   // Land/regio begonnen bij exact dezelfde lijst als Overpass' oude
@@ -237,8 +286,8 @@ const ProtomapsFetch = (() => {
     });
   }
 
-  async function fetchStreets(bounds, tier = 'street', styleHint = null) {
-    const all = await fetchAreaCached(bounds, tier);
+  async function fetchStreets(bounds, tier = 'street', styleHint = null, zoom = null) {
+    const all = zoom != null ? await fetchArea(bounds, tier, zoom) : await fetchAreaCached(bounds, tier);
     return filterStreets(all.filter(f => !f.tags.building), tier, styleHint, bounds);
   }
 
@@ -248,5 +297,5 @@ const ProtomapsFetch = (() => {
     return all.filter(f => f.tags.building);
   }
 
-  return { fetchStreets, fetchBuildings, tilesForBounds, lonLatToTile, zoomForFetch, PMTILES_URL };
+  return { fetchStreets, fetchBuildings, tilesForBounds, lonLatToTile, zoomForFetch, previewZoom, PMTILES_URL };
 })();

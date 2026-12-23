@@ -176,7 +176,7 @@ window.LocationApp = (() => {
   };
 
   const CANVAS_LONG_EDGE = 900; // preview-resolutie, niet de exportresolutie
-  const FETCH_DEBOUNCE_MS = 550;
+  const FETCH_DEBOUNCE_MS = 300; // na het loslaten: kort wachten of er nog een beweging volgt, dan ophalen
   const FETCH_PADDING = 0.6; // extra marge rond het zichtbare gebied bij ophalen
   const FETCH_CACHE_MAX = 20; // aantal eerder opgehaalde gebieden dat warm blijft
 
@@ -516,6 +516,13 @@ window.LocationApp = (() => {
   }
 
   // ---- ophalen (gedebounced) ----
+  let fetchToken = 0;
+  // geen grove voorproef waar een printbestand gemaakt wordt (Studio, workbench): daar moet
+  // "klaar met tekenen" altijd de volledige kaart betekenen
+  const PREVIEW_OK = !/[?&]studio=1/.test(location.search) && !/workbench/.test(location.pathname);
+  function boundsIntersect(a, b) {
+    return a.west < b.east && b.west < a.east && a.south < b.north && b.south < a.north;
+  }
   function boundsContain(outer, inner) {
     return inner.north <= outer.north && inner.south >= outer.south && inner.east <= outer.east && inner.west >= outer.west;
   }
@@ -603,6 +610,20 @@ window.LocationApp = (() => {
     }
     state.fetching = true;
     statusEl.textContent = 'Fetching map data…';
+    // Nieuw gebied (zoeken, ander niveau, ver weg geschoven) met veel tegels: eerst een grove
+    // versie laten zien, die de volledige kaart daarna vervangt. Niet bij een kleine verschuiving
+    // binnen wat er al staat: daar blijft de scherpe kaart gewoon staan tot het nieuwe stuk er is.
+    const token = ++fetchToken;
+    const fresh = !state.fetchedBounds || state.fetchedTier !== tier || !boundsIntersect(state.fetchedBounds, bounds);
+    const pz = PREVIEW_OK && fresh && !state.mw2Style && !fixedBounds && ProtomapsFetch.previewZoom ? ProtomapsFetch.previewZoom(padded, tier) : null;
+    if (pz != null) {
+      ProtomapsFetch.fetchStreets(padded, tier, styleHint, pz).then(s => {
+        if (token !== fetchToken || !state.fetching) return; // de volledige kaart is er al (of een nieuwere aanvraag)
+        state.streets = s; state.buildings = [];
+        state.tier = tier; applyAreaTier(tier);
+        render();
+      }).catch(() => { /* alleen een voorproefje */ });
+    }
     try {
       // Zelf-gehoste Protomaps-planeetdata (R2) i.p.v. live Overpass-queries.
       const streets = await ProtomapsFetch.fetchStreets(padded, tier, styleHint);
