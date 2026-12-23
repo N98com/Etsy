@@ -902,7 +902,8 @@ const MapRender = (() => {
       const pinR = Math.min(mapW, mapH) * 0.016 * pinScale; // pinScale: schuifregelaar "Pin size"
       pins.forEach(p => {
         const [x, y] = project(p.lat, p.lon);
-        drawPinIcon(painter, x, y, pinR, pinColor || '#e63946', matColor, p.icon || pinIconId, p.text, palette.bg || matColor); // elke pin z'n eigen type
+        const ps = p.s > 0 ? Math.max(0.4, Math.min(3, p.s)) : 1; // eigen grootte per pin (knijpen in de designer)
+        drawPinIcon(painter, x, y, pinR * ps, pinColor || '#e63946', matColor, p.icon || pinIconId, p.text, palette.bg || matColor); // elke pin z'n eigen type
       });
     }
 

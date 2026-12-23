@@ -1242,8 +1242,7 @@
         // each layout as a little poster (100 × 140): the map with a few streets, and where the caption sits
         const map = (x, y, w, h) => {
           const L = (x1, y1, x2, y2) => '<path d="M' + (x + w * x1) + ' ' + (y + h * y1) + 'L' + (x + w * x2) + ' ' + (y + h * y2) + '"/>';
-          return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="currentColor" fill-opacity=".13" stroke="none"/>' +
-            '<g stroke-opacity=".45">' + L(0, .3, 1, .62) + L(.35, 0, .55, 1) + L(0, .78, .7, .45) + L(.8, 0, .9, 1) + '</g>';
+          return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="currentColor" fill-opacity=".13" stroke="none"/>';
         };
         const line = (x1, x2, y, o) => '<path d="M' + x1 + ' ' + y + 'H' + x2 + '"' + (o ? ' stroke-width="2.4"' : '') + '/>';
         const LAYOUTS = {

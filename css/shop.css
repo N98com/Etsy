@@ -987,3 +987,4 @@ html.easy #layoutTabs.ez-row-rect .ez-aa { width: 60px; height: 84px; border-rad
 html.easy #layoutTabs.ez-row-rect .ez-aa svg { width: 100%; height: 100%; }
 html.easy #layoutTabs.ez-row-rect .ez-aa svg * { vector-effect: non-scaling-stroke; }
 html.easy #layoutTabs.ez-row-rect .ez-rn { top: 70px; left: 0; }
+html.easy #layoutHint { display: none; }

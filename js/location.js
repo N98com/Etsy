@@ -1003,7 +1003,7 @@ window.LocationApp = (() => {
         center: { lat: +p.center.lat.toFixed(7), lon: +p.center.lon.toFixed(7) }, scale: p.scale,
         palette: p.palette || state.mapPaletteId, place: p.place || p.autoPlace || '', line: p.line || '', pinScale: p.pinScale || 1,
         pinColor: p.pinColor || autoPinColor(getMapPalette(multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId))),
-        pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat.toFixed(7), lon: +q.lon.toFixed(7), icon: q.icon || state.pinIconId }, q.icon === 'letters' ? { text: q.text || 'A' } : {})),
+        pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat.toFixed(7), lon: +q.lon.toFixed(7), icon: q.icon || state.pinIconId }, q.icon === 'letters' ? { text: q.text || 'A' } : {}, q.s > 0 && q.s !== 1 ? { s: q.s } : {})),
       })),
     };
   }
@@ -1018,7 +1018,7 @@ window.LocationApp = (() => {
       panels: m.panels.map(p => ({
         center: { lat: +p.center.lat, lon: +p.center.lon }, scale: +p.scale, palette: p.palette, place: p.place || '', line: p.line || '', pinScale: +p.pinScale || 1,
         pinColor: /^#[0-9a-f]{6}$/i.test(p.pinColor || '') ? p.pinColor : (pinColor || null),
-        pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat, lon: +q.lon, icon: q.icon || 'basic' }, q.icon === 'letters' ? { text: MapRender.cleanPinText(q.text) || 'A' } : {})),
+        pins: (p.pins || []).map(q => Object.assign({ lat: +q.lat, lon: +q.lon, icon: q.icon || 'basic' }, q.icon === 'letters' ? { text: MapRender.cleanPinText(q.text) || 'A' } : {}, +q.s > 0 && +q.s !== 1 ? { s: Math.max(0.4, Math.min(3, +q.s)) } : {})),
       })),
     };
   }
@@ -1026,7 +1026,7 @@ window.LocationApp = (() => {
   // ---- pan/zoom/klik-interactie op het canvas zelf ----
   function pinHitTest(pt, pin) {
     const [x, y] = forwardProject(pin.lat, pin.lon);
-    const r = Math.min(VW(), mapAreaHeight(VH())) * 0.016 * state.pinScale;
+    const r = Math.min(VW(), mapAreaHeight(VH())) * 0.016 * state.pinScale * (pin.s > 0 ? pin.s : 1);
     if (pin.icon === 'letters') { // letters staan gecentreerd op het punt
       const n = Math.max(1, (pin.text || 'A').length);
       return Math.abs(pt.x - x) < r * (1.2 * n + 0.6) && Math.abs(pt.y - y) < r * 1.7;
@@ -1056,6 +1056,7 @@ window.LocationApp = (() => {
     // shop "Pins" step (N98TapPlaces): a tap on an empty spot always places a pin, no mode needed
     if (!state.addingPin && !window.N98TapPlaces) { if (state.selectedPin != null) selectPin(null); return; }
     const { lat, lon } = inverseProject(pt.x, pt.y);
+    rememberView();
     state.pins.push(newPin(lat, lon));
     setAddingPin(false);
     selectPin(state.pins.length - 1);
@@ -1134,6 +1135,7 @@ window.LocationApp = (() => {
       }
     }
     function dragPin(pt) {
+      if (!drag.remembered) { drag.remembered = true; rememberView(); } // one undo step per drag
       const nx = pt.x + drag.offX;
       const ny = Math.min(pt.y + drag.offY, mapAreaHeight(VH())); // niet in het onderschrift
       const { lat, lon } = inverseProject(nx, ny);
@@ -1208,7 +1210,7 @@ window.LocationApp = (() => {
 
     // Eenvoudige touch-ondersteuning: één vinger = pannen, twee vingers =
     // knijpen om te zoomen.
-    let pinchDist = null;
+    let pinchDist = null, pinPinch = null;
     canvas.addEventListener('touchstart', e => {
       lastTouchAt = Date.now();
       if (e.touches.length === 1) {
@@ -1217,9 +1219,13 @@ window.LocationApp = (() => {
         if (pt.y > mapAreaHeight(VH()) || (multi && !inView(pt))) return;
         startDrag(pt);
       } else if (e.touches.length === 2) {
+        // holding a pin with one finger and pinching: that pin gets bigger or smaller
+        const held = drag && drag.pinIdx >= 0 && state.pins[drag.pinIdx] ? drag.pinIdx : -1;
         drag = null;
         rememberView();
         pinchDist = touchDist(e);
+        pinPinch = held >= 0 ? { idx: held, d0: pinchDist, s0: state.pins[held].s > 0 ? state.pins[held].s : 1 } : null;
+        if (pinPinch && state.selectedPin !== held) { state.selectedPin = held; refreshPinControls(); }
       }
     }, { passive: true });
     canvas.addEventListener('touchmove', e => {
@@ -1236,6 +1242,10 @@ window.LocationApp = (() => {
           requestRender();
           scheduleFetch();
         }
+      } else if (e.touches.length === 2 && pinPinch && state.pins[pinPinch.idx]) {
+        const sz = Math.max(0.4, Math.min(3, pinPinch.s0 * touchDist(e) / pinPinch.d0));
+        if (Math.abs(sz - 1) < 0.04) delete state.pins[pinPinch.idx].s; else state.pins[pinPinch.idx].s = Math.round(sz * 100) / 100;
+        requestRender();
       } else if (e.touches.length === 2 && window.N98MapLocked === true) {
         return;
       } else if (e.touches.length === 2 && pinchDist != null && !panLocked()) {
@@ -1254,7 +1264,7 @@ window.LocationApp = (() => {
         const t = e.changedTouches[0];
         endDrag(canvasPoint(t));
       }
-      drag = null; pinchDist = null;
+      drag = null; pinchDist = null; pinPinch = null;
     });
   }
   function touchDist(e) {
@@ -1280,11 +1290,13 @@ window.LocationApp = (() => {
   // ---- undo for the map view: every drag, zoom or search first remembers where the map was ----
   const viewHistory = [];
   const viewHistoryListeners = [];
-  function viewKey() { return (multi ? multi.active : -1) + ':' + state.center.lat.toFixed(6) + ',' + state.center.lon.toFixed(6) + ',' + state.scale.toFixed(3); }
+  // pins are part of it: placing, dragging, resizing or removing a pin can be undone too
+  function pinsKey() { return state.pins.map(p => p.lat.toFixed(6) + ',' + p.lon.toFixed(6) + ',' + (p.s || 1).toFixed(2) + ',' + (p.icon || '') + (p.text || '')).join(';'); }
+  function viewKey() { return (multi ? multi.active : -1) + ':' + state.center.lat.toFixed(6) + ',' + state.center.lon.toFixed(6) + ',' + realScale().toFixed(3) + '|' + pinsKey(); }
   function rememberView() {
     const k = viewKey();
     if (viewHistory.length && viewHistory[viewHistory.length - 1].k === k) return;
-    viewHistory.push({ k, center: { ...state.center }, scale: realScale(), active: multi ? multi.active : -1 });
+    viewHistory.push({ k, center: { ...state.center }, scale: realScale(), active: multi ? multi.active : -1, pins: state.pins.map(p => ({ ...p })) });
     if (viewHistory.length > 40) viewHistory.shift();
     viewHistoryListeners.forEach(f => { try { f(viewHistory.length); } catch (e) { /* listener only */ } });
   }
@@ -1296,6 +1308,10 @@ window.LocationApp = (() => {
       if (multi && v.active >= 0 && v.active !== multi.active && v.active < multi.count) setMultiActive(v.active);
       state.center = { ...v.center };
       state.scale = clampScale(v.scale) * (multi && mFocus ? focusK : 1);
+      if (v.pins && pinsKey() !== v.pins.map(p => p.lat.toFixed(6) + ',' + p.lon.toFixed(6) + ',' + (p.s || 1).toFixed(2) + ',' + (p.icon || '') + (p.text || '')).join(';')) {
+        state.pins = v.pins.map(p => ({ ...p }));
+        selectPin(null);
+      }
       render();
       scheduleFetch(0);
       break;
@@ -1423,6 +1439,7 @@ window.LocationApp = (() => {
               return;
             }
           }
+          rememberView();
           state.pins.push(newPin(lat, lon));
           state.selectedPin = state.pins.length - 1;
           setAddingPin(false);
@@ -1818,7 +1835,7 @@ window.LocationApp = (() => {
       show: { place: state.showPlace, region: state.showRegion, country: state.showCountry, coords: state.showCoords },
       text: { place: cap.place || '', region: cap.region || '', country: cap.country || '' },
       textScale: { place: state.placeFontScale, region: state.regionFontScale, country: state.countryFontScale, coords: state.coordsFontScale },
-      pins: state.pins.map(p => Object.assign({ lat: +p.lat.toFixed(7), lon: +p.lon.toFixed(7), icon: p.icon || state.pinIconId }, p.icon === 'letters' ? { text: p.text || 'A' } : {})),
+      pins: state.pins.map(p => Object.assign({ lat: +p.lat.toFixed(7), lon: +p.lon.toFixed(7), icon: p.icon || state.pinIconId }, p.icon === 'letters' ? { text: p.text || 'A' } : {}, p.s > 0 && p.s !== 1 ? { s: p.s } : {})),
       pinColor: pinColorInput.value,
       pinScale: state.pinScale,
       printBorder: printBorderCheck.checked,
@@ -1865,7 +1882,7 @@ window.LocationApp = (() => {
     state.regionFontScale = +(ts.region || 1); regionFontSizeInput.value = state.regionFontScale;
     state.countryFontScale = +(ts.country || 1); countryFontSizeInput.value = state.countryFontScale;
     state.coordsFontScale = +(ts.coords || 1); coordsFontSizeInput.value = state.coordsFontScale;
-    state.pins = (d.pins || []).map(p => Object.assign({ lat: +p.lat, lon: +p.lon, icon: p.icon || 'basic' }, p.icon === 'letters' ? { text: MapRender.cleanPinText(p.text) || 'A' } : {}));
+    state.pins = (d.pins || []).map(p => Object.assign({ lat: +p.lat, lon: +p.lon, icon: p.icon || 'basic' }, p.icon === 'letters' ? { text: MapRender.cleanPinText(p.text) || 'A' } : {}, +p.s > 0 && +p.s !== 1 ? { s: Math.max(0.4, Math.min(3, +p.s)) } : {}));
     state.selectedPin = null;
     if (d.pinColor) { pinColorInput.value = d.pinColor; pinColorTouched = true; }
     state.pinScale = +(d.pinScale || 1); pinSizeInput.value = state.pinScale;
@@ -2108,6 +2125,7 @@ window.LocationApp = (() => {
     // zodat je er rustig een voor een af kunt). Zonder selectie: alles weg.
     clearPinsBtn.addEventListener('click', () => {
       const i = state.selectedPin;
+      if (state.pins.length) rememberView();
       if (i != null && state.pins[i]) {
         state.pins.splice(i, 1);
         selectPin(state.pins.length ? Math.min(i, state.pins.length - 1) : null);
@@ -2289,6 +2307,7 @@ window.LocationApp = (() => {
   // selecteren en één pin verwijderen via dezelfde paden als de knoppen.
   function removePin(i) {
     if (!state.pins[i]) return;
+    rememberView();
     state.pins.splice(i, 1);
     const sel = state.selectedPin;
     let next = null;
@@ -2359,7 +2378,7 @@ window.LocationApp = (() => {
     isLandscape: () => state.landscape,
     getPins: () => ({
       selected: state.selectedPin,
-      pins: state.pins.map(p => ({ lat: p.lat, lon: p.lon, icon: p.icon || state.pinIconId, text: p.text })),
+      pins: state.pins.map(p => ({ lat: p.lat, lon: p.lon, icon: p.icon || state.pinIconId, text: p.text, s: p.s })),
       labels: Object.fromEntries(PIN_ICON_PRESETS.map(p => [p.id, p.label])),
     }),
     selectPin: i => selectPin(i),
