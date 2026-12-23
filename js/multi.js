@@ -194,9 +194,9 @@
       css.textContent += '\n' + [
         'html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide, html.easy .b-ideas { display:none !important; }',
         'html.easy .mx-same { font-size:17px; gap:12px; } html.easy .mx-same input { width:24px; height:24px; }',
-        'html.easy .ez-keep { gap:10px; }',
+        'html.easy .mx-tabs.ez-keep { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }',
         'html.easy .mx-same span { text-transform:none; letter-spacing:0; font-family:var(--sans, system-ui); font-size:17px; color:var(--ink); }',
-        'html.easy .ez-keep .palette-cat { border-radius:4px; min-height:54px; padding:0 18px; font-size:14px; background:var(--card); color:var(--ink); border:1.5px solid var(--line-strong); box-shadow:none; }',
+        'html.easy .ez-keep .palette-cat { border-radius:4px; display:block; height:44px; line-height:41px; padding:0 4px; font-size:11px; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; min-width:0; background:var(--card); color:var(--ink); border:1.5px solid var(--line-strong); box-shadow:none; }',
         'html.easy .ez-keep .palette-cat.on, html.easy .ez-keep .palette-cat[aria-pressed="true"] { background:#e6eee8; color:var(--accent); border-color:var(--accent); box-shadow:0 0 0 1.5px var(--accent) inset; }',
         'html.easy.mx-on #shopSlotSearch { display:none !important; }',
         'html.easy .ez-p0 .x-say { display:none !important; }',
