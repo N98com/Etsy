@@ -423,7 +423,7 @@
         easyFonts();
         // the colours right under the tab bar, in two rows you swipe through sideways (css), so the map
         // stays in view while choosing; shape and layout below
-        add(2, $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'), sub('Shape', 'ez-shapehead'), $('shopSlotMask'), sub('Layout'), $('shopSlotLayout'));
+        add(2, $('paletteCats'), $('shopSlotPalettes'), $('paletteSolidHead'), $('shopSlotSolid'), sub('Layout'), $('shopSlotLayout'), sub('Shape', 'ez-shapehead'), $('shopSlotMask'));
         add(3, orientHead, $('shopOrient'), sub('Size'), $('shopSizeGrid'), ...sizeRest);
         add(4, $('shopSlotPins'), $('shopPinList'));
         const rot = document.createElement('div');
@@ -1239,15 +1239,21 @@
       // colours; frames the same, in squares
       function easyRounds() {
         const svg = inner => '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' + inner + '</svg>';
-        // a little poster for each layout: outline, map area (hatched) and where the caption sits
-        const map = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="currentColor" fill-opacity=".16" stroke="none"/>';
-        const LAYOUTS = {
-          default: '<rect x="6" y="2.5" width="12" height="19"/>' + map(7.6, 4.1, 8.8, 11) + '<path d="M9.5 18.2h5"/>',
-          fade: '<rect x="6" y="2.5" width="12" height="19"/>' + map(6, 2.5, 12, 19) + '<rect x="6" y="15" width="12" height="6.5" fill="currentColor" fill-opacity=".45" stroke="none"/><path d="M9.5 18.4h5" stroke-opacity=".9"/>',
-          gallery: '<rect x="6" y="2.5" width="12" height="19"/><rect x="7.6" y="4.1" width="8.8" height="11"/>' + map(7.6, 4.1, 8.8, 11) + '<path d="M8.5 17.2h7M9.8 19h4.4"/>',
-          stamp: '<rect x="6" y="2.5" width="12" height="19"/>' + map(6, 2.5, 12, 19) + '<rect x="7.4" y="16.2" width="5" height="3.8" fill="var(--paper, #fbfaf7)"/>',
-          ledger: '<rect x="6" y="2.5" width="12" height="19"/>' + map(6, 2.5, 12, 19) + '<rect x="6" y="18.4" width="12" height="3.1" fill="var(--paper, #fbfaf7)"/><path d="M7.4 20h4"/>',
+        // each layout as a little poster (100 × 140): the map with a few streets, and where the caption sits
+        const map = (x, y, w, h) => {
+          const L = (x1, y1, x2, y2) => '<path d="M' + (x + w * x1) + ' ' + (y + h * y1) + 'L' + (x + w * x2) + ' ' + (y + h * y2) + '"/>';
+          return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="currentColor" fill-opacity=".13" stroke="none"/>' +
+            '<g stroke-opacity=".45">' + L(0, .3, 1, .62) + L(.35, 0, .55, 1) + L(0, .78, .7, .45) + L(.8, 0, .9, 1) + '</g>';
         };
+        const line = (x1, x2, y, o) => '<path d="M' + x1 + ' ' + y + 'H' + x2 + '"' + (o ? ' stroke-width="2.4"' : '') + '/>';
+        const LAYOUTS = {
+          default: map(10, 9, 80, 92) + line(28, 72, 117, 1) + line(38, 62, 128),
+          fade: map(0, 0, 100, 140) + '<rect x="0" y="92" width="100" height="48" fill="currentColor" fill-opacity=".55" stroke="none"/>' + '<g stroke="var(--paper, #fbfaf7)">' + line(28, 72, 115, 1) + line(38, 62, 126) + '</g>',
+          gallery: '<rect x="5" y="5" width="90" height="130" fill="none"/>' + map(12, 12, 76, 80) + line(20, 80, 103) + line(30, 70, 115, 1) + line(20, 80, 127),
+          stamp: map(0, 0, 100, 140) + '<rect x="8" y="104" width="44" height="26" fill="var(--paper, #fbfaf7)"/>' + line(15, 45, 114, 1) + line(15, 37, 122),
+          ledger: map(0, 0, 100, 140) + '<rect x="0" y="118" width="100" height="22" fill="var(--paper, #fbfaf7)" stroke="none"/>' + line(8, 42, 129, 1) + line(60, 92, 129),
+        };
+        const poster = inner => '<svg viewBox="0 0 100 140" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><g vector-effect="non-scaling-stroke">' + inner + '</g></svg>';
         const round = (box, getIcon) => {
           if (!box || box.dataset.ezRound) return;
           box.dataset.ezRound = '1';
@@ -1264,7 +1270,8 @@
           });
         };
         round($('maskTabs'), b => (b.querySelector('svg') || {}).outerHTML || '');
-        round($('layoutTabs'), b => svg(LAYOUTS[b.dataset.layoutId] || LAYOUTS.default));
+        round($('layoutTabs'), b => poster(LAYOUTS[b.dataset.layoutId] || LAYOUTS.default));
+        if ($('layoutTabs')) $('layoutTabs').classList.add('ez-row-rect');
         const fg = $('shopFrameGrid');
         if (fg && !fg.dataset.ezRound) {
           fg.dataset.ezRound = '1';
