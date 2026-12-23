@@ -343,6 +343,49 @@
       document.addEventListener('mapgen:place', function () { setTimeout(view, 400); }); // the new place name
       p1.addEventListener('change', function () { setTimeout(view, 0); });
       view();
+
+      // ---- tap a map of a two or three map poster to see it large (LocationApp focus) ----
+      if (!M.setFocus) return;
+      window.N98TapFocus = true;
+      css.textContent += '\n' + [
+        '.ez-focus { position:absolute; left:0; right:0; bottom:8px; display:flex; justify-content:center; pointer-events:none; z-index:3; }',
+        '.ez-focus button { pointer-events:auto; display:inline-flex; align-items:center; gap:10px; min-height:38px; padding:0 18px 0 6px; border:0; border-radius:999px; background:var(--ink); color:var(--paper); font-family:var(--sans, system-ui); font-size:14px; box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer; }',
+        '.ez-focus .ez-num { width:28px; height:28px; font-size:13px; background:var(--paper); color:var(--ink); }',
+        '.ez-focus b { font-weight:500; display:inline-flex; align-items:center; gap:6px; padding-left:12px; border-left:1px solid rgba(255,255,255,.3); }',
+        '.ez-focus-name:empty { display:none; }'
+      ].join('\n');
+      var cwrap = document.getElementById('locationCanvasWrap');
+      var fbar = document.createElement('div');
+      fbar.className = 'ez-focus'; fbar.hidden = true;
+      fbar.innerHTML = '<button type="button"><span class="ez-num"></span><span class="ez-focus-name"></span><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>Done</b></button>';
+      if (cwrap) { if (getComputedStyle(cwrap).position === 'static') cwrap.style.position = 'relative'; cwrap.appendChild(fbar); }
+      fbar.querySelector('button').addEventListener('click', function () { M.setFocus(false); });
+      var hint = document.getElementById('stageHint');
+      function focusView() {
+        var info = M.info(), on = M.focused();
+        fbar.hidden = !on;
+        root.classList.toggle('ez-focused', on);
+        if (on) {
+          var pl = (info.panels[info.active] || {}).place || '';
+          fbar.querySelector('.ez-num').textContent = info.active + 1;
+          fbar.querySelector('.ez-focus-name').textContent = pl;
+        }
+        if (hint && !window.N98MapLocked && !document.querySelector('.shop-stage.is-room')) {
+          hint.textContent = on ? 'Drag to move · Pinch or scroll to zoom' : info.count > 1 ? 'Tap a map to make it bigger' : 'Drag to move · Pinch or scroll to zoom';
+        }
+      }
+      M.onFocus(focusView);
+      M.onChange(focusView);
+      var prevStep = window.N98OnStep;
+      window.N98OnStep = function (st) {
+        if (prevStep) prevStep(st);
+        if (st === 3) M.setFocus(false); // Size: the whole poster
+        focusView();
+      };
+      document.querySelectorAll('.view-btn').forEach(function (b) {
+        b.addEventListener('click', function () { if (b.dataset.view === 'room') M.setFocus(false); });
+      });
+      focusView();
     }
 
     // Background colour only where it shows: hidden with Fade and no shape (the map fills the whole

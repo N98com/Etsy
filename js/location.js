@@ -217,6 +217,11 @@ window.LocationApp = (() => {
   // The active panel lives in `state` (so search, pan, zoom and pins work as before); the others are snapshots.
   let multi = null;
   const MULTI_OK = true;
+  // Focus (simple designer only, setFocus): the active map of a two or three map poster fills the
+  // preview so it is easier to drag, zoom and pin. state.scale is then focusK times the map's own
+  // scale; realScale() is what the poster and every saved design use. The print area stays lit.
+  let mFocus = false, focusK = 1;
+  function realScale() { return multi && mFocus ? state.scale / focusK : state.scale; }
   let pinColorTouched = false;
   let fetchTimer = null;
   let placeNameTimer = null;
@@ -574,7 +579,7 @@ window.LocationApp = (() => {
   async function maybeFetch() {
     if (state.fetching) { scheduleFetch(200); return; }
     const bounds = coverBounds(effectiveBounds());
-    const tier = MapGeo.classifyAreaTier(bounds);
+    const tier = MapGeo.classifyAreaTier(multi && mFocus ? focusPrintBounds() : bounds);
     const haveEnough = state.fetchedBounds && state.fetchedTier === tier && boundsContain(state.fetchedBounds, bounds);
     if (haveEnough) return;
     // Een vaste, opgezochte isolatiegrens verandert niet door pannen, dus
@@ -689,7 +694,8 @@ window.LocationApp = (() => {
       pendingPNGDownload = null;
       exportPNGBtn.textContent = 'Export PNG';
     }
-    MapRender.render(new CanvasPainter(ctx, canvas.width, canvas.height), canvas.width, canvas.height, buildRenderOpts());
+    if (multi && mFocus) drawFocus(ctx, canvas.width, canvas.height);
+    else MapRender.render(new CanvasPainter(ctx, canvas.width, canvas.height), canvas.width, canvas.height, buildRenderOpts());
     renderListeners.forEach(f => { try { f(); } catch (e) { /* luisteraar mag de kaart nooit breken */ } });
   }
   const renderListeners = [];
@@ -704,15 +710,64 @@ window.LocationApp = (() => {
   // View rect = the part of the canvas that pan, zoom, clicks and pins work in: the active panel in
   // multi mode, otherwise the whole canvas.
   function VR() {
-    if (!multi) return { x: 0, y: 0, w: canvas.width, h: canvas.height };
+    if (!multi || mFocus) return { x: 0, y: 0, w: canvas.width, h: canvas.height };
     return MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
   }
   function VW() { return VR().w; }
   function VH() { return VR().h; }
   function inView(pt) { return pt.x >= 0 && pt.y >= 0 && pt.x <= VW() && pt.y <= VH(); }
+  // the lit print area of the active map while focused, in canvas pixels
+  function focusWindow() {
+    const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
+    const w = r.w * focusK, h = r.h * focusK;
+    return { x: (canvas.width - w) / 2, y: (canvas.height - h) / 2, w, h, circle: multiMask() === 'circle' };
+  }
+  function focusPrintBounds() {
+    const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
+    return panelBounds(state.center, realScale(), r.w, r.h);
+  }
+  const focusListeners = [];
+  function setFocus(on) {
+    on = !!(on && multi);
+    if (on === mFocus) return;
+    if (on) {
+      const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.active];
+      focusK = Math.max(1, Math.min(canvas.width * 0.94 / r.w, canvas.height * 0.72 / r.h)); // room for the Done button
+      state.scale *= focusK;
+      mFocus = true;
+    } else {
+      state.scale /= focusK;
+      mFocus = false;
+    }
+    render(); scheduleFetch(0);
+    focusListeners.forEach(f => { try { f(mFocus); } catch (e) { /* listener only */ } });
+  }
+  // the focused view: the map over the whole preview, a veil outside the print area
+  function drawFocus(c, W, H) {
+    const single = buildPanelOpts();
+    MapRender.render(new CanvasPainter(c, W, H), W, H, Object.assign({}, single, {
+      layout: 'fade', mask: null, rotate: 0,
+      caption: Object.assign({}, single.caption, { showPlace: false, showRegion: false, showCountry: false, showCoords: false }),
+    }));
+    const s = W / canvas.width, f = focusWindow();
+    const x = f.x * s, y = f.y * s, w = f.w * s, h = f.h * s, rr = Math.min(w, h) / 2;
+    const shape = () => {
+      if (f.circle) { c.moveTo(x + w / 2 + rr, y + h / 2); c.arc(x + w / 2, y + h / 2, rr, 0, Math.PI * 2); }
+      else c.rect(x, y, w, h);
+    };
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.beginPath(); c.rect(0, 0, W, H); shape();
+    c.fillStyle = 'rgba(24, 22, 19, 0.5)';
+    c.fill('evenodd');
+    c.beginPath(); shape();
+    c.lineWidth = Math.max(2, W * 0.004); c.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    c.stroke();
+    c.restore();
+  }
   // A tap on another map makes that map the active one (returns true: the tap is used up).
   function multiPick(e) {
-    if (!multi) return false;
+    if (!multi || mFocus) return false;
     const rect = canvas.getBoundingClientRect();
     const t = e.touches && e.touches.length ? e.touches[0] : e;
     const x = (t.clientX - rect.left) * (canvas.width / rect.width);
@@ -738,7 +793,7 @@ window.LocationApp = (() => {
     if (!multi) return;
     const p = multi.panels[multi.active];
     Object.assign(p, {
-      center: { ...state.center }, scale: state.scale, pins: state.pins, pinScale: state.pinScale,
+      center: { ...state.center }, scale: realScale(), pins: state.pins, pinScale: state.pinScale,
       place: placeNameInput.value.trim(),
       autoPlace: state.autoPlace, autoRegion: state.autoRegion, autoCountry: state.autoCountry,
       streets: state.streets, buildings: state.buildings,
@@ -770,6 +825,7 @@ window.LocationApp = (() => {
   }
   function setMultiActive(i) {
     if (!multi || i === multi.active || i >= multi.count) return;
+    setFocus(false);
     snapActivePanel();
     loadPanel(i);
     render();
@@ -807,6 +863,7 @@ window.LocationApp = (() => {
   // count 1 = back to the normal poster; 2 = duo; 3 = trio (circles) unless "stack" was chosen.
   function setMultiCount(n) {
     n = Math.max(1, Math.min(3, n | 0));
+    setFocus(false);
     if (n === 1) {
       if (!multi) return;
       snapActivePanel();
@@ -836,6 +893,7 @@ window.LocationApp = (() => {
   function setMultiArrangement(a) {
     if (!multi || !MapRender.MULTI_ARRANGEMENTS[a]) return;
     if (MapRender.MULTI_ARRANGEMENTS[a].count !== multi.count) return;
+    setFocus(false);
     multi.arrangement = a;
     render(); invalidateFetch(); fetchOtherPanels(); multiChanged();
   }
@@ -867,6 +925,7 @@ window.LocationApp = (() => {
       const pal = getMapPalette(multi.same ? state.mapPaletteId : (p.palette || state.mapPaletteId));
       if (i === multi.active) {
         o = Object.assign({}, single, { layout: 'fade', mask });
+        if (mFocus) o.bounds = panelBounds(state.center, realScale(), rects[i].w, rects[i].h);
         labels.push({ place: o.caption.place, line: p.line || '', lat: state.center.lat, lon: state.center.lon });
       } else {
         const r = rects[i];
@@ -922,6 +981,7 @@ window.LocationApp = (() => {
   }
   // pinColor: the design's top-level pin colour, for designs saved before each map had its own
   function applyMultiState(m, pinColor) {
+    mFocus = false; // a loaded design starts on the whole poster (its scale is set right after)
     if (!m || !m.panels || m.panels.length < 2) { multi = null; return; }
     multi = {
       count: m.panels.length, arrangement: MapRender.MULTI_ARRANGEMENTS[m.arrangement] ? m.arrangement : (m.panels.length === 2 ? 'duo' : 'trio'),
@@ -1060,6 +1120,20 @@ window.LocationApp = (() => {
       if (!d.moved) handleCanvasClick(pt);
     }
 
+    // simple designer (N98TapFocus): a short tap on a map of a two or three map poster shows it
+    // large (setFocus). Not on a pin, and not while a tap places a pin.
+    let tapStart = null;
+    canvas.addEventListener('pointerdown', e => {
+      tapStart = multi && !mFocus && window.N98TapFocus === true ? { x: e.clientX, y: e.clientY, t: Date.now() } : null;
+    });
+    canvas.addEventListener('pointerup', e => {
+      const t = tapStart; tapStart = null;
+      if (!t || !multi || mFocus || state.addingPin || window.N98TapPlaces) return;
+      if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 8 || Date.now() - t.t > 600) return;
+      const pt = canvasPoint(e);
+      if (!inView(pt) || pinAt(pt) >= 0) return;
+      setFocus(true);
+    });
     canvas.addEventListener('mousedown', e => {
       if (isEmulatedMouse()) return;
       if (multiPick(e)) return;
@@ -1178,7 +1252,7 @@ window.LocationApp = (() => {
   function rememberView() {
     const k = viewKey();
     if (viewHistory.length && viewHistory[viewHistory.length - 1].k === k) return;
-    viewHistory.push({ k, center: { ...state.center }, scale: state.scale, active: multi ? multi.active : -1 });
+    viewHistory.push({ k, center: { ...state.center }, scale: realScale(), active: multi ? multi.active : -1 });
     if (viewHistory.length > 40) viewHistory.shift();
     viewHistoryListeners.forEach(f => { try { f(viewHistory.length); } catch (e) { /* listener only */ } });
   }
@@ -1189,7 +1263,7 @@ window.LocationApp = (() => {
       if (v.k === viewKey()) continue; // nothing changed since: take the one before
       if (multi && v.active >= 0 && v.active !== multi.active && v.active < multi.count) setMultiActive(v.active);
       state.center = { ...v.center };
-      state.scale = clampScale(v.scale);
+      state.scale = clampScale(v.scale) * (multi && mFocus ? focusK : 1);
       render();
       scheduleFetch(0);
       break;
@@ -1198,12 +1272,13 @@ window.LocationApp = (() => {
   }
   // width and height of the map view in km (print quality warning)
   function viewSpanKm() {
-    const b = liveViewBounds();
+    const b = multi && mFocus ? focusPrintBounds() : liveViewBounds();
     const lat = (b.north + b.south) / 2;
     return { w: (b.east - b.west) * 111.32 * Math.cos(lat * Math.PI / 180), h: (b.north - b.south) * 110.57 };
   }
 
   function jumpTo(lat, lon, bounds) {
+    setFocus(false);
     rememberView();
     state.center = { lat, lon };
     state.scale = bounds ? scaleForBounds(bounds) : clampScale(mapAreaHeight(VH()) / 0.02);
@@ -1342,6 +1417,7 @@ window.LocationApp = (() => {
 
   // ---- canvasgrootte / ratio / layout / mask ----
   function resizeCanvasForRatio() {
+    setFocus(false);
     const ratio = state.ratio.w / state.ratio.h;
     let w, h;
     if (ratio >= 1) { w = CANVAS_LONG_EDGE; h = Math.round(w / ratio); }
@@ -1697,7 +1773,7 @@ window.LocationApp = (() => {
     return {
       v: DESIGN_STATE_VERSION,
       center: { lat: +state.center.lat.toFixed(7), lon: +state.center.lon.toFixed(7) },
-      scale: state.scale,
+      scale: realScale(),
       ratioId: state.ratioId,
       ...(state.landscape ? { orientation: 'landscape' } : {}),
       ...(rotDeg() ? { rotation: rotDeg() } : {}),
@@ -2192,7 +2268,10 @@ window.LocationApp = (() => {
     getSummary: () => buildDesignSummary(),
     getDesignState: () => exportDesignState(),
     // Zelfde kaart, op een ander (bv. scherper) formaat tekenen — voor de vergrote weergave in shop.html
-    renderInto: cnv => MapRender.render(new CanvasPainter(cnv.getContext('2d'), cnv.width, cnv.height), cnv.width, cnv.height, buildRenderOpts()),
+    renderInto: cnv => {
+      if (multi && mFocus) { drawFocus(cnv.getContext('2d'), cnv.width, cnv.height); return; }
+      MapRender.render(new CanvasPainter(cnv.getContext('2d'), cnv.width, cnv.height), cnv.width, cnv.height, buildRenderOpts());
+    },
     onRender: f => { renderListeners.push(f); },
     setOrderExtras: x => {
       orderExtras = Object.assign({}, orderExtras, x || {});
@@ -2233,6 +2312,10 @@ window.LocationApp = (() => {
       setTitle: s => { if (multi) { multi.title = String(s || '').slice(0, 40); requestRender(); } },
       setSubtitle: s => { if (multi) { multi.subtitle = String(s || '').slice(0, 60); requestRender(); } },
       setCoords: on => { if (multi) { multi.coords = !!on; requestRender(); multiChanged(); } },
+      // simple designer: the active map large in the preview (see setFocus)
+      setFocus: on => setFocus(on),
+      focused: () => !!(multi && mFocus),
+      onFocus: f => { focusListeners.push(f); },
     },
     // Advanced: turn the map (degrees, -180..180). Single-map posters only (canRotate).
     setRotation: deg => { state.rotation = Math.max(-180, Math.min(180, Math.round(+deg || 0))); requestRender(); scheduleFetch(120); },
