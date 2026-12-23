@@ -192,7 +192,7 @@
     function easyFlow() {
       var root = document.documentElement;
       css.textContent += '\n' + [
-        'html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide, html.easy .b-ideas { display:none !important; }',
+        'html.easy .mx-same:has([data-same]), html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide, html.easy .b-ideas { display:none !important; }',
         'html.easy .mx-same { font-size:17px; gap:12px; } html.easy .mx-same input { width:24px; height:24px; }',
         'html.easy .mx-tabs.ez-keep { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }',
         'html.easy .mx-same span { text-transform:none; letter-spacing:0; font-family:var(--sans, system-ui); font-size:17px; color:var(--ink); }',
@@ -301,6 +301,8 @@
       var built = 0;
       function view() {
         var info = M.info(), multi = info.count > 1;
+        // no "same colours" switch here: every map has its own colour choice
+        if (multi && info.same) { M.setSame(false); return; }
         bars.hidden = !multi; arr.hidden = !(multi && info.count === 3);
         words.hidden = wordsHead.hidden = !multi;
         colHead.hidden = !multi || info.same;
