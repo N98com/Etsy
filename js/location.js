@@ -1085,7 +1085,19 @@ window.LocationApp = (() => {
     refreshPinControls();
     render();
   }
+  // The "Pin size" slider shows the selected pin (its own size times the map's pin size), or with
+  // no pin selected the size of all pins on this map.
+  const PIN_MIN = 0.6, PIN_MAX = 3;
+  function syncPinSize() {
+    const sel = state.selectedPin != null && state.pins[state.selectedPin];
+    pinSizeInput.value = String(sel ? state.pinScale * (sel.s > 0 ? sel.s : 1) : state.pinScale);
+  }
+  function setPinSize(pin, eff) {
+    const sz = Math.max(PIN_MIN, Math.min(PIN_MAX, eff)) / (state.pinScale || 1);
+    if (Math.abs(sz - 1) < 0.03) delete pin.s; else pin.s = Math.round(sz * 100) / 100;
+  }
   function refreshPinControls() {
+    syncPinSize();
     // Laat andere onderdelen (bv. de pinnenlijst in shop.html) weten dat de
     // pins of de selectie veranderd zijn.
     document.dispatchEvent(new CustomEvent('mapgen:pins'));
@@ -1243,8 +1255,8 @@ window.LocationApp = (() => {
           scheduleFetch();
         }
       } else if (e.touches.length === 2 && pinPinch && state.pins[pinPinch.idx]) {
-        const sz = Math.max(0.4, Math.min(3, pinPinch.s0 * touchDist(e) / pinPinch.d0));
-        if (Math.abs(sz - 1) < 0.04) delete state.pins[pinPinch.idx].s; else state.pins[pinPinch.idx].s = Math.round(sz * 100) / 100;
+        setPinSize(state.pins[pinPinch.idx], state.pinScale * pinPinch.s0 * touchDist(e) / pinPinch.d0);
+        if (state.selectedPin === pinPinch.idx) syncPinSize();
         requestRender();
       } else if (e.touches.length === 2 && window.N98MapLocked === true) {
         return;
@@ -1292,11 +1304,11 @@ window.LocationApp = (() => {
   const viewHistoryListeners = [];
   // pins are part of it: placing, dragging, resizing or removing a pin can be undone too
   function pinsKey() { return state.pins.map(p => p.lat.toFixed(6) + ',' + p.lon.toFixed(6) + ',' + (p.s || 1).toFixed(2) + ',' + (p.icon || '') + (p.text || '')).join(';'); }
-  function viewKey() { return (multi ? multi.active : -1) + ':' + state.center.lat.toFixed(6) + ',' + state.center.lon.toFixed(6) + ',' + realScale().toFixed(3) + '|' + pinsKey(); }
+  function viewKey() { return (multi ? multi.active : -1) + ':' + state.center.lat.toFixed(6) + ',' + state.center.lon.toFixed(6) + ',' + realScale().toFixed(3) + '|' + state.pinScale + '|' + pinsKey(); }
   function rememberView() {
     const k = viewKey();
     if (viewHistory.length && viewHistory[viewHistory.length - 1].k === k) return;
-    viewHistory.push({ k, center: { ...state.center }, scale: realScale(), active: multi ? multi.active : -1, pins: state.pins.map(p => ({ ...p })) });
+    viewHistory.push({ k, center: { ...state.center }, scale: realScale(), active: multi ? multi.active : -1, pins: state.pins.map(p => ({ ...p })), pinScale: state.pinScale });
     if (viewHistory.length > 40) viewHistory.shift();
     viewHistoryListeners.forEach(f => { try { f(viewHistory.length); } catch (e) { /* listener only */ } });
   }
@@ -1312,6 +1324,7 @@ window.LocationApp = (() => {
         state.pins = v.pins.map(p => ({ ...p }));
         selectPin(null);
       }
+      if (v.pinScale && v.pinScale !== state.pinScale) { state.pinScale = v.pinScale; syncPinSize(); }
       render();
       scheduleFetch(0);
       break;
@@ -2111,7 +2124,15 @@ window.LocationApp = (() => {
     regionFontSizeInput.addEventListener('input', () => { state.regionFontScale = parseFloat(regionFontSizeInput.value); render(); });
     countryFontSizeInput.addEventListener('input', () => { state.countryFontScale = parseFloat(countryFontSizeInput.value); render(); });
     coordsFontSizeInput.addEventListener('input', () => { state.coordsFontScale = parseFloat(coordsFontSizeInput.value); render(); });
-    pinSizeInput.addEventListener('input', () => { state.pinScale = parseFloat(pinSizeInput.value); render(); });
+    let sizeRemembered = false;
+    pinSizeInput.addEventListener('input', () => {
+      if (!sizeRemembered) { sizeRemembered = true; rememberView(); } // one undo step per slide
+      const v = parseFloat(pinSizeInput.value);
+      const sel = state.selectedPin != null && state.pins[state.selectedPin];
+      if (sel) setPinSize(sel, v); else state.pinScale = v;
+      render();
+    });
+    pinSizeInput.addEventListener('change', () => { sizeRemembered = false; });
     refreshFontSizeRowVisibility();
 
     // Nieuwe pin plaatsen = de vorige loslaten, zodat een icoon dat je nu
