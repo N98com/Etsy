@@ -641,7 +641,7 @@ const MapRender = (() => {
     }
     if (mo.subtitle) {
       const sfs = Math.min(titleH * 0.13, unit * 0.02) * sLines;
-      painter.text(w / 2, ty + titleH * 0.5 + sfs * 2.6, mo.subtitle.toUpperCase(), {
+      painter.text(w / 2, ty + titleH * 0.5 + sfs * 2.05, mo.subtitle.toUpperCase(), {
         fill: faint, fontSize: sfs, fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic', letterSpacing: sfs * 0.28,
       });
     }
