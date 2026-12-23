@@ -186,24 +186,23 @@
     sync();
     if (document.documentElement.classList.contains('easy') && window.N98_SUB_API >= 3) easyFlow();
 
-    // ---- Simple version (?easy=1): free tabs, one map at a time in the Map tab ----
-    // The Map tab first asks how many places and how they sit on the poster, then goes through the
-    // maps one by one ("Map 1 of 2": place and words). Colours and pins have a choice per map.
+    // ---- Simple version (?easy=1): free tabs ----
+    // Map tab: how many places (1 · 2 · 3); with two or three, one search bar per map (and for three,
+    // circles or strips). The words per map are in the Labels tab; colours and pins have a choice per map.
     function easyFlow() {
       var root = document.documentElement;
       css.textContent += '\n' + [
-        'html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide { display:none !important; }',
+        'html.easy .mx-tabs:not(.ez-keep), html.easy .ez-hide, html.easy .b-ideas { display:none !important; }',
         'html.easy .mx-same { font-size:17px; gap:12px; } html.easy .mx-same input { width:24px; height:24px; }',
         'html.easy .ez-keep { gap:10px; }',
         'html.easy .mx-same span { text-transform:none; letter-spacing:0; font-family:var(--sans, system-ui); font-size:17px; color:var(--ink); }',
         'html.easy .ez-keep .palette-cat { border-radius:4px; min-height:54px; padding:0 18px; font-size:14px; background:var(--card); color:var(--ink); border:1.5px solid var(--line-strong); box-shadow:none; }',
         'html.easy .ez-keep .palette-cat.on, html.easy .ez-keep .palette-cat[aria-pressed="true"] { background:#e6eee8; color:var(--accent); border-color:var(--accent); box-shadow:0 0 0 1.5px var(--accent) inset; }',
-        'html.ez-count #shopSlotSearch, html.ez-count .ez-fields, html.ez-count .step-panel[data-panel="0"] > .step-lede { display:none !important; }',
-        'html.ez-map .ez-countblk, html.ez-count .b-search, html.ez-map .step-panel[data-panel="0"] > .step-lede, html.ez-map .ez-p0 { display:none !important; }',
+        'html.easy.mx-on #shopSlotSearch { display:none !important; }',
+        'html.easy .ez-p0 .x-say { display:none !important; }',
         'html.easy .mx-block { gap:14px; }',
-        'html.easy .ez-intro { font-size:18px; line-height:1.45; margin:0; color:var(--ink); }',
         'html.easy .mx-count { gap:10px; }',
-        'html.easy .mx-count .orient-card, html.easy .ez-arr .orient-card { flex-direction:column; min-height:104px; gap:10px; padding:14px 8px; font-size:15px; border-width:1.5px; }',
+        'html.easy .mx-count .orient-card, html.easy .ez-arr .orient-card { flex-direction:column; min-height:96px; gap:8px; padding:12px 8px; font-size:15px; border-width:1.5px; }',
         'html.easy .mx-count .orient-card b { font-family:var(--sans, system-ui); font-size:30px; font-weight:500; line-height:1; }',
         'html.easy .mx-count .orient-card.active, html.easy .ez-arr .orient-card.active { border-color:var(--accent); background:#e6eee8; box-shadow:0 0 0 1.5px var(--accent) inset; }',
         '.ez-arr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }',
@@ -211,117 +210,136 @@
         '.ez-pic i { flex:1; background:currentColor; opacity:.35; }',
         '.ez-pic.col { flex-direction:column; } .ez-pic.trio { flex-wrap:wrap; align-content:center; justify-content:center; gap:3px; }',
         '.ez-pic.trio i { flex:none; width:14px; height:14px; border-radius:50%; }',
-        '.ez-head { display:flex; align-items:center; gap:14px; margin:2px 0 18px; padding:14px 16px; background:#e6eee8; border-left:3px solid var(--accent); }',
-        '.ez-head[hidden] { display:none; }',
-        '.ez-num { flex:none; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--sans, system-ui); font-size:21px; font-weight:500; line-height:1; }',
-        '.ez-kick { margin:0; font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }',
-        '.ez-what { margin:3px 0 0; font-size:18px; line-height:1.3; color:var(--ink); }',
-        '.ez-dots { margin-left:auto; display:flex; gap:6px; } .ez-dots i { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); }',
-        '.ez-dots i.on { background:var(--accent); }',
-        '.ez-fields { margin-top:22px; } html.easy .ez-fields .mx-fields { grid-template-columns:1fr; gap:10px; }',
-        'html.easy .mx-in { font-size:19px; min-height:56px; padding:12px 14px; }',
-        '.ez-nav { display:flex; gap:10px; margin-top:22px; } .ez-nav:empty { display:none; }',
-        '.ez-btn { flex:1 1 auto; min-height:58px; padding:0 16px; border:1.5px solid var(--accent); background:var(--card); color:var(--accent); font:inherit; font-size:16px; font-weight:500; cursor:pointer; }',
-        '.ez-btn.is-main { flex:2 1 auto; background:var(--accent); color:#fff; }'
+        // one search bar per map
+        '.ez-bars { display:flex; flex-direction:column; gap:12px; margin-top:4px; }',
+        '.ez-bar { display:grid; grid-template-columns:40px minmax(0,1fr); gap:6px 12px; align-items:center; padding:12px; border:1.5px solid var(--line-strong); background:var(--card); }',
+        '.ez-bar.is-active { border-color:var(--accent); box-shadow:0 0 0 1.5px var(--accent) inset; }',
+        '.ez-num { width:40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--sans, system-ui); font-size:19px; font-weight:500; }',
+        '.ez-bar-row { display:flex; gap:8px; min-width:0; }',
+        '.ez-bar-row input { flex:1 1 auto; min-width:0; min-height:50px; padding:10px 12px; border:1px solid var(--line-strong); background:var(--paper); font:inherit; font-size:18px; color:var(--ink); border-radius:0; }',
+        '.ez-bar-row input:focus { outline:none; border-color:var(--ink); }',
+        '.ez-bar-row button { flex:none; min-height:50px; padding:0 14px; border:0; background:var(--ink); color:var(--paper); font:inherit; font-size:12px; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }',
+        '.ez-bar-now { grid-column:2; margin:0; font-size:14px; color:var(--ink-2); }',
+        '.ez-bar .location-search-results { grid-column:1 / -1; }',
+        // the words per map (Labels tab)
+        '.ez-words { display:flex; flex-direction:column; gap:16px; margin:4px 0 22px; }',
+        '.ez-word { display:grid; grid-template-columns:40px minmax(0,1fr); gap:8px 12px; align-items:start; }',
+        '.ez-word .ez-num { margin-top:8px; }',
+        '.ez-word-in { display:flex; flex-direction:column; gap:8px; }',
+        'html.easy .mx-in { font-size:18px; min-height:52px; padding:10px 12px; }'
       ].join('\n');
 
-      // Step I, first screen: how many places, then how they sit
-      var countH = p0.querySelector('h3'), countRow = p0.querySelector('.mx-count');
-      p0.classList.add('ez-p0');
-      var intro = el('p', 'ez-intro ez-countblk', 'Choose how many places you want on your poster. With two or three, we go through them one by one.');
-      p0.insertBefore(intro, countH);
-      countH.classList.add('ez-countblk'); countRow.classList.add('ez-countblk');
-      [].forEach.call(countRow.querySelectorAll('[data-n]'), function (b) {
+      // Map tab: title, the count buttons, then the bars (or the normal search for one place)
+      var title0 = panel(0).querySelector('.step-title');
+      if (title0) title0.innerHTML = 'Your <em>place(s)</em>';
+      [].forEach.call(p0.querySelector('.mx-count').querySelectorAll('[data-n]'), function (b) {
         var n = +b.dataset.n;
         b.innerHTML = '<b>' + n + '</b><span>' + (n === 1 ? 'One place' : n === 2 ? 'Two places' : 'Three places') + '</span>';
       });
-      var arr = el('div', 'ez-countblk');
-      arr.innerHTML = '<h3 class="step-sub" style="margin-top:12px">How should they sit?</h3><div class="ez-arr" role="group" aria-label="How should they sit?"></div>';
-      p0.insertBefore(arr, countRow.nextSibling);
+      p0.querySelector('.mx-fields').style.display = 'none'; // the words per map are in the Labels tab
+      p0.classList.add('ez-p0');
+      var bars = el('div', 'ez-bars'); bars.hidden = true;
+      p0.appendChild(bars);
+      var arr = el('div');
+      arr.innerHTML = '<h3 class="step-sub" style="margin-top:14px">How should they sit?</h3><div class="ez-arr" role="group" aria-label="How should they sit?"></div>';
+      p0.appendChild(arr);
       var arrRow = arr.querySelector('.ez-arr');
       arrRow.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) M.setArrangement(b.dataset.a); });
-      p2.classList.add('ez-hide'); // arrangement now in step I
+      p2.classList.add('ez-hide'); // the arrangement is in the Map tab now
+
+      // colours and pins: which map
       var colTabs = p1.querySelector('[data-tabs]');
       colTabs.classList.add('ez-keep');
       var colHead = el('h3', 'step-sub', 'Colours for');
       p1.insertBefore(colHead, colTabs);
-      // name and line under the search, after the place is found
-      var fields = el('div', 'ez-fields');
-      fields.innerHTML = '<h3 class="step-sub">What it says under this map</h3>';
-      fields.appendChild(p0.querySelector('.mx-fields'));
-      var search = document.getElementById('shopSlotSearch');
-      search.parentNode.insertBefore(fields, search.nextSibling);
-
-      // pins: which map they go on (the Icons tab)
       var pinTabs = p4.querySelector('[data-tabs]');
       pinTabs.classList.add('ez-keep');
       p4.insertBefore(el('h3', 'step-sub', 'Pins on'), pinTabs);
 
-      // the "Map 1 of 2" bar at the top of the Map tab, and the buttons to go from map to map
-      var head = el('div', 'ez-head'); head.hidden = true;
-      var t0 = panel(0).querySelector('.step-title');
-      t0.parentNode.insertBefore(head, t0.nextSibling);
-      var nav = el('div', 'ez-nav');
-      fields.parentNode.insertBefore(nav, fields.nextSibling);
-      var navTop = el('div', 'ez-nav ez-countblk');
-      p0.appendChild(navTop);
+      // Labels tab: a name and a line for each map
+      var words = el('div', 'ez-words');
+      var wordsHead = el('h3', 'step-sub', 'Under each map');
+      p3.insertBefore(words, p3.firstChild);
+      p3.insertBefore(wordsHead, words);
 
-      var sub = -1; // -1: how many places; 0, 1, 2: that map
-      function goMap(k) {
-        sub = k;
-        if (k >= 0 && k !== M.info().active) M.setActive(k);
-        view();
-        if (window.N98GoTo) window.N98GoTo(0); // back to the top of the Map tab
+      // the search runs through the designer's own search (location.js): the bar makes its map the
+      // active one, hands over the words and shows the results under itself
+      var sInput = document.getElementById('locationSearchInput'), sBtn = document.getElementById('locationSearchBtn');
+      var sResults = document.getElementById('locationSearchResults'), sHome = sResults && sResults.parentNode;
+      function searchFrom(k, q) {
+        if (!q || !sInput || !sBtn) return;
+        if (M.info().active !== k) M.setActive(k);
+        sInput.value = q;
+        var bar = bars.querySelector('.ez-bar[data-k="' + k + '"]');
+        if (bar && sResults) bar.appendChild(sResults);
+        sBtn.click();
       }
-      function btn(label, act, main) { return '<button type="button" class="ez-btn' + (main ? ' is-main' : '') + '" data-go="' + act + '">' + label + '</button>'; }
+      // keep the focus in the field while the button is pressed: otherwise the buy bar (hidden while
+      // typing) comes back under the finger before the tap ends and the tap is lost
+      bars.addEventListener('pointerdown', function (e) { if (e.target.closest('.ez-bar-row button')) e.preventDefault(); });
+      bars.addEventListener('mousedown', function (e) { if (e.target.closest('.ez-bar-row button')) e.preventDefault(); });
+      bars.addEventListener('click', function (e) {
+        var b = e.target.closest('.ez-bar-row button'); if (!b) return;
+        var bar = b.closest('.ez-bar'), input = bar.querySelector('input');
+        searchFrom(+bar.dataset.k, input.value.trim());
+        input.blur(); // close the keyboard so the results can be seen
+      });
+      bars.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || !e.target.matches('.ez-bar input')) return;
+        e.preventDefault();
+        searchFrom(+e.target.closest('.ez-bar').dataset.k, e.target.value.trim());
+        e.target.blur();
+      });
+      bars.addEventListener('focusin', function (e) {
+        var bar = e.target.closest('.ez-bar'); if (bar && M.info().active !== +bar.dataset.k) M.setActive(+bar.dataset.k);
+      });
+      words.addEventListener('input', function (e) {
+        var t = e.target, k = +t.dataset.k;
+        if (t.dataset.f === 'place') M.setPlace(k, t.value); else if (t.dataset.f === 'line') M.setLine(k, t.value);
+      });
+
+      var built = 0;
       function view() {
         var info = M.info(), multi = info.count > 1;
-        if (!multi) sub = -1;
-        if (sub >= info.count) sub = info.count - 1;
-        root.classList.toggle('ez-count', multi && sub < 0);
-        root.classList.toggle('ez-map', multi && sub >= 0);
-        // the Map tab underline fills map by map (a half, then full; a third, two thirds, full)
-        var tab0 = document.querySelector('.steps .step-tab[data-step="0"]');
-        if (tab0) tab0.style.setProperty('--ez-fill', multi && sub >= 0 ? ((sub + 1) / info.count * 100).toFixed(1) + '%' : '100%');
-        head.hidden = !(multi && sub >= 0);
-        if (!head.hidden) {
-          var dots = '';
-          for (var j = 0; j < info.count; j++) dots += '<i class="' + (j <= sub ? 'on' : '') + '"></i>';
-          head.innerHTML = '<span class="ez-num">' + (sub + 1) + '</span><div><p class="ez-kick">Map ' + (sub + 1) + ' of ' + info.count + '</p>' +
-            '<p class="ez-what">Search the place, then drag and zoom until it looks right</p></div><span class="ez-dots" aria-hidden="true">' + dots + '</span>';
+        bars.hidden = !multi; arr.hidden = !(multi && info.count === 3);
+        words.hidden = wordsHead.hidden = !multi;
+        colHead.hidden = !multi || info.same;
+        if (!multi) { if (sResults && sHome && sResults.parentNode !== sHome) sHome.appendChild(sResults); built = 0; return; }
+        if (built !== info.count) {
+          built = info.count;
+          var hb = '', hw = '';
+          for (var k = 0; k < info.count; k++) {
+            hb += '<div class="ez-bar" data-k="' + k + '"><span class="ez-num">' + (k + 1) + '</span>' +
+              '<div class="ez-bar-row"><input type="text" autocomplete="off" dir="auto" enterkeyhint="search" placeholder="City, street or address" aria-label="Place for map ' + (k + 1) + '">' +
+              '<button type="button">Search</button></div><p class="ez-bar-now"></p></div>';
+            hw += '<div class="ez-word"><span class="ez-num">' + (k + 1) + '</span><div class="ez-word-in">' +
+              '<input class="mx-in" data-k="' + k + '" data-f="place" maxlength="40" placeholder="Place name" aria-label="Name under map ' + (k + 1) + '">' +
+              '<input class="mx-in" data-k="' + k + '" data-f="line" maxlength="60" placeholder="A line, e.g. Where we met \u00B7 2016" aria-label="Line under map ' + (k + 1) + '"></div></div>';
+          }
+          if (sResults && sHome) sHome.appendChild(sResults); // keep the results list out of the bars being replaced
+          bars.innerHTML = hb; words.innerHTML = hw;
         }
-        navTop.innerHTML = multi ? btn('Start with map 1 \u2192', 0, true) : '';
-        if (multi && sub >= 0) {
-          var last = sub === info.count - 1;
-          nav.innerHTML = btn('\u2190 ' + (sub ? 'Map ' + sub : 'Back'), sub - 1) +
-            (last ? btn('Done: choose colours \u2192', 'style', true) : btn('Next: map ' + (sub + 2) + ' \u2192', sub + 1, true));
-        } else nav.innerHTML = '';
-        if (multi) {
-          var opts = info.count === 2 ? [['duo', 'Side by side', '']] : [['trio', 'Three circles', 'trio'], ['stack', 'Three strips', 'col']];
-          var html = opts.map(function (o) {
-            var on = o[0] === info.arrangement || opts.length === 1;
-            var cells = '';
-            for (var j = 0; j < info.count; j++) cells += '<i></i>';
-            return '<button type="button" class="orient-card' + (on ? ' active' : '') + '" data-a="' + o[0] + '" aria-pressed="' + on + '"><span class="ez-pic ' + o[2] + '" aria-hidden="true">' + cells + '</span><span>' + o[1] + '</span></button>';
-          }).join('');
-          if (arrRow.innerHTML !== html) arrRow.innerHTML = html;
-        }
-        arr.hidden = !multi;
+        info.panels.forEach(function (p, k) {
+          var bar = bars.querySelector('.ez-bar[data-k="' + k + '"]');
+          if (bar) {
+            bar.classList.toggle('is-active', k === info.active);
+            bar.querySelector('.ez-bar-now').textContent = p.place ? 'Map ' + (k + 1) + ': ' + p.place : 'Map ' + (k + 1);
+          }
+          [].forEach.call(words.querySelectorAll('[data-k="' + k + '"]'), function (i) {
+            var v = i.dataset.f === 'place' ? (p.place || '') : (p.line || '');
+            if (document.activeElement !== i) i.value = v;
+          });
+        });
+        var opts = [['trio', 'Three circles', 'trio'], ['stack', 'Three strips', 'col']];
+        var html = opts.map(function (o) {
+          var on = o[0] === info.arrangement;
+          return '<button type="button" class="orient-card' + (on ? ' active' : '') + '" data-a="' + o[0] + '" aria-pressed="' + on + '"><span class="ez-pic ' + o[2] + '" aria-hidden="true"><i></i><i></i><i></i></span><span>' + o[1] + '</span></button>';
+        }).join('');
+        if (arrRow.innerHTML !== html) arrRow.innerHTML = html;
       }
-      panel(0).addEventListener('click', function (e) {
-        var b = e.target.closest('[data-go]'); if (!b) return;
-        if (b.dataset.go === 'style') { if (window.N98GoTo) window.N98GoTo(2); return; }
-        goMap(+b.dataset.go);
-      });
-      var lastCount = M.info().count;
-      M.onChange(function (info) {
-        info = info || M.info();
-        if (info.count !== lastCount) { lastCount = info.count; sub = -1; } // new number of places: start over
-        else if (sub >= 0 && info.active !== sub) sub = info.active;      // a tap on another map on the poster
-        view();
-      });
-      p1.addEventListener('change', function () { setTimeout(function () { colHead.hidden = M.info().same; }, 0); });
-      M.onChange(function (info) { colHead.hidden = !!(info || M.info()).same; });
+      M.onChange(function () { view(); });
+      document.addEventListener('mapgen:place', function () { setTimeout(view, 400); }); // the new place name
+      p1.addEventListener('change', function () { setTimeout(view, 0); });
       view();
     }
 

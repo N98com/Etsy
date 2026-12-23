@@ -72,8 +72,11 @@
       pill.querySelector('span').textContent = t.search;
       pill.addEventListener('click', function () {
         if (step !== 0 && window.N98GoTo) window.N98GoTo(0); // simple version: the search sits in the Map tab
-        input.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        setTimeout(function () { input.focus(); }, 350);
+        // two or three maps (simple version): the search bar of the map you are editing
+        var bar = document.querySelector('.ez-bar.is-active input');
+        var target = bar && bar.offsetParent ? bar : input;
+        target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        setTimeout(function () { target.focus(); }, 350);
       });
       stage.appendChild(pill);
     }
