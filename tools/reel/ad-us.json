@@ -2,8 +2,8 @@
  "w": 1080,
  "h": 1920,
  "fps": 30,
- "poster": "assets/story-v2.jpg",
- "trace": "assets/story-v2.trace.json",
+ "poster": "assets/story-us-40.jpg",
+ "trace": "assets/story-us-40.trace.json",
  "room": "../../img/rooms/sage.jpg",
  "posterCm": [
   70,
@@ -98,7 +98,7 @@
      "color": "#3a332c"
     },
     {
-     "text": "Amsterdam",
+     "text": "Boston",
      "font": "italic 400 172px 'Cormorant Garamond'",
      "y": 440
     }
@@ -116,7 +116,7 @@
      "color": "#3a332c"
     },
     {
-     "text": "Paris",
+     "text": "New Orleans",
      "font": "italic 400 172px 'Cormorant Garamond'",
      "y": 440
     }
@@ -134,7 +134,7 @@
      "color": "#3a332c"
     },
     {
-     "text": "Barcelona",
+     "text": "Seattle",
      "font": "italic 400 172px 'Cormorant Garamond'",
      "y": 440
     }
