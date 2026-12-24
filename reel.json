@@ -1,74 +1,74 @@
 [
  {
-  "id": "fake-suncity-50",
-  "place": "Sun City",
-  "lat": 33.618,
-  "lon": -112.282,
-  "zoom": 0.5,
-  "palette": "ultraviolet",
-  "country": "Arizona",
-  "w": 3000,
-  "h": 4200,
-  "trace": true
+  "id": "story-us-55",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "trace": true,
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.55,
+   "title": "Our story",
+   "subtitle": "Emma & Jake",
+   "panels": [
+    {
+     "place": "Boston",
+     "lat": 42.357,
+     "lon": -71.066,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "New Orleans",
+     "lat": 29.953,
+     "lon": -90.063,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Seattle",
+     "lat": 47.615,
+     "lon": -122.339,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
  },
  {
-  "id": "fake-suncity-70",
-  "place": "Sun City",
-  "lat": 33.625,
-  "lon": -112.28,
-  "zoom": 0.7,
-  "palette": "ultraviolet",
-  "country": "Arizona",
-  "w": 3000,
-  "h": 4200,
-  "trace": true
- },
- {
-  "id": "fake-karlsruhe-140",
-  "place": "Karlsruhe",
-  "lat": 49.0125,
-  "lon": 8.4044,
-  "zoom": 1.4,
-  "palette": "espresso-cocoa",
-  "country": "Germany",
-  "w": 3000,
-  "h": 4200,
-  "trace": true
- },
- {
-  "id": "fake-karlsruhe-100",
-  "place": "Karlsruhe",
-  "lat": 49.014,
-  "lon": 8.4044,
-  "zoom": 1,
-  "palette": "espresso-cocoa",
-  "country": "Germany",
-  "w": 3000,
-  "h": 4200,
-  "trace": true
- },
- {
-  "id": "fake-palm-62",
-  "place": "Palm Jumeirah",
-  "lat": 25.115,
-  "lon": 55.137,
-  "zoom": 0.62,
-  "palette": "mint-sky",
-  "country": "Dubai",
-  "w": 3000,
-  "h": 4200,
-  "trace": true
- },
- {
-  "id": "fake-palm-80",
-  "place": "Palm Jumeirah",
-  "lat": 25.116,
-  "lon": 55.136,
-  "zoom": 0.8,
-  "palette": "mint-sky",
-  "country": "Dubai",
-  "w": 3000,
-  "h": 4200,
-  "trace": true
+  "id": "story-us-40",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "trace": true,
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.4,
+   "title": "Our story",
+   "subtitle": "Emma & Jake",
+   "panels": [
+    {
+     "place": "Boston",
+     "lat": 42.357,
+     "lon": -71.066,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "New Orleans",
+     "lat": 29.953,
+     "lon": -90.063,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Seattle",
+     "lat": 47.615,
+     "lon": -122.339,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
  }
 ]
