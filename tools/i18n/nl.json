@@ -426,7 +426,15 @@
     "Map print with New York, Barcelona and Amsterdam as three strips": "Kaartprint met New York, Barcelona en Amsterdam als drie stroken",
     "Map print with Amsterdam and Paris side by side": "Kaartprint met Amsterdam en Parijs naast elkaar",
     "Map print with London, Rome and Copenhagen in three circles": "Kaartprint met Londen, Rome en Kopenhagen in drie cirkels",
-    "Las Vegas map print in Peach Lemon": "Kaartprint van Las Vegas in Peach Lemon"
+    "Las Vegas map print in Peach Lemon": "Kaartprint van Las Vegas in Peach Lemon",
+    "Map": "Kaart",
+    "Labels": "Tekst",
+    "Style": "Stijl",
+    "Advanced": "Extra",
+    "Six tabs, in any order you like. Your poster stays in view while you change it.": "Zes tabbladen, in elke volgorde die je wilt. Je poster blijft in beeld terwijl je hem aanpast.",
+    "Your words under the map, in the typeface you like.": "Jouw woorden onder de kaart, in het lettertype dat je mooi vindt.",
+    "Colours, a shape and a layout for your wall.": "Kleuren, een vorm en een indeling voor jouw muur.",
+    "Turn the map the way you like.": "Draai de kaart zoals jij hem wilt."
   },
   "raw": {
     "n98-maps-home.liquid": [

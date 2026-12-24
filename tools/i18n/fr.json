@@ -426,7 +426,15 @@
     "Map print with New York, Barcelona and Amsterdam as three strips": "Affiche avec New York, Barcelone et Amsterdam en trois bandes",
     "Map print with Amsterdam and Paris side by side": "Affiche avec Amsterdam et Paris côte à côte",
     "Map print with London, Rome and Copenhagen in three circles": "Affiche avec Londres, Rome et Copenhague en trois cercles",
-    "Las Vegas map print in Peach Lemon": "Carte de Las Vegas en Peach Lemon"
+    "Las Vegas map print in Peach Lemon": "Carte de Las Vegas en Peach Lemon",
+    "Map": "Carte",
+    "Labels": "Textes",
+    "Style": "Style",
+    "Advanced": "Plus",
+    "Six tabs, in any order you like. Your poster stays in view while you change it.": "Six onglets, dans l’ordre que vous voulez. Votre affiche reste sous vos yeux pendant que vous la modifiez.",
+    "Your words under the map, in the typeface you like.": "Vos mots sous la carte, dans la police qui vous plaît.",
+    "Colours, a shape and a layout for your wall.": "Des couleurs, une forme et une mise en page pour votre mur.",
+    "Turn the map the way you like.": "Tournez la carte comme vous le souhaitez."
   },
   "raw": {
     "n98-maps-home.liquid": [
