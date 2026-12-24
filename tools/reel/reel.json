@@ -1,6 +1,6 @@
 [
  {
-  "id": "story-us",
+  "id": "story-us-55",
   "w": 4200,
   "h": 3000,
   "orientation": "landscape",
@@ -12,23 +12,59 @@
    "subtitle": "Emma & Jake",
    "panels": [
     {
-     "place": "Chicago",
-     "lat": 41.881,
-     "lon": -87.6298,
+     "place": "Boston",
+     "lat": 42.357,
+     "lon": -71.066,
      "line": "Where we met · 2016",
      "palette": "sorbet"
     },
     {
-     "place": "San Francisco",
-     "lat": 37.788,
-     "lon": -122.4075,
+     "place": "New Orleans",
+     "lat": 29.953,
+     "lon": -90.063,
      "line": "Where we said yes · 2021",
      "palette": "peach-lemon"
     },
     {
-     "place": "Austin",
-     "lat": 30.2672,
-     "lon": -97.7431,
+     "place": "Seattle",
+     "lat": 47.615,
+     "lon": -122.339,
+     "line": "Home · since 2023",
+     "palette": "mint-sky"
+    }
+   ]
+  }
+ },
+ {
+  "id": "story-us-40",
+  "w": 4200,
+  "h": 3000,
+  "orientation": "landscape",
+  "trace": true,
+  "multi": {
+   "arrangement": "stack",
+   "zoom": 0.4,
+   "title": "Our story",
+   "subtitle": "Emma & Jake",
+   "panels": [
+    {
+     "place": "Boston",
+     "lat": 42.357,
+     "lon": -71.066,
+     "line": "Where we met · 2016",
+     "palette": "sorbet"
+    },
+    {
+     "place": "New Orleans",
+     "lat": 29.953,
+     "lon": -90.063,
+     "line": "Where we said yes · 2021",
+     "palette": "peach-lemon"
+    },
+    {
+     "place": "Seattle",
+     "lat": 47.615,
+     "lon": -122.339,
      "line": "Home · since 2023",
      "palette": "mint-sky"
     }
