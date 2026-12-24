@@ -852,7 +852,8 @@
       lastVh = vh; lastVw = vw;
       if (!compactMq.matches || EASY) { // simple version: the map stays in the page (big, scrolls away)
         M = null;
-        hostSpacer.style.height = '0px';
+        // in the shop on a phone the theme header lies over the top of this frame: start below it
+        hostSpacer.style.height = (EASY && compactMq.matches ? hostPad : 0) + 'px';
         root.style.removeProperty('--stage-full'); root.style.removeProperty('--stage-min'); root.style.removeProperty('--panel-min');
         stageEl.style.transform = ''; stageEl.style.height = '';
         folds.forEach(f => { f.el.style.height = ''; f.el.style.marginTop = ''; f.el.style.overflow = ''; f.el.style.opacity = ''; });
@@ -873,6 +874,12 @@
       M = { full, min, host: Math.round(hostSpacer.getBoundingClientRect().bottom + window.scrollY) };
     }
     function update() {
+      if (!M && EASY && inIframe && hostPad && compactMq.matches) {
+        // simple version: the shop header slides away as the page scrolls, pixel for pixel
+        const hy = Math.min(Math.max(0, window.scrollY), hostPad);
+        if (hy !== lastHostY) { lastHostY = hy; window.parent.postMessage({ source: 'n98-shop-frame', type: 'host-scroll', y: hy }, '*'); }
+        return;
+      }
       if (!M || stageEl.classList.contains('is-full')) return;
       const y = Math.max(0, window.scrollY);
       const top = Math.max(0, M.host - y);
@@ -915,6 +922,7 @@
       hostPad = Math.max(0, Math.round(+e.data.top || 0));
       lastHostY = -1;
       relayout(true);
+      if (window.N98EasyFit) window.N98EasyFit();
     });
     if (inIframe) window.parent.postMessage({ source: 'n98-shop-frame', type: 'hello' }, '*');
     $('stageExpandBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -1399,6 +1407,7 @@
       window.addEventListener('resize', () => fit(false));
       window.addEventListener('orientationchange', () => setTimeout(() => fit(true), 300));
       fit(true); setTimeout(() => fit(true), 600); // again once the delivery line under the buy button is there
+      window.N98EasyFit = () => fit(true); // the shop tells us how high its header is
     })();
     // Simple version on a phone, Style tab: scroll just far enough that the row of colours sits above
     // the buy bar, so the map stays (mostly) in view while you swipe through the colours
