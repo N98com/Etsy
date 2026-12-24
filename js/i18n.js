@@ -12,6 +12,8 @@
   var lang = m ? m[1] : 'en';
   var DICTS = {
     nl: {
+      // simple designer (Dec 2026)
+      "Map": "Kaart", "Labels": "Tekst", "Advanced": "Extra", "Your": "Je", "place(s)": "plek(ken)", "place": "plek", "words": "woorden", "Colours &": "Kleuren &", "Mark a": "Markeer een", "spot": "plek", "Turn the": "Draai de", "map": "kaart", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Zoek een stad, een straat of een adres. Sleep en zoom tot de kaart goed staat.", "Change the words under the map, then choose a typeface and a size.": "Pas de woorden onder de kaart aan en kies dan een lettertype en een grootte.", "Pick the colours you like best. You can also give the map a shape.": "Kies de kleuren die je het mooist vindt. Je kunt de kaart ook een vorm geven.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Acht formaten, als losse print of in een lijst van massief hout, klaar om op te hangen.", "Turn the map so your street, river or coast runs the way you like.": "Draai de kaart zodat je straat, rivier of kust loopt zoals jij wilt.", "One place": "Eén plek", "Two places": "Twee plekken", "Three places": "Drie plekken", "How should they sit?": "Hoe komen ze te staan?", "Three circles": "Drie cirkels", "Three strips": "Drie stroken", "City, street or address": "Stad, straat of adres", "Under each map": "Onder elke kaart", "Colours for": "Kleuren voor", "Pins on": "Pins op", "Tap a map to make it bigger": "Tik op een kaart om hem groter te maken", "Tap a map to make it bigger, then place your pin": "Tik op een kaart om hem groter te maken en zet dan je pin", "Tap the map to place a pin": "Tik op de kaart om een pin te zetten", "Map locked · Tap the lock to move it again": "Kaart staat vast · Tik op het slotje om hem weer te verplaatsen", "Lock the map": "Kaart vastzetten", "Unlock the map": "Kaart losmaken", "Rotate map": "Kaart draaien", "Reset": "Terugzetten", "↺ Turn left": "↺ Naar links", "Turn right ↻": "Naar rechts ↻", "Turning works on a poster with one map.": "Draaien werkt bij een poster met één kaart.", "Questions? Email us at": "Vragen? Mail ons op", ". A real person answers.": ". Je krijgt antwoord van een echt mens.", "Classic": "Klassiek", "Choose your size and frame, then add to cart.": "Kies je formaat en lijst en leg hem dan in je winkelwagen.", "Price": "Prijs",
       'How many places?': 'Hoeveel plekken?', 'Place name': 'Plaatsnaam', 'A line, e.g. Where we met · 2016': 'Een regel, bijv. Waar we elkaar ontmoetten · 2016', 'A line under it': 'Een regel eronder', 'Same colours for every map': 'Dezelfde kleuren voor alle kaarten', 'Arrangement': 'Indeling', 'Circles': 'Cirkels', 'Strips': 'Stroken', 'Our story': 'Ons verhaal', 'Small line under it': 'Kleine regel eronder', 'Small line under the title': 'Kleine regel onder de titel',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Met twee of drie kaarten worden de straten op dit formaat te fijn. Kies een groter formaat.',
       'Show coordinates under each place': 'Toon coördinaten onder elke plek',
@@ -136,6 +138,8 @@
       'Home is wherever you are': 'Thuis is waar jij bent', 'Forever in our hearts': 'Voor altijd in ons hart'
     },
     de: {
+      // simple designer (Dec 2026)
+      "Map": "Karte", "Labels": "Text", "Advanced": "Extras", "Your": "Deine", "place(s)": "Orte", "place": "Ort", "words": "Worte", "Colours &": "Farben &", "Mark a": "Markiere einen", "spot": "Ort", "Turn the": "Drehe die", "map": "Karte", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Suche eine Stadt, eine Straße oder eine Adresse. Ziehe und zoome, bis die Karte passt.", "Change the words under the map, then choose a typeface and a size.": "Ändere die Worte unter der Karte und wähle dann eine Schrift und eine Größe.", "Pick the colours you like best. You can also give the map a shape.": "Wähle die Farben, die dir am besten gefallen. Du kannst der Karte auch eine Form geben.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Acht Größen, als Print oder im Massivholzrahmen, fertig zum Aufhängen.", "Turn the map so your street, river or coast runs the way you like.": "Drehe die Karte so, dass deine Straße, dein Fluss oder deine Küste so verläuft, wie du möchtest.", "One place": "Ein Ort", "Two places": "Zwei Orte", "Three places": "Drei Orte", "How should they sit?": "Wie sollen sie angeordnet sein?", "Three circles": "Drei Kreise", "Three strips": "Drei Streifen", "City, street or address": "Stadt, Straße oder Adresse", "Under each map": "Unter jeder Karte", "Colours for": "Farben für", "Pins on": "Pins auf", "Tap a map to make it bigger": "Tippe auf eine Karte, um sie zu vergrößern", "Tap a map to make it bigger, then place your pin": "Tippe auf eine Karte, um sie zu vergrößern, und setze dann deinen Pin", "Tap the map to place a pin": "Tippe auf die Karte, um einen Pin zu setzen", "Map locked · Tap the lock to move it again": "Karte fixiert · Tippe auf das Schloss, um sie wieder zu verschieben", "Lock the map": "Karte fixieren", "Unlock the map": "Karte lösen", "Rotate map": "Karte drehen", "Reset": "Zurücksetzen", "↺ Turn left": "↺ Nach links", "Turn right ↻": "Nach rechts ↻", "Turning works on a poster with one map.": "Drehen funktioniert bei einem Poster mit einer Karte.", "Questions? Email us at": "Fragen? Schreib uns an", ". A real person answers.": ". Ein echter Mensch antwortet.", "Classic": "Klassisch", "Choose your size and frame, then add to cart.": "Wähle Größe und Rahmen und lege das Poster dann in den Warenkorb.", "Price": "Preis",
       'How many places?': 'Wie viele Orte?', 'Place name': 'Ortsname', 'A line, e.g. Where we met · 2016': 'Eine Zeile, z. B. Wo wir uns kennenlernten · 2016', 'A line under it': 'Eine Zeile darunter', 'Same colours for every map': 'Gleiche Farben für alle Karten', 'Arrangement': 'Anordnung', 'Circles': 'Kreise', 'Strips': 'Streifen', 'Our story': 'Unsere Geschichte', 'Small line under it': 'Kleine Zeile darunter', 'Small line under the title': 'Kleine Zeile unter dem Titel',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Mit zwei oder drei Karten werden die Straßen in dieser Größe zu fein. Wähle ein größeres Format.',
       'Show coordinates under each place': 'Koordinaten unter jedem Ort zeigen',
@@ -378,6 +382,8 @@
       "Forever in our hearts": "Für immer in unseren Herzen"
     },
     fr: {
+      // simple designer (Dec 2026)
+      "Map": "Carte", "Labels": "Textes", "Advanced": "Plus", "Your": "Vos", "place(s)": "lieux", "place": "lieu", "words": "mots", "Colours &": "Couleurs &", "Mark a": "Marquez un", "spot": "lieu", "Turn the": "Tournez la", "map": "carte", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Cherchez une ville, une rue ou une adresse. Faites glisser et zoomez jusqu’à ce que la carte vous plaise.", "Change the words under the map, then choose a typeface and a size.": "Modifiez les mots sous la carte, puis choisissez une police et une taille.", "Pick the colours you like best. You can also give the map a shape.": "Choisissez les couleurs que vous préférez. Vous pouvez aussi donner une forme à la carte.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Huit formats, en affiche seule ou dans un cadre en bois massif prêt à accrocher.", "Turn the map so your street, river or coast runs the way you like.": "Tournez la carte pour que votre rue, votre rivière ou votre côte soit orientée comme vous le souhaitez.", "One place": "Un lieu", "Two places": "Deux lieux", "Three places": "Trois lieux", "How should they sit?": "Quelle disposition ?", "Three circles": "Trois cercles", "Three strips": "Trois bandes", "City, street or address": "Ville, rue ou adresse", "Under each map": "Sous chaque carte", "Colours for": "Couleurs pour", "Pins on": "Repères sur", "Tap a map to make it bigger": "Touchez une carte pour l’agrandir", "Tap a map to make it bigger, then place your pin": "Touchez une carte pour l’agrandir, puis placez votre repère", "Tap the map to place a pin": "Touchez la carte pour placer un repère", "Map locked · Tap the lock to move it again": "Carte bloquée · Touchez le cadenas pour la déplacer à nouveau", "Lock the map": "Bloquer la carte", "Unlock the map": "Débloquer la carte", "Rotate map": "Tourner la carte", "Reset": "Réinitialiser", "↺ Turn left": "↺ À gauche", "Turn right ↻": "À droite ↻", "Turning works on a poster with one map.": "La rotation fonctionne sur une affiche avec une seule carte.", "Questions? Email us at": "Des questions ? Écrivez-nous à", ". A real person answers.": ". Une vraie personne vous répond.", "Classic": "Classique", "Choose your size and frame, then add to cart.": "Choisissez le format et le cadre, puis ajoutez au panier.", "Price": "Prix",
       'How many places?': 'Combien de lieux ?', 'Place name': 'Nom du lieu', 'A line, e.g. Where we met · 2016': 'Une ligne, ex. Là où on s\'est rencontrés · 2016', 'A line under it': 'Une ligne dessous', 'Same colours for every map': 'Mêmes couleurs pour toutes les cartes', 'Arrangement': 'Disposition', 'Circles': 'Cercles', 'Strips': 'Bandes', 'Our story': 'Notre histoire', 'Small line under it': 'Petite ligne dessous', 'Small line under the title': 'Petite ligne sous le titre',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Avec deux ou trois cartes, les rues deviennent trop fines à ce format. Choisissez un format plus grand.',
       'Show coordinates under each place': 'Afficher les coordonnées sous chaque lieu',
@@ -620,6 +626,8 @@
       "Forever in our hearts": "À jamais dans nos cœurs"
     },
     sv: {
+      // simple designer (Dec 2026)
+      "Map": "Karta", "Labels": "Text", "Advanced": "Mer", "Your": "Dina", "place(s)": "platser", "place": "plats", "words": "ord", "Colours &": "Färger &", "Mark a": "Markera en", "spot": "plats", "Turn the": "Vrid", "map": "kartan", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Sök en stad, en gata eller en adress. Dra och zooma tills kartan ser rätt ut.", "Change the words under the map, then choose a typeface and a size.": "Ändra orden under kartan och välj sedan typsnitt och storlek.", "Pick the colours you like best. You can also give the map a shape.": "Välj de färger du gillar bäst. Du kan också ge kartan en form.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Åtta storlekar, som tryck eller i en ram av massivt trä, redo att hänga upp.", "Turn the map so your street, river or coast runs the way you like.": "Vrid kartan så att din gata, flod eller kust går åt det håll du vill.", "One place": "En plats", "Two places": "Två platser", "Three places": "Tre platser", "How should they sit?": "Hur ska de placeras?", "Three circles": "Tre cirklar", "Three strips": "Tre remsor", "City, street or address": "Stad, gata eller adress", "Under each map": "Under varje karta", "Colours for": "Färger för", "Pins on": "Nålar på", "Tap a map to make it bigger": "Tryck på en karta för att göra den större", "Tap a map to make it bigger, then place your pin": "Tryck på en karta för att göra den större och placera sedan din nål", "Tap the map to place a pin": "Tryck på kartan för att placera en nål", "Map locked · Tap the lock to move it again": "Kartan är låst · Tryck på låset för att flytta den igen", "Lock the map": "Lås kartan", "Unlock the map": "Lås upp kartan", "Rotate map": "Vrid kartan", "Reset": "Återställ", "↺ Turn left": "↺ Åt vänster", "Turn right ↻": "Åt höger ↻", "Turning works on a poster with one map.": "Vridning fungerar på en poster med en karta.", "Questions? Email us at": "Frågor? Mejla oss på", ". A real person answers.": ". En riktig människa svarar.", "Classic": "Klassisk", "Choose your size and frame, then add to cart.": "Välj storlek och ram och lägg sedan i varukorgen.", "Price": "Pris",
       'How many places?': 'Hur många platser?', 'Place name': 'Platsnamn', 'A line, e.g. Where we met · 2016': 'En rad, t.ex. Där vi träffades · 2016', 'A line under it': 'En rad under', 'Same colours for every map': 'Samma färger för alla kartor', 'Arrangement': 'Uppställning', 'Circles': 'Cirklar', 'Strips': 'Remsor', 'Our story': 'Vår historia', 'Small line under it': 'Liten rad under', 'Small line under the title': 'Liten rad under titeln',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Med två eller tre kartor blir gatorna för tunna i den här storleken. Välj en större storlek.',
       'Show coordinates under each place': 'Visa koordinater under varje plats',
@@ -862,6 +870,8 @@
       "Forever in our hearts": "För alltid i våra hjärtan"
     },
     nb: {
+      // simple designer (Dec 2026)
+      "Map": "Kart", "Labels": "Tekst", "Advanced": "Mer", "Your": "Dine", "place(s)": "steder", "place": "sted", "words": "ord", "Colours &": "Farger &", "Mark a": "Marker et", "spot": "sted", "Turn the": "Drei", "map": "kartet", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Søk etter en by, en gate eller en adresse. Dra og zoom til kartet ser riktig ut.", "Change the words under the map, then choose a typeface and a size.": "Endre ordene under kartet, og velg deretter skrifttype og størrelse.", "Pick the colours you like best. You can also give the map a shape.": "Velg fargene du liker best. Du kan også gi kartet en form.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Åtte størrelser, som trykk eller i en ramme av heltre, klar til å henges opp.", "Turn the map so your street, river or coast runs the way you like.": "Drei kartet slik at gaten, elven eller kysten din går slik du vil.", "One place": "Ett sted", "Two places": "To steder", "Three places": "Tre steder", "How should they sit?": "Hvordan skal de plasseres?", "Three circles": "Tre sirkler", "Three strips": "Tre striper", "City, street or address": "By, gate eller adresse", "Under each map": "Under hvert kart", "Colours for": "Farger for", "Pins on": "Nåler på", "Tap a map to make it bigger": "Trykk på et kart for å gjøre det større", "Tap a map to make it bigger, then place your pin": "Trykk på et kart for å gjøre det større, og plasser deretter nålen", "Tap the map to place a pin": "Trykk på kartet for å plassere en nål", "Map locked · Tap the lock to move it again": "Kartet er låst · Trykk på låsen for å flytte det igjen", "Lock the map": "Lås kartet", "Unlock the map": "Lås opp kartet", "Rotate map": "Drei kartet", "Reset": "Tilbakestill", "↺ Turn left": "↺ Til venstre", "Turn right ↻": "Til høyre ↻", "Turning works on a poster with one map.": "Dreiing fungerer på en plakat med ett kart.", "Questions? Email us at": "Spørsmål? Send oss en e-post på", ". A real person answers.": ". Et ekte menneske svarer.", "Classic": "Klassisk", "Choose your size and frame, then add to cart.": "Velg størrelse og ramme, og legg den deretter i handlekurven.", "Price": "Pris",
       'How many places?': 'Hvor mange steder?', 'Place name': 'Stedsnavn', 'A line, e.g. Where we met · 2016': 'En linje, f.eks. Der vi møttes · 2016', 'A line under it': 'En linje under', 'Same colours for every map': 'Samme farger for alle kart', 'Arrangement': 'Oppsett', 'Circles': 'Sirkler', 'Strips': 'Striper', 'Our story': 'Vår historie', 'Small line under it': 'Liten linje under', 'Small line under the title': 'Liten linje under tittelen',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Med to eller tre kart blir gatene for tynne i denne størrelsen. Velg en større størrelse.',
       'Show coordinates under each place': 'Vis koordinater under hvert sted',
@@ -1104,6 +1114,8 @@
       "Forever in our hearts": "For alltid i våre hjerter"
     },
     pl: {
+      // simple designer (Dec 2026)
+      "Map": "Mapa", "Labels": "Napisy", "Advanced": "Więcej", "Your": "Twoje", "place(s)": "miejsca", "place": "miejsce", "words": "słowa", "Colours &": "Kolory i", "Mark a": "Zaznacz", "spot": "miejsce", "Turn the": "Obróć", "map": "mapę", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Wyszukaj miasto, ulicę lub adres. Przeciągnij i przybliż mapę, aż będzie wyglądać dobrze.", "Change the words under the map, then choose a typeface and a size.": "Zmień słowa pod mapą, a potem wybierz krój pisma i rozmiar.", "Pick the colours you like best. You can also give the map a shape.": "Wybierz kolory, które najbardziej Ci się podobają. Możesz też nadać mapie kształt.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Osiem rozmiarów, jako sam wydruk lub w ramie z litego drewna, gotowej do powieszenia.", "Turn the map so your street, river or coast runs the way you like.": "Obróć mapę tak, by Twoja ulica, rzeka lub wybrzeże biegły tak, jak chcesz.", "One place": "Jedno miejsce", "Two places": "Dwa miejsca", "Three places": "Trzy miejsca", "How should they sit?": "Jak mają być ułożone?", "Three circles": "Trzy koła", "Three strips": "Trzy pasy", "City, street or address": "Miasto, ulica lub adres", "Under each map": "Pod każdą mapą", "Colours for": "Kolory dla", "Pins on": "Pinezki na", "Tap a map to make it bigger": "Dotknij mapy, aby ją powiększyć", "Tap a map to make it bigger, then place your pin": "Dotknij mapy, aby ją powiększyć, a potem umieść pinezkę", "Tap the map to place a pin": "Dotknij mapy, aby umieścić pinezkę", "Map locked · Tap the lock to move it again": "Mapa zablokowana · Dotknij kłódki, aby znów ją przesuwać", "Lock the map": "Zablokuj mapę", "Unlock the map": "Odblokuj mapę", "Rotate map": "Obróć mapę", "Reset": "Resetuj", "↺ Turn left": "↺ W lewo", "Turn right ↻": "W prawo ↻", "Turning works on a poster with one map.": "Obracanie działa na plakacie z jedną mapą.", "Questions? Email us at": "Pytania? Napisz do nas na", ". A real person answers.": ". Odpowie Ci prawdziwy człowiek.", "Classic": "Klasyczny", "Choose your size and frame, then add to cart.": "Wybierz rozmiar i ramę, a potem dodaj do koszyka.", "Price": "Cena",
       'How many places?': 'Ile miejsc?', 'Place name': 'Nazwa miejsca', 'A line, e.g. Where we met · 2016': 'Jedna linijka, np. Tu się poznaliśmy · 2016', 'A line under it': 'Linijka pod spodem', 'Same colours for every map': 'Te same kolory dla wszystkich map', 'Arrangement': 'Układ', 'Circles': 'Koła', 'Strips': 'Pasy', 'Our story': 'Nasza historia', 'Small line under it': 'Mała linijka pod spodem', 'Small line under the title': 'Mała linijka pod tytułem',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Przy dwóch lub trzech mapach ulice są w tym formacie zbyt cienkie. Wybierz większy format.',
       'Show coordinates under each place': 'Pokaż współrzędne pod każdym miejscem',
@@ -1350,6 +1362,8 @@
       "Forever in our hearts": "Na zawsze w naszych sercach"
     },
     it: {
+      // simple designer (Dec 2026)
+      "Map": "Mappa", "Labels": "Testi", "Advanced": "Altro", "Your": "I tuoi", "place(s)": "luoghi", "place": "luogo", "words": "testi", "Colours &": "Colori e", "Mark a": "Segna un", "spot": "luogo", "Turn the": "Ruota la", "map": "mappa", "Search a city, a street or an address. Drag and zoom the map until it looks right.": "Cerca una città, una via o un indirizzo. Trascina e zooma finché la mappa ti piace.", "Change the words under the map, then choose a typeface and a size.": "Cambia le parole sotto la mappa, poi scegli un carattere e una dimensione.", "Pick the colours you like best. You can also give the map a shape.": "Scegli i colori che preferisci. Puoi anche dare una forma alla mappa.", "Eight sizes, as a print or in a solid wood frame that arrives ready to hang.": "Otto formati, come stampa o in una cornice di legno massello pronta da appendere.", "Turn the map so your street, river or coast runs the way you like.": "Ruota la mappa perché la tua via, il tuo fiume o la tua costa siano orientati come vuoi.", "One place": "Un luogo", "Two places": "Due luoghi", "Three places": "Tre luoghi", "How should they sit?": "Come disporli?", "Three circles": "Tre cerchi", "Three strips": "Tre strisce", "City, street or address": "Città, via o indirizzo", "Under each map": "Sotto ogni mappa", "Colours for": "Colori per", "Pins on": "Simboli su", "Tap a map to make it bigger": "Tocca una mappa per ingrandirla", "Tap a map to make it bigger, then place your pin": "Tocca una mappa per ingrandirla, poi posiziona il tuo simbolo", "Tap the map to place a pin": "Tocca la mappa per posizionare un simbolo", "Map locked · Tap the lock to move it again": "Mappa bloccata · Tocca il lucchetto per spostarla di nuovo", "Lock the map": "Blocca la mappa", "Unlock the map": "Sblocca la mappa", "Rotate map": "Ruota la mappa", "Reset": "Ripristina", "↺ Turn left": "↺ A sinistra", "Turn right ↻": "A destra ↻", "Turning works on a poster with one map.": "La rotazione funziona su un poster con una sola mappa.", "Questions? Email us at": "Domande? Scrivici a", ". A real person answers.": ". Ti risponde una persona vera.", "Classic": "Classico", "Choose your size and frame, then add to cart.": "Scegli formato e cornice, poi aggiungi al carrello.", "Price": "Prezzo",
       'How many places?': 'Quanti luoghi?', 'Place name': 'Nome del luogo', 'A line, e.g. Where we met · 2016': 'Una riga, es. Dove ci siamo conosciuti · 2016', 'A line under it': 'Una riga sotto', 'Same colours for every map': 'Stessi colori per tutte le mappe', 'Arrangement': 'Disposizione', 'Circles': 'Cerchi', 'Strips': 'Strisce', 'Our story': 'La nostra storia', 'Small line under it': 'Piccola riga sotto', 'Small line under the title': 'Piccola riga sotto il titolo',
       'With two or three maps the streets get too fine at this size. Choose a larger size.': 'Con due o tre mappe le strade diventano troppo sottili in questo formato. Scegli un formato più grande.',
       'Show coordinates under each place': 'Mostra le coordinate sotto ogni luogo',
@@ -1607,6 +1621,11 @@
   };
   var PATTERNS = {
     nl: [
+      [/^Map (\d)$/, function (m) { return "Kaart " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Kaart " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Plek voor kaart " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Naam onder kaart " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Regel onder kaart " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tik' : 'Klik') + ' op de kaart voor nog een pin, of ' + (m[1] === 'Tap' ? 'tik' : 'klik') + ' op een pin om hem aan te passen.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Volgende: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Stap ' + m[1] + ' van ' + m[2]; }],
@@ -1621,6 +1640,11 @@
       [/^Fetch failed: .*$/, function () { return 'Laden mislukt. Probeer een kleiner of ander gebied.'; }]
     ],
     de: [
+      [/^Map (\d)$/, function (m) { return "Karte " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Karte " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Ort für Karte " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Name unter Karte " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Zeile unter Karte " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tippe' : 'Klicke') + ' auf die Karte für einen weiteren Pin, oder ' + (m[1] === 'Tap' ? 'tippe' : 'klicke') + ' auf einen Pin, um ihn zu ändern.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Weiter: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Schritt ' + m[1] + ' von ' + m[2]; }],
@@ -1635,6 +1659,11 @@
       [/^Fetch failed: .*$/, function () { return 'Laden fehlgeschlagen. Versuche einen kleineren oder anderen Bereich.'; }]
     ],
     fr: [
+      [/^Map (\d)$/, function (m) { return "Carte " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Carte " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Lieu pour la carte " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Nom sous la carte " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Ligne sous la carte " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Touchez' : 'Cliquez sur') + ' la carte pour ajouter un repère, ou ' + (m[1] === 'Tap' ? 'touchez' : 'cliquez sur') + ' un repère pour le modifier.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Suivant : ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Étape ' + m[1] + ' sur ' + m[2]; }],
@@ -1649,6 +1678,11 @@
       [/^Fetch failed: .*$/, function () { return 'Échec du chargement. Essayez une zone plus petite ou différente.'; }]
     ],
     sv: [
+      [/^Map (\d)$/, function (m) { return "Karta " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Karta " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Plats för karta " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Namn under karta " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Rad under karta " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tryck' : 'Klicka') + ' på kartan för ännu en nål, eller ' + (m[1] === 'Tap' ? 'tryck' : 'klicka') + ' på en nål för att ändra den.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Nästa: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Steg ' + m[1] + ' av ' + m[2]; }],
@@ -1663,6 +1697,11 @@
       [/^Fetch failed: .*$/, function () { return 'Kunde inte ladda. Prova ett mindre eller annat område.'; }]
     ],
     nb: [
+      [/^Map (\d)$/, function (m) { return "Kart " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Kart " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Sted for kart " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Navn under kart " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Linje under kart " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Trykk' : 'Klikk') + ' på kartet for enda en nål, eller ' + (m[1] === 'Tap' ? 'trykk' : 'klikk') + ' på en nål for å endre den.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Neste: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Steg ' + m[1] + ' av ' + m[2]; }],
@@ -1677,6 +1716,11 @@
       [/^Fetch failed: .*$/, function () { return 'Kunne ikke laste. Prøv et mindre eller annet område.'; }]
     ],
     pl: [
+      [/^Map (\d)$/, function (m) { return "Mapa " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Mapa " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Miejsce dla mapy " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Nazwa pod mapą " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Linia pod mapą " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Dotknij' : 'Kliknij') + ' mapy, aby dodać kolejną pinezkę, albo ' + (m[1] === 'Tap' ? 'dotknij' : 'kliknij') + ' pinezki, aby ją zmienić.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Dalej: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Krok ' + m[1] + ' z ' + m[2]; }],
@@ -1691,6 +1735,11 @@
       [/^Fetch failed: .*$/, function () { return 'Nie udało się wczytać. Spróbuj mniejszego lub innego obszaru.'; }]
     ],
     it: [
+      [/^Map (\d)$/, function (m) { return "Mappa " + m[1]; }],
+      [/^Map (\d): (.+)$/, function (m) { return "Mappa " + m[1] + ': ' + m[2]; }],
+      [/^Place for map (\d)$/, function (m) { return "Luogo per la mappa " + m[1]; }],
+      [/^Name under map (\d)$/, function (m) { return "Nome sotto la mappa " + m[1]; }],
+      [/^Line under map (\d)$/, function (m) { return "Riga sotto la mappa " + m[1]; }],
       [/^(Tap|Click) the map to add another pin, or (?:tap|click) a pin to change it\.$/, function (m) { return '' + (m[1] === 'Tap' ? 'Tocca' : 'Clicca') + ' la mappa per aggiungere un segnaposto, oppure ' + (m[1] === 'Tap' ? 'tocca' : 'clicca') + ' un segnaposto per modificarlo.'; }],
       [/^Next: (.+)$/, function (m, t) { return 'Avanti: ' + t(m[1]); }],
       [/^Step ([IVX]+|\d+) of ([IVX]+|\d+)$/, function (m) { return 'Passo ' + m[1] + ' di ' + m[2]; }],

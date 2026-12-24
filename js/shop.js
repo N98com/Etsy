@@ -106,7 +106,8 @@
   // Eenvoudige versie (?easy=1, preview dec 2026): de zes stappen en alle kleuren, met grote
   // letters en knoppen en vier formaten (zie de easy-regels in css/shop.css). Voor wie geen zin heeft in alle opties (de Meta
   // advertentie in de VS bereikte vooral mannen van 55+).
-  const EASY = UX2 && !STUDIO && /[?&]easy=1\b/.test(window.location.search);
+  // live since 24 Dec 2026 (was ?easy=1); ?easy=0 still opens the previous step by step designer
+  const EASY = UX2 && !STUDIO && !/[?&]easy=0\b/.test(window.location.search);
   window.N98_SUB_API = 3; // multi.js builds the simple flow only with a shop.js that matches it (tabs, N98GoTo)
   if (EASY) document.documentElement.classList.add('easy');
   if (STUDIO) document.documentElement.classList.add('is-studio');
@@ -1393,7 +1394,7 @@
         lastW = window.innerWidth;
         const top = stage.getBoundingClientRect().top + window.scrollY;
         const h = window.innerHeight - top - bar.offsetHeight - (buy ? buy.offsetHeight : 0);
-        stage.style.setProperty('--ez-stage-h', Math.max(420, Math.round(h)) + 'px');
+        stage.style.setProperty('--ez-stage-h', Math.max(280, Math.round(h)) /* short phones and the shop frame: the tabs stay above the buy bar */ + 'px');
       }
       window.addEventListener('resize', () => fit(false));
       window.addEventListener('orientationchange', () => setTimeout(() => fit(true), 300));

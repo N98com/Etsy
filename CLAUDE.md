@@ -54,3 +54,6 @@
   round palette swatches, 12 new fades + UV Ultraviolet (end of mapPalettes.js), and `js/extras.js` (undo, wall view
   in the last step, print warning, line suggestions). Step counter: Supabase `designer_events`, read the view
   `designer_funnel` (visits per step per day).
+- Simple designer (free tabs Map, Labels, Style, Size, Pins, Advanced; Mapiful style) is the default since 24 Dec 2026
+  (`EASY` in shop.js, CSS `html.easy`, `easyFlow` in multi.js). `?easy=0` opens the previous step by step designer;
+  the Studio never uses it. New texts need entries in every language block of `js/i18n.js`.
