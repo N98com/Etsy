@@ -183,58 +183,32 @@
 
   <div id="locationView">
     <div class="location-layout">
+      <!-- Same six tabs as the simple designer (Map, Labels, Style, Size, Pins, Advanced), in any order.
+           The slot ids are the ones location.js's UNIT_PLACEMENT fills; js/wbmulti.js moves the size
+           and pins units into their own tabs and switches the tabs. -->
       <aside class="sidebar location-controls" id="locationControlsNew">
-        <div class="accordion-item open" data-acc="place">
-          <button type="button" class="accordion-head">
-            <span class="step"><span class="step-num">1</span><span class="step-label">Location</span></span>
-            <span class="chev">▸</span>
-          </button>
-          <div class="accordion-body"><div class="accordion-body-inner" id="placeSlotNew"></div></div>
+        <nav class="wb-tabbar" role="tablist">
+          <button type="button" role="tab" data-tab="map" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span>Map</span></button>
+          <button type="button" role="tab" data-tab="labels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M14 6.8l3.2 3.2"/></svg><span>Labels</span></button>
+          <button type="button" role="tab" data-tab="style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.8 0-1.3-1.1-1.6-1.1-2.7 0-1 .8-1.6 1.8-1.6h2.1a3.8 3.8 0 0 0 3.8-3.8C20.5 6.6 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11" r="1.1"/><circle cx="10" cy="7.3" r="1.1"/><circle cx="14.6" cy="7.3" r="1.1"/></svg><span>Style</span></button>
+          <button type="button" role="tab" data-tab="size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M4 4l5.5 5.5M20 4l-5.5 5.5M4 20l5.5-5.5M20 20l-5.5-5.5"/></svg><span>Size</span></button>
+          <button type="button" role="tab" data-tab="pins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span>Pins</span></button>
+          <button type="button" role="tab" data-tab="advanced"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.6 3.6v4.2h-4.2"/><path d="M12 8.5v3.5l2.4 1.6"/></svg><span>Advanced</span></button>
+        </nav>
+        <div class="wb-pane active" data-tab="map"><div id="placeSlotNew"></div></div>
+        <div class="wb-pane" data-tab="labels"><h3 class="wb-sub">Typeface</h3><div id="fontSlotNew"></div><h3 class="wb-sub">Words</h3><div id="detailsSlotNew"></div></div>
+        <div class="wb-pane" data-tab="style">
+          <h3 class="wb-sub">Layout</h3><div id="layoutSlotNew"></div>
+          <h3 class="wb-sub">Shape</h3><div id="maskSlotNew"></div>
+          <h3 class="wb-sub">Colours</h3><div id="colorsSlotNewPalettes"></div>
+          <h3 class="wb-sub">Solid colours</h3><div id="colorsSlotNewSolid"></div>
         </div>
-
-        <div class="accordion-item" data-acc="look">
-          <button type="button" class="accordion-head">
-            <span class="step"><span class="step-num">2</span><span class="step-label">Look <span class="step-sub">layout · mask · colors</span></span></span>
-            <span class="chev">▸</span>
-          </button>
-          <div class="accordion-body"><div class="accordion-body-inner">
-            <div class="subtabs" id="lookSubtabs">
-              <button type="button" class="active" data-sub="layout">Layout</button>
-              <button type="button" data-sub="mask">Mask</button>
-              <button type="button" data-sub="colors">Colors</button>
-              <button type="button" data-sub="font">Font</button>
-            </div>
-            <div class="subpane active" data-pane="layout" id="layoutSlotNew"></div>
-            <div class="subpane" data-pane="mask" id="maskSlotNew"></div>
-            <div class="subpane" data-pane="colors" id="colorsSlotNew">
-              <div class="color-subtabs" id="colorSubtabs">
-                <button type="button" class="active" data-csub="palettes">Palettes</button>
-                <button type="button" data-csub="solid">Solid</button>
-              </div>
-              <div class="color-subpane active" data-cpane="palettes" id="colorsSlotNewPalettes"></div>
-              <div class="color-subpane" data-cpane="solid" id="colorsSlotNewSolid"></div>
-            </div>
-            <div class="subpane" data-pane="font" id="fontSlotNew"></div>
-          </div></div>
-        </div>
-
-        <div class="accordion-item" data-acc="details">
-          <button type="button" class="accordion-head">
-            <span class="step"><span class="step-num">3</span><span class="step-label">Details <span class="step-sub">caption · pins</span></span></span>
-            <span class="chev">▸</span>
-          </button>
-          <div class="accordion-body"><div class="accordion-body-inner" id="detailsSlotNew"></div></div>
-        </div>
-
-        <div class="accordion-item optional" data-acc="effects">
-          <button type="button" class="accordion-head">
-            <span class="step"><span class="step-num">✦</span><span class="step-label">Effects <span class="step-sub">optional game styles</span></span></span>
-            <span class="chev">▸</span>
-          </button>
-          <div class="accordion-body"><div class="accordion-body-inner" id="effectsSlotNew"></div></div>
-        </div>
-
+        <div class="wb-pane" data-tab="size"><div id="wbSizeSlot"></div></div>
+        <div class="wb-pane" data-tab="pins"><div id="wbPinsSlot"></div></div>
+        <div class="wb-pane" data-tab="advanced"><div id="wbRotateSlot"></div><h3 class="wb-sub">Effects</h3><div id="effectsSlotNew"></div></div>
         <div class="export-bar" id="exportSlotNew"></div>
+        <!-- location.js still wires up the old Look sub tabs: these stay as empty, hidden hooks -->
+        <div hidden><div class="accordion-body-inner"><div id="lookSubtabs"></div></div><div id="colorSubtabs"></div></div>
       </aside>
 
       <!-- Vorige (v1) indeling — vier altijd-open panelen i.p.v. de
@@ -492,7 +466,7 @@
   <script src="js/mapGeo.js?v=50"></script>
   <script src="js/mapRender.js?v=75"></script>
   <script src="js/location.js?v=115"></script>
-  <script src="js/wbmulti.js?v=1"></script>
+  <script src="js/wbmulti.js?v=2"></script>
   <script>
     // "Open order design" (Instellingen-menu) — zie applyDesignState in location.js.
     (function () {

@@ -2,6 +2,8 @@
 //   1. Two or three places on one poster (LocationApp.multi), with title, subtitle,
 //      a line per map, coordinates and colours per map.
 //   2. Undo for the map view and the pins (button on the map, Ctrl/Cmd+Z).
+//   3. The six tabs of the simple designer (Map, Labels, Style, Size, Pins, Advanced) instead of
+//      the numbered accordion, with Rotate map under Advanced.
 // Only UI: every change goes through the same LocationApp API the shop designer uses,
 // so the preview and the SVG/PNG export are exactly what the shop would make.
 (function () {
@@ -28,6 +30,22 @@
       '.wb-undo { position: absolute; top: 10px; left: 10px; z-index: 5; width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0;',
       '  display: grid; place-items: center; background: rgba(78,76,72,.72); color: #fff; cursor: pointer; }',
       '.wb-undo[hidden] { display: none; }',
+      '.wb-tabbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: var(--panel); border: 1px solid var(--line);',
+      '  border-radius: var(--radius); padding: 4px; position: sticky; top: 0; z-index: 3; flex-shrink: 0; }',
+      '.wb-tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border: 0;',
+      '  background: transparent; color: var(--ink-soft); border-radius: 6px; font-size: 0.68rem; font-weight: 600; }',
+      '.wb-tabbar button:hover { background: var(--accent-soft); color: var(--ink); }',
+      '.wb-tabbar button.active { background: var(--accent); color: var(--accent-text); }',
+      '.wb-tabbar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }',
+      '.wb-pane { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; flex-shrink: 0; }',
+      '.wb-pane.active { display: block; }',
+      '.wb-sub { margin: 14px 0 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }',
+      '.wb-sub:first-child { margin-top: 0; }',
+      '.wb-rot-row { display: flex; align-items: center; gap: 8px; }',
+      '.wb-rot-row input[type=range] { flex: 1; }',
+      '.wb-rot-val { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }',
+      '.wb-rot-btns { display: flex; gap: 6px; margin-top: 8px; }',
+      '.wb-rot-btns button { flex: 1; padding: 6px 4px; }',
     ].join('\n');
     document.head.appendChild(css);
 
@@ -103,6 +121,56 @@
     sync();
     // place names and loading dots change without a multi event: refresh now and then
     setInterval(function () { if ((M.info().count || 1) > 1) sync(); }, 1000);
+
+    // ---------- 3. tabs ----------
+    var side = document.getElementById('locationControlsNew');
+    var bar = side && side.querySelector('.wb-tabbar');
+    if (bar) {
+      var TAB_KEY = 'n98.wb.tab';
+      var show = function (k) {
+        bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === k); });
+        side.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('active', p.dataset.tab === k); });
+        try { localStorage.setItem(TAB_KEY, k); } catch (e) { /* remembering the tab is only a convenience */ }
+        if (k === 'advanced') syncRot();
+      };
+      bar.addEventListener('click', function (e) { var b = e.target.closest('button[data-tab]'); if (b) show(b.dataset.tab); });
+      // Size and Pins get their own tab. location.js puts both units in other slots (and back
+      // again when the MapGen 1.0 layout is switched off), so keep them where they belong.
+      var placeUnits = function () {
+        if (side.hidden) return; // MapGen 1.0 layout: location.js owns the slots
+        [['unitRatio', 'wbSizeSlot'], ['unitPins', 'wbPinsSlot']].forEach(function (m) {
+          var el = document.getElementById(m[0]), slot = document.getElementById(m[1]);
+          if (el && slot && el.parentElement !== slot) slot.appendChild(el);
+        });
+      };
+      placeUnits();
+      setInterval(placeUnits, 400);
+      // Advanced: turn the map (single map posters only, like the designer)
+      var rotSlot = document.getElementById('wbRotateSlot');
+      var rot = document.createElement('div');
+      rot.innerHTML = '<h3 class="wb-sub">Rotate map</h3>' +
+        '<div class="wb-rot-row"><input type="range" id="wbRot" min="-180" max="180" step="1" value="0" aria-label="Rotate map"><span class="wb-rot-val" id="wbRotVal">0\u00B0</span></div>' +
+        '<div class="wb-rot-btns"><button type="button" data-turn="-90">\u21BA Turn left</button><button type="button" data-turn="0">Reset</button><button type="button" data-turn="90">Turn right \u21BB</button></div>' +
+        '<p class="hint" id="wbRotNote" hidden>Turning works on posters with one map.</p>';
+      if (rotSlot) rotSlot.appendChild(rot);
+      var rr = rot.querySelector('#wbRot'), rv = rot.querySelector('#wbRotVal'), rn = rot.querySelector('#wbRotNote');
+      var setRot = function (d) { d = Math.max(-180, Math.min(180, Math.round(d))); if (app.setRotation) app.setRotation(d); rr.value = d; rv.textContent = d + '\u00B0'; };
+      rr.addEventListener('input', function () { setRot(+rr.value); });
+      rot.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-turn]'); if (!b || b.disabled) return;
+        var t = +b.dataset.turn; setRot(t === 0 ? 0 : (app.getRotation() || 0) + t);
+      });
+      var syncRot = function () {
+        var ok = !app.canRotate || app.canRotate();
+        rot.querySelectorAll('input, button').forEach(function (x) { x.disabled = !ok; });
+        rn.hidden = ok;
+        var d = app.getRotation ? app.getRotation() || 0 : 0; rr.value = d; rv.textContent = d + '\u00B0';
+      };
+      M.onChange(syncRot);
+      var saved = null;
+      try { saved = localStorage.getItem(TAB_KEY); } catch (e) { /* see above */ }
+      show(bar.querySelector('[data-tab="' + saved + '"]') ? saved : 'map');
+    }
 
     // ---------- 2. undo ----------
     var wrap = document.getElementById('locationCanvasWrap');
