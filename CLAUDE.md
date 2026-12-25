@@ -66,3 +66,10 @@
 - Winter snow (theme V9 and later): `shopify/assets/n98-snow.js`, loaded from layout/theme.liquid when the theme setting
   `n98_snow` is on. It shows itself only from 1 to 31 December (visitor's date), every year, so the setting can stay on;
   `?snow=1` shows it on other days for testing. Each button's snow is a canvas inserted right after the button.
+- Business sets (theme V10 and later, English only for now): landing page `/pages/business` (section `n98-business`,
+  template `page.business`). Its form sends `?biz=<base64url {c, o:[[name, address]]}>` to the product page, which
+  passes it on as `#biz=`; `js/biz.js` (only active then, or with `?biz=1`) draws one poster per office with a pin on the
+  address, the office name in the region line, one shared style; the customer approves each office, then the shop page
+  adds all lines at once (message `confirm-set`, line properties Office, Company, Set). Company logo: uploaded by the
+  customer as a cleaned PNG to Supabase storage bucket `logos` (public, anon insert only), stored in the design state as
+  `logo {url, tint}` and drawn above the place name (Classic, Gallery, Fade). Demo renders: designs.json ids `b-*`.
