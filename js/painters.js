@@ -157,6 +157,8 @@ class CanvasPainter {
   // (zie MapRender.render): alle daaropvolgende tekenopdrachten vallen zo
   // automatisch binnen het ingesprongen vlak, zonder dat elke coördinaat in
   // de rest van het tekenpad zelf hoeft te weten dat die rand bestaat.
+  // a picture (company logo): an <img> or a canvas
+  image(img, x, y, w, h) { try { this.ctx.drawImage(img, x, y, w, h); } catch (e) { /* not loaded yet: the next render draws it */ } }
   translate(dx, dy) { this.ctx.save(); this.ctx.translate(dx, dy); }
   restoreTranslate() { this.ctx.restore(); }
 }
@@ -247,6 +249,11 @@ class SVGPainter {
 
   endClip() { this.parts.push('</g>'); }
 
+  image(img, x, y, w, h) {
+    let href = '';
+    try { href = img.toDataURL ? img.toDataURL('image/png') : img.src; } catch (e) { href = img.src || ''; }
+    if (href) this.parts.push(`<image href="${href.replace(/"/g, '&quot;')}" x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" preserveAspectRatio="xMidYMid meet"/>`);
+  }
   translate(dx, dy) { this.parts.push(`<g transform="translate(${fmt(dx)},${fmt(dy)})">`); }
   restoreTranslate() { this.parts.push('</g>'); }
 

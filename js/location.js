@@ -398,10 +398,50 @@ window.LocationApp = (() => {
 
   // ---- geometrie: canvaspixels <-> lat/lon ----
   function fullBleed() { return FULL_BLEED_LAYOUTS.has(state.layoutId); }
+  // ---- company logo (business sets): a PNG above the place name, with the Classic, Gallery and
+  // Fade layouts. By default it takes the colour of the words, so any logo suits any palette.
+  // Loaded with CORS, so the print file can still be made from the canvas.
+  let logo = null; // { url, tint, img, ok, tinted: { key, canvas } }
+  const LOGO_LAYOUTS = new Set(['default', 'gallery', 'fade']);
+  function setLogo(d) {
+    if (!d || !d.url) { logo = null; requestRender(); return; }
+    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.tinted = null; requestRender(); return; }
+    const L = logo = { url: String(d.url), tint: d.tint !== false, img: new Image(), ok: false, tinted: null };
+    L.img.crossOrigin = 'anonymous';
+    L.img.onload = () => {
+      if (logo !== L) return;
+      L.ok = true;
+      requestRender();
+      document.dispatchEvent(new CustomEvent('mapgen:logo'));
+    };
+    L.img.onerror = () => { if (logo === L) { logo = null; requestRender(); document.dispatchEvent(new CustomEvent('mapgen:logo')); } };
+    L.img.src = L.url;
+  }
+  function logoInk() {
+    if (captionColorOverrideCheck.checked) return captionColorInput.value;
+    if (state.layoutId === 'fade') return '#faf7ef';
+    return MapRender.inkFor ? MapRender.inkFor(maskColorInput.value) : '#1a1a1a';
+  }
+  function logoForCaption() {
+    if (!logo || !logo.ok || !LOGO_LAYOUTS.has(state.layoutId)) return null;
+    const img = logo.img, ar = img.naturalWidth / Math.max(1, img.naturalHeight);
+    if (!logo.tint) return { img, ar };
+    const ink = logoInk(), key = ink + '|' + img.naturalWidth;
+    if (!logo.tinted || logo.tinted.key !== key) {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height);
+      logo.tinted = { key, canvas: c };
+    }
+    return { img: logo.tinted.canvas, ar };
+  }
   function captionOpts() {
     return {
       showPlace: state.showPlace, showRegion: state.showRegion, showCountry: state.showCountry, showCoords: state.showCoords,
-      font: state.captionFontId,
+      font: state.captionFontId, logo: logoForCaption(),
     };
   }
   function mapAreaHeight(h) {
@@ -711,7 +751,7 @@ window.LocationApp = (() => {
         region: regionNameInput.value.trim() || pc.region,
         country: countryNameInput.value.trim() || pc.country,
         lat: state.center.lat, lon: state.center.lon,
-        font: state.captionFontId,
+        font: state.captionFontId, logo: logoForCaption(),
         placeScale: state.placeFontScale, regionScale: state.regionFontScale, countryScale: state.countryFontScale, coordsScale: state.coordsFontScale,
       },
       sky: state.layoutId === 'sky' ? skyOpts() : null,
@@ -1881,6 +1921,7 @@ window.LocationApp = (() => {
       style: state.gtaStyle ? 'gta' : state.mw2Style ? 'mw2' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null,
       ...(multi ? { multi: exportMultiState() } : {}),
       ...(state.layoutId === 'sky' ? { sky: { date: state.sky.date, time: state.sky.time, lines: state.sky.lines !== false } } : {}),
+      ...(logo ? { logo: { url: logo.url, tint: logo.tint } } : {}),
     };
   }
   function applyDesignState(d) {
@@ -1936,6 +1977,7 @@ window.LocationApp = (() => {
     if (d.pinColor) { pinColorInput.value = d.pinColor; pinColorTouched = true; }
     state.pinScale = +(d.pinScale || 1); pinSizeInput.value = state.pinScale;
     printBorderCheck.checked = d.printBorder !== false;
+    setLogo(d.logo || null);
     // uitsnede als laatste, zodat niets hem nog verschuift
     if (d.center) state.center = { lat: +d.center.lat, lon: +d.center.lon };
     applyMultiState(d.multi, d.pinColor);
@@ -2405,7 +2447,7 @@ window.LocationApp = (() => {
       return buildRenderOpts().multi.panels.map((o, i) => Object.assign(one(o.bounds), { fw: rects[i].w / canvas.width, fh: rects[i].h / canvas.height }));
     },
     getRatioPreset: () => RATIO_PRESETS.find(r => r.id === state.ratioId) || RATIO_PRESETS[0],
-    isDataReady: () => !exportPNGBtn.disabled && (!multi || multi.panels.slice(0, multi.count).every((p, i) => i === multi.active || (p.streets && p.streets.length))),
+    isDataReady: () => !exportPNGBtn.disabled && (!logo || logo.ok) && (!multi || multi.panels.slice(0, multi.count).every((p, i) => i === multi.active || (p.streets && p.streets.length))),
     multi: {
       available: MULTI_OK,
       info: () => multiInfo(),
@@ -2447,6 +2489,10 @@ window.LocationApp = (() => {
     getRotation: () => state.rotation,
     canRotate: () => !multi && !isolating(),
     renderPrintFile: scale => renderPrintBlob(scale),
+    // business sets: the company logo ({ url, tint } or null) and the zoom for a span in degrees
+    setLogo: d => setLogo(d),
+    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, ok: logo.ok } : null),
+    scaleForSpan: deg => clampScale(mapAreaHeight(VH()) / Math.max(0.002, +deg || 0.03)),
     applyDesign: d => applyDesignState(d),
     setOrientation: on => setOrientation(on),
     isLandscape: () => state.landscape,

@@ -81,6 +81,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -180,18 +183,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -209,12 +207,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -296,6 +318,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -395,18 +420,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -424,12 +444,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -511,6 +555,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -610,18 +657,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -639,12 +681,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -726,6 +792,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -825,18 +894,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -854,12 +918,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -941,6 +1029,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -1040,18 +1131,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -1069,12 +1155,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -1156,6 +1266,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -1255,18 +1368,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -1284,12 +1392,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -1371,6 +1503,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -1470,18 +1605,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -1499,12 +1629,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {
@@ -1586,6 +1740,9 @@
     // ?map=<code>: a shared map (share button in the designer); the designer fetches it by code
     var mapQ = new URLSearchParams(window.location.search).get('map');
     if (mapQ && /^[A-Za-z0-9]{6,16}$/.test(mapQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#map=' + mapQ;
+    // ?biz=<base64url>: a business set from /pages/business (one poster per office, js/biz.js)
+    var bizQ = new URLSearchParams(window.location.search).get('biz');
+    if (bizQ && /^[A-Za-z0-9_-]{4,8000}$/.test(bizQ) && !window.location.hash) frame.src = frame.src.split('#')[0] + '#biz=' + bizQ;
     if (/^#(design=[A-Za-z0-9_-]+|occasion=[a-z-]+|place=[A-Za-z0-9%._~!'()*+-]{1,400})$/.test(window.location.hash)) {
       frame.src = frame.src.split('#')[0] + window.location.hash;
       try { var qs = new URLSearchParams(window.location.search); qs.delete('place'); history.replaceState(null, '', window.location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -1685,18 +1842,13 @@
       return parts.filter(function (p) { return p && String(p).trim(); }).join(', ');
     }
 
-    window.addEventListener('message', function (e) {
-      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
-      var msg = e.data;
-      if (!msg || msg.source !== 'mapgen2' || msg.type !== 'confirm' || !msg.payload) return;
-      var d = msg.payload.design || {};
+    // one design -> one cart line (variant by size and frame, the design as line item properties);
+    // null when that size or frame cannot be bought right now
+    function lineFor(d, extra) {
       var size = d.size || {};
       var frameChoice = d.frame && d.frame !== 'none' ? d.frame : '';
       var variant = VARIANTS[frameChoice ? size.id + '-' + frameChoice : size.id];
-      if (!variant || !variant.available) {
-        reply('error', 'This size or frame is not available right now. Please pick another one.');
-        return;
-      }
+      if (!variant || !variant.available) return null;
       var loc = d.location || {};
       var st = d.state || {};
       var text = st.text || {};
@@ -1714,12 +1866,36 @@
         '_Print file': printLink(st),
         '_Design JSON': JSON.stringify(st)
       };
+      if (st.logo && st.logo.url) props['_Logo'] = st.logo.url;
+      Object.keys(extra || {}).forEach(function (k) { props[k] = extra[k]; });
       Object.keys(props).forEach(function (k) { if (props[k] === '') delete props[k]; });
+      return { id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props };
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== APP_ORIGIN || e.source !== frame.contentWindow) return;
+      var msg = e.data;
+      if (!msg || msg.source !== 'mapgen2' || !msg.payload) return;
+      var items = [];
+      if (msg.type === 'confirm') {
+        var one = lineFor(msg.payload.design || {});
+        if (!one) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+        items.push(one);
+      } else if (msg.type === 'confirm-set') {
+        // a business set: every office its own line, all in one go
+        var list = (msg.payload.designs || []).slice(0, 20), company = String(msg.payload.company || '').slice(0, 80);
+        for (var i = 0; i < list.length; i++) {
+          var line = lineFor(list[i], { 'Office': String(list[i].office || '').slice(0, 40), 'Company': company, 'Set': (i + 1) + ' of ' + list.length });
+          if (!line) { reply('error', 'This size or frame is not available right now. Please pick another one.'); return; }
+          items.push(line);
+        }
+        if (!items.length) return;
+      } else return;
 
       fetch(CART_ADD_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id || FALLBACK_VARIANT, quantity: 1, properties: props }] })
+        body: JSON.stringify({ items: items })
       })
         .then(function (r) {
           return r.json().then(function (j) {

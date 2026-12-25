@@ -122,11 +122,13 @@ const MapRender = (() => {
     const regionH = showRegion ? h * 0.03 : 0;
     const countryH = showCountry ? h * 0.032 : 0;
     const coordH = showCoords ? h * 0.026 : 0;
-    const anyShown = showPlace || showRegion || showCountry || showCoords;
+    // a company logo (business sets) sits above the place name, with a little air under it
+    const logoH = caption.logo ? h * 0.05 : 0, logoGap = caption.logo ? h * 0.014 : 0;
+    const anyShown = showPlace || showRegion || showCountry || showCoords || !!caption.logo;
     const gap = anyShown ? h * 0.03 : 0;
     const padBottom = anyShown ? h * 0.035 : 0;
-    const total = gap + cityH + regionH + countryH + coordH + padBottom;
-    return { total, cityH, regionH, countryH, coordH, gap, padBottom };
+    const total = gap + logoH + logoGap + cityH + regionH + countryH + coordH + padBottom;
+    return { total, cityH, regionH, countryH, coordH, gap, padBottom, logoH, logoGap };
   }
 
   // "Map + stars" (layout 'sky'): the map on top, below it on the mat the night sky of that place
@@ -1059,6 +1061,12 @@ const MapRender = (() => {
     const font = resolveCaptionFont(rtl, caption.font);
     const placeScale = caption.placeScale || 1, regionScale = caption.regionScale || 1, countryScale = caption.countryScale || 1;
     let y = topY + layout.gap;
+    if (caption.logo && layout.logoH && painter.image) {
+      const lh = layout.logoH, lw = Math.min(w * 0.42, lh * caption.logo.ar);
+      const dh = lw / caption.logo.ar; // a very wide logo gets narrower, so it stays inside the mat
+      painter.image(caption.logo.img, w / 2 - lw / 2, y + (lh - dh) / 2, lw, dh);
+      y += lh + layout.logoGap;
+    }
     if (caption.showPlace) {
       y += layout.cityH * 0.75;
       const placeFontSize = layout.cityH * 0.62 * placeScale;
@@ -1250,5 +1258,6 @@ const MapRender = (() => {
     }
   }
 
-  return { render, captionLayout, skyLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS };
+  const inkFor = bg => pickContrastInkSet(bg).ink;
+  return { render, captionLayout, skyLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS, inkFor };
 })();

@@ -617,8 +617,9 @@
     function refreshPrices() {
       [...sizeGrid.children].forEach(b => { b.querySelector('.size-price').textContent = money(priceFor(b.dataset.sizeId, frameId)); });
       [...frameGrid.children].forEach(b => { b.querySelector('.frame-price').textContent = frameDelta(FRAMES.find(f => f.id === b.dataset.frameId)); });
-      $('buyAmount').textContent = STUDIO ? printPx() : money(priceFor(ratioSelect.value, frameId));
+      $('buyAmount').textContent = STUDIO ? printPx() : money(priceFor(ratioSelect.value, frameId) * (window.N98Biz && !STUDIO ? window.N98Biz.count() : 1));
     }
+    window.N98RefreshPrices = () => refreshPrices();
     function printPx() {
       const m = /(\d+)\s*[×x]\s*(\d+)\s*cm/i.exec(currentCm() || '');
       if (!m) return '';
@@ -1115,7 +1116,7 @@
       adding = false;
       buyBtn.disabled = false;
       syncBuyBtn();
-      if (e.data.type === 'added') openAddedSheet(e.data.itemCount);
+      if (e.data.type === 'added') { openAddedSheet(e.data.itemCount); if (window.N98Biz) window.N98Biz.added(e.data.itemCount); }
       if (e.data.type === 'error') toast(e.data.message || 'Something went wrong. Please try again.');
     });
 
@@ -1189,6 +1190,9 @@
     function onLastStep() { return EASY || step === STEP_NAMES.length - 1; } // simple version: free tabs
     function syncBuyBtn() {
       if (STUDIO || adding) return;
+      // business sets (biz.js): "Approve · next office", then "Add 5 posters to cart"
+      const bizLabel = window.N98Biz && window.N98Biz.label();
+      if (bizLabel) { buyLabel.textContent = bizLabel; buyBtn.classList.remove('is-next'); nextBtn.hidden = true; return; }
       const last = onLastStep();
       let label = last ? 'Add to cart' : 'Next: ' + STEP_NAMES[step + 1];
       if (UX2 && STEP_NAMES[step] === 'Pins') {
@@ -1211,6 +1215,13 @@
 
     buyBtn.addEventListener('click', () => {
       if (STUDIO) { exportPrint(); return; }
+      if (window.N98Biz) {
+        if (adding) return;
+        if (EASY && window.N98Biz.wantsSize()) { goTo(3, true); toast('Choose the size and frame for the whole set, then add it to the cart.'); return; }
+        const r = window.N98Biz.click();
+        if (r === 'adding') { adding = true; buyBtn.disabled = true; buyLabel.textContent = 'Adding…'; }
+        return;
+      }
       if (!onLastStep()) { const t = window.N98Sub ? window.N98Sub.next(step) : null; goTo(t != null ? t : step + 1, true); return; }
       if (EASY && !sizeSeen) { goTo(3, true); toast('Choose your size and frame, then add to cart.'); return; }
       if (confirmBtn.disabled) { toast('Your map is still being drawn, one moment please.'); return; }
@@ -1664,6 +1675,7 @@
     updatePlacard();
     goTo(0, false);
     // voor js/studio.js (ontwerp uit een bestel-link laden)
-    window.N98Shop = { selectSize, selectFrame, goTo, updatePlacard, updateSummary, toast, lastStep: () => STEP_NAMES.length - 1 };
+    window.N98Shop = { selectSize, selectFrame, goTo, updatePlacard, updateSummary, toast, lastStep: () => STEP_NAMES.length - 1,
+      money: v => money(v), unitPrice: () => priceFor(ratioSelect.value, frameId), summaryText: () => [currentCm(), frameId !== 'none' ? 'framed' : ''].filter(Boolean).join(' · ') };
   });
 })();
