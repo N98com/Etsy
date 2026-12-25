@@ -1,6 +1,8 @@
 /*! N°98 Maps: winter snow (Dec 2026). Snow falls over the page and settles on the buttons as
  * soft caps; tap or click a button and its snow bursts off, then slowly settles again (after the
- * bunq app). One canvas on top of the page, pointer-events none, so nothing underneath changes.
+ * bunq app). The falling snow is one canvas over the screen; each button's snow is its own small
+ * canvas inside the page, so it scrolls exactly with its button (no lag on a phone). Both have
+ * pointer-events none, so nothing underneath changes.
  * Off for people who ask for reduced motion, pausable with the snowflake button (remembered),
  * and no falling snow over the map designer, so designing stays calm. */
 (function () {
@@ -51,7 +53,7 @@
   function cap(el) {
     var c = caps.get(el);
     if (c) return c;
-    c = { id: uid++, amount: 1, wait: 0, lumps: null, w: 0, rad: 0 };
+    c = { id: uid++, amount: 1, wait: 0, lumps: null, w: 0, rad: 0, cv: null, g: null, drawn: -1, pos: '', show: false, fixed: false };
     caps.set(el, c);
     return c;
   }
@@ -85,26 +87,78 @@
     if (x > w - r) { var d = x - (w - r); return r - Math.sqrt(Math.max(0, r * r - d * d)); }
     return 0;
   }
+  // the caps live in a layer at the top left of the page; their place is worked out from the
+  // layer's own position, so margins on <body> or a scrolled page never put them off
+  var layer = document.createElement('div');
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4;';
+  function stuck(el) { // inside a fixed bar (moves with the screen) or a sticky one (moves on its own)
+    for (var a = el; a && a !== document.body; a = a.parentElement) {
+      var p = getComputedStyle(a).position;
+      if (p === 'fixed') return 'fixed';
+      if (p === 'sticky') return 'sticky';
+    }
+    return '';
+  }
   function refreshTargets() {
-    var list = document.querySelectorAll(SEL), out = [];
+    var list = document.querySelectorAll(SEL), out = [], seen = new Set();
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
       if (el.closest('[data-no-snow]')) continue;
       var c = cap(el);
       c.rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+      var mode = stuck(el);
+      if (mode === 'sticky') continue; // moves by itself while scrolling: leave it bare
+      c.fixed = mode === 'fixed';
+      if (!c.cv) {
+        c.cv = document.createElement('canvas');
+        c.cv.style.cssText = 'position:absolute;pointer-events:none;display:none;';
+        c.g = c.cv.getContext('2d');
+      }
+      var host = c.fixed ? document.body : layer;
+      if (c.cv.parentNode !== host) {
+        c.cv.style.position = c.fixed ? 'fixed' : 'absolute';
+        c.cv.style.zIndex = c.fixed ? '2147482999' : '';
+        host.appendChild(c.cv);
+      }
+      seen.add(el);
       out.push(el);
     }
+    caps.forEach(function (c, el) { if (!seen.has(el) && c.cv) { c.cv.style.display = 'none'; if (!el.isConnected) { c.cv.remove(); caps.delete(el); } } });
     targets = out;
+    place();
   }
-  // only where the button's top is really in view and not covered (sticky header, drawer, popup)
+  // where each cap goes; only needed when the layout changes, not while scrolling
+  function place() {
+    var L = layer.getBoundingClientRect();
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i], c = caps.get(el), r = el.getBoundingClientRect();
+      var ok = visibleTop(el, r);
+      if (!ok && c.show && r.bottom > 0 && r.top < H) ok = true; // covered right now (header, popup): keep it, the stacking hides it
+      c.show = ok && r.width >= 36 && r.height >= 18;
+      if (!c.show) { c.cv.style.display = 'none'; continue; }
+      var x = (c.fixed ? r.left : r.left - L.left) - PAD, y = (c.fixed ? r.top : r.top - L.top) - ABOVE;
+      var pos = Math.round(x * 2) / 2 + ',' + Math.round(y * 2) / 2 + ',' + Math.round(r.width) + ',' + Math.round(r.height);
+      if (pos !== c.pos) {
+        c.pos = pos;
+        c.cv.style.left = Math.round(x * 2) / 2 + 'px'; c.cv.style.top = Math.round(y * 2) / 2 + 'px';
+        if (Math.abs(c.w - r.width) > 2 || c.drawn < 0) paintCap(c, r.width, r.height);
+      }
+      c.cv.style.display = '';
+    }
+  }
+  // a button counts when its top is not hidden behind something else in the page (a carousel
+  // edge, a closed menu); a header passing over it is handled by the stacking order
   function visibleTop(el, r) {
-    if (r.width < 36 || r.height < 18 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) return false;
-    var probe = document.elementFromPoint(Math.min(W - 1, Math.max(0, r.left + r.width / 2)), Math.max(0, r.top + 3));
+    if (r.width < 36 || r.height < 18) return false;
+    if (r.bottom < -200 || r.top > H + 200) return true; // far off screen: cheap, assume yes
+    if (r.top < 0 || r.top > H - 2 || r.right < 0 || r.left > W) return true;
+    var probe = document.elementFromPoint(Math.min(W - 1, Math.max(0, r.left + r.width / 2)), r.top + 3);
     return !!probe && (probe === el || el.contains(probe));
   }
 
   // the snow: soft white with a cool grey underside, so it reads on cream and on dark green
-  function lumpPath(x, y, w, h) {
+  function lumpPath(ctx, x, y, w, h) {
     ctx.beginPath();
     ctx.moveTo(x, y);
     var k = Math.min(h * 0.55, w * 0.3);
@@ -113,7 +167,7 @@
     ctx.bezierCurveTo(x + w * 0.66, y + h * 0.3, x + w * 0.33, y + h * 0.3, x, y);
     ctx.closePath();
   }
-  function paintLump(x, y, w, h, ang, alpha) {
+  function paintLump(ctx, x, y, w, h, ang, alpha) {
     if (h < 0.6 || w < 2) return;
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -123,29 +177,40 @@
     var g = ctx.createLinearGradient(0, -h, 0, h * 0.3);
     g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.5, '#F5F7FA'); g.addColorStop(0.85, '#D3DAE3'); g.addColorStop(1, '#AEB9C6');
     ctx.fillStyle = g;
-    lumpPath(0, 0, w, h); ctx.fill();
+    lumpPath(ctx, 0, 0, w, h); ctx.fill();
     ctx.shadowColor = 'transparent';
     // a little gloss on top
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.beginPath(); ctx.ellipse(w * 0.4, -h * 0.72, Math.max(1, w * 0.2), Math.max(0.6, h * 0.16), 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  function drawCap(el, c, r) {
-    var rad = Math.min(c.rad, r.height / 2);
-    if (!c.lumps || Math.abs(c.w - r.width) > 2) buildLumps(c, r.width, rad);
+  // each cap is drawn into its own small canvas: PAD around the button's top edge
+  var PAD = 10, ABOVE = 16, BELOW = 8;
+  function paintCap(c, w, h) {
+    var rad = Math.min(c.rad, h / 2);
+    if (!c.lumps || Math.abs(c.w - w) > 2) buildLumps(c, w, rad);
+    var cw = Math.round(w + PAD * 2), ch = ABOVE + BELOW + Math.ceil(Math.min(rad, 12));
+    if (c.cv.width !== Math.round(cw * dpr) || c.cv.height !== Math.round(ch * dpr)) {
+      c.cv.width = Math.round(cw * dpr); c.cv.height = Math.round(ch * dpr);
+      c.cv.style.width = cw + 'px'; c.cv.style.height = ch + 'px';
+    }
+    var g = c.g;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, cw, ch);
     for (var i = 0; i < c.lumps.length; i++) {
       var L = c.lumps[i];
       var s = Math.max(0, Math.min(1, (c.amount - L.t) / 0.25));
       if (s <= 0) continue;
       var cx = L.x + L.w / 2;
-      var y = r.top + topAt(Math.max(0, Math.min(r.width, cx)), r.width, rad) + 0.5;
+      var y = ABOVE + topAt(Math.max(0, Math.min(w, cx)), w, rad) + 0.5;
       var ang = 0;
       if (L.end && rad > 4) { // follow the curve of the corner
-        var dx = 1, y2 = topAt(Math.max(0, Math.min(r.width, cx + dx)), r.width, rad), y1 = topAt(Math.max(0, Math.min(r.width, cx - dx)), r.width, rad);
+        var dx = 1, y2 = topAt(Math.max(0, Math.min(w, cx + dx)), w, rad), y1 = topAt(Math.max(0, Math.min(w, cx - dx)), w, rad);
         ang = Math.atan2(y2 - y1, 2 * dx);
       } else if (L.end) ang = L.end * 0.12;
-      paintLump(r.left + L.x, y + (L.end ? 1 : 0), L.w, L.h * (0.35 + 0.65 * s), ang, Math.min(1, s * 1.6));
+      paintLump(g, PAD + L.x, y + (L.end ? 1 : 0), L.w, L.h * (0.35 + 0.65 * s), ang, Math.min(1, s * 1.6));
     }
+    c.drawn = c.amount;
   }
 
   // ---------- bursting snow ----------
@@ -157,6 +222,7 @@
     var rad = Math.min(c.rad, r.height / 2);
     // like the bunq app: the snow hops up only a little, crumbles into a few big clumps that stay
     // close together, and drops past the button; no spray across the page
+    var sy = c.fixed ? 0 : window.scrollY;
     c.lumps.forEach(function (L) {
       var s = Math.max(0, Math.min(1, (c.amount - L.t) / 0.25));
       if (s <= 0) return;
@@ -166,13 +232,14 @@
         var px = r.left + L.x + (k + 0.5) * pw;
         var py = r.top + topAt(Math.max(0, Math.min(r.width, px - r.left)), r.width, rad);
         var away = (px - (r.left + r.width / 2)) / (r.width / 2 || 1);
-        bits.push({ x: px, y: py, w: pw * rnd(0.85, 1.05), h: L.h * s * rnd(0.8, 1), delay: rnd(0, 0.07),
+        bits.push({ sy: sy, x: px, y: py, w: pw * rnd(0.85, 1.05), h: L.h * s * rnd(0.8, 1), delay: rnd(0, 0.07),
                     vx: away * rnd(8, 30) + rnd(-10, 10), vy: -rnd(60, 120), rot: 0, vr: rnd(-1.6, 1.6), life: 0, max: rnd(0.85, 1.2) });
       }
-      if (Math.random() < 0.25) bits.push({ x: r.left + L.x + L.w * rnd(0.2, 0.8), y: r.top - 1, w: rnd(1.4, 2.4), h: 0, delay: rnd(0, 0.05),
+      if (Math.random() < 0.25) bits.push({ sy: sy, x: r.left + L.x + L.w * rnd(0.2, 0.8), y: r.top - 1, w: rnd(1.4, 2.4), h: 0, delay: rnd(0, 0.05),
                     vx: rnd(-25, 25), vy: -rnd(50, 100), rot: 0, vr: 0, life: 0, max: rnd(0.6, 0.9), dust: true });
     });
     c.amount = 0; c.wait = 0.9; // gone, and after a moment it starts to settle again
+    if (c.cv) paintCap(c, r.width, r.height);
   }
   function onPress(e) {
     if (!on) return;
@@ -181,12 +248,14 @@
   }
 
   // ---------- loop ----------
-  var last = 0, raf = 0, sinceScan = 99, falling = true;
+  var last = 0, raf = 0, sinceScan = 99, sincePlace = 0, falling = true;
   function frame(now) {
     raf = requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     sinceScan += dt;
-    if (sinceScan > 1.5) { sinceScan = 0; refreshTargets(); falling = !designer(); }
+    sincePlace += dt;
+    if (sinceScan > 1.5) { sinceScan = 0; sincePlace = 0; refreshTargets(); falling = !designer(); }
+    else if (sincePlace > 0.25) { sincePlace = 0; place(); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     // flakes
@@ -204,25 +273,27 @@
       }
       ctx.globalAlpha = 1;
     }
-    // caps: settle slowly (a full cap in about half a minute)
+    // caps settle again after a burst (full in about 15 seconds); a cap's canvas is only
+    // redrawn while it grows, so scrolling costs nothing
     for (var j = 0; j < targets.length; j++) {
-      var el = targets[j], c = caps.get(el);
-      if (!c) continue;
+      var c = caps.get(targets[j]);
+      if (!c || !c.cv) continue;
       if (c.wait > 0) c.wait -= dt; else if (c.amount < 1) c.amount = Math.min(1, c.amount + dt / 14);
-      var r = el.getBoundingClientRect();
-      if (!visibleTop(el, r)) continue;
-      drawCap(el, c, r);
+      if (c.show && c.lumps && Math.abs(c.drawn - c.amount) > 0.004) paintCap(c, c.w, parseFloat(c.pos.split(',')[3]) || 40);
     }
-    // bits flying off
+    // bits flying off (they keep to the page while it scrolls)
+    var scy = window.scrollY;
     for (var b = bits.length - 1; b >= 0; b--) {
       var p = bits[b];
-      if (p.delay > 0) { p.delay -= dt; if (!p.dust) paintLump(p.x - p.w / 2, p.y, p.w, p.h, 0, 1); continue; }
+      ctx.save(); ctx.translate(0, p.sy ? p.sy - scy : 0);
+      if (p.delay > 0) { p.delay -= dt; if (!p.dust) paintLump(ctx, p.x - p.w / 2, p.y, p.w, p.h, 0, 1); ctx.restore(); continue; }
       p.life += dt;
-      if (p.life > p.max || p.y > H + 20) { bits.splice(b, 1); continue; }
+      if (p.life > p.max) { bits.splice(b, 1); ctx.restore(); continue; }
       p.vy += 760 * dt; p.vx *= 0.97; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       var fade = Math.min(1, (p.max - p.life) / 0.45);
       if (p.dust) { ctx.globalAlpha = fade; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(p.x, p.y, p.w / 2, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
-      else paintLump(p.x - p.w / 2, p.y, p.w, p.h, p.rot, fade);
+      else paintLump(ctx, p.x - p.w / 2, p.y, p.w, p.h, p.rot, fade);
+      ctx.restore();
     }
   }
 
@@ -254,17 +325,20 @@
   btn.addEventListener('click', function () {
     on = !on; store.set(on ? 'on' : 'off'); label();
     if (on) { caps.forEach(function (c) { c.amount = 0; c.wait = 0.3; }); start(); } else { bits = []; stop(); }
+    layer.style.display = on ? '' : 'none';
+    caps.forEach(function (c) { if (c.cv && c.fixed) c.cv.style.visibility = on ? '' : 'hidden'; });
   });
 
   function init() {
     document.head.appendChild(st);
+    document.body.appendChild(layer);
     document.body.appendChild(cv);
     document.body.appendChild(btn);
     size(); makeFlakes(); label();
-    window.addEventListener('resize', function () { var ow = W; size(); if (Math.abs(W - ow) > 40) makeFlakes(); });
+    window.addEventListener('resize', function () { var ow = W; size(); if (Math.abs(W - ow) > 40) makeFlakes(); caps.forEach(function (c) { c.drawn = -1; c.pos = ''; }); if (raf) place(); });
     document.addEventListener('pointerdown', onPress, true);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (on) start(); });
-    if (on) start(); else stop();
+    if (on) start(); else { stop(); layer.style.display = 'none'; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
