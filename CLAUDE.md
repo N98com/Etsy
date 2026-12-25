@@ -57,4 +57,4 @@
   `designer_funnel` (visits per step per day).
 - Simple designer (free tabs Map, Labels, Style, Size, Pins, Advanced; Mapiful style) is the default since 24 Dec 2026
   (`EASY` in shop.js, CSS `html.easy`, `easyFlow` in multi.js). `?easy=0` opens the previous step by step designer;
-  the Studio never uses it. New texts need entries in every language block of `js/i18n.js`.
+  the Studio uses the simple designer too since 25 Dec 2026 (Export print file instead of Add to cart). New texts need entries in every language block of `js/i18n.js`.

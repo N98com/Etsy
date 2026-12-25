@@ -107,7 +107,7 @@
   // letters en knoppen en vier formaten (zie de easy-regels in css/shop.css). Voor wie geen zin heeft in alle opties (de Meta
   // advertentie in de VS bereikte vooral mannen van 55+).
   // live since 24 Dec 2026 (was ?easy=1); ?easy=0 still opens the previous step by step designer
-  const EASY = UX2 && !STUDIO && !/[?&]easy=0\b/.test(window.location.search);
+  const EASY = UX2 && !/[?&]easy=0\b/.test(window.location.search); // also in the Studio since 25 Dec 2026
   window.N98_SUB_API = 3; // multi.js builds the simple flow only with a shop.js that matches it (tabs, N98GoTo)
   if (EASY) document.documentElement.classList.add('easy');
   if (STUDIO) document.documentElement.classList.add('is-studio');
