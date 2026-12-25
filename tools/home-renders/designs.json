@@ -31083,5 +31083,110 @@
   "h": 1680,
   "zoom": 1.12,
   "layout": "fade"
+ },
+ {
+  "id": "b-amsterdam",
+  "place": "Amsterdam",
+  "country": "Netherlands",
+  "lat": 52.3376,
+  "lon": 4.872,
+  "palette": "midnight-copper",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.5,
+  "layout": "default",
+  "region": "Headquarters",
+  "logo": "img/biz/meridian.png",
+  "pins": [
+   {
+    "lat": 52.3376,
+    "lon": 4.872,
+    "icon": "basic"
+   }
+  ]
+ },
+ {
+  "id": "b-new-york",
+  "place": "New York",
+  "country": "United States",
+  "lat": 40.756,
+  "lon": -73.986,
+  "palette": "midnight-copper",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.5,
+  "layout": "default",
+  "region": "North America",
+  "logo": "img/biz/meridian.png",
+  "pins": [
+   {
+    "lat": 40.756,
+    "lon": -73.986,
+    "icon": "basic"
+   }
+  ]
+ },
+ {
+  "id": "b-los-angeles",
+  "place": "Los Angeles",
+  "country": "United States",
+  "lat": 34.049,
+  "lon": -118.256,
+  "palette": "midnight-copper",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.5,
+  "layout": "default",
+  "region": "West Coast",
+  "logo": "img/biz/meridian.png",
+  "pins": [
+   {
+    "lat": 34.049,
+    "lon": -118.256,
+    "icon": "basic"
+   }
+  ]
+ },
+ {
+  "id": "b-sydney",
+  "place": "Sydney",
+  "country": "Australia",
+  "lat": -33.865,
+  "lon": 151.209,
+  "palette": "midnight-copper",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.5,
+  "layout": "default",
+  "region": "Asia Pacific",
+  "logo": "img/biz/meridian.png",
+  "pins": [
+   {
+    "lat": -33.865,
+    "lon": 151.209,
+    "icon": "basic"
+   }
+  ]
+ },
+ {
+  "id": "b-dubai",
+  "place": "Dubai",
+  "country": "United Arab Emirates",
+  "lat": 25.211,
+  "lon": 55.28,
+  "palette": "midnight-copper",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.5,
+  "layout": "default",
+  "region": "Middle East",
+  "logo": "img/biz/meridian.png",
+  "pins": [
+   {
+    "lat": 25.211,
+    "lon": 55.28,
+    "icon": "basic"
+   }
+  ]
  }
 ]

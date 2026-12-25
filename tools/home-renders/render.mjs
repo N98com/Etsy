@@ -91,6 +91,9 @@ for (let d of designs) {
     });
     d = Object.assign({}, d, { lat: p0.lat, lon: p0.lon });
   }
+  // business sets: the office name under the city and a company logo above it
+  if (d.region) { state.text = Object.assign({}, state.text, { region: d.region }); state.show = Object.assign({}, state.show, { region: true }); }
+  if (d.logo) state.logo = { url: d.logo, tint: true };
   if (d.pinColor) state.pinColor = d.pinColor;
   if (d.mask) state.mask = d.mask;
   if (d.layout) state.layout = d.layout;
