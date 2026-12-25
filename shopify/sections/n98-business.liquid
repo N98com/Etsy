@@ -1,0 +1,291 @@
+{%- comment -%}
+  N°98 Maps: business page (/pages/business, template page.business), English only for now
+  (Dec 2026). For international companies: one map poster per office, like the row of clocks in
+  a lobby. The form sends the offices to the designer as ?biz=<base64url {c, o: [[name, address]]}>
+  (see js/biz.js); the designer draws every office with a pin on its address, the customer checks
+  them one by one and adds the whole set to the cart.
+  Images: assets n98-b-<city>.jpg, rendered by tools/home-renders (ids b-*), demo company Meridian.
+{%- endcomment -%}
+{%- liquid
+  assign n98_handle = section.settings.configurator_handle | default: 'design-your-map'
+  assign n98_product = all_products[n98_handle]
+  assign n98_url = routes.root_url | append: '/products/' | append: n98_handle | replace: '//', '/'
+  assign n98_from = n98_product.price_min | money_without_trailing_zeros
+-%}
+{% render 'n98-page-styles' %}
+<div class="n98h n98p n98b">
+<style>
+.n98b .n98p-hero {
+  background: radial-gradient(120% 90% at 78% 30%, rgba(201, 169, 110, 0.10), transparent 60%), radial-gradient(80% 70% at 6% 100%, rgba(0, 0, 0, 0.35), transparent 70%), #101820;
+  color: #EDE8DE; border-bottom: 0; padding-bottom: 0; overflow: hidden;
+}
+.n98b .n98p-hero .n98-eyebrow { color: #C9A96E; }
+.n98b .n98p-hero h1 { color: #EDE8DE; max-width: 11em; }
+.n98b .n98p-hero p.n98p-lede { color: #B8BDC2; max-width: 36em; font-size: clamp(17px, 1.5vw, 20px); font-weight: 300; margin-top: 22px; }
+.n98b .n98b-hero-row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 34px; }
+.n98b .n98b-hero-row .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #101820; }
+.n98b .n98b-hero-row .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98b .n98b-from { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8F969C; }
+
+/* the wall: five offices in a row, each with its black name plate, like the clocks in a lobby */
+.n98b .n98b-wall { margin-top: clamp(48px, 7vw, 88px); padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); background: linear-gradient(180deg, #E9E4DA 0%, #DED7CA 100%); box-shadow: inset 0 18px 30px -22px rgba(0,0,0,.45); }
+.n98b .n98b-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px); max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.n98b .n98b-office { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 1.6vw, 22px); margin: 0; }
+.n98b .n98b-frame { width: 100%; padding: 4.5%; background: #15130F; box-shadow: 0 2px 2px rgba(20,16,10,.25), 0 26px 40px -20px rgba(20,16,10,.6); }
+.n98b .n98b-frame img { display: block; width: 100%; height: auto; }
+.n98b .n98b-plate { background: #141414; color: #F4F1EB; padding: 7px 14px 6px; font-family: var(--serif); font-size: clamp(12px, 1.15vw, 16px); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.3); position: relative; }
+.n98b .n98b-plate::before, .n98b .n98b-plate::after { content: ''; position: absolute; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: #8C8679; }
+.n98b .n98b-plate::before { left: 5px; } .n98b .n98b-plate::after { right: 5px; }
+.n98b .n98b-wallnote { text-align: center; margin: clamp(26px, 3vw, 40px) auto 0; padding: 0 20px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B6156; }
+
+.n98b .n98b-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.n98b .n98b-two p { color: var(--ink-2); font-weight: 300; font-size: 18px; max-width: 34em; }
+.n98b .n98b-two p + p { margin-top: 1em; }
+.n98b .n98b-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.n98b .n98b-step { border-top: 1px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.n98b .n98b-step .n98-num { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+.n98b .n98b-step h3 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.n98b .n98b-step p { color: var(--ink-2); font-weight: 300; }
+
+/* the form */
+.n98b .n98b-formsec { background: var(--card); }
+.n98b .n98b-form { max-width: 820px; }
+.n98b .n98b-field label, .n98b .n98b-head span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+.n98b .n98b-form input { width: 100%; box-sizing: border-box; padding: 14px 14px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: inherit; font-size: 16px; border-radius: 0; }
+.n98b .n98b-form input:focus { outline: 1px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.n98b .n98b-field { margin-bottom: 28px; max-width: 420px; }
+.n98b .n98b-head, .n98b .n98b-line { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 2fr) 40px; gap: 10px; align-items: center; }
+.n98b .n98b-head { margin-bottom: 2px; }
+.n98b .n98b-line { margin-bottom: 10px; }
+.n98b .n98b-n { font-family: var(--serif); font-style: italic; font-size: 22px; text-align: center; color: var(--mute); }
+.n98b .n98b-del { width: 40px; height: 48px; border: 0; background: none; color: var(--mute); cursor: pointer; font-size: 22px; line-height: 1; }
+.n98b .n98b-del:hover { color: var(--ink); }
+.n98b .n98b-add { margin-top: 6px; background: none; border: 1px dashed var(--line-strong); padding: 13px 18px; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+.n98b .n98b-add[hidden] { display: none; }
+.n98b .n98b-go { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.n98b .n98b-go .n98-btn { cursor: pointer; }
+.n98b .n98b-msg { color: #9A3B28; font-size: 15px; min-height: 1.4em; margin-top: 14px; }
+.n98b .n98b-small { font-size: 14px; color: var(--mute); }
+.n98b .n98b-small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.n98b .n98b-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; }
+.n98b .n98b-point h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; margin-bottom: 10px; }
+.n98b .n98b-point p { color: var(--ink-2); font-weight: 300; }
+.n98b .n98b-faq { max-width: 820px; border-top: 1px solid var(--line); }
+.n98b .n98b-faq details { border-bottom: 1px solid var(--line); }
+.n98b .n98b-faq summary { list-style: none; cursor: pointer; padding: 20px 36px 20px 0; position: relative; font-family: var(--serif); font-size: clamp(21px, 2vw, 25px); line-height: 1.25; }
+.n98b .n98b-faq summary::-webkit-details-marker { display: none; }
+.n98b .n98b-faq summary::after { content: '+'; position: absolute; right: 4px; top: 18px; font-family: var(--sans); font-weight: 300; font-size: 24px; }
+.n98b .n98b-faq details[open] summary::after { content: '\2212'; }
+.n98b .n98b-faq details p { padding: 0 0 22px; color: var(--ink-2); font-weight: 300; max-width: 40em; }
+
+@media (max-width: 900px) {
+  .n98b .n98b-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+  .n98b .n98b-row::-webkit-scrollbar { display: none; }
+  .n98b .n98b-office { scroll-snap-align: center; }
+  .n98b .n98b-two, .n98b .n98b-steps, .n98b .n98b-points { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 640px) {
+  .n98b .n98b-head { display: none; }
+  .n98b .n98b-line { grid-template-columns: 26px minmax(0, 1fr) 36px; grid-template-areas: 'n name del' 'n addr del'; row-gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .n98b .n98b-line .n98b-n { grid-area: n; align-self: start; padding-top: 12px; }
+  .n98b .n98b-line .n98b-name { grid-area: name; }
+  .n98b .n98b-line .n98b-addr { grid-area: addr; }
+  .n98b .n98b-line .n98b-del { grid-area: del; }
+  .n98b .n98b-hero-row .n98-btn, .n98b .n98b-go .n98-btn { width: 100%; }
+}
+</style>
+
+  <section class="n98p-hero">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">For international teams</p>
+      <h1>Your offices, <em>on the wall.</em></h1>
+      <p class="n98p-lede">The row of clocks in the lobby tells the time in every office. A row of N°98 maps shows where everyone works: one poster per office, each with a pin on the front door, all in one style.</p>
+      <div class="n98b-hero-row">
+        <a class="n98-btn" href="#n98b-start">Build your office set <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
+        {%- if n98_from != blank -%}<span class="n98b-from">Prints from {{ n98_from }} per office</span>{%- endif -%}
+      </div>
+    </div>
+    <div class="n98b-wall" aria-label="Example: five offices of one company">
+      <div class="n98b-row">
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-amsterdam.jpg' | asset_url }}" alt="Street map of Amsterdam with a pin on the headquarters" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Amsterdam</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-new-york.jpg' | asset_url }}" alt="Street map of Midtown New York with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">New York</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-los-angeles.jpg' | asset_url }}" alt="Street map of downtown Los Angeles with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Los Angeles</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-sydney.jpg' | asset_url }}" alt="Street map of central Sydney with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Sydney</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-dubai.jpg' | asset_url }}" alt="Street map of Dubai with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Dubai</figcaption></figure>
+      </div>
+      <p class="n98b-wallnote">Example set for Meridian, a made up company · five offices · one style</p>
+    </div>
+  </section>
+
+  <section class="n98p-sec">
+    <div class="n98-wrap n98b-two">
+      <div>
+        <p class="n98-eyebrow">Why maps</p>
+        <h2>The clocks show <em>when.</em> The maps show <em>where.</em></h2>
+      </div>
+      <div>
+        <p>Visitors see in one look how far your company reaches. Colleagues see the street their team mates walk to work every morning.</p>
+        <p>Every poster is drawn from real map data for that exact address: the streets, the water and the parks around the office. Your city names go under each map, with the name of the office if you like, and your logo above them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98p-sec">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">How it works</p>
+      <h2>Addresses in, <em>a wall out.</em></h2>
+      <div class="n98b-steps">
+        <div class="n98b-step"><span class="n98-num">I</span><h3>Enter your offices</h3><p>Type the address of each office below, with a name if you like: Headquarters, Asia Pacific, the Lisbon studio.</p></div>
+        <div class="n98b-step"><span class="n98-num">II</span><h3>Check every map</h3><p>We draw each office with a pin on its address. You go through them one by one: move the map, change the zoom or the words, then approve it.</p></div>
+        <div class="n98b-step"><span class="n98-num">III</span><h3>One style, one order</h3><p>Choose the colours, the size and the frame once, for the whole set. Add your logo. The whole set goes into the cart together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98p-sec n98b-formsec" id="n98b-start">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Start your set</p>
+      <h2>Where are <em>your offices?</em></h2>
+      <form class="n98b-form" id="n98b-form" novalidate>
+        <div class="n98b-field">
+          <label for="n98b-company">Company name</label>
+          <input type="text" id="n98b-company" maxlength="80" autocomplete="organization" placeholder="e.g. Meridian">
+        </div>
+        <div class="n98b-head" aria-hidden="true"><span></span><span>Office name (optional)</span><span>Address</span><span></span></div>
+        <div id="n98b-lines"></div>
+        <button type="button" class="n98b-add" id="n98b-add">+ Add an office</button>
+        <div class="n98b-go">
+          <button type="submit" class="n98-btn n98-btn-solid">Draw my maps <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></button>
+          <span class="n98b-small">You check every map before anything is ordered.</span>
+        </div>
+        <p class="n98b-msg" id="n98b-msg" role="alert"></p>
+        <p class="n98b-small">More than 20 offices, or a question first? Mail us at <a href="mailto:info@n98maps.com">info@n98maps.com</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="n98p-sec">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">What you get</p>
+      <h2>Made to hang <em>side by side.</em></h2>
+      <div class="n98b-points">
+        <div class="n98b-point"><h3>One style for the set</h3><p>Colours, layout, typeface, size and frame are the same on every poster, so the wall reads as one piece.</p></div>
+        <div class="n98b-point"><h3>A pin on every office</h3><p>Each map is centred on the address you give, with a pin on it. You can move the pin, change the icon or add more.</p></div>
+        <div class="n98b-point"><h3>Your logo, if you like</h3><p>Upload your logo once and it appears above the city on every poster, in the colour of the words or in your own colours.</p></div>
+        <div class="n98b-point"><h3>Checked by you first</h3><p>Nothing is printed until you have approved every office on screen. What you see is the exact file we print.</p></div>
+        <div class="n98b-point"><h3>Eight sizes, framed or not</h3><p>From 20×25 to 70×100 cm, as a print or in a solid wood frame that arrives ready to hang.</p></div>
+        <div class="n98b-point"><h3>Free shipping</h3><p>Free shipping in the EU and the US. The whole set travels to one address.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98p-sec">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">Questions</p>
+      <h2>Good to <em>know.</em></h2>
+      <div class="n98b-faq">
+        <details><summary>Can the posters have different sizes?</summary><p>A set has one size and one frame, so the posters line up on the wall. If you would like a larger poster for the headquarters, make it as a separate set of one.</p></details>
+        <details><summary>Can each office get its own colours?</summary><p>The colours go for the whole set, which keeps the wall calm. The place, the zoom, the pins and the words are your own for every office.</p></details>
+        <details><summary>Which logo files work?</summary><p>PNG, JPG or SVG. A white background is taken out for you. The logo shows with the Classic, Gallery and Fade layouts.</p></details>
+        <details><summary>Can the posters go to different offices?</summary><p>One order goes to one address. To send posters straight to each office, place an order per address: your design stays in the designer while you do.</p></details>
+        <details><summary>We have more than 20 offices.</summary><p>Mail us at info@n98maps.com and we will set up the larger set with you.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="n98p-cta">
+    <div class="n98-wrap">
+      <p class="n98-eyebrow">One poster per office</p>
+      <h2>Put your company <em>on the map.</em></h2>
+      <a class="n98-btn" href="#n98b-start">Build your office set <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('n98b-form');
+    if (!form) return;
+    var lines = document.getElementById('n98b-lines'), addBtn = document.getElementById('n98b-add'), msg = document.getElementById('n98b-msg');
+    var MAX = 20, URL_BASE = {{ n98_url | json }};
+    var EXAMPLES = [['Headquarters', 'e.g. Herengracht 182, Amsterdam'], ['', 'e.g. 350 5th Avenue, New York'], ['', 'e.g. 1 Macquarie Place, Sydney']];
+    var KEY = 'n98.bizform';
+    function line(name, addr) {
+      var i = lines.children.length, ex = EXAMPLES[i] || ['', 'Street and city'];
+      var el = document.createElement('div');
+      el.className = 'n98b-line';
+      el.innerHTML = '<span class="n98b-n"></span>' +
+        '<input class="n98b-name" type="text" maxlength="40" autocomplete="off">' +
+        '<input class="n98b-addr" type="text" maxlength="160" autocomplete="off">' +
+        '<button type="button" class="n98b-del" aria-label="Remove this office">\u00D7</button>';
+      el.querySelector('.n98b-name').placeholder = ex[0] ? 'e.g. ' + ex[0] : 'Office name';
+      el.querySelector('.n98b-addr').placeholder = ex[1];
+      el.querySelector('.n98b-name').value = name || '';
+      el.querySelector('.n98b-addr').value = addr || '';
+      el.querySelector('.n98b-del').addEventListener('click', function () { el.remove(); if (!lines.children.length) line(); renumber(); save(); });
+      lines.appendChild(el);
+      renumber();
+      return el;
+    }
+    function renumber() {
+      [].forEach.call(lines.children, function (el, i) {
+        el.querySelector('.n98b-n').textContent = String(i + 1);
+        el.querySelector('.n98b-name').setAttribute('aria-label', 'Name of office ' + (i + 1));
+        el.querySelector('.n98b-addr').setAttribute('aria-label', 'Address of office ' + (i + 1));
+        el.querySelector('.n98b-del').hidden = lines.children.length < 2;
+      });
+      addBtn.hidden = lines.children.length >= MAX;
+    }
+    function read() {
+      return [].map.call(lines.children, function (el) {
+        return [el.querySelector('.n98b-name').value.trim(), el.querySelector('.n98b-addr').value.trim()];
+      });
+    }
+    function save() {
+      try { sessionStorage.setItem(KEY, JSON.stringify({ c: document.getElementById('n98b-company').value, o: read() })); } catch (e) {}
+    }
+    var kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (kept && kept.o && kept.o.length) {
+      document.getElementById('n98b-company').value = kept.c || '';
+      kept.o.slice(0, MAX).forEach(function (r) { line(r[0], r[1]); });
+    } else { line(); line(); line(); }
+    form.addEventListener('input', save);
+    addBtn.addEventListener('click', function () { var el = line(); el.querySelector('.n98b-addr').focus(); save(); });
+    function b64url(s) {
+      var bytes = new TextEncoder().encode(s), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var offices = read().filter(function (r) { return r[1]; });
+      if (!offices.length) {
+        msg.textContent = 'Please type the address of at least one office.';
+        var first = lines.querySelector('.n98b-addr'); if (first) first.focus();
+        return;
+      }
+      msg.textContent = '';
+      save();
+      var data = { c: document.getElementById('n98b-company').value.trim().slice(0, 80), o: offices.slice(0, MAX) };
+      window.location.href = URL_BASE + '?biz=' + b64url(JSON.stringify(data));
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "N°98 business page",
+  "tag": "div",
+  "class": "n98-business-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "configurator_handle",
+      "label": "Designer product handle",
+      "default": "design-your-map"
+    }
+  ]
+}
+{% endschema %}
