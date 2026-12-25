@@ -2022,6 +2022,8 @@ window.LocationApp = (() => {
 
   function init() {
     if (window.SkyRender) window.SkyRender.onLoad(() => { if (state.layoutId === 'sky') requestRender(); });
+    // the test link opens straight on Map + stars, so there is something to see at once
+    if (SKY_TEST && state.layoutId === 'fade') { state.layoutId = 'sky'; if (window.SkyRender) window.SkyRender.load(); }
     canvas = el('locationCanvas');
     ctx = canvas.getContext('2d');
     resizeCanvasForRatio();
@@ -2062,7 +2064,8 @@ window.LocationApp = (() => {
       applyOtherRatio();
     });
 
-    LAYOUT_PRESETS.forEach(l => {
+    // on the test link the sky comes first in the row (on a phone the last layouts are out of view)
+    (SKY_TEST ? [LAYOUT_PRESETS.find(l => l.id === 'sky'), ...LAYOUT_PRESETS.filter(l => l.id !== 'sky')] : LAYOUT_PRESETS).forEach(l => {
       if (l.id === 'sky' && !SKY_TEST && state.layoutId !== 'sky') return;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.dataset.layoutId = l.id;
