@@ -4,13 +4,16 @@
  * canvas placed right after the button, so it moves exactly with its button wherever it scrolls
  * (no lag on a phone, and the theme's own scroll box on a computer). All have pointer-events none,
  * so nothing underneath changes.
- * Off for people who ask for reduced motion, pausable with the snowflake button (remembered),
+ * Only in December. Off for people who ask for reduced motion, pausable with the snowflake button (remembered),
  * and no falling snow over the map designer, so designing stays calm. */
 (function () {
   'use strict';
   if (window.__n98snow) return;
   window.__n98snow = true;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // only in December (1 Dec up to and including 31 Dec, the visitor's own date), every year by itself;
+  // ?snow=1 shows it on any day, to check it
+  if (new Date().getMonth() !== 11 && !/[?&]snow=1\b/.test(location.search)) return;
 
   var KEY = 'n98.snow';
   var SEL = '.n98-btn, .n98p-cta, .n98o-cta, .n98g-cta, .button:not(.button--tertiary):not(.link), button.button, .shopify-payment-button__button, .cart__checkout-button, [data-snow]';
