@@ -16,7 +16,7 @@
   if (new Date().getMonth() !== 11 && !/[?&]snow=1\b/.test(location.search)) return;
 
   var KEY = 'n98.snow';
-  var SEL = '.n98-btn, .n98p-cta, .n98o-cta, .n98g-cta, .button:not(.button--tertiary):not(.link), button.button, .shopify-payment-button__button, .cart__checkout-button, [data-snow]';
+  var SEL = '.n98-btn, .n98p-cta, .n98o-cta, .n98g-cta, .n98-st-ico, .n98-social > li > a, .n98-social > li > span, .button:not(.button--tertiary):not(.link), button.button, .shopify-payment-button__button, .cart__checkout-button, [data-snow]';
   var store = { get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
                 set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) { /* remembering is a convenience */ } } };
   var on = store.get() !== 'off';
@@ -63,8 +63,19 @@
   }
   // a cap is a row of soft lumps along the top edge, with gaps, a little higher in the middle,
   // and a small lump hanging over each end (on a rounded button it follows the curve)
-  function buildLumps(c, w, rad) {
+  function buildLumps(c, w, rad, circ) {
     var R = seeded(c.id * 7919 + Math.round(w));
+    if (circ) { // a round icon: a dome on top and smaller drifts and snowballs down both sides
+      var Rr = w / 2, hc = Math.max(5, Math.min(10, w * 0.13)), side = R() < 0.5 ? 1 : -1;
+      var plan = [[0, 0.44, 1.25], [0.5, 0.27, 0.85], [-0.5, 0.27, 0.85], [0.9, 0.15, 0.55], [-0.9, 0.15, 0.55],
+                  [0.27 * side, 0.1, 0.75, 1], [-0.72 * side, 0.09, 0.7, 1]];
+      c.lumps = plan.map(function (q) {
+        var a = q[0] + (R() - 0.5) * 0.1, lw = w * q[1] * (0.9 + R() * 0.2);
+        return { x: Rr + Rr * Math.sin(a) - lw / 2, w: lw, h: q[3] ? lw * 0.7 : hc * q[2] * (0.85 + R() * 0.3), t: R() * 0.6, end: 0, curve: 1 };
+      });
+      c.w = w;
+      return;
+    }
     var hBase = Math.max(6, Math.min(11, w * 0.055));
     var lumps = [];
     var x = rad > 4 ? rad * 0.75 : 2;
@@ -186,8 +197,9 @@
   var PAD = 10, ABOVE = 16, BELOW = 8;
   function paintCap(c, w, h) {
     var rad = Math.min(c.rad, h / 2);
-    if (!c.lumps || Math.abs(c.w - w) > 2) buildLumps(c, w, rad);
-    var cw = Math.round(w + PAD * 2), ch = ABOVE + BELOW + Math.ceil(Math.min(rad, 12));
+    var circ = rad >= h / 2 - 0.5 && Math.abs(w - h) < 4;
+    if (!c.lumps || Math.abs(c.w - w) > 2) buildLumps(c, w, rad, circ);
+    var cw = Math.round(w + PAD * 2), ch = ABOVE + BELOW + Math.ceil(Math.max(Math.min(rad, 12), circ ? rad * 0.45 : 0));
     if (c.cv.width !== Math.round(cw * dpr) || c.cv.height !== Math.round(ch * dpr)) {
       c.cv.width = Math.round(cw * dpr); c.cv.height = Math.round(ch * dpr);
       c.cv.style.width = cw + 'px'; c.cv.style.height = ch + 'px';
@@ -202,7 +214,7 @@
       var cx = L.x + L.w / 2;
       var y = ABOVE + topAt(Math.max(0, Math.min(w, cx)), w, rad) + 0.5;
       var ang = 0;
-      if (L.end && rad > 4) { // follow the curve of the corner
+      if ((L.end || L.curve) && rad > 4) { // follow the curve of the corner (or of a round icon)
         var dx = 1, y2 = topAt(Math.max(0, Math.min(w, cx + dx)), w, rad), y1 = topAt(Math.max(0, Math.min(w, cx - dx)), w, rad);
         ang = Math.atan2(y2 - y1, 2 * dx);
       } else if (L.end) ang = L.end * 0.12;
