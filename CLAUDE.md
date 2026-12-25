@@ -61,4 +61,5 @@
 - Map + stars (test link `shop.html?sky=1`, Dec 2026): layout `sky` in location.js (map on top, the night sky of that
   place and moment below, `state.sky` = local date and time). Drawing in `js/skyRender.js`, metrics in
   `MapRender.skyLayout`; data in `js/skyData.js` (built by `tools/sky/build.py`, loads only when the layout is used).
-  A saved design with this layout always opens, also without the flag (Studio orders).
+  Its button is always there in the Studio and the workbench; the test link also opens on it. A saved design with
+  this layout always opens, also without the flag (Studio orders).

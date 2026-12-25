@@ -126,7 +126,9 @@ window.LocationApp = (() => {
     // Test link only for now (?sky=1); a saved design with this layout always opens.
     { id: 'sky', label: 'Map + stars', hint: 'The map on top, below it the night sky above that place on the date and time you choose.' },
   ];
-  const SKY_TEST = /[?&]sky=1\b/.test(window.location.search);
+  const SKY_TEST = /[?&]sky=1\b/.test(window.location.search); // test link: opens on Map + stars
+  // the button is there on the test link and always in the Studio and the workbench (behind the login)
+  const SKY_BUTTON = SKY_TEST || /[?&]studio=1\b/.test(window.location.search) || /workbench/.test(window.location.pathname);
   const FULL_BLEED_LAYOUTS = new Set(['fade', 'stamp', 'ledger']);
 
   // "Masks" knippen de kaart tot een vaste vorm — zie MapRender.render's
@@ -2065,8 +2067,8 @@ window.LocationApp = (() => {
     });
 
     // on the test link the sky comes first in the row (on a phone the last layouts are out of view)
-    (SKY_TEST ? [LAYOUT_PRESETS.find(l => l.id === 'sky'), ...LAYOUT_PRESETS.filter(l => l.id !== 'sky')] : LAYOUT_PRESETS).forEach(l => {
-      if (l.id === 'sky' && !SKY_TEST && state.layoutId !== 'sky') return;
+    (SKY_BUTTON ? [LAYOUT_PRESETS.find(l => l.id === 'sky'), ...LAYOUT_PRESETS.filter(l => l.id !== 'sky')] : LAYOUT_PRESETS).forEach(l => {
+      if (l.id === 'sky' && !SKY_BUTTON && state.layoutId !== 'sky') return;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.dataset.layoutId = l.id;
       // own key, so the layout 'Frame' is not translated as the wooden frame

@@ -14,7 +14,8 @@
       var q = window.location.search || '';
       var h = window.location.hash || '';
       if (/[?&]embed=1\b/.test(q)) { window.location.replace('workbench.html' + q + h); return; }
-      window.location.replace('shop.html?studio=1' + h);
+      var sky = /[?&]sky=1\b/.test(q) ? '&sky=1' : ''; // the Map + stars test flag goes along
+      window.location.replace('shop.html?studio=1' + sky + h);
     })();
   </script>
   <style>body{margin:0;background:#F4F1EB}</style>
