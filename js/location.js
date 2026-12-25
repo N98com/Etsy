@@ -122,7 +122,11 @@ window.LocationApp = (() => {
     { id: 'gallery', label: 'Gallery', hint: 'Like Frame, with a thin frame line and museum-label rules around the caption.' },
     { id: 'stamp', label: 'Stamp', hint: 'Full-bleed map with a small captioned label tucked in the bottom-left corner.' },
     { id: 'ledger', label: 'Ledger', hint: 'Full-bleed map with a slim, left-aligned caption strip along the bottom edge.' },
+    // Map + stars: the map on top, the night sky of that place and moment below (js/skyRender.js).
+    // Test link only for now (?sky=1); a saved design with this layout always opens.
+    { id: 'sky', label: 'Map + stars', hint: 'The map on top, below it the night sky above that place on the date and time you choose.' },
   ];
+  const SKY_TEST = /[?&]sky=1\b/.test(window.location.search);
   const FULL_BLEED_LAYOUTS = new Set(['fade', 'stamp', 'ledger']);
 
   // "Masks" knippen de kaart tot een vaste vorm — zie MapRender.render's
@@ -197,6 +201,7 @@ window.LocationApp = (() => {
     ratioId: 'in8x10', ratio: { w: 4, h: 5 }, // 20×25 cm, the shop's opening size (a 10×12 size no longer exists)
     landscape: false, // liggend: dezelfde Gelato-maat, breedte en hoogte omgedraaid
     rotation: 0, // degrees, clockwise (single-map posters only; see rotDeg)
+    sky: { date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), time: '21:00', lines: true }, // layout 'sky'
     layoutId: 'fade', maskId: 'none', pinIconId: 'basic', pinScale: 1,
     mapPaletteId: MAP_PALETTES[0].id,
     captionFontId: CAPTION_FONT_PRESETS[0].id,
@@ -399,6 +404,7 @@ window.LocationApp = (() => {
   }
   function mapAreaHeight(h) {
     if (fullBleed() || multi) return h;
+    if (state.layoutId === 'sky') return h - MapRender.skyLayout(VW(), h).total;
     return h - MapRender.captionLayout(h, captionOpts()).total;
   }
 
@@ -706,7 +712,23 @@ window.LocationApp = (() => {
         font: state.captionFontId,
         placeScale: state.placeFontScale, regionScale: state.regionFontScale, countryScale: state.countryFontScale, coordsScale: state.coordsFontScale,
       },
+      sky: state.layoutId === 'sky' ? skyOpts() : null,
     };
+  }
+  // the moment of the night sky: the local date and time at the map's place, as UTC, plus the line under it
+  function skyOpts() {
+    const lat = state.center.lat, lon = state.center.lon;
+    const utc = window.SkyRender ? window.SkyRender.toUTC(state.sky.date, state.sky.time, lat, lon) : null;
+    let label = '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.sky.date || '');
+    if (m) {
+      const lang = (document.documentElement.lang || 'en').slice(0, 2);
+      try { label = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))); }
+      catch (e) { label = state.sky.date; }
+      if (state.sky.time) label += '  \u00B7  ' + state.sky.time;
+      label = label.toUpperCase();
+    }
+    return { utc, label, lines: state.sky.lines !== false };
   }
   function render() {
     // Een klaarstaande grote-PNG-download (zie exportResult) hoort bij
@@ -1540,9 +1562,11 @@ window.LocationApp = (() => {
   }
 
   function selectLayout(id) {
+    if (!LAYOUT_PRESETS.some(l => l.id === id)) return;
     state.layoutId = id;
     [...layoutTabs.children].forEach(b => b.classList.toggle('active', b.dataset.layoutId === id));
     layoutHint.textContent = LAYOUT_PRESETS.find(l => l.id === id).hint;
+    if (id === 'sky' && window.SkyRender) window.SkyRender.load();
     render();
     invalidateFetch(); // de kaart-hoogte kan veranderen (full-bleed vs. mat)
   }
@@ -1854,6 +1878,7 @@ window.LocationApp = (() => {
       printBorder: printBorderCheck.checked,
       style: state.gtaStyle ? 'gta' : state.mw2Style ? 'mw2' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null,
       ...(multi ? { multi: exportMultiState() } : {}),
+      ...(state.layoutId === 'sky' ? { sky: { date: state.sky.date, time: state.sky.time, lines: state.sky.lines !== false } } : {}),
     };
   }
   function applyDesignState(d) {
@@ -1872,6 +1897,15 @@ window.LocationApp = (() => {
     setGameStyle(d.style || null);
     state.mapPaletteId = d.palette || state.mapPaletteId;
     [...paletteGrid.children, ...solidPaletteGrid.children].forEach(c => c.classList.toggle('active', c.dataset.paletteId === state.mapPaletteId));
+    if (d.sky && typeof d.sky === 'object') {
+      state.sky = { date: String(d.sky.date || state.sky.date), time: String(d.sky.time || '21:00'), lines: d.sky.lines !== false };
+      if (d.layout === 'sky' && !layoutTabs.querySelector('[data-layout-id="sky"]')) {
+        const btn = document.createElement('button'); // a saved design with the sky always gets its button
+        btn.type = 'button'; btn.dataset.layoutId = 'sky'; btn.textContent = 'Map + stars';
+        btn.addEventListener('click', () => selectLayout('sky'));
+        layoutTabs.appendChild(btn);
+      }
+    }
     if (d.layout) selectLayout(d.layout);
     if (d.mask) selectMask(d.mask);
     if (d.font) selectCaptionFont(d.font);
@@ -1987,6 +2021,7 @@ window.LocationApp = (() => {
   }
 
   function init() {
+    if (window.SkyRender) window.SkyRender.onLoad(() => { if (state.layoutId === 'sky') requestRender(); });
     canvas = el('locationCanvas');
     ctx = canvas.getContext('2d');
     resizeCanvasForRatio();
@@ -2028,6 +2063,7 @@ window.LocationApp = (() => {
     });
 
     LAYOUT_PRESETS.forEach(l => {
+      if (l.id === 'sky' && !SKY_TEST && state.layoutId !== 'sky') return;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.dataset.layoutId = l.id;
       // own key, so the layout 'Frame' is not translated as the wooden frame
@@ -2390,6 +2426,18 @@ window.LocationApp = (() => {
       onFocus: f => { focusListeners.push(f); },
     },
     // Advanced: turn the map (degrees, -180..180). Single-map posters only (canRotate).
+    // Map + stars (layout 'sky'): the local date (YYYY-MM-DD) and time (HH:MM) of the night sky
+    skyTest: SKY_TEST,
+    getLayout: () => state.layoutId,
+    selectLayout: id => selectLayout(id),
+    getSky: () => Object.assign({}, state.sky, { timeZone: window.SkyRender ? window.SkyRender.timeZone(state.center.lat, state.center.lon) : null }),
+    setSky: o => {
+      if (!o) return;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(o.date || '')) state.sky.date = o.date;
+      if (/^\d{1,2}:\d{2}$/.test(o.time || '')) state.sky.time = o.time.padStart(5, '0');
+      if (typeof o.lines === 'boolean') state.sky.lines = o.lines;
+      requestRender();
+    },
     setRotation: deg => { state.rotation = Math.max(-180, Math.min(180, Math.round(+deg || 0))); requestRender(); scheduleFetch(120); },
     getRotation: () => state.rotation,
     canRotate: () => !multi && !isolating(),

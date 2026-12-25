@@ -129,6 +129,73 @@ const MapRender = (() => {
     return { total, cityH, regionH, countryH, coordH, gap, padBottom };
   }
 
+  // "Map + stars" (layout 'sky'): the map on top, below it on the mat the night sky of that place
+  // and moment, with the place, the date and the coordinates. Fractions of w and h only, so the
+  // preview, the cart thumbnail and the print file all split the poster the same way.
+  function skyLayout(w, h) {
+    const land = w > h * 1.05;
+    const total = h * (land ? 0.5 : 0.46);
+    const D = Math.min(w * (land ? 0.36 : 0.6), total * 0.62);
+    return { total, D, land, cityH: 0, regionH: 0, countryH: 0, coordH: 0, gap: 0, padBottom: 0 };
+  }
+  function drawSkyBlock(painter, w, h, mapH, sl, caption, sky, palette, matColor, ink0, textColor) {
+    const y0 = mapH, R = sl.D / 2;
+    const cx = w / 2, cy = y0 + sl.total * 0.075 + R;
+    // The block takes the palette's own colours: its background, the sky disk in the darkest
+    // palette colour (on a dark palette: the water colour, deepened) and stars in the palette's
+    // text colour, so map and sky read as one poster.
+    const hex = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+    const lum = c => { const { r, g, b } = Utils.hexToRgb(c); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+    const bg = hex(palette.bg) ? palette.bg : matColor;
+    const lightBg = isLightColor(bg);
+    const cands = [palette.water, palette.road, palette.text].filter(hex);
+    let disk, star;
+    if (lightBg) {
+      disk = cands.length ? cands.reduce((m, c) => lum(c) < lum(m) ? c : m) : '#141414';
+      if (lum(disk) > 0.45) disk = mixColor(disk, '#000000', 0.55);
+      star = bg;
+    } else {
+      disk = hex(palette.water) && Math.abs(lum(palette.water) - lum(bg)) > 0.06 ? mixColor(bg, palette.water, 0.6) : mixColor(bg, '#ffffff', 0.08);
+      star = hex(palette.text) && lum(palette.text) - lum(disk) > 0.3 ? palette.text : '#f4f1eb';
+    }
+    let ink = ink0;
+    if (!textColor) {
+      const t = hex(palette.text) && Math.abs(lum(palette.text) - lum(bg)) > 0.38 ? palette.text : null;
+      ink = t ? { ink: t, sub: mixColor(t, bg, 0.28), faint: mixColor(t, bg, 0.45) } : pickContrastInkSet(bg);
+    }
+    painter.polygon([[0, y0], [w, y0], [w, h], [0, h]], { fill: bg });
+    if (window.SkyRender) {
+      window.SkyRender.draw(painter, cx, cy, R, {
+        lat: caption.lat, lon: caption.lon, utc: sky && sky.utc != null ? sky.utc : null,
+        disk, star, line: mixColor(star, disk, 0.25), ring: ink.sub, label: ink.faint, faint: mixColor(disk, star, 0.18),
+        lines: !(sky && sky.lines === false),
+      });
+    }
+    const rtl = isRTLText(caption.place);
+    const font = resolveCaptionFont(rtl, caption.font);
+    let y = cy + R + sl.total * 0.13;
+    if (caption.showPlace !== false && caption.place) {
+      const fs = h * 0.034 * (caption.placeScale || 1);
+      drawPlaceName(painter, w / 2, y, placeText(caption.place, font), {
+        fill: ink.ink, fontSize: fs, fontFamily: font.family, weight: font.placeWeight, fontStyle: font.style,
+        align: 'center', letterSpacing: rtl ? 0 : placeSpacing(h * 0.0028, font), maxWidth: w * 0.86,
+      });
+      y += h * 0.032;
+    }
+    if (sky && sky.label) {
+      painter.text(w / 2, y, sky.label, {
+        fill: ink.sub, fontSize: h * 0.0135 * (caption.countryScale || 1), fontFamily: font.family, weight: font.otherWeight, fontStyle: font.style,
+        align: 'center', baseline: 'alphabetic', letterSpacing: h * 0.0016,
+      });
+      y += h * 0.024;
+    }
+    if (caption.showCoords !== false) {
+      const lat = caption.lat, lon = caption.lon;
+      const label = `${Math.abs(lat).toFixed(4)}°${lat >= 0 ? 'N' : 'S'} / ${Math.abs(lon).toFixed(4)}°${lon >= 0 ? 'E' : 'W'}`;
+      painter.text(w / 2, y, label, { fill: ink.faint, fontSize: h * 0.011 * (caption.coordsScale || 1), fontFamily: 'IBM Plex Mono, monospace', align: 'center', baseline: 'alphabetic' });
+    }
+  }
+
   // Nagebootste terreinlijnen voor "GTA V" — dezelfde marching-squares-
   // over-ruis-techniek als de Contourlijnen-algoritme in Playground, maar
   // hier puur decoratief (geen echte hoogtedata; GTA V's eigen kaart is ook
@@ -214,6 +281,16 @@ const MapRender = (() => {
     const { r, g, b } = Utils.hexToRgb(hex);
     const mix = c => Math.round(c + (255 - c) * amount);
     return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
+  }
+
+  function isLightColor(hex) {
+    try { const { r, g, b } = Utils.hexToRgb(hex); return (0.299 * r + 0.587 * g + 0.114 * b) > 150; } catch (e) { return true; }
+  }
+  function mixColor(a, b, t) {
+    try {
+      const A = Utils.hexToRgb(a), B = Utils.hexToRgb(b);
+      return Utils.rgbToHex(Math.round(A.r + (B.r - A.r) * t), Math.round(A.g + (B.g - A.g) * t), Math.round(A.b + (B.b - A.b) * t));
+    } catch (e) { return a; }
   }
 
   // Kiest een leesbaar onderschrift-kleurenset (hoofd/sub/faint) op basis van
@@ -652,7 +729,7 @@ const MapRender = (() => {
       bounds, streets = [], buildings = [],
       caption = {}, gtaStyle = false, mw2Style = false, rdr2Style = false, experimentalStyle = false, nightlightStyle = false, tier = null, isolate = null,
       layout: layoutId = 'default', mask: maskId = null, pins = [], pinColor = null, pinIcon: pinIconId = 'basic', pinScale = 1, watermarkText = null,
-      captionTextColor = null,
+      captionTextColor = null, sky = null,
     } = opts;
     const palette = gtaStyle ? GTA_STYLE_PALETTE : mw2Style ? MW2_STYLE_PALETTE : rdr2Style ? RDR2_STYLE_PALETTE : experimentalStyle ? EXPERIMENTAL_STYLE_PALETTE : nightlightStyle ? NIGHTLIGHT_STYLE_PALETTE : opts.palette;
     const matColor = gtaStyle ? '#0a0a0a' : mw2Style ? '#0d100a' : rdr2Style ? '#c7b688' : experimentalStyle ? '#0a0a0a' : nightlightStyle ? '#020202' : (opts.matColor || '#f7f4ee');
@@ -675,7 +752,7 @@ const MapRender = (() => {
     // onderschrift er als losse laag overheen — zie de tekencode helemaal
     // onderaan render().
     const fullBleed = layoutId === 'fade' || layoutId === 'stamp' || layoutId === 'ledger';
-    const layout = captionLayout(h, caption);
+    const layout = layoutId === 'sky' ? skyLayout(w, h) : captionLayout(h, caption);
     const mapH = fullBleed ? h : h - layout.total;
     const mapW = w;
 
@@ -922,7 +999,9 @@ const MapRender = (() => {
     // Onderschrift — de vijf layouts uit de UI ("Layouts"-sectie) delen
     // allemaal dezelfde onderliggende tekstblok-tekencode (drawCaptionBlock)
     // waar mogelijk, en verschillen alleen in hoe/waar die geplaatst wordt.
-    if (layout.total > 0) {
+    if (layoutId === 'sky') {
+      drawSkyBlock(painter, w, h, mapH, layout, caption, sky, palette, matColor, { ink: captionInk, sub: captionSub, faint: captionFaint }, captionTextColor);
+    } else if (layout.total > 0) {
       if (layoutId === 'fade') {
         // Kaart vult de hele afbeelding; het onderschrift staat er middenin
         // bovenop, met een donkere waas eronder (van doorzichtig naar
@@ -1171,5 +1250,5 @@ const MapRender = (() => {
     }
   }
 
-  return { render, captionLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS };
+  return { render, captionLayout, skyLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS };
 })();

@@ -1243,6 +1243,38 @@
         b.querySelector('span').textContent = label;
       });
       if (EASY) easyRounds();
+      if (EASY) easySky();
+
+      // Map + stars (test link ?sky=1): the date and time of the night sky, right under the layouts,
+      // shown while that layout is chosen
+      function easySky() {
+        const A = window.LocationApp, lay = $('shopSlotLayout');
+        if (!A || !A.getSky || !lay || !$('layoutTabs') || !$('layoutTabs').querySelector('[data-layout-id="sky"]')) return;
+        const box = document.createElement('div');
+        box.className = 'ez-sky'; box.hidden = true;
+        box.innerHTML = '<h3 class="step-sub">Night sky</h3>' +
+          '<div class="ez-sky-row"><label><span>Date</span><input type="date" id="ezSkyDate"></label><label><span>Time</span><input type="time" id="ezSkyTime" step="60"></label></div>' +
+          '<label class="checkbox-row"><input type="checkbox" id="ezSkyLines" checked> <span>Constellation lines</span></label>' +
+          '<p class="hint">The stars above the place on your map, on this date and time.</p>';
+        lay.after(box);
+        const d = $('ezSkyDate'), t = $('ezSkyTime'), l = $('ezSkyLines');
+        const sync = () => {
+          const on = A.getLayout() === 'sky';
+          box.hidden = !on;
+          if (!on) return;
+          const k = A.getSky();
+          if (document.activeElement !== d) d.value = k.date;
+          if (document.activeElement !== t) t.value = k.time;
+          l.checked = k.lines !== false;
+        };
+        d.addEventListener('change', () => A.setSky({ date: d.value }));
+        t.addEventListener('change', () => A.setSky({ time: t.value }));
+        t.addEventListener('input', () => { if (/^\d{2}:\d{2}$/.test(t.value)) A.setSky({ time: t.value }); });
+        l.addEventListener('change', () => A.setSky({ lines: l.checked }));
+        $('layoutTabs').addEventListener('click', () => setTimeout(sync, 0));
+        document.addEventListener('mapgen:place', () => setTimeout(sync, 50));
+        sync();
+      }
 
       // simple preview: shapes and layouts as numbered round samples in a sideways row, like the
       // colours; frames the same, in squares
@@ -1260,6 +1292,7 @@
           gallery: '<rect x="6" y="6" width="88" height="128" fill="none"/>' + map(14, 14, 72, 86) + line(34, 66, 118, 1),
           stamp: map(0, 0, 100, 140) + '<rect x="10" y="108" width="36" height="22" fill="var(--paper, #fbfaf7)" stroke="none"/>',
           ledger: map(0, 0, 100, 140) + '<rect x="0" y="118" width="100" height="22" fill="var(--paper, #fbfaf7)" stroke="none"/>',
+          sky: map(0, 0, 100, 70) + '<circle cx="50" cy="96" r="17" fill="currentColor" fill-opacity=".75" stroke="none"/>' + line(38, 62, 128, 1),
         };
         const poster = inner => '<svg viewBox="0 0 100 140" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><g vector-effect="non-scaling-stroke">' + inner + '</g></svg>';
         const round = (box, getIcon) => {

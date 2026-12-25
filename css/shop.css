@@ -993,3 +993,11 @@ html.easy #shopSlotSolid:empty, html.easy #shopSlotSolid:not(:has(*:not([hidden]
 html.easy .step-panel[data-roles~="colours"] #mapPaletteGrid { padding-bottom: 4px; }
 html.easy .step-panel[data-roles~="colours"] #shopSlotPalettes + * , html.easy .step-panel[data-roles~="colours"] #shopSlotLayout { margin-top: 0; }
 html.easy .step-panel[data-roles~="colours"] > .step-sub { margin-top: 2px; }
+
+/* Map + stars (test link ?sky=1): date and time of the night sky under the layouts */
+.ez-sky { display: flex; flex-direction: column; gap: 12px; margin: 6px 0 10px; }
+.ez-sky[hidden] { display: none; }
+.ez-sky-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.ez-sky-row label { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.ez-sky-row input { font: 17px var(--sans, system-ui); min-height: 50px; padding: 8px 10px; border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 0; letter-spacing: 0; text-transform: none; width: 100%; box-sizing: border-box; }
+.ez-sky .hint { margin: 0; }
