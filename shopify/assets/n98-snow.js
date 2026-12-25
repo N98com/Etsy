@@ -155,21 +155,24 @@
     if (!c || !c.lumps || c.amount < 0.12) return;
     var r = el.getBoundingClientRect();
     var rad = Math.min(c.rad, r.height / 2);
+    // like the bunq app: the snow hops up only a little, crumbles into a few big clumps that stay
+    // close together, and drops past the button; no spray across the page
     c.lumps.forEach(function (L) {
       var s = Math.max(0, Math.min(1, (c.amount - L.t) / 0.25));
       if (s <= 0) return;
-      var n = Math.max(1, Math.round(L.w / 9));
+      var n = L.w > 30 ? 2 : 1; // a drift breaks in two at most, small ones stay whole
       for (var k = 0; k < n; k++) {
-        var px = r.left + L.x + (k + 0.5) * (L.w / n);
+        var pw = L.w / n;
+        var px = r.left + L.x + (k + 0.5) * pw;
         var py = r.top + topAt(Math.max(0, Math.min(r.width, px - r.left)), r.width, rad);
         var away = (px - (r.left + r.width / 2)) / (r.width / 2 || 1);
-        var bw = Math.max(3.5, Math.min(11, L.w / n * rnd(0.7, 1.2)));
-        bits.push({ x: px, y: py - L.h * 0.4, w: bw, h: Math.max(2.5, Math.min(bw * rnd(0.6, 0.9), L.h * s)),
-                    vx: away * rnd(40, 140) + rnd(-30, 30), vy: -rnd(110, 260), rot: rnd(-0.6, 0.6), vr: rnd(-7, 7), life: 0, max: rnd(0.9, 1.5) });
-        if (Math.random() < 0.6) bits.push({ x: px, y: py - 2, w: rnd(1.6, 3.2), h: rnd(1.6, 3.2), vx: rnd(-90, 90), vy: -rnd(60, 200), rot: 0, vr: 0, life: 0, max: rnd(0.6, 1.1), dust: true });
+        bits.push({ x: px, y: py, w: pw * rnd(0.85, 1.05), h: L.h * s * rnd(0.8, 1), delay: rnd(0, 0.07),
+                    vx: away * rnd(8, 30) + rnd(-10, 10), vy: -rnd(60, 120), rot: 0, vr: rnd(-1.6, 1.6), life: 0, max: rnd(0.85, 1.2) });
       }
+      if (Math.random() < 0.25) bits.push({ x: r.left + L.x + L.w * rnd(0.2, 0.8), y: r.top - 1, w: rnd(1.4, 2.4), h: 0, delay: rnd(0, 0.05),
+                    vx: rnd(-25, 25), vy: -rnd(50, 100), rot: 0, vr: 0, life: 0, max: rnd(0.6, 0.9), dust: true });
     });
-    c.amount = 0; c.wait = 1.4; // gone, and after a moment it starts to settle again
+    c.amount = 0; c.wait = 0.9; // gone, and after a moment it starts to settle again
   }
   function onPress(e) {
     if (!on) return;
@@ -205,7 +208,7 @@
     for (var j = 0; j < targets.length; j++) {
       var el = targets[j], c = caps.get(el);
       if (!c) continue;
-      if (c.wait > 0) c.wait -= dt; else if (c.amount < 1) c.amount = Math.min(1, c.amount + dt / 28);
+      if (c.wait > 0) c.wait -= dt; else if (c.amount < 1) c.amount = Math.min(1, c.amount + dt / 14);
       var r = el.getBoundingClientRect();
       if (!visibleTop(el, r)) continue;
       drawCap(el, c, r);
@@ -213,10 +216,11 @@
     // bits flying off
     for (var b = bits.length - 1; b >= 0; b--) {
       var p = bits[b];
+      if (p.delay > 0) { p.delay -= dt; if (!p.dust) paintLump(p.x - p.w / 2, p.y, p.w, p.h, 0, 1); continue; }
       p.life += dt;
       if (p.life > p.max || p.y > H + 20) { bits.splice(b, 1); continue; }
-      p.vy += 950 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
-      var fade = Math.min(1, (p.max - p.life) / 0.35);
+      p.vy += 760 * dt; p.vx *= 0.97; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      var fade = Math.min(1, (p.max - p.life) / 0.45);
       if (p.dust) { ctx.globalAlpha = fade; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(p.x, p.y, p.w / 2, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
       else paintLump(p.x - p.w / 2, p.y, p.w, p.h, p.rot, fade);
     }
