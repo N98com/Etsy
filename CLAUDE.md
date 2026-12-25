@@ -7,7 +7,8 @@
   - Every change to the Shopify tool therefore lands in the Studio automatically. Keep it that way:
     never fork the tool into a second copy; add mode differences behind `STUDIO` / `inIframe` in shop.js.
 - Order links `…/Etsy/#order=<base64url>` open the design in the Studio at step IV.
-- The old full workbench lives at `workbench.html`.
+- The old full workbench lives at `workbench.html`. It loads the shared map code (location.js, mapRender.js,
+  mapPalettes.js: keep their `?v=` in step with shop.html) plus `js/wbmulti.js` (two or three places, undo).
 - Bump the `?v=` query on changed js/css files in shop.html (GitHub Pages caching).
 - Copy written for Bram: never use dashes (— or –) as punctuation.
 - Languages: English is the source. Theme sections with fixed text live in `shopify/src/`; run
