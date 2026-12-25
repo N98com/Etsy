@@ -31103,7 +31103,9 @@
     "lon": 4.872,
     "icon": "basic"
    }
-  ]
+  ],
+  "pinScale": 1.9,
+  "pinColor": "#E0A86A"
  },
  {
   "id": "b-new-york",
@@ -31124,7 +31126,9 @@
     "lon": -73.986,
     "icon": "basic"
    }
-  ]
+  ],
+  "pinScale": 1.9,
+  "pinColor": "#E0A86A"
  },
  {
   "id": "b-los-angeles",
@@ -31145,7 +31149,9 @@
     "lon": -118.256,
     "icon": "basic"
    }
-  ]
+  ],
+  "pinScale": 1.9,
+  "pinColor": "#E0A86A"
  },
  {
   "id": "b-sydney",
@@ -31166,7 +31172,9 @@
     "lon": 151.209,
     "icon": "basic"
    }
-  ]
+  ],
+  "pinScale": 1.9,
+  "pinColor": "#E0A86A"
  },
  {
   "id": "b-dubai",
@@ -31187,6 +31195,8 @@
     "lon": 55.28,
     "icon": "basic"
    }
-  ]
+  ],
+  "pinScale": 1.9,
+  "pinColor": "#E0A86A"
  }
 ]
