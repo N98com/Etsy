@@ -276,7 +276,12 @@
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     sinceScan += dt;
     sincePlace += dt;
-    if (sinceScan > 1.5) { sinceScan = 0; sincePlace = 0; refreshTargets(); falling = !designer(); }
+    if (sinceScan > 1.5) {
+      sinceScan = 0; sincePlace = 0; refreshTargets();
+      // on the designer's page there is no snow at all: no flakes, no caps and no snowflake button
+      falling = !designer();
+      document.documentElement.classList.toggle('n98-snow-designer', !falling);
+    }
     else if (sincePlace > 0.25) { sincePlace = 0; place(); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -331,7 +336,7 @@
   st.textContent = '.n98-snow-toggle{position:fixed;left:14px;bottom:14px;z-index:2147483001;width:40px;height:40px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;' +
     'background:rgba(29,29,27,.62);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.18);transition:opacity .3s,background .3s}' +
     '.n98-snow-toggle[aria-pressed="false"]{background:rgba(29,29,27,.32);opacity:.75}.n98-snow-toggle:focus-visible{outline:2px solid #C9B27C;outline-offset:2px}' +
-    'html.n98-snow-off canvas.n98-snow-cap{display:none!important}';
+    'html.n98-snow-off canvas.n98-snow-cap,html.n98-snow-designer canvas.n98-snow-cap,html.n98-snow-designer .n98-snow-toggle{display:none!important}';
   function label() {
     var nl = /^nl/.test(document.documentElement.lang || '');
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
