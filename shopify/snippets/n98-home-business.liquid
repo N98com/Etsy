@@ -1,0 +1,46 @@
+{%- comment -%}
+  Homepage block for business sets (English only for now): links to /pages/business.
+  Rendered from n98-maps-home when the visitor's language is English. Images: n98-b-<city>.jpg.
+{%- endcomment -%}
+{%- assign n98_biz_url = routes.root_url | append: '/pages/business' | replace: '//', '/' -%}
+<style>
+.n98h .n98-biz { background: radial-gradient(110% 90% at 85% 20%, rgba(201,169,110,.10), transparent 60%), #101820; color: #EDE8DE; }
+.n98h .n98-biz .n98-wrap { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(36px, 6vw, 96px); align-items: center; padding-top: clamp(72px, 9vw, 120px); padding-bottom: clamp(72px, 9vw, 120px); }
+.n98h .n98-biz-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.n98h .n98-biz .n98-eyebrow { color: #C9A96E; }
+.n98h .n98-biz h2 { color: #EDE8DE; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; }
+.n98h .n98-biz p { color: #B8BDC2; font-weight: 300; max-width: 42ch; }
+.n98h .n98-biz .n98-btn { background: #EDE8DE; border-color: #EDE8DE; color: #101820; }
+.n98h .n98-biz .n98-btn:hover { background: #fff; border-color: #fff; }
+.n98h .n98-biz-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); align-items: end; }
+.n98h .n98-biz-row figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.n98h .n98-biz-row .n98-biz-f { width: 100%; padding: 5%; background: #0A0E12; box-shadow: 0 0 0 1px rgba(237,232,222,.08), 0 18px 30px -16px rgba(0,0,0,.7); }
+.n98h .n98-biz-row img { display: block; width: 100%; height: auto; }
+.n98h .n98-biz-row figcaption { font-family: var(--mono); font-size: clamp(7.5px, 0.75vw, 10px); letter-spacing: .14em; text-transform: uppercase; color: #8F969C; white-space: nowrap; }
+@media (max-width: 989px) {
+  .n98h .n98-biz .n98-wrap { grid-template-columns: minmax(0, 1fr); }
+  .n98h .n98-biz-row { order: -1; }
+}
+@media (max-width: 640px) {
+  .n98h .n98-biz-row { grid-template-columns: repeat(5, 44%); overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; scroll-snap-type: x mandatory; }
+  .n98h .n98-biz-row::-webkit-scrollbar { display: none; }
+  .n98h .n98-biz-row figure { scroll-snap-align: start; }
+}
+</style>
+<section class="n98-biz" id="business">
+  <div class="n98-wrap">
+    <div class="n98-biz-copy n98-reveal">
+      <p class="n98-eyebrow"><span class="n98-new">New</span> For business</p>
+      <h2>Your offices, <em>on the wall.</em></h2>
+      <p>Like the row of clocks in a lobby, but for where your teams work. Enter your office addresses and get one map per office, each with a pin on the door, all in one style and with your logo if you like.</p>
+      <a class="n98-btn" href="{{ n98_biz_url }}">Maps for your offices <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"></path></svg></a>
+    </div>
+    <a class="n98-biz-row n98-reveal" href="{{ n98_biz_url }}" aria-label="See maps for your offices">
+      <figure><div class="n98-biz-f"><img src="{{ 'n98-b-amsterdam.jpg' | asset_url }}" alt="Office map of Amsterdam" loading="lazy" width="1200" height="1680"></div><figcaption>Amsterdam</figcaption></figure>
+      <figure><div class="n98-biz-f"><img src="{{ 'n98-b-new-york.jpg' | asset_url }}" alt="Office map of New York" loading="lazy" width="1200" height="1680"></div><figcaption>New York</figcaption></figure>
+      <figure><div class="n98-biz-f"><img src="{{ 'n98-b-los-angeles.jpg' | asset_url }}" alt="Office map of Los Angeles" loading="lazy" width="1200" height="1680"></div><figcaption>Los Angeles</figcaption></figure>
+      <figure><div class="n98-biz-f"><img src="{{ 'n98-b-sydney.jpg' | asset_url }}" alt="Office map of Sydney" loading="lazy" width="1200" height="1680"></div><figcaption>Sydney</figcaption></figure>
+      <figure><div class="n98-biz-f"><img src="{{ 'n98-b-dubai.jpg' | asset_url }}" alt="Office map of Dubai" loading="lazy" width="1200" height="1680"></div><figcaption>Dubai</figcaption></figure>
+    </a>
+  </div>
+</section>

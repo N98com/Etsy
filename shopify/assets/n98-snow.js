@@ -16,7 +16,7 @@
   if (new Date().getMonth() !== 11 && !/[?&]snow=1\b/.test(location.search)) return;
 
   var KEY = 'n98.snow';
-  var SEL = '.n98-btn, .n98p-cta, .n98o-cta, .n98g-cta, .n98-st-ico, .n98-social > li > a, .n98-social > li > span, .button:not(.button--tertiary):not(.link), button.button, .shopify-payment-button__button, .cart__checkout-button, [data-snow]';
+  var SEL = '.n98-btn, .n98o-cta, .n98-st-ico, .n98-social > li > a, .n98-social > li > span, .button:not(.button--tertiary):not(.link), button.button, .shopify-payment-button__button, .cart__checkout-button, [data-snow]';
   var store = { get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
                 set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) { /* remembering is a convenience */ } } };
   var on = store.get() !== 'off';
@@ -63,7 +63,7 @@
   }
   // a cap is a row of soft lumps along the top edge, with gaps, a little higher in the middle,
   // and a small lump hanging over each end (on a rounded button it follows the curve)
-  function buildLumps(c, w, rad, circ) {
+  function buildLumps(c, w, rad, circ, h) {
     var R = seeded(c.id * 7919 + Math.round(w));
     if (circ) { // a round icon: a dome on top and smaller drifts and snowballs down both sides
       var Rr = w / 2, hc = Math.max(5, Math.min(10, w * 0.13)), side = R() < 0.5 ? 1 : -1;
@@ -76,7 +76,8 @@
       c.w = w;
       return;
     }
-    var hBase = Math.max(6, Math.min(11, w * 0.055));
+    // smaller buttons get a thinner layer: at most a fifth of their height
+    var hBase = Math.max(4, Math.min(11, w * 0.055, (h || 48) * 0.2));
     var lumps = [];
     var x = rad > 4 ? rad * 0.75 : 2;
     var stop = w - (rad > 4 ? rad * 0.75 : 2);
@@ -106,12 +107,23 @@
   // therefore scrolls, slides and hides exactly like the button does: with the page, inside a
   // scrolling panel or carousel, in a fixed or sticky bar, or under a header that passes over it.
   // Only its place next to the button is set here, from how far it is off.
+  // snow only settles on something with a visible top: a filled button or one with a border
+  function solid(cs) {
+    var bg = cs.backgroundColor || '', a = /rgba?\(([^)]+)\)/.exec(bg);
+    var filled = (cs.backgroundImage && cs.backgroundImage !== 'none') || (a ? (a[1].split(',')[3] === undefined || parseFloat(a[1].split(',')[3]) > 0.05) : bg !== 'transparent' && bg !== '');
+    if (filled) return true;
+    var bc = /rgba?\(([^)]+)\)/.exec(cs.borderTopColor || ''), seen = bc ? (bc[1].split(',')[3] === undefined || parseFloat(bc[1].split(',')[3]) > 0.05) : true;
+    return parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none' && seen;
+  }
   function refreshTargets() {
     var list = document.querySelectorAll(SEL), out = [], seen = new Set();
     for (var i = 0; i < list.length; i++) {
       var el = list[i], par = el.parentNode;
       if (!par || el.closest('[data-no-snow]') || /^(SELECT|OPTGROUP|TR|TBODY|TABLE)$/.test(par.nodeName)) continue;
-      var c = cap(el), cs = getComputedStyle(el);
+      if (el.querySelector(SEL)) continue; // a box around a button: the snow goes on the button inside
+      var cs = getComputedStyle(el);
+      if (!solid(cs)) continue; // an icon or text button (the menu's close cross): nothing to settle on
+      var c = cap(el);
       c.rad = parseFloat(cs.borderTopLeftRadius) || 0;
       if (!c.cv) {
         c.cv = document.createElement('canvas');
@@ -198,7 +210,7 @@
   function paintCap(c, w, h) {
     var rad = Math.min(c.rad, h / 2);
     var circ = rad >= h / 2 - 0.5 && Math.abs(w - h) < 4;
-    if (!c.lumps || Math.abs(c.w - w) > 2) buildLumps(c, w, rad, circ);
+    if (!c.lumps || Math.abs(c.w - w) > 2) buildLumps(c, w, rad, circ, h);
     var cw = Math.round(w + PAD * 2), ch = ABOVE + BELOW + Math.ceil(Math.max(Math.min(rad, 12), circ ? rad * 0.45 : 0));
     if (c.cv.width !== Math.round(cw * dpr) || c.cv.height !== Math.round(ch * dpr)) {
       c.cv.width = Math.round(cw * dpr); c.cv.height = Math.round(ch * dpr);
