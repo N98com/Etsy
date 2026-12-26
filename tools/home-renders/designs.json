@@ -31085,22 +31085,22 @@
   "layout": "fade"
  },
  {
-  "id": "b-amsterdam",
-  "place": "Amsterdam",
+  "id": "b-oldenzaal",
+  "place": "Oldenzaal",
   "country": "Netherlands",
-  "lat": 52.3376,
-  "lon": 4.872,
+  "lat": 52.3133,
+  "lon": 6.9286,
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
   "layout": "default",
   "region": "Headquarters",
-  "logo": "img/biz/meridian.png",
+  "logo": "img/n98-maps-logo-wordmark.png",
   "pins": [
    {
-    "lat": 52.3376,
-    "lon": 4.872,
+    "lat": 52.3133,
+    "lon": 6.9286,
     "icon": "basic"
    }
   ],
@@ -31108,22 +31108,45 @@
   "pinColor": "#E0A86A"
  },
  {
-  "id": "b-new-york",
-  "place": "New York",
-  "country": "United States",
-  "lat": 40.756,
-  "lon": -73.986,
+  "id": "b-london",
+  "place": "London",
+  "country": "United Kingdom",
+  "lat": 51.5246,
+  "lon": -0.0794,
   "palette": "midnight-copper",
   "w": 1200,
   "h": 1680,
   "zoom": 1.5,
   "layout": "default",
-  "region": "North America",
-  "logo": "img/biz/meridian.png",
+  "region": "Studio",
+  "logo": "img/n98-maps-logo-wordmark.png",
   "pins": [
    {
-    "lat": 40.756,
-    "lon": -73.986,
+    "lat": 51.5246,
+    "lon": -0.0794,
+    "icon": "basic"
+   }
+  ],
+  "pinScale": 1.9,
+  "pinColor": "#E0A86A"
+ },
+ {
+  "id": "b-stockholm",
+  "place": "Stockholm",
+  "country": "Sweden",
+  "lat": 59.3326,
+  "lon": 18.0649,
+  "palette": "midnight-copper",
+  "w": 1200,
+  "h": 1680,
+  "zoom": 1.5,
+  "layout": "default",
+  "region": "Nordics",
+  "logo": "img/n98-maps-logo-wordmark.png",
+  "pins": [
+   {
+    "lat": 59.3326,
+    "lon": 18.0649,
     "icon": "basic"
    }
   ],
@@ -31142,7 +31165,7 @@
   "zoom": 1.5,
   "layout": "default",
   "region": "West Coast",
-  "logo": "img/biz/meridian.png",
+  "logo": "img/n98-maps-logo-wordmark.png",
   "pins": [
    {
     "lat": 34.049,
@@ -31165,34 +31188,11 @@
   "zoom": 1.5,
   "layout": "default",
   "region": "Asia Pacific",
-  "logo": "img/biz/meridian.png",
+  "logo": "img/n98-maps-logo-wordmark.png",
   "pins": [
    {
     "lat": -33.865,
     "lon": 151.209,
-    "icon": "basic"
-   }
-  ],
-  "pinScale": 1.9,
-  "pinColor": "#E0A86A"
- },
- {
-  "id": "b-dubai",
-  "place": "Dubai",
-  "country": "United Arab Emirates",
-  "lat": 25.211,
-  "lon": 55.28,
-  "palette": "midnight-copper",
-  "w": 1200,
-  "h": 1680,
-  "zoom": 1.5,
-  "layout": "default",
-  "region": "Middle East",
-  "logo": "img/biz/meridian.png",
-  "pins": [
-   {
-    "lat": 25.211,
-    "lon": 55.28,
     "icon": "basic"
    }
   ],
