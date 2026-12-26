@@ -371,6 +371,8 @@
   function allOk() { return S.offices.every(function (o) { return o.ok; }); }
   window.N98Biz = {
     count: function () { return Math.max(1, placed().length); },
+    // the shop's automatic volume discount (Shopify): 10% from 5 posters, 15% from 10
+    factor: function () { var n = placed().length; return n >= 10 ? 0.85 : n >= 5 ? 0.9 : 1; },
     label: function () {
       var o = cur(), n = placed().length;
       if (!o.geo && !o.state) return o.err || o.fresh ? 'Search the address first' : 'Finding the address…';
@@ -405,7 +407,7 @@
     },
     added: function (itemCount) {
       var n = placed().length, sh = window.N98Shop;
-      var t = [n + ' posters', sh && sh.summaryText ? sh.summaryText() : '', sh && sh.money ? sh.money(sh.unitPrice() * n) : ''].filter(Boolean).join(' · ');
+      var t = [n + ' posters', sh && sh.summaryText ? sh.summaryText() : '', sh && sh.money ? sh.money(sh.unitPrice() * n * window.N98Biz.factor()) : '', n >= 10 ? '15% off' : n >= 5 ? '10% off' : ''].filter(Boolean).join(' · ');
       var el = $('addedItem'); if (el) el.textContent = t;
     }
   };

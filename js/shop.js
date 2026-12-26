@@ -617,7 +617,7 @@
     function refreshPrices() {
       [...sizeGrid.children].forEach(b => { b.querySelector('.size-price').textContent = money(priceFor(b.dataset.sizeId, frameId)); });
       [...frameGrid.children].forEach(b => { b.querySelector('.frame-price').textContent = frameDelta(FRAMES.find(f => f.id === b.dataset.frameId)); });
-      $('buyAmount').textContent = STUDIO ? printPx() : money(priceFor(ratioSelect.value, frameId) * (window.N98Biz && !STUDIO ? window.N98Biz.count() : 1));
+      $('buyAmount').textContent = STUDIO ? printPx() : money(priceFor(ratioSelect.value, frameId) * (window.N98Biz && !STUDIO ? window.N98Biz.count() * window.N98Biz.factor() : 1));
     }
     window.N98RefreshPrices = () => refreshPrices();
     function printPx() {
