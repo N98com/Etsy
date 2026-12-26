@@ -56,7 +56,14 @@
 .n98b .n98b-field { margin-bottom: 28px; max-width: 420px; }
 .n98b .n98b-head, .n98b .n98b-line { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 2fr) 40px; gap: 10px; align-items: center; }
 .n98b .n98b-head { margin-bottom: 2px; }
-.n98b .n98b-line { margin-bottom: 10px; }
+.n98b .n98b-line { margin-bottom: 10px; position: relative; }
+.n98b .n98b-addrwrap { position: relative; min-width: 0; }
+.n98b .n98b-sug { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% - 1px); margin: 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid var(--ink); box-shadow: 0 14px 30px -12px rgba(0,0,0,.35); max-height: 300px; overflow-y: auto; }
+.n98b .n98b-sug[hidden] { display: none; }
+.n98b .n98b-sug li { padding: 11px 14px; cursor: pointer; font-size: 15px; line-height: 1.35; }
+.n98b .n98b-sug li small { display: block; color: var(--mute); font-size: 13px; }
+.n98b .n98b-sug li[aria-selected="true"], .n98b .n98b-sug li:hover { background: var(--card); }
+.n98b .n98b-addr.is-found { border-color: #1E3529; }
 .n98b .n98b-n { font-family: var(--serif); font-style: italic; font-size: 22px; text-align: center; color: var(--mute); }
 .n98b .n98b-del { width: 40px; height: 48px; border: 0; background: none; color: var(--mute); cursor: pointer; font-size: 22px; line-height: 1; }
 .n98b .n98b-del:hover { color: var(--ink); }
@@ -90,7 +97,7 @@
   .n98b .n98b-line { grid-template-columns: 26px minmax(0, 1fr) 36px; grid-template-areas: 'n name del' 'n addr del'; row-gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
   .n98b .n98b-line .n98b-n { grid-area: n; align-self: start; padding-top: 12px; }
   .n98b .n98b-line .n98b-name { grid-area: name; }
-  .n98b .n98b-line .n98b-addr { grid-area: addr; }
+  .n98b .n98b-line .n98b-addrwrap { grid-area: addr; }
   .n98b .n98b-line .n98b-del { grid-area: del; }
   .n98b .n98b-hero-row .n98-btn, .n98b .n98b-go .n98-btn { width: 100%; }
 }
@@ -212,18 +219,21 @@
     var MAX = 20, URL_BASE = {{ n98_url | json }};
     var EXAMPLES = [['Headquarters', 'e.g. Herengracht 182, Amsterdam'], ['', 'e.g. 350 5th Avenue, New York'], ['', 'e.g. 1 Macquarie Place, Sydney']];
     var KEY = 'n98.bizform';
-    function line(name, addr) {
+    function line(name, addr, geo) {
       var i = lines.children.length, ex = EXAMPLES[i] || ['', 'Street and city'];
       var el = document.createElement('div');
       el.className = 'n98b-line';
       el.innerHTML = '<span class="n98b-n"></span>' +
         '<input class="n98b-name" type="text" maxlength="40" autocomplete="off">' +
-        '<input class="n98b-addr" type="text" maxlength="160" autocomplete="off">' +
+        '<div class="n98b-addrwrap"><input class="n98b-addr" type="text" maxlength="160" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><ul class="n98b-sug" role="listbox" hidden></ul></div>' +
         '<button type="button" class="n98b-del" aria-label="Remove this office">\u00D7</button>';
       el.querySelector('.n98b-name').placeholder = ex[0] ? 'e.g. ' + ex[0] : 'Office name';
       el.querySelector('.n98b-addr').placeholder = ex[1];
       el.querySelector('.n98b-name').value = name || '';
-      el.querySelector('.n98b-addr').value = addr || '';
+      var ai = el.querySelector('.n98b-addr');
+      ai.value = addr || '';
+      if (geo && geo.length === 4) { ai.dataset.lat = geo[0]; ai.dataset.lon = geo[1]; ai.dataset.city = geo[2] || ''; ai.dataset.country = geo[3] || ''; ai.classList.add('is-found'); }
+      suggest(ai, el.querySelector('.n98b-sug'));
       el.querySelector('.n98b-del').addEventListener('click', function () { el.remove(); if (!lines.children.length) line(); renumber(); save(); });
       lines.appendChild(el);
       renumber();
@@ -238,10 +248,73 @@
       });
       addBtn.hidden = lines.children.length >= MAX;
     }
+    // [name, address] or, when the address was picked from the suggestions, [name, address, lat, lon, city, country]:
+    // then the designer does not have to look it up again
     function read() {
       return [].map.call(lines.children, function (el) {
-        return [el.querySelector('.n98b-name').value.trim(), el.querySelector('.n98b-addr').value.trim()];
+        var a = el.querySelector('.n98b-addr'), r = [el.querySelector('.n98b-name').value.trim(), a.value.trim()];
+        if (a.dataset.lat && a.dataset.lon) r.push(+a.dataset.lat, +a.dataset.lon, a.dataset.city || '', a.dataset.country || '');
+        return r;
       });
+    }
+    // address suggestions while typing (Photon, OpenStreetMap data, made for search as you type)
+    function label(p) {
+      var street = [p.street || (p.osm_key === 'highway' ? p.name : ''), p.housenumber].filter(Boolean).join(' ');
+      var head = p.name && p.name !== p.street && p.osm_key !== 'highway' ? p.name : street || p.name || '';
+      var place = [p.postcode, p.city || p.town || p.village || p.district || (p.osm_value === 'city' ? '' : p.county)].filter(Boolean).join(' ');
+      var rest = [head === street ? '' : street, place, p.state && !p.city ? p.state : '', p.country].filter(Boolean);
+      return { head: head || place, sub: rest.filter(function (x) { return x !== head; }).join(', ') };
+    }
+    function suggest(input, list) {
+      var timer = 0, seq = 0, items = [], at = -1;
+      function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); at = -1; }
+      function pick(i) {
+        var f = items[i]; if (!f) return;
+        var p = f.properties || {}, l = label(p);
+        input.value = [l.head, l.sub].filter(Boolean).join(', ');
+        input.dataset.lat = f.geometry.coordinates[1]; input.dataset.lon = f.geometry.coordinates[0];
+        input.dataset.city = p.city || p.town || p.village || (p.osm_value === 'city' ? p.name : '') || p.county || '';
+        input.dataset.country = p.country || '';
+        input.classList.add('is-found');
+        close(); save();
+      }
+      function show(feats) {
+        items = feats; list.innerHTML = ''; at = -1;
+        if (!feats.length) { close(); return; }
+        feats.forEach(function (f, i) {
+          var l = label(f.properties || {}), li = document.createElement('li');
+          li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+          li.textContent = l.head;
+          if (l.sub) { var sm = document.createElement('small'); sm.textContent = l.sub; li.appendChild(sm); }
+          li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(i); });
+          list.appendChild(li);
+        });
+        list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      }
+      input.addEventListener('input', function () {
+        delete input.dataset.lat; delete input.dataset.lon; input.classList.remove('is-found');
+        clearTimeout(timer);
+        var q = input.value.trim();
+        if (q.length < 3) { close(); return; }
+        timer = setTimeout(function () {
+          var my = ++seq;
+          fetch('https://photon.komoot.io/api/?limit=5&lang=en&q=' + encodeURIComponent(q))
+            .then(function (r) { return r.ok ? r.json() : { features: [] }; })
+            .then(function (d) { if (my === seq && document.activeElement === input) show((d && d.features) || []); })
+            .catch(function () { close(); });
+        }, 300);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (list.hidden) return;
+        var n = list.children.length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          at = (at + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
+          [].forEach.call(list.children, function (li, i) { li.setAttribute('aria-selected', i === at ? 'true' : 'false'); });
+        } else if (e.key === 'Enter' && at >= 0) { e.preventDefault(); pick(at); }
+        else if (e.key === 'Escape') close();
+      });
+      input.addEventListener('blur', function () { setTimeout(close, 150); });
     }
     function save() {
       try { sessionStorage.setItem(KEY, JSON.stringify({ c: document.getElementById('n98b-company').value, o: read() })); } catch (e) {}
@@ -250,7 +323,7 @@
     try { kept = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (kept && kept.o && kept.o.length) {
       document.getElementById('n98b-company').value = kept.c || '';
-      kept.o.slice(0, MAX).forEach(function (r) { line(r[0], r[1]); });
+      kept.o.slice(0, MAX).forEach(function (r) { line(r[0], r[1], r.length >= 6 ? r.slice(2, 6) : null); });
     } else { line(); line(); line(); }
     form.addEventListener('input', save);
     addBtn.addEventListener('click', function () { var el = line(); el.querySelector('.n98b-addr').focus(); save(); });

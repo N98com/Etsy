@@ -31,7 +31,11 @@
       S = { src: m[1], company: String(link.c || '').slice(0, 80), logo: null, active: 0, offices: [] };
       link.o.slice(0, 20).forEach(function (r) {
         var name = String((r && r[0]) || '').trim().slice(0, 40), addr = String((r && r[1]) || '').trim().slice(0, 160);
-        if (addr) S.offices.push({ name: name, address: addr, geo: null, state: null, ok: false, err: '' });
+        // picked from the suggestions on the business page: the place comes along, no lookup needed
+        var lat = parseFloat(r[2]), lon = parseFloat(r[3]);
+        var geo = r.length >= 4 && isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180
+          ? { lat: lat, lon: lon, city: String(r[4] || '').slice(0, 60), country: String(r[5] || '').slice(0, 60) } : null;
+        if (addr) S.offices.push({ name: name, address: addr, geo: geo, state: null, ok: false, err: '' });
       });
     }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
