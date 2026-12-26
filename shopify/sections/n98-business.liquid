@@ -4,7 +4,7 @@
   a lobby. The form sends the offices to the designer as ?biz=<base64url {c, o: [[name, address]]}>
   (see js/biz.js); the designer draws every office with a pin on its address, the customer checks
   them one by one and adds the whole set to the cart.
-  Images: assets n98-b-<city>.jpg, rendered by tools/home-renders (ids b-*), demo company Meridian.
+  Images: assets n98-b-<city>.jpg, rendered by tools/home-renders (ids b-*), example set with the N°98 Maps wordmark (Oldenzaal, London, Stockholm, Los Angeles, Sydney).
 {%- endcomment -%}
 {%- liquid
   assign n98_handle = section.settings.configurator_handle | default: 'design-your-map'
@@ -115,13 +115,13 @@
     </div>
     <div class="n98b-wall" aria-label="Example: five offices of one company">
       <div class="n98b-row">
-        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-amsterdam.jpg' | asset_url }}" alt="Street map of Amsterdam with a pin on the headquarters" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Amsterdam</figcaption></figure>
-        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-new-york.jpg' | asset_url }}" alt="Street map of Midtown New York with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">New York</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-oldenzaal.jpg' | asset_url }}" alt="Street map of the centre of Oldenzaal with a pin on the headquarters" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Oldenzaal</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-london.jpg' | asset_url }}" alt="Street map of Shoreditch, London, with a pin on the studio" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">London</figcaption></figure>
+        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-stockholm.jpg' | asset_url }}" alt="Street map of central Stockholm with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Stockholm</figcaption></figure>
         <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-los-angeles.jpg' | asset_url }}" alt="Street map of downtown Los Angeles with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Los Angeles</figcaption></figure>
         <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-sydney.jpg' | asset_url }}" alt="Street map of central Sydney with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Sydney</figcaption></figure>
-        <figure class="n98b-office"><div class="n98b-frame"><img src="{{ 'n98-b-dubai.jpg' | asset_url }}" alt="Street map of Dubai with a pin on the office" width="1200" height="1680" loading="lazy"></div><figcaption class="n98b-plate">Dubai</figcaption></figure>
       </div>
-      <p class="n98b-wallnote">Example set for Meridian, a made up company · five offices · one style</p>
+      <p class="n98b-wallnote">Example set with our own logo and made up offices · one style</p>
     </div>
   </section>
 
@@ -157,7 +157,7 @@
       <form class="n98b-form" id="n98b-form" novalidate>
         <div class="n98b-field">
           <label for="n98b-company">Company name</label>
-          <input type="text" id="n98b-company" maxlength="80" autocomplete="organization" placeholder="e.g. Meridian">
+          <input type="text" id="n98b-company" maxlength="80" autocomplete="organization" placeholder="e.g. N°98 Maps">
         </div>
         <div class="n98b-head" aria-hidden="true"><span></span><span>Office name (optional)</span><span>Address</span><span></span></div>
         <div id="n98b-lines"></div>
