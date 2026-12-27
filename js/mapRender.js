@@ -123,7 +123,7 @@ const MapRender = (() => {
     const countryH = showCountry ? h * 0.032 : 0;
     const coordH = showCoords ? h * 0.026 : 0;
     // a company logo (business sets) sits above the place name, with a little air under it
-    const logoH = caption.logo ? h * 0.05 : 0, logoGap = caption.logo ? h * 0.014 : 0;
+    const logoH = caption.logo ? h * 0.05 * (caption.logo.scale || 1) : 0, logoGap = caption.logo ? h * 0.014 : 0;
     const anyShown = showPlace || showRegion || showCountry || showCoords || !!caption.logo;
     const gap = anyShown ? h * 0.03 : 0;
     const padBottom = anyShown ? h * 0.035 : 0;
@@ -141,8 +141,12 @@ const MapRender = (() => {
     return { total, D, land, cityH: 0, regionH: 0, countryH: 0, coordH: 0, gap: 0, padBottom: 0 };
   }
   function drawSkyBlock(painter, w, h, mapH, sl, caption, sky, palette, matColor, ink0, textColor) {
-    const y0 = mapH, R = sl.D / 2;
-    const cx = w / 2, cy = y0 + sl.total * 0.075 + R;
+    const y0 = mapH;
+    // with a logo it sits at the top of the block and the sky disk gives up the room for it
+    const logoH = caption.logo ? Math.min(h * 0.028 * (caption.logo.scale || 1), sl.total * 0.12) : 0;
+    const logoRoom = logoH ? logoH + sl.total * 0.03 : 0;
+    const R = Math.max(sl.D * 0.3, sl.D / 2 - logoRoom / 2);
+    const cx = w / 2, cy = y0 + sl.total * 0.075 + logoRoom + R;
     // The block takes the palette's own colours: its background, the sky disk in the darkest
     // palette colour (on a dark palette: the water colour, deepened) and stars in the palette's
     // text colour, so map and sky read as one poster.
@@ -166,6 +170,7 @@ const MapRender = (() => {
       ink = t ? { ink: t, sub: mixColor(t, bg, 0.28), faint: mixColor(t, bg, 0.45) } : pickContrastInkSet(bg);
     }
     painter.polygon([[0, y0], [w, y0], [w, h], [0, h]], { fill: bg });
+    if (logoH) drawLogo(painter, caption.logo, w / 2, y0 + sl.total * 0.06, w * 0.5, logoH, ink.ink, 'center');
     if (window.SkyRender) {
       window.SkyRender.draw(painter, cx, cy, R, {
         lat: caption.lat, lon: caption.lon, utc: sky && sky.utc != null ? sky.utc : null,
@@ -1056,16 +1061,40 @@ const MapRender = (() => {
   // Het gecentreerde drieregelige onderschrift (plaatsnaam/land/coördinaten)
   // — gedeeld door de layouts "Default", "Gallery" en "Fade", die alleen
   // verschillen in de startpositie (topY) en de inktkleuren.
+  // ---- company logo (business sets), on every layout ----
+  // caption.logo = { img, ar, tint, scale }. With tint the logo takes the colour of the words of that
+  // layout (cached per colour); a very wide logo gets narrower, so it stays inside its box.
+  const logoTints = new WeakMap();
+  function logoImage(logo, color) {
+    if (!logo.tint || typeof document === 'undefined') return logo.img;
+    let m = logoTints.get(logo.img);
+    if (!m) { m = {}; logoTints.set(logo.img, m); }
+    if (!m[color]) {
+      const c = document.createElement('canvas');
+      c.width = logo.img.naturalWidth || logo.img.width || 1; c.height = logo.img.naturalHeight || logo.img.height || 1;
+      const g = c.getContext('2d');
+      g.drawImage(logo.img, 0, 0);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+      m[color] = c;
+    }
+    return m[color];
+  }
+  function drawLogo(painter, logo, x, y, boxW, boxH, color, align) {
+    if (!logo || !painter.image || !(boxW > 0) || !(boxH > 0)) return;
+    const lw = Math.min(boxW, boxH * logo.ar), lh = lw / logo.ar;
+    const lx = align === 'left' ? x : align === 'right' ? x - lw : x - lw / 2;
+    painter.image(logoImage(logo, color), lx, y + (boxH - lh) / 2, lw, lh);
+  }
+
   function drawCaptionBlock(painter, w, topY, layout, caption, ink) {
     const rtl = isRTLText(caption.place) || isRTLText(caption.region) || isRTLText(caption.country);
     const font = resolveCaptionFont(rtl, caption.font);
     const placeScale = caption.placeScale || 1, regionScale = caption.regionScale || 1, countryScale = caption.countryScale || 1;
     let y = topY + layout.gap;
-    if (caption.logo && layout.logoH && painter.image) {
-      const lh = layout.logoH, lw = Math.min(w * 0.42, lh * caption.logo.ar);
-      const dh = lw / caption.logo.ar; // a very wide logo gets narrower, so it stays inside the mat
-      painter.image(caption.logo.img, w / 2 - lw / 2, y + (lh - dh) / 2, lw, dh);
-      y += lh + layout.logoGap;
+    if (caption.logo && layout.logoH) {
+      drawLogo(painter, caption.logo, w / 2, y, Math.min(w * 0.8, w * 0.42 * (caption.logo.scale || 1)), layout.logoH, ink.ink, 'center');
+      y += layout.logoH + layout.logoGap;
     }
     if (caption.showPlace) {
       y += layout.cityH * 0.75;
@@ -1145,6 +1174,11 @@ const MapRender = (() => {
     const textX = rtl ? x0 + plateW * 0.91 : x0 + plateW * 0.09;
     const align = rtl ? 'right' : 'left';
     let y = y0 + layout.gap * 0.5;
+    if (caption.logo && layout.logoH) {
+      const lh = layout.logoH * 0.8;
+      drawLogo(painter, caption.logo, textX, y + layout.gap * 0.2, plateW * 0.82, lh, ink, align);
+      y += lh + layout.logoGap * 0.6;
+    }
     if (caption.showPlace) {
       y += layout.cityH * 0.68;
       const placeFontSize = layout.cityH * 0.48 * placeScale;
@@ -1202,6 +1236,11 @@ const MapRender = (() => {
     const textX = rtl ? w * 0.915 : w * 0.085;
     const align = rtl ? 'right' : 'left';
     let y = y0 + bandH * 0.2;
+    if (caption.logo && layout.logoH) {
+      const lh = layout.logoH * 0.7;
+      drawLogo(painter, caption.logo, textX, y - bandH * 0.06, w * 0.5, lh, ink, align);
+      y += lh * 0.95;
+    }
     if (caption.showPlace) {
       y += layout.cityH * 0.55;
       const placeFontSize = layout.cityH * 0.5 * placeScale;

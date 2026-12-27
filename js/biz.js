@@ -64,7 +64,7 @@
   css.textContent = [
     'html.biz .mx-block { display:none !important; }',
     'html.biz .stage-placard { display:none; }',
-    '.biz-top { flex:0 0 auto; width:100%; max-width:640px; margin:8px auto 0; position:relative; z-index:6; }',
+    '.biz-top { flex:0 0 auto; width:100%; max-width:640px; margin:22px auto 0; position:relative; z-index:6; }',
     '.biz-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 6px; font:500 10px/1.3 var(--mono, "IBM Plex Mono", monospace); letter-spacing:.14em; text-transform:uppercase; color:#5E594F; white-space:nowrap; }',
     '.biz-head .biz-co { overflow:hidden; text-overflow:ellipsis; }',
     '.biz-head b { font-weight:500; color:#141414; }',
@@ -77,8 +77,9 @@
     '.biz-chip .biz-s { font-size:11.5px; color:#6B6156; white-space:nowrap; max-width:150px; overflow:hidden; text-overflow:ellipsis; }',
     '.biz-chip.is-active { border-color:#141414; box-shadow:inset 0 0 0 1px #141414; }',
     '.biz-chip.is-ok .biz-n { background:#1E3529; color:#F4F1EB; }',
-    '.biz-chip.is-ok .biz-n::before { content:""; width:11px; height:6px; border-left:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:translateY(-2px) rotate(-45deg); }',
-    '.biz-chip.is-ok .biz-n span { display:none; }',
+    '.biz-chip .biz-n svg { width:14px; height:14px; display:block; }',
+    '.biz-size { margin-top:12px; }',
+    '.biz-size[hidden] { display:none; }',
     '.biz-chip.is-busy .biz-n { animation:biz-pulse 1.2s ease-in-out infinite; }',
     '.biz-chip.is-err { border-color:#B5523B; }',
     '@keyframes biz-pulse { 50% { opacity:.35; } }',
@@ -115,8 +116,10 @@
       b.className = 'biz-chip' + (i === S.active ? ' is-active' : '') + (o.ok ? ' is-ok' : '') + (!o.geo && !o.state && !o.fresh && !o.err ? ' is-busy' : '') + (o.err ? ' is-err' : '');
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', i === S.active ? 'true' : 'false');
-      b.innerHTML = '<span class="biz-n"><span></span></span><span class="biz-t"><span class="biz-c"></span><span class="biz-s"></span></span>';
-      b.querySelector('.biz-n span').textContent = String(i + 1);
+      b.innerHTML = '<span class="biz-n"></span><span class="biz-t"><span class="biz-c"></span><span class="biz-s"></span></span>';
+      // approved: a check in place of the number
+      if (o.ok) b.querySelector('.biz-n').innerHTML = '<svg viewBox="0 0 16 16" aria-label="Approved"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      else b.querySelector('.biz-n').textContent = String(i + 1);
       b.querySelector('.biz-c').textContent = o.fresh && !o.geo ? 'New office' : cityOf(o);
       b.querySelector('.biz-s').textContent = o.err ? 'Address not found' : (o.name || (o.ok ? 'Approved' : 'To check'));
       b.addEventListener('click', function () { go(i); });
@@ -134,14 +137,18 @@
   }
 
   // ---- offices ----
-  var OWN = ['center', 'scale', 'rotation', 'pins', 'text'];
-  function merged(own, style) {
+  var OWN = ['center', 'scale', 'rotation', 'pins', 'text', 'coordsAt'];
+  var PIN_RED = '#D7192D', PIN_SCALE = 1.8; // a business pin: red and big enough to see across the room
+  // the logo of an office: its own one (apply to all switched off), else the one of the set
+  function logoFor(o) { return o && o.logo !== undefined ? o.logo : S.logo; }
+  function withLogo(st, o) { var l = logoFor(o); if (l) st.logo = clone(l); else delete st.logo; return st; }
+  function pinDefaults(st) { if (!S.pinInit) { st.pinColor = PIN_RED; st.pinScale = Math.max(+st.pinScale || 1, PIN_SCALE); } return st; }
+  function merged(own, style, o) {
     var st = clone(style);
     OWN.forEach(function (k) { if (own[k] !== undefined) st[k] = clone(own[k]); else delete st[k]; });
     st.show = Object.assign({}, style.show, { region: !!(own.text && own.text.region) });
     delete st.multi;
-    if (S.logo) st.logo = clone(S.logo); else delete st.logo;
-    return st;
+    return withLogo(st, o);
   }
   function freshState(o, style) {
     var st = clone(style);
@@ -152,8 +159,8 @@
     st.pins = [{ lat: o.geo.lat, lon: o.geo.lon, icon: icon }];
     st.text = { place: o.geo.city || '', region: o.name || '', country: o.geo.country || '' };
     st.show = Object.assign({}, style.show, { region: !!o.name, place: true });
-    if (S.logo) st.logo = clone(S.logo); else delete st.logo;
-    return st;
+    st.coordsAt = { lat: o.geo.lat, lon: o.geo.lon }; // the coordinates of the address, not of the view
+    return pinDefaults(withLogo(st, o));
   }
   function saveCur() {
     var o = cur();
@@ -168,8 +175,8 @@
     if (!keep) saveCur();
     var style = LA.getDesignState(), o = S.offices[i];
     S.active = i;
-    if (o.state) { o.state = merged(o.state, style); apply(o.state); }
-    else if (o.geo) { o.state = freshState(o, style); apply(o.state); }
+    if (o.state) { o.state = merged(o.state, style, o); apply(o.state); }
+    else if (o.geo) { o.state = freshState(o, style); apply(o.state); S.pinInit = true; }
     else {
       // still looking it up, or a new office without an address: show the search
       if (o.fresh || o.err) {
@@ -178,7 +185,7 @@
         if (si) { si.value = o.address || ''; setTimeout(function () { try { si.focus(); } catch (e) {} }, 60); }
       }
     }
-    drawRail(); drawBox(); persist(); sync();
+    drawRail(); drawBox(); drawLogoBox(); persist(); sync();
   }
   function addOffice() {
     saveCur();
@@ -219,7 +226,8 @@
     st.scale = LA.scaleForSpan(SPAN);
     st.text = { place: '', region: o.name || '', country: '' };
     st.show = Object.assign({}, st.show, { region: !!o.name });
-    if (S.logo) st.logo = clone(S.logo);
+    st.coordsAt = { lat: st.center.lat, lon: st.center.lon };
+    withLogo(st, o); pinDefaults(st); S.pinInit = true;
     o.state = st;
     apply(st);
     drawRail(); drawBox(); persist(); sync();
@@ -285,26 +293,55 @@
     '<div class="biz-logo-prev" hidden><img alt="Your logo"></div>' +
     '<input type="file" id="bizLogoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>' +
     '<div class="biz-row"><button type="button" class="biz-btn" id="bizLogoBtn">Upload logo</button><button type="button" class="biz-link" id="bizLogoDel" hidden>Remove</button></div>' +
+    '<div class="size-row biz-size" id="bizLogoSizeRow"><label for="bizLogoSize" class="hint">Logo size</label><input type="range" id="bizLogoSize" min="0.5" max="2" step="0.05" value="1"></div>' +
     '<div class="biz-row"><label class="checkbox-row"><input type="checkbox" id="bizLogoTint" checked> In the colour of the words</label></div>' +
-    '<p class="biz-note">Shown with the Classic, Gallery and Fade layouts.</p>';
+    '<div class="biz-row"><label class="checkbox-row"><input type="checkbox" id="bizLogoAll" checked> Apply to all posters</label></div>' +
+    '<p class="biz-note" id="bizLogoNote">Shown on every layout, above the city.</p>';
+  function allLogo() { return !S.offices.some(function (o) { return o.logo !== undefined; }); }
   function drawLogoBox(busy) {
-    var has = !!S.logo;
+    var L = logoFor(cur()), has = !!L, all = S.logoAll !== false;
     logoBox.querySelector('.biz-logo-prev').hidden = !has;
-    if (has) logoBox.querySelector('.biz-logo-prev img').src = S.logo.url;
+    if (has) logoBox.querySelector('.biz-logo-prev img').src = L.url;
     $('bizLogoBtn').textContent = busy ? 'Uploading…' : has ? 'Replace logo' : 'Upload logo';
     $('bizLogoBtn').disabled = !!busy;
     $('bizLogoDel').hidden = !has;
-    $('bizLogoTint').checked = !has || S.logo.tint !== false;
+    $('bizLogoTint').checked = !has || L.tint !== false;
     $('bizLogoTint').closest('.biz-row').hidden = !has;
+    $('bizLogoSizeRow').hidden = !has;
+    if (document.activeElement !== $('bizLogoSize')) $('bizLogoSize').value = has ? (L.scale || 1) : 1;
+    $('bizLogoAll').checked = all;
+    $('bizLogoAll').closest('.biz-row').hidden = S.offices.length < 2 || (!has && all);
+    $('bizLogoNote').textContent = all ? 'Shown on every poster of the set, above the city.' : 'Only on this poster. Tick Apply to all posters to use it on the whole set.';
   }
-  function setLogo(l) {
-    S.logo = l;
+  // with Apply to all every change goes to the whole set, without it only to the poster on screen
+  function setLogo(l, quiet) {
+    if (S.logoAll !== false) {
+      S.logo = l;
+      S.offices.forEach(function (o) { delete o.logo; if (o.state) withLogo(o.state, o); });
+    } else {
+      cur().logo = l;
+    }
     LA.setLogo(l);
-    persist(); drawLogoBox();
+    persist(); if (!quiet) drawLogoBox();
+  }
+  function logoPatch(k, v) {
+    var L = logoFor(cur()); if (!L) return;
+    var n = clone(L); n[k] = v;
+    setLogo(n, k === 'scale');
   }
   logoBox.querySelector('#bizLogoBtn').addEventListener('click', function () { $('bizLogoFile').click(); });
   logoBox.querySelector('#bizLogoDel').addEventListener('click', function () { setLogo(null); });
-  logoBox.querySelector('#bizLogoTint').addEventListener('change', function (e) { if (S.logo) setLogo({ url: S.logo.url, tint: e.target.checked }); });
+  logoBox.querySelector('#bizLogoTint').addEventListener('change', function (e) { logoPatch('tint', e.target.checked); });
+  logoBox.querySelector('#bizLogoSize').addEventListener('input', function (e) { logoPatch('scale', +e.target.value); });
+  logoBox.querySelector('#bizLogoAll').addEventListener('change', function (e) {
+    S.logoAll = e.target.checked;
+    if (S.logoAll) {
+      // the logo of this poster, as it is now (size, colour), goes on every poster
+      var L = logoFor(cur());
+      setLogo(L ? clone(L) : null);
+      toast(L ? 'Your logo is now on all ' + S.offices.length + ' posters.' : 'No logo on any poster.');
+    } else { persist(); drawLogoBox(); }
+  });
   logoBox.querySelector('#bizLogoFile').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0];
     e.target.value = '';
@@ -312,8 +349,9 @@
     if (f.size > 15 * 1024 * 1024) { toast('That file is very large. Please use a logo under 15 MB.'); return; }
     drawLogoBox(true);
     cleanLogo(f).then(upload).then(function (url) {
-      setLogo({ url: url, tint: S.logo ? S.logo.tint !== false : true });
-      toast('Your logo is on every poster of the set.');
+      var L = logoFor(cur());
+      setLogo({ url: url, tint: L ? L.tint !== false : true, scale: L && L.scale || 1 });
+      toast(S.logoAll !== false ? 'Your logo is on every poster of the set.' : 'Your logo is on this poster.');
     }).catch(function () {
       drawLogoBox();
       toast('We could not use that file. Please try a PNG or JPG of your logo.');
@@ -420,9 +458,10 @@
     var style = LA.getDesignState(), sum = LA.getSummary();
     var list = placed(), n = list.length;
     var designs = list.map(function (o) {
-      var st = merged(o.state, style), d = clone(sum);
+      var st = merged(o.state, style, o), d = clone(sum);
       d.state = st;
-      d.location = { place: st.text.place || '', region: '', country: st.text.country || '', lat: st.center.lat, lon: st.center.lon };
+      var at = st.coordsAt || st.center;
+      d.location = { place: st.text.place || '', region: '', country: st.text.country || '', lat: at.lat, lon: at.lon };
       d.pins = (st.pins || []).map(function (p) { return { lat: p.lat, lon: p.lon, icon: p.icon, text: p.text, color: st.pinColor }; });
       d.office = o.name || '';
       return d;
@@ -448,7 +487,12 @@
     if (lede) lede.textContent = 'Check each office: the pin, the zoom and the name under the city. Colours, size and frame go for the whole set.';
     var l1 = p1.querySelector('.step-lede');
     (l1 || p1.firstChild).after(logoBox);
-    if (S.logo) LA.setLogo(S.logo);
+    if (logoFor(cur())) LA.setLogo(logoFor(cur()));
+    // sets from before red pins: give every office the red, larger pin once
+    if (!S.pinInit && S.offices.some(function (o) { return o.state; })) {
+      S.offices.forEach(function (o) { if (o.state) pinDefaults(o.state); });
+      S.pinInit = true;
+    }
     // the size and frame go for the whole set: shown once before the set goes in the cart
     var p3 = document.querySelector('.step-panel[data-panel="3"]');
     if (p3) new MutationObserver(function () { if (!p3.hidden && !S.sizeSeen) { S.sizeSeen = true; persist(); } }).observe(p3, { attributes: true, attributeFilter: ['hidden'] });

@@ -398,15 +398,15 @@ window.LocationApp = (() => {
 
   // ---- geometrie: canvaspixels <-> lat/lon ----
   function fullBleed() { return FULL_BLEED_LAYOUTS.has(state.layoutId); }
-  // ---- company logo (business sets): a PNG above the place name, with the Classic, Gallery and
-  // Fade layouts. By default it takes the colour of the words, so any logo suits any palette.
-  // Loaded with CORS, so the print file can still be made from the canvas.
-  let logo = null; // { url, tint, img, ok, tinted: { key, canvas } }
-  const LOGO_LAYOUTS = new Set(['default', 'gallery', 'fade']);
+  // ---- company logo (business sets): a PNG above the place name, on every layout, sized with
+  // `scale` (0.5 to 2). With `tint` it takes the colour of the words of that layout (MapRender
+  // does the tinting). Loaded with CORS, so the print file can still be made from the canvas.
+  let logo = null; // { url, tint, scale, img, ok }
   function setLogo(d) {
     if (!d || !d.url) { logo = null; requestRender(); return; }
-    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.tinted = null; requestRender(); return; }
-    const L = logo = { url: String(d.url), tint: d.tint !== false, img: new Image(), ok: false, tinted: null };
+    const scale = Math.max(0.4, Math.min(2.5, +d.scale || 1));
+    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.scale = scale; requestRender(); return; }
+    const L = logo = { url: String(d.url), tint: d.tint !== false, scale, img: new Image(), ok: false };
     L.img.crossOrigin = 'anonymous';
     L.img.onload = () => {
       if (logo !== L) return;
@@ -417,26 +417,10 @@ window.LocationApp = (() => {
     L.img.onerror = () => { if (logo === L) { logo = null; requestRender(); document.dispatchEvent(new CustomEvent('mapgen:logo')); } };
     L.img.src = L.url;
   }
-  function logoInk() {
-    if (captionColorOverrideCheck.checked) return captionColorInput.value;
-    if (state.layoutId === 'fade') return '#faf7ef';
-    return MapRender.inkFor ? MapRender.inkFor(maskColorInput.value) : '#1a1a1a';
-  }
   function logoForCaption() {
-    if (!logo || !logo.ok || !LOGO_LAYOUTS.has(state.layoutId)) return null;
-    const img = logo.img, ar = img.naturalWidth / Math.max(1, img.naturalHeight);
-    if (!logo.tint) return { img, ar };
-    const ink = logoInk(), key = ink + '|' + img.naturalWidth;
-    if (!logo.tinted || logo.tinted.key !== key) {
-      const c = document.createElement('canvas');
-      c.width = img.naturalWidth; c.height = img.naturalHeight;
-      const g = c.getContext('2d');
-      g.drawImage(img, 0, 0);
-      g.globalCompositeOperation = 'source-in';
-      g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height);
-      logo.tinted = { key, canvas: c };
-    }
-    return { img: logo.tinted.canvas, ar };
+    if (!logo || !logo.ok) return null;
+    const img = logo.img;
+    return { img, ar: img.naturalWidth / Math.max(1, img.naturalHeight), tint: logo.tint, scale: logo.scale };
   }
   function captionOpts() {
     return {
@@ -750,7 +734,8 @@ window.LocationApp = (() => {
         place: placeNameInput.value.trim() || pc.place,
         region: regionNameInput.value.trim() || pc.region,
         country: countryNameInput.value.trim() || pc.country,
-        lat: state.center.lat, lon: state.center.lon,
+        // business sets: the coordinates of the address itself, not of the middle of the view
+        lat: (state.coordsAt || state.center).lat, lon: (state.coordsAt || state.center).lon,
         font: state.captionFontId, logo: logoForCaption(),
         placeScale: state.placeFontScale, regionScale: state.regionFontScale, countryScale: state.countryFontScale, coordsScale: state.coordsFontScale,
       },
@@ -1406,6 +1391,7 @@ window.LocationApp = (() => {
     setFocus(false);
     rememberView();
     state.center = { lat, lon };
+    state.coordsAt = null;
     state.scale = bounds ? scaleForBounds(bounds) : clampScale(mapAreaHeight(VH()) / 0.02);
     placeNameInput.value = ''; regionNameInput.value = ''; countryNameInput.value = '';
     render();
@@ -1993,7 +1979,8 @@ window.LocationApp = (() => {
       style: state.gtaStyle ? 'gta' : state.mw2Style ? 'mw2' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null,
       ...(multi ? { multi: exportMultiState() } : {}),
       ...(state.layoutId === 'sky' ? { sky: { date: state.sky.date, time: state.sky.time, lines: state.sky.lines !== false } } : {}),
-      ...(logo ? { logo: { url: logo.url, tint: logo.tint } } : {}),
+      ...(logo ? { logo: { url: logo.url, tint: logo.tint, scale: logo.scale } } : {}),
+      ...(state.coordsAt ? { coordsAt: { ...state.coordsAt } } : {}),
     };
   }
   function applyDesignState(d) {
@@ -2050,6 +2037,7 @@ window.LocationApp = (() => {
     state.pinScale = +(d.pinScale || 1); pinSizeInput.value = state.pinScale;
     printBorderCheck.checked = d.printBorder !== false;
     setLogo(d.logo || null);
+    state.coordsAt = d.coordsAt && isFinite(+d.coordsAt.lat) && isFinite(+d.coordsAt.lon) ? { lat: +d.coordsAt.lat, lon: +d.coordsAt.lon } : null;
     // uitsnede als laatste, zodat niets hem nog verschuift
     if (d.center) state.center = { lat: +d.center.lat, lon: +d.center.lon };
     applyMultiState(d.multi, d.pinColor);
@@ -2565,7 +2553,7 @@ window.LocationApp = (() => {
     renderPrintFile: scale => renderPrintBlob(scale),
     // business sets: the company logo ({ url, tint } or null) and the zoom for a span in degrees
     setLogo: d => setLogo(d),
-    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, ok: logo.ok } : null),
+    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, scale: logo.scale, ok: logo.ok } : null),
     scaleForSpan: deg => clampScale(mapAreaHeight(VH()) / Math.max(0.002, +deg || 0.03)),
     applyDesign: d => applyDesignState(d),
     setOrientation: on => setOrientation(on),

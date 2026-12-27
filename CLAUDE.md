@@ -74,7 +74,9 @@
   address, the office name in the region line, one shared style; the customer approves each office, then the shop page
   adds all lines at once (message `confirm-set`, line properties Office, Company, Set). Company logo: uploaded by the
   customer as a cleaned PNG to Supabase storage bucket `logos` (public, anon insert only), stored in the design state as
-  `logo {url, tint}` and drawn above the place name (Classic, Gallery, Fade). Demo renders: designs.json ids `b-*`.
+  `logo {url, tint, scale}` and drawn above the place name on every layout (`drawLogo` in mapRender.js). "Apply to all posters"
+  (default on) puts it on the whole set; off, an office keeps its own `logo` in the set. Business pins: red `#D7192D`, size 1.8 (once,
+  `S.pinInit`). Caption coordinates = the address (`coordsAt` in the design state, set by biz.js, cleared by a new search). Demo renders: designs.json ids `b-*`.
   Menu: V10 and later use `n98-maps-main-v4` (= v3 plus "For business", translated); V9 keeps `n98-maps-main-v3`.
   Volume discount (automatic, since 26 Dec 2026): 10% from 5 posters, 15% from 10, not combined with codes;
   `N98Biz.factor()` shows it in the business designer's total.
