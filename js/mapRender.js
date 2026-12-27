@@ -123,8 +123,9 @@ const MapRender = (() => {
     const countryH = showCountry ? h * 0.032 : 0;
     const coordH = showCoords ? h * 0.026 : 0;
     // a company logo (business sets) sits above the place name, with a little air under it
-    const logoH = caption.logo ? h * 0.05 * (caption.logo.scale || 1) : 0, logoGap = caption.logo ? h * 0.014 : 0;
-    const anyShown = showPlace || showRegion || showCountry || showCoords || !!caption.logo;
+    const inFlow = !!caption.logo && !caption.logo.pos; // a logo the customer dragged elsewhere takes no room here
+    const logoH = inFlow ? h * 0.05 * (caption.logo.scale || 1) : 0, logoGap = inFlow ? h * 0.014 : 0;
+    const anyShown = showPlace || showRegion || showCountry || showCoords || inFlow;
     const gap = anyShown ? h * 0.03 : 0;
     const padBottom = anyShown ? h * 0.035 : 0;
     const total = gap + logoH + logoGap + cityH + regionH + countryH + coordH + padBottom;
@@ -143,7 +144,7 @@ const MapRender = (() => {
   function drawSkyBlock(painter, w, h, mapH, sl, caption, sky, palette, matColor, ink0, textColor) {
     const y0 = mapH;
     // with a logo it sits at the top of the block and the sky disk gives up the room for it
-    const logoH = caption.logo ? Math.min(h * 0.028 * (caption.logo.scale || 1), sl.total * 0.12) : 0;
+    const logoH = caption.logo && !caption.logo.pos ? Math.min(h * 0.028 * (caption.logo.scale || 1), sl.total * 0.12) : 0;
     const logoRoom = logoH ? logoH + sl.total * 0.03 : 0;
     const R = Math.max(sl.D * 0.3, sl.D / 2 - logoRoom / 2);
     const cx = w / 2, cy = y0 + sl.total * 0.075 + logoRoom + R;
@@ -732,6 +733,7 @@ const MapRender = (() => {
   }
 
   function renderContent(painter, w, h, opts) {
+    logoFrame = { w, h }; lastLogo = null;
     const {
       bounds, streets = [], buildings = [],
       caption = {}, gtaStyle = false, mw2Style = false, rdr2Style = false, experimentalStyle = false, nightlightStyle = false, tier = null, isolate = null,
@@ -1055,6 +1057,25 @@ const MapRender = (() => {
     // afbeelding beslaat. Alleen actief als de aanroeper een tekst meegeeft
     // (zie unitExport in location.js — een aparte export-optie, staat nooit
     // aan in de live preview).
+    // A logo the customer dragged to its own spot (business sets): on top of everything, centred on
+    // logo.pos (fractions of the poster). Its colour suits what lies under it: the mat or plate of
+    // the layout, or the map itself.
+    if (caption.logo && caption.logo.pos) {
+      const L = caption.logo, sc = L.scale || 1;
+      const bw = Math.min(w * 0.8, w * 0.42 * sc), bh = h * 0.05 * sc;
+      const cx = L.pos.x * w, cy = L.pos.y * h;
+      let onMat = false;
+      if (layoutId === 'fade') onMat = cy > h - (layout.total * 1.9 + h * 0.022) * 0.6;
+      else if (layoutId === 'stamp') {
+        const pad = Math.min(w, h) * 0.045, plateW = Math.min(w * 0.52, w - pad * 2);
+        onMat = cx < pad + plateW && cy > h - pad - layout.total * 0.9;
+      } else if (layoutId === 'ledger') onMat = cy > h - layout.total * 0.72;
+      else onMat = cy > mapH;
+      const mapInk = pickContrastInkSet(/^#[0-9a-f]{6}$/i.test(palette.bg || "") ? palette.bg : matColor).ink;
+      const ink = captionTextColor || (onMat ? (layoutId === 'fade' ? '#faf7ef' : captionInk) : mapInk);
+      drawLogo(painter, L, cx, cy - bh / 2, bw, bh, ink, 'center');
+    }
+
     if (watermarkText) drawWatermark(painter, w, h, watermarkText);
   }
 
@@ -1065,6 +1086,8 @@ const MapRender = (() => {
   // caption.logo = { img, ar, tint, scale }. With tint the logo takes the colour of the words of that
   // layout (cached per colour); a very wide logo gets narrower, so it stays inside its box.
   const logoTints = new WeakMap();
+  // where the logo was drawn last, as fractions of the poster: the designer uses it to drag the logo
+  let logoFrame = { w: 1, h: 1 }, lastLogo = null;
   function logoImage(logo, color) {
     if (!logo.tint || typeof document === 'undefined') return logo.img;
     let m = logoTints.get(logo.img);
@@ -1085,6 +1108,7 @@ const MapRender = (() => {
     const lw = Math.min(boxW, boxH * logo.ar), lh = lw / logo.ar;
     const lx = align === 'left' ? x : align === 'right' ? x - lw : x - lw / 2;
     painter.image(logoImage(logo, color), lx, y + (boxH - lh) / 2, lw, lh);
+    lastLogo = { x: lx / logoFrame.w, y: (y + (boxH - lh) / 2) / logoFrame.h, w: lw / logoFrame.w, h: lh / logoFrame.h };
   }
 
   function drawCaptionBlock(painter, w, topY, layout, caption, ink) {
@@ -1092,7 +1116,7 @@ const MapRender = (() => {
     const font = resolveCaptionFont(rtl, caption.font);
     const placeScale = caption.placeScale || 1, regionScale = caption.regionScale || 1, countryScale = caption.countryScale || 1;
     let y = topY + layout.gap;
-    if (caption.logo && layout.logoH) {
+    if (caption.logo && !caption.logo.pos && layout.logoH) {
       drawLogo(painter, caption.logo, w / 2, y, Math.min(w * 0.8, w * 0.42 * (caption.logo.scale || 1)), layout.logoH, ink.ink, 'center');
       y += layout.logoH + layout.logoGap;
     }
@@ -1174,7 +1198,7 @@ const MapRender = (() => {
     const textX = rtl ? x0 + plateW * 0.91 : x0 + plateW * 0.09;
     const align = rtl ? 'right' : 'left';
     let y = y0 + layout.gap * 0.5;
-    if (caption.logo && layout.logoH) {
+    if (caption.logo && !caption.logo.pos && layout.logoH) {
       const lh = layout.logoH * 0.8;
       drawLogo(painter, caption.logo, textX, y + layout.gap * 0.2, plateW * 0.82, lh, ink, align);
       y += lh + layout.logoGap * 0.6;
@@ -1236,7 +1260,7 @@ const MapRender = (() => {
     const textX = rtl ? w * 0.915 : w * 0.085;
     const align = rtl ? 'right' : 'left';
     let y = y0 + bandH * 0.2;
-    if (caption.logo && layout.logoH) {
+    if (caption.logo && !caption.logo.pos && layout.logoH) {
       const lh = layout.logoH * 0.7;
       drawLogo(painter, caption.logo, textX, y - bandH * 0.06, w * 0.5, lh, ink, align);
       y += lh * 0.95;
@@ -1298,5 +1322,5 @@ const MapRender = (() => {
   }
 
   const inkFor = bg => pickContrastInkSet(bg).ink;
-  return { render, captionLayout, skyLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS, inkFor };
+  return { render, captionLayout, skyLayout, drawPinIcon, cleanPinText, multiRects, MULTI_ARRANGEMENTS, inkFor, lastLogoRect: () => lastLogo };
 })();

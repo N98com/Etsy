@@ -296,6 +296,7 @@
     '<div class="size-row biz-size" id="bizLogoSizeRow"><label for="bizLogoSize" class="hint">Logo size</label><input type="range" id="bizLogoSize" min="0.5" max="2" step="0.05" value="1"></div>' +
     '<div class="biz-row"><label class="checkbox-row"><input type="checkbox" id="bizLogoTint" checked> In the colour of the words</label></div>' +
     '<div class="biz-row"><label class="checkbox-row"><input type="checkbox" id="bizLogoAll" checked> Apply to all posters</label></div>' +
+    '<p class="biz-note" id="bizLogoDrag">Drag the logo on the poster to put it anywhere. <button type="button" class="biz-link" id="bizLogoBack" hidden>Back above the city</button></p>' +
     '<p class="biz-note" id="bizLogoNote">Shown on every layout, above the city.</p>';
   function allLogo() { return !S.offices.some(function (o) { return o.logo !== undefined; }); }
   function drawLogoBox(busy) {
@@ -308,6 +309,8 @@
     $('bizLogoTint').checked = !has || L.tint !== false;
     $('bizLogoTint').closest('.biz-row').hidden = !has;
     $('bizLogoSizeRow').hidden = !has;
+    $('bizLogoDrag').hidden = !has;
+    $('bizLogoBack').hidden = !(has && L.pos);
     if (document.activeElement !== $('bizLogoSize')) $('bizLogoSize').value = has ? (L.scale || 1) : 1;
     $('bizLogoAll').checked = all;
     $('bizLogoAll').closest('.biz-row').hidden = S.offices.length < 2 || (!has && all);
@@ -326,12 +329,15 @@
   }
   function logoPatch(k, v) {
     var L = logoFor(cur()); if (!L) return;
-    var n = clone(L); n[k] = v;
+    var n = clone(L); if (v == null) delete n[k]; else n[k] = v;
     setLogo(n, k === 'scale');
   }
   logoBox.querySelector('#bizLogoBtn').addEventListener('click', function () { $('bizLogoFile').click(); });
   logoBox.querySelector('#bizLogoDel').addEventListener('click', function () { setLogo(null); });
   logoBox.querySelector('#bizLogoTint').addEventListener('change', function (e) { logoPatch('tint', e.target.checked); });
+  logoBox.querySelector('#bizLogoBack').addEventListener('click', function () { logoPatch('pos', null); });
+  // dragged on the poster (location.js): with Apply to all the logo gets that spot on every poster
+  document.addEventListener('mapgen:logo-moved', function (e) { logoPatch('pos', e.detail && e.detail.pos); });
   logoBox.querySelector('#bizLogoSize').addEventListener('input', function (e) { logoPatch('scale', +e.target.value); });
   logoBox.querySelector('#bizLogoAll').addEventListener('change', function (e) {
     S.logoAll = e.target.checked;
@@ -350,7 +356,7 @@
     drawLogoBox(true);
     cleanLogo(f).then(upload).then(function (url) {
       var L = logoFor(cur());
-      setLogo({ url: url, tint: L ? L.tint !== false : true, scale: L && L.scale || 1 });
+      setLogo({ url: url, tint: L ? L.tint !== false : true, scale: L && L.scale || 1, pos: L && L.pos || undefined });
       toast(S.logoAll !== false ? 'Your logo is on every poster of the set.' : 'Your logo is on this poster.');
     }).catch(function () {
       drawLogoBox();

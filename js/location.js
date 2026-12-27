@@ -401,12 +401,15 @@ window.LocationApp = (() => {
   // ---- company logo (business sets): a PNG above the place name, on every layout, sized with
   // `scale` (0.5 to 2). With `tint` it takes the colour of the words of that layout (MapRender
   // does the tinting). Loaded with CORS, so the print file can still be made from the canvas.
-  let logo = null; // { url, tint, scale, img, ok }
+  // `pos` {x, y}: the customer dragged the logo to its own spot (centre, fractions of the poster);
+  // without it the logo stands in the caption.
+  let logo = null; // { url, tint, scale, pos, img, ok }
+  const logoPos = p => (p && isFinite(+p.x) && isFinite(+p.y) ? { x: Math.max(0, Math.min(1, +p.x)), y: Math.max(0, Math.min(1, +p.y)) } : null);
   function setLogo(d) {
     if (!d || !d.url) { logo = null; requestRender(); return; }
-    const scale = Math.max(0.4, Math.min(2.5, +d.scale || 1));
-    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.scale = scale; requestRender(); return; }
-    const L = logo = { url: String(d.url), tint: d.tint !== false, scale, img: new Image(), ok: false };
+    const scale = Math.max(0.4, Math.min(2.5, +d.scale || 1)), pos = logoPos(d.pos);
+    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.scale = scale; logo.pos = pos; requestRender(); return; }
+    const L = logo = { url: String(d.url), tint: d.tint !== false, scale, pos, img: new Image(), ok: false };
     L.img.crossOrigin = 'anonymous';
     L.img.onload = () => {
       if (logo !== L) return;
@@ -420,7 +423,7 @@ window.LocationApp = (() => {
   function logoForCaption() {
     if (!logo || !logo.ok) return null;
     const img = logo.img;
-    return { img, ar: img.naturalWidth / Math.max(1, img.naturalHeight), tint: logo.tint, scale: logo.scale };
+    return { img, ar: img.naturalWidth / Math.max(1, img.naturalHeight), tint: logo.tint, scale: logo.scale, pos: logo.pos };
   }
   function captionOpts() {
     return {
@@ -1205,6 +1208,32 @@ window.LocationApp = (() => {
       if (state.selectedPin !== drag.pinIdx) { state.selectedPin = drag.pinIdx; refreshPinControls(); }
       requestRender();
     }
+    // ---- the company logo can be dragged anywhere on the poster ----
+    let logoDrag = null;
+    function logoHit(pt) {
+      if (multi || !logo || !logo.ok || state.addingPin) return false;
+      const r = MapRender.lastLogoRect && MapRender.lastLogoRect();
+      if (!r) return false;
+      const W = VW(), H = VH(), m = Math.max(8, Math.min(W, H) * 0.012);
+      return pt.x >= r.x * W - m && pt.x <= (r.x + r.w) * W + m && pt.y >= r.y * H - m && pt.y <= (r.y + r.h) * H + m;
+    }
+    function startLogoDrag(pt) {
+      const r = MapRender.lastLogoRect();
+      logoDrag = { x: pt.x, y: pt.y, moved: false, cx: r.x + r.w / 2, cy: r.y + r.h / 2, rw: r.w, rh: r.h };
+    }
+    function moveLogo(pt, slop) {
+      const d = logoDrag;
+      if (!d.moved && Math.hypot(pt.x - d.x, pt.y - d.y) < slop) return;
+      d.moved = true;
+      const nx = d.cx + (pt.x - d.x) / VW(), ny = d.cy + (pt.y - d.y) / VH();
+      const mx = 0.03, my = 0.025; // a little room to the edge, a frame covers a few millimetres
+      logo.pos = { x: Math.max(d.rw / 2 + mx, Math.min(1 - d.rw / 2 - mx, nx)), y: Math.max(d.rh / 2 + my, Math.min(1 - d.rh / 2 - my, ny)) };
+      requestRender();
+    }
+    function endLogoDrag() {
+      const d = logoDrag; logoDrag = null;
+      if (d && d.moved && logo) document.dispatchEvent(new CustomEvent('mapgen:logo-moved', { detail: { pos: { ...logo.pos } } }));
+    }
     function endDrag(pt) {
       const d = drag; drag = null;
       if (!d) return;
@@ -1231,16 +1260,19 @@ window.LocationApp = (() => {
     });
     canvas.addEventListener('mousedown', e => {
       if (isEmulatedMouse()) return;
+      if (logoHit(canvasPoint(e))) { e.preventDefault(); startLogoDrag(canvasPoint(e)); return; }
       if (multiPick(e)) return;
       const pt = canvasPoint(e);
       if (pt.y > mapAreaHeight(VH()) || (multi && !inView(pt))) return;
       startDrag(pt);
     });
     canvas.addEventListener('mousemove', e => {
-      if (drag || state.addingPin) return;
-      canvas.style.cursor = pinAt(canvasPoint(e)) >= 0 ? 'move' : '';
+      if (drag || logoDrag || state.addingPin) return;
+      const pt = canvasPoint(e);
+      canvas.style.cursor = pinAt(pt) >= 0 || logoHit(pt) ? 'move' : '';
     });
     window.addEventListener('mousemove', e => {
+      if (logoDrag) { moveLogo(canvasPoint(e), 3); return; }
       if (!drag) return;
       const pt = canvasPoint(e);
       const dx = pt.x - drag.x, dy = pt.y - drag.y;
@@ -1255,6 +1287,7 @@ window.LocationApp = (() => {
       }
     });
     window.addEventListener('mouseup', e => {
+      if (logoDrag) { endLogoDrag(); return; }
       if (!drag) return;
       endDrag(canvasPoint(e));
     });
@@ -1274,7 +1307,9 @@ window.LocationApp = (() => {
     let pinchDist = null, pinPinch = null;
     canvas.addEventListener('touchstart', e => {
       lastTouchAt = Date.now();
+      logoDrag = null;
       if (e.touches.length === 1) {
+        if (logoHit(canvasPoint(e))) { startLogoDrag(canvasPoint(e)); return; }
         if (multiPick(e)) return;
         const pt = canvasPoint(e);
         if (pt.y > mapAreaHeight(VH()) || (multi && !inView(pt))) return;
@@ -1290,6 +1325,7 @@ window.LocationApp = (() => {
       }
     }, { passive: true });
     canvas.addEventListener('touchmove', e => {
+      if (logoDrag) { if (e.touches.length === 1) moveLogo(canvasPoint(e), 5); e.preventDefault(); return; }
       if (e.touches.length === 1 && drag) {
         const pt = canvasPoint(e);
         const dx = pt.x - drag.x, dy = pt.y - drag.y;
@@ -1320,6 +1356,7 @@ window.LocationApp = (() => {
     }, { passive: false });
     canvas.addEventListener('touchend', e => {
       lastTouchAt = Date.now();
+      if (logoDrag) { const moved = logoDrag.moved; endLogoDrag(); if (moved) e.preventDefault(); return; }
       if (drag && e.changedTouches.length === 1) {
         if (!drag.moved) e.preventDefault(); // geen nagebootste muisklik na deze tik (zie lastTouchAt)
         const t = e.changedTouches[0];
@@ -1979,7 +2016,7 @@ window.LocationApp = (() => {
       style: state.gtaStyle ? 'gta' : state.mw2Style ? 'mw2' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null,
       ...(multi ? { multi: exportMultiState() } : {}),
       ...(state.layoutId === 'sky' ? { sky: { date: state.sky.date, time: state.sky.time, lines: state.sky.lines !== false } } : {}),
-      ...(logo ? { logo: { url: logo.url, tint: logo.tint, scale: logo.scale } } : {}),
+      ...(logo ? { logo: { url: logo.url, tint: logo.tint, scale: logo.scale, ...(logo.pos ? { pos: { ...logo.pos } } : {}) } } : {}),
       ...(state.coordsAt ? { coordsAt: { ...state.coordsAt } } : {}),
     };
   }
@@ -2553,7 +2590,7 @@ window.LocationApp = (() => {
     renderPrintFile: scale => renderPrintBlob(scale),
     // business sets: the company logo ({ url, tint } or null) and the zoom for a span in degrees
     setLogo: d => setLogo(d),
-    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, scale: logo.scale, ok: logo.ok } : null),
+    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, scale: logo.scale, pos: logo.pos ? { ...logo.pos } : null, ok: logo.ok } : null),
     scaleForSpan: deg => clampScale(mapAreaHeight(VH()) / Math.max(0.002, +deg || 0.03)),
     applyDesign: d => applyDesignState(d),
     setOrientation: on => setOrientation(on),
