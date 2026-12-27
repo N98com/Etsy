@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N°98 business reel</title>
+<!-- Social video for business sets. A lobby wall with a row of world clocks; one by one each clock
+     opens up into the framed map of that office, its hub becoming the pin. The camera moves in on the
+     headquarters (pin, logo), pulls back to the whole wall, end card. Every frame is drawn from its time
+     alone. film.mjs films it (config "page": "biz.html"); same REEL interface as reel.html. -->
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="v"></canvas>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const CFG = await (await fetch(q.get('cfg') || 'biz-1.json')).json();
+  const W = CFG.w || 1080, H = CFG.h || 1920, FPS = CFG.fps || 30;
+  const v = document.getElementById('v');
+  v.width = W; v.height = H;
+  const ctx = v.getContext('2d');
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
+  const OFF = CFG.offices;
+  const posters = await Promise.all(OFF.map(o => img(o.poster)));
+  await Promise.all([
+    '400 100px "IBM Plex Mono"', 'italic 400 100px "Cormorant Garamond"',
+    '500 100px "Cormorant Garamond"',
+  ].map(f => document.fonts.load(f)));
+
+  let seed = 98;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const ease = u => (u = clamp(u, 0, 1), u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+  const easeOut = u => (u = clamp(u, 0, 1), 1 - Math.pow(1 - u, 3));
+  const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+
+  // ---------- the row (world = the screen at camera scale 1) ----------
+  const N = OFF.length;
+  const ROW_Y = CFG.rowY || 900;
+  const PW = CFG.posterW || 168, PH = PW * 1.4;          // poster inside the frame, 5:7
+  const FR = CFG.frameW || 6.5;                          // frame moulding
+  const MARGIN = CFG.margin == null ? 30 : CFG.margin;
+  const GAP = (W - 2 * MARGIN - N * (PW + 2 * FR)) / (N - 1);
+  const X = i => MARGIN + (PW + 2 * FR) / 2 + i * (PW + 2 * FR + GAP);
+  const CR = CFG.clockR || 72;                           // clock radius
+  const RIM = CR * 0.075;
+  const PIN = CFG.pin || [0.5, 0.313];                   // pin head on the print (fractions)
+  const LOGO = CFG.logo || [0.3125, 0.738, 0.6867, 0.787];
+  const pinAt = i => ({ x: X(i) + (PIN[0] - 0.5) * PW, y: ROW_Y + (PIN[1] - 0.5) * PH });
+  const FLOOR = CFG.floorY || 1736;
+  const COPPER = '#C98A4E', INKC = '#1b1a18';
+
+  // ---------- the wall, drawn once (WT texture pixels per world pixel) ----------
+  const WT = CFG.wallScale || 3;
+  const wall = document.createElement('canvas'); wall.width = W * WT; wall.height = H * WT;
+  {
+    const wc = wall.getContext('2d');
+    wc.scale(WT, WT);
+    const g0 = wc.createLinearGradient(0, 0, 0, FLOOR);
+    g0.addColorStop(0, '#E3DDD3'); g0.addColorStop(0.45, '#E9E3DA'); g0.addColorStop(1, '#DED6CA');
+    wc.fillStyle = g0; wc.fillRect(0, 0, W, FLOOR);
+    // soft mottling of the plaster: small noise, blurred, laid over the wall
+    const blotch = (cw, ch, amp, blur, alpha) => {
+      const n = document.createElement('canvas'); n.width = cw; n.height = ch;
+      const nx = n.getContext('2d'), d = nx.createImageData(cw, ch);
+      for (let i = 0; i < d.data.length; i += 4) { const g = 128 + (rnd() - 0.5) * 2 * amp; d.data[i] = d.data[i + 1] = d.data[i + 2] = g; d.data[i + 3] = 255; }
+      nx.putImageData(d, 0, 0);
+      const m = document.createElement('canvas'); m.width = Math.round(W / 4); m.height = Math.round(H / 4);
+      const mx = m.getContext('2d'); mx.imageSmoothingEnabled = true; mx.imageSmoothingQuality = 'high';
+      mx.filter = `blur(${blur}px)`; mx.drawImage(n, -blur * 2, -blur * 2, m.width + blur * 4, m.height + blur * 4);
+      wc.save(); wc.globalCompositeOperation = 'overlay'; wc.globalAlpha = alpha; wc.imageSmoothingEnabled = true; wc.imageSmoothingQuality = 'high';
+      wc.drawImage(m, 0, 0, W, FLOOR); wc.restore();
+    };
+    blotch(14, 24, 60, 14, 0.42);
+    blotch(54, 96, 50, 4, 0.3);
+    // picture lights: a warm, tall pool of light on the wall around every place in the row
+    for (let i = 0; i < N; i++) {
+      wc.save(); wc.translate(X(i), ROW_Y - 70); wc.scale(1, 2.15);
+      const g = wc.createRadialGradient(0, 0, 0, 0, 0, 190);
+      g.addColorStop(0, 'rgba(255,247,232,0.5)'); g.addColorStop(0.55, 'rgba(255,247,232,0.17)'); g.addColorStop(1, 'rgba(255,247,232,0)');
+      wc.fillStyle = g; wc.fillRect(-200, -200, 400, 400); wc.restore();
+    }
+    // darker towards the edges of the wall
+    const vg = wc.createRadialGradient(W / 2, ROW_Y, 200, W / 2, ROW_Y, H * 0.78);
+    vg.addColorStop(0, 'rgba(60,48,36,0)'); vg.addColorStop(1, 'rgba(60,48,36,0.22)');
+    wc.fillStyle = vg; wc.fillRect(0, 0, W, FLOOR);
+    // skirting and a warm stone floor
+    wc.fillStyle = '#DDD6CA'; wc.fillRect(0, FLOOR - 16, W, 16);
+    wc.fillStyle = 'rgba(255,255,255,0.45)'; wc.fillRect(0, FLOOR - 16, W, 1.2);
+    wc.fillStyle = 'rgba(70,56,40,0.18)'; wc.fillRect(0, FLOOR - 1.5, W, 1.5);
+    const gf = wc.createLinearGradient(0, FLOOR, 0, H);
+    gf.addColorStop(0, '#CDC2B2'); gf.addColorStop(1, '#BCAF9C');
+    wc.fillStyle = gf; wc.fillRect(0, FLOOR, W, H - FLOOR);
+    const gs = wc.createLinearGradient(0, FLOOR, 0, FLOOR + 40);
+    gs.addColorStop(0, 'rgba(60,46,30,0.22)'); gs.addColorStop(1, 'rgba(60,46,30,0)');
+    wc.fillStyle = gs; wc.fillRect(0, FLOOR, W, 40);
+    // fine grain, one texture pixel at a time
+    const tile = document.createElement('canvas'); tile.width = tile.height = 256;
+    const tx = tile.getContext('2d'), td = tx.createImageData(256, 256);
+    for (let i = 0; i < td.data.length; i += 4) { const g = 128 + (rnd() - 0.5) * 34; td.data[i] = td.data[i + 1] = td.data[i + 2] = g; td.data[i + 3] = 255; }
+    tx.putImageData(td, 0, 0);
+    wc.setTransform(1, 0, 0, 1, 0, 0);
+    wc.globalCompositeOperation = 'overlay'; wc.globalAlpha = 0.2;
+    wc.fillStyle = wc.createPattern(tile, 'repeat'); wc.fillRect(0, 0, wall.width, wall.height);
+    wc.globalCompositeOperation = 'source-over'; wc.globalAlpha = 1;
+  }
+
+  // ---------- timeline ----------
+  const TL = CFG.timeline;
+  const END = TL.end, FRAMES = Math.round(END * FPS);
+  const morphStart = i => TL.morph + i * TL.stagger;
+  // per place: hands to twelve and gone, face turns into the map, the shape opens into the frame
+  function morphAt(i, t) {
+    const tau = t - morphStart(i);
+    return {
+      hands: 1 - ease(tau / 0.3),
+      map: clamp((tau - 0.05) / 0.42, 0, 1),
+      open: ease((tau - 0.24) / 0.7),
+    };
+  }
+
+  // ---------- camera ----------
+  const HQ = CFG.hq == null ? 2 : CFG.hq;
+  const S1 = (CFG.focusWidth || 756) / (PW + 2 * FR);
+  const FTOP = ROW_Y - PH / 2 - FR;
+  const C1 = { x: X(HQ), y: FTOP + (H / 2 - (CFG.focusTop || 470)) / S1, s: S1 };
+  const wideAt = u => ({ x: W / 2, y: H / 2, s: 1 + 0.022 * u });
+  function zoomBetween(c0, c1, u) {
+    const s = Math.exp(lerp(Math.log(c0.s), Math.log(c1.s), u));
+    const k = Math.abs(1 / c1.s - 1 / c0.s) < 1e-9 ? u : (1 / s - 1 / c0.s) / (1 / c1.s - 1 / c0.s); // moves with the visible width, nothing drifts
+    return { x: lerp(c0.x, c1.x, k), y: lerp(c0.y, c1.y, k), s };
+  }
+  const holdAt = t => ({ x: C1.x, y: C1.y, s: S1 * (1 + 0.035 * smooth(TL.push[1], TL.pull[0], t)) });
+  function camAt(t) {
+    const w0 = wideAt(clamp(t / TL.push[0], 0, 1));
+    if (t < TL.push[0]) return w0;
+    if (t < TL.push[1]) return zoomBetween(wideAt(1), C1, ease((t - TL.push[0]) / (TL.push[1] - TL.push[0])));
+    if (t < TL.pull[0]) return holdAt(t);
+    const end = { x: W / 2, y: H / 2, s: 1 };
+    if (t < TL.pull[1]) return zoomBetween(holdAt(TL.pull[0]), end, ease((t - TL.pull[0]) / (TL.pull[1] - TL.pull[0])));
+    return { x: W / 2, y: H / 2, s: 1 + 0.016 * smooth(TL.pull[1], END, t) };
+  }
+  const setCam = c => ctx.setTransform(c.s, 0, 0, c.s, W / 2 - c.x * c.s, H / 2 - c.y * c.s);
+
+  // ---------- a world clock ----------
+  const [h0, m0, s0] = (CFG.utcStart || '08:41:00').split(':').map(Number);
+  function clockAngles(o, t) {
+    const tick = Math.floor(t) + easeOut(clamp((t % 1) / 0.14, 0, 1)); // a quartz second: a quick step each second
+    const sec = s0 + tick;
+    const min = m0 + sec / 60;
+    const hr = ((h0 + o.utc) % 24 + 24) % 24 + min / 60;
+    return { s: sec / 60 * Math.PI * 2, m: min / 60 * Math.PI * 2, h: hr / 12 * Math.PI * 2 };
+  }
+  function hand(cx, cy, ang, len, tail, wdt, col) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+    ctx.strokeStyle = col; ctx.lineWidth = wdt; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, tail); ctx.lineTo(0, -len); ctx.stroke(); ctx.restore();
+  }
+  function clockFace(i, t, mm) {
+    const cx = X(i), cy = ROW_Y, R = CR - RIM;
+    const f = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.1, cx, cy, R);
+    f.addColorStop(0, '#FCFBF8'); f.addColorStop(1, '#EEE9E0');
+    ctx.fillStyle = f; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    for (let k = 0; k < 60; k++) {
+      const big = k % 5 === 0, a = k / 60 * Math.PI * 2;
+      const r1 = R * 0.92, r0 = r1 - (big ? R * 0.15 : R * 0.05);
+      ctx.strokeStyle = big ? INKC : '#9C9488'; ctx.lineWidth = big ? R * 0.045 : R * 0.014;
+      ctx.beginPath(); ctx.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0); ctx.lineTo(cx + Math.sin(a) * r1, cy - Math.cos(a) * r1); ctx.stroke();
+    }
+    const A = clockAngles(OFF[i], t), k = mm.hands;
+    if (k > 0) {
+      // the hands swing to twelve and draw in towards the hub
+      const toTop = a => { const r = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); return r > Math.PI ? lerp(Math.PI * 2, r, k) : lerp(0, r, k); };
+      hand(cx, cy, toTop(A.h), R * 0.5 * k, R * 0.1 * k, R * 0.075, INKC);
+      hand(cx, cy, toTop(A.m), R * 0.78 * k, R * 0.12 * k, R * 0.05, INKC);
+      ctx.globalAlpha = k; hand(cx, cy, A.s, R * 0.84, R * 0.2, R * 0.018, COPPER); ctx.globalAlpha = 1;
+    }
+    // the hub, copper: it becomes the pin of the map
+    ctx.fillStyle = COPPER; ctx.beginPath(); ctx.arc(cx, cy, R * 0.07, 0, Math.PI * 2); ctx.fill();
+    // glass over the face
+    const gg = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.4, cy + R * 0.6);
+    gg.addColorStop(0, 'rgba(255,255,255,0.32)'); gg.addColorStop(0.42, 'rgba(255,255,255,0.06)'); gg.addColorStop(0.43, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(0,0,0,0.05)');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---------- one place in the row: clock, poster, or something in between ----------
+  function shapePath(cx, cy, hw, hh, r) {
+    ctx.beginPath(); ctx.roundRect(cx - hw, cy - hh, hw * 2, hh * 2, Math.min(r, hw, hh));
+  }
+  function plate(i, y, c) {
+    const label = OFF[i].city.toUpperCase();
+    ctx.save();
+    ctx.font = '500 15.5px "Cormorant Garamond"';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+    const tw = ctx.measureText(label).width, pw = tw + 26, ph = 24, x = X(i);
+    ctx.shadowColor = 'rgba(30,24,18,0.35)'; ctx.shadowBlur = 3 * c.s; ctx.shadowOffsetY = 1.2 * c.s;
+    ctx.fillStyle = '#141414'; ctx.fillRect(x - pw / 2, y, pw, ph);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#8C8679';
+    [x - pw / 2 + 6, x + pw / 2 - 6].forEach(sx => { ctx.beginPath(); ctx.arc(sx, y + ph / 2, 1.4, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#F4F1EB'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, x + 1, y + ph / 2 + 1);
+    ctx.restore();
+  }
+  function place(i, t, c) {
+    const mm = morphAt(i, t), u = mm.open;
+    const cx = X(i), cy = ROW_Y;
+    const hw = lerp(CR, PW / 2 + FR, u), hh = lerp(CR, PH / 2 + FR, u), rr = lerp(CR, 1.2, u);
+    const th = lerp(RIM, FR, u);
+    // shadow on the wall, then the rim or frame
+    ctx.save();
+    ctx.shadowColor = 'rgba(46,34,22,0.34)'; ctx.shadowBlur = lerp(14, 20, u) * c.s; ctx.shadowOffsetY = lerp(6, 9, u) * c.s; ctx.shadowOffsetX = 2 * c.s;
+    ctx.fillStyle = INKC; shapePath(cx, cy, hw, hh, rr); ctx.fill();
+    ctx.restore();
+    // a little light on the moulding
+    const gm = ctx.createLinearGradient(cx - hw, cy - hh, cx + hw, cy + hh);
+    gm.addColorStop(0, 'rgba(255,255,255,0.13)'); gm.addColorStop(0.5, 'rgba(255,255,255,0.03)'); gm.addColorStop(1, 'rgba(0,0,0,0.12)');
+    ctx.fillStyle = gm; shapePath(cx, cy, hw, hh, rr); ctx.fill();
+    // inside: the clock face, the map coming through, the poster
+    ctx.save();
+    shapePath(cx, cy, hw - th, hh - th, Math.max(0, rr - th)); ctx.clip();
+    if (mm.map < 1) clockFace(i, t, mm);
+    if (mm.map > 0) {
+      // the map spreads out from the hub; the poster slides so its pin sits on the hub, and settles as the shape opens
+      const p = pinAt(i), dx = (cx - p.x) * (1 - u), dy = (cy - p.y) * (1 - u);
+      const rMap = mm.map >= 1 ? 0 : lerp(0, CR - RIM + 2, easeOut(mm.map));
+      ctx.save();
+      if (rMap) { ctx.beginPath(); ctx.arc(cx, cy, rMap, 0, Math.PI * 2); ctx.clip(); }
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(posters[i], cx - PW / 2 + dx, cy - PH / 2 + dy, PW, PH);
+      ctx.restore();
+      if (rMap) { // a thin copper edge on the spreading map
+        ctx.save(); ctx.globalAlpha = 0.9 * (1 - mm.map); ctx.strokeStyle = COPPER; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(cx, cy, rMap, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+    }
+    // glass: a faint diagonal sheen once it is a framed print
+    if (u > 0.6) {
+      const gl = ctx.createLinearGradient(cx - hw, cy - hh, cx + hw * 0.6, cy + hh);
+      gl.addColorStop(0.18, 'rgba(255,255,255,0)'); gl.addColorStop(0.4, 'rgba(255,255,255,0.075)'); gl.addColorStop(0.58, 'rgba(255,255,255,0)');
+      ctx.globalAlpha = smooth(0.6, 1, u); ctx.fillStyle = gl; ctx.fillRect(cx - hw, cy - hh, hw * 2, hh * 2); ctx.globalAlpha = 1;
+    }
+    // inner edge shadow of the frame
+    if (u > 0.5) { ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1.6; shapePath(cx, cy, hw - th, hh - th, Math.max(0, rr - th)); ctx.stroke(); }
+    ctx.restore();
+    plate(i, lerp(cy + CR + 22, cy + PH / 2 + FR + 20, u), c);
+  }
+
+  // ---------- pointers on the headquarters: rings on the pin, brackets round the logo ----------
+  function pointers(t) {
+    const p = pinAt(HQ);
+    (CFG.pulse || []).forEach(t0 => {
+      const u = (t - t0) / 1.15;
+      if (u <= 0 || u >= 1) return;
+      ctx.save(); ctx.globalAlpha = Math.pow(1 - u, 1.4) * 0.95; ctx.strokeStyle = '#E8B57E'; ctx.lineWidth = 1.05;
+      ctx.beginPath(); ctx.arc(p.x, p.y + 1.2, lerp(4, 19, easeOut(u)), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    });
+    const B = CFG.brackets;
+    if (B && t > B[0] && t < B[1]) {
+      const a = smooth(B[0], B[0] + 0.35, t) * (1 - smooth(B[1] - 0.25, B[1], t));
+      const off = (1 - easeOut((t - B[0]) / 0.45)) * 7, pad = 3.5;
+      const x0 = X(HQ) - PW / 2 + LOGO[0] * PW - pad - off, x1 = X(HQ) - PW / 2 + LOGO[2] * PW + pad + off;
+      const y0 = ROW_Y - PH / 2 + LOGO[1] * PH - pad - off, y1 = ROW_Y - PH / 2 + LOGO[3] * PH + pad + off;
+      const L = 6.5;
+      ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#B36F35'; ctx.lineWidth = 0.95; ctx.lineCap = 'square';
+      [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, sx, sy]) => {
+        ctx.beginPath(); ctx.moveTo(x + sx * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y + sy * L); ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  // ---------- words on screen (as in reel.html, with a width limit) ----------
+  function words(c2, t, list) {
+    (list || []).forEach(T => {
+      const fin = T.fade == null ? 0.28 : T.fade, fout = T.fadeOut == null ? 0.22 : T.fadeOut;
+      let a = T.from <= 0 && t < T.to ? 1 : smooth(T.from, T.from + fin, t);
+      if (T.to != null) a *= 1 - smooth(T.to - fout, T.to, t);
+      if (a <= 0) return;
+      const rise = (1 - easeOut((t - T.from) / (fin * 1.4))) * (T.from <= 0 || T.rise === false ? 0 : 26);
+      (T.lines || []).forEach(L => {
+        c2.save();
+        c2.globalAlpha = a;
+        c2.font = L.font; c2.textAlign = 'center'; c2.textBaseline = 'alphabetic';
+        if ('letterSpacing' in c2) c2.letterSpacing = (L.ls || 0) + 'px';
+        const x = L.x == null ? W / 2 : L.x, y = L.y + rise;
+        const maxW = L.maxW || W - 110, tw = c2.measureText(L.text).width, k = tw > maxW ? maxW / tw : 1;
+        c2.translate(x, y); c2.scale(k, k);
+        if (T.glow !== false) {
+          c2.shadowColor = T.glowColor || 'rgba(247,244,238,0.92)'; c2.shadowBlur = L.glow || 26;
+          c2.fillStyle = T.glowColor || 'rgba(247,244,238,0.92)';
+          c2.fillText(L.text, 0, 0); c2.fillText(L.text, 0, 0);
+          c2.shadowBlur = 0; c2.shadowColor = 'transparent';
+        }
+        c2.fillStyle = L.color || '#1f1c19';
+        c2.fillText(L.text, 0, 0);
+        c2.restore();
+      });
+    });
+  }
+
+  // ---------- frames ----------
+  function draw(t, texts) {
+    const c = camAt(t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#E8E3DA'; ctx.fillRect(0, 0, W, H);
+    setCam(c);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(wall, 0, 0, W, H);
+    // only what is on screen
+    const vx0 = c.x - W / 2 / c.s, vx1 = c.x + W / 2 / c.s;
+    for (let i = 0; i < N; i++) if (X(i) + PW / 2 + 40 > vx0 && X(i) - PW / 2 - 40 < vx1) place(i, t, c);
+    pointers(t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    words(ctx, t, texts);
+  }
+  window.REEL = {
+    frames: FRAMES, fps: FPS, end: END,
+    starts: [0, TL.morph, TL.push[0]], PB: TL.pull[0], WALL: TL.pull[1],
+    step: i => draw(i / FPS, CFG.texts),
+    jpeg: (qual) => v.toDataURL('image/jpeg', qual || 0.92).split(',')[1],
+    cover: (texts) => { draw(END, texts); return v.toDataURL('image/jpeg', 0.92).split(',')[1]; },
+  };
+  window.REEL_READY = true;
+})().catch(e => { window.REEL_ERROR = String(e && e.stack || e); });
+</script>
+</body>
+</html>

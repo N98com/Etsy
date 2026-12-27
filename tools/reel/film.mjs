@@ -15,6 +15,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const [cfgName, outDirArg, mode = 'film', list = ''] = process.argv.slice(2);
 const OUT = path.resolve(outDirArg || 'reel-out');
+const CFG = JSON.parse(fs.readFileSync(path.join(HERE, cfgName), 'utf8'));
+const PAGE = CFG.page || 'reel.html'; // biz.html: the business reel (clocks into office maps)
 fs.mkdirSync(OUT, { recursive: true });
 
 // tiny static server on the repo root (fonts, room photos, assets)
@@ -31,7 +33,7 @@ const port = server.address().port;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('pageerror', e => console.log('page error:', e.message));
-await page.goto(`http://127.0.0.1:${port}/tools/reel/reel.html?cfg=${encodeURIComponent(cfgName)}`);
+await page.goto(`http://127.0.0.1:${port}/tools/reel/${PAGE}?cfg=${encodeURIComponent(cfgName)}`);
 await page.waitForFunction(() => window.REEL_READY || window.REEL_ERROR, null, { timeout: 120000 });
 const err = await page.evaluate(() => window.REEL_ERROR);
 if (err) { console.error(err); process.exit(1); }
@@ -74,8 +76,7 @@ if (mode === 'stills') {
   await new Promise((res, rej) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', '-movflags', '+faststart', 'reel.part.mp4'], { cwd: OUT, stdio: 'inherit' })
     .on('close', c => c === 0 ? res() : rej(new Error('concat failed'))));
   fs.renameSync(path.join(OUT, 'reel.part.mp4'), path.join(OUT, 'reel.mp4'));
-  const cfg = JSON.parse(fs.readFileSync(path.join(HERE, cfgName), 'utf8'));
-  if (cfg.cover) fs.writeFileSync(path.join(OUT, 'cover.jpg'), Buffer.from(await page.evaluate(t => REEL.cover(t), cfg.cover), 'base64'));
+  if (CFG.cover) fs.writeFileSync(path.join(OUT, 'cover.jpg'), Buffer.from(await page.evaluate(t => REEL.cover(t), CFG.cover), 'base64'));
   console.log('done', path.join(OUT, 'reel.mp4'));
 }
 await browser.close();

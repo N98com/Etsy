@@ -65,6 +65,10 @@
   `MapRender.skyLayout`; data in `js/skyData.js` (built by `tools/sky/build.py`, loads only when the layout is used).
   Its button is always there in the Studio and the workbench; the test link also opens on it. A saved design with
   this layout always opens, also without the flag (Studio orders).
+- Reels: `tools/reel`. `reel.html` draws a print street by street from traces (`assets.mjs` on GitHub Actions makes them);
+  `biz.html` (config `biz-1.json`) is the business reel: world clocks that open into the office maps, from the
+  home-renders `b-*.jpg` copied into `tools/reel/assets/` (gitignored). Film: `node tools/reel/film.mjs <config> <out> film`
+  (or `stills 0,90,…` first); a config's `"page"` picks the page.
 - Winter snow (theme V9 and later): `shopify/assets/n98-snow.js`, loaded from layout/theme.liquid when the theme setting
   `n98_snow` is on. It shows itself only from 1 to 31 December (visitor's date), every year, so the setting can stay on;
   `?snow=1` shows it on other days for testing. Each button's snow is a canvas inserted right after the button.

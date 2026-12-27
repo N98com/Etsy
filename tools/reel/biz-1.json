@@ -1,0 +1,210 @@
+{
+ "page": "biz.html",
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "offices": [
+  {
+   "city": "Los Angeles",
+   "poster": "assets/b-los-angeles.jpg",
+   "utc": -8
+  },
+  {
+   "city": "London",
+   "poster": "assets/b-london.jpg",
+   "utc": 0
+  },
+  {
+   "city": "Oldenzaal",
+   "poster": "assets/b-oldenzaal.jpg",
+   "utc": 1
+  },
+  {
+   "city": "Stockholm",
+   "poster": "assets/b-stockholm.jpg",
+   "utc": 1
+  },
+  {
+   "city": "Sydney",
+   "poster": "assets/b-sydney.jpg",
+   "utc": 11
+  }
+ ],
+ "hq": 2,
+ "utcStart": "08:41:00",
+ "pin": [
+  0.4996,
+  0.313
+ ],
+ "logo": [
+  0.3125,
+  0.738,
+  0.6867,
+  0.787
+ ],
+ "timeline": {
+  "morph": 2.75,
+  "stagger": 0.26,
+  "push": [
+   5.3,
+   6.7
+  ],
+  "pull": [
+   10.05,
+   11.6
+  ],
+  "end": 14.0
+ },
+ "pulse": [
+  6.95,
+  7.45
+ ],
+ "brackets": [
+  8.45,
+  9.95
+ ],
+ "texts": [
+  {
+   "from": -1,
+   "to": 2.7,
+   "lines": [
+    {
+     "text": "N°98 MAPS FOR BUSINESS",
+     "font": "400 32px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 330,
+     "color": "#3a332c"
+    },
+    {
+     "text": "Still world clocks",
+     "font": "500 116px 'Cormorant Garamond'",
+     "y": 462
+    },
+    {
+     "text": "in your lobby?",
+     "font": "500 116px 'Cormorant Garamond'",
+     "y": 582
+    }
+   ]
+  },
+  {
+   "from": 3.2,
+   "to": 5.25,
+   "lines": [
+    {
+     "text": "Hang your offices",
+     "font": "italic 400 132px 'Cormorant Garamond'",
+     "y": 470
+    },
+    {
+     "text": "instead.",
+     "font": "italic 400 132px 'Cormorant Garamond'",
+     "y": 602
+    }
+   ]
+  },
+  {
+   "from": 6.85,
+   "to": 8.35,
+   "lines": [
+    {
+     "text": "A pin on every office.",
+     "font": "500 98px 'Cormorant Garamond'",
+     "y": 318
+    },
+    {
+     "text": "RIGHT ON THE ADDRESS",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 7,
+     "y": 398,
+     "color": "#3a332c"
+    }
+   ]
+  },
+  {
+   "from": 8.45,
+   "to": 9.95,
+   "lines": [
+    {
+     "text": "Your logo on every print.",
+     "font": "500 98px 'Cormorant Garamond'",
+     "y": 318
+    },
+    {
+     "text": "ONE STYLE FOR THE WHOLE SET",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 7,
+     "y": 398,
+     "color": "#3a332c"
+    }
+   ]
+  },
+  {
+   "from": 11.65,
+   "glow": false,
+   "lines": [
+    {
+     "text": "One map",
+     "font": "italic 400 128px 'Cormorant Garamond'",
+     "y": 460
+    },
+    {
+     "text": "per office.",
+     "font": "italic 400 128px 'Cormorant Garamond'",
+     "y": 588
+    }
+   ]
+  },
+  {
+   "from": 12.05,
+   "glow": false,
+   "lines": [
+    {
+     "text": "FOR BUSINESS AT",
+     "font": "400 30px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 1302,
+     "color": "#2c2924"
+    },
+    {
+     "text": "n98maps.com",
+     "font": "500 86px 'Cormorant Garamond'",
+     "y": 1388
+    },
+    {
+     "text": "10% OFF FROM 5 POSTERS",
+     "font": "400 32px 'IBM Plex Mono'",
+     "ls": 6,
+     "y": 1474,
+     "color": "#1f3a2c"
+    }
+   ]
+  }
+ ],
+ "cover": [
+  {
+   "from": -1,
+   "glow": false,
+   "lines": [
+    {
+     "text": "N°98 MAPS FOR BUSINESS",
+     "font": "400 32px 'IBM Plex Mono'",
+     "ls": 8,
+     "y": 330,
+     "color": "#3a332c"
+    },
+    {
+     "text": "Your offices,",
+     "font": "500 118px 'Cormorant Garamond'",
+     "y": 466
+    },
+    {
+     "text": "on the wall.",
+     "font": "italic 400 128px 'Cormorant Garamond'",
+     "y": 592
+    }
+   ]
+  }
+ ],
+ "rowY": 950
+}
