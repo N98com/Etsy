@@ -404,6 +404,7 @@ window.LocationApp = (() => {
   // `pos` {x, y}: the customer dragged the logo to its own spot (centre, fractions of the poster);
   // without it the logo stands in the caption.
   let logo = null; // { url, tint, scale, pos, img, ok }
+  let previewLogoRect = null; // where render() drew the logo on screen (fractions of the poster)
   const logoPos = p => (p && isFinite(+p.x) && isFinite(+p.y) ? { x: Math.max(0, Math.min(1, +p.x)), y: Math.max(0, Math.min(1, +p.y)) } : null);
   function setLogo(d) {
     if (!d || !d.url) { logo = null; requestRender(); return; }
@@ -771,6 +772,8 @@ window.LocationApp = (() => {
     }
     if (multi && mFocus) drawFocus(ctx, canvas.width, canvas.height);
     else MapRender.render(new CanvasPainter(ctx, canvas.width, canvas.height), canvas.width, canvas.height, buildRenderOpts());
+    // where the logo stands on screen: other renders (print file, zoom view, wall) must not change it
+    previewLogoRect = multi ? null : (MapRender.lastLogoRect && MapRender.lastLogoRect());
     renderListeners.forEach(f => { try { f(); } catch (e) { /* luisteraar mag de kaart nooit breken */ } });
   }
   const renderListeners = [];
@@ -1212,13 +1215,15 @@ window.LocationApp = (() => {
     let logoDrag = null;
     function logoHit(pt) {
       if (multi || !logo || !logo.ok || state.addingPin) return false;
-      const r = MapRender.lastLogoRect && MapRender.lastLogoRect();
+      const r = previewLogoRect;
       if (!r) return false;
-      const W = VW(), H = VH(), m = Math.max(8, Math.min(W, H) * 0.012);
+      // a finger is wide: at least about 16 screen pixels around the logo
+      const cr = canvas.getBoundingClientRect(), px = cr.width ? canvas.width / cr.width : 1;
+      const W = VW(), H = VH(), m = Math.max(16 * px, Math.min(W, H) * 0.012);
       return pt.x >= r.x * W - m && pt.x <= (r.x + r.w) * W + m && pt.y >= r.y * H - m && pt.y <= (r.y + r.h) * H + m;
     }
     function startLogoDrag(pt) {
-      const r = MapRender.lastLogoRect();
+      const r = previewLogoRect;
       logoDrag = { x: pt.x, y: pt.y, moved: false, cx: r.x + r.w / 2, cy: r.y + r.h / 2, rw: r.w, rh: r.h };
     }
     function moveLogo(pt, slop) {
