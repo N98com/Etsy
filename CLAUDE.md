@@ -75,7 +75,7 @@
   adds all lines at once (message `confirm-set`, line properties Office, Company, Set). Company logo: uploaded by the
   customer as a cleaned PNG to Supabase storage bucket `logos` (public, anon insert only), stored in the design state as
   `logo {url, tint, scale, pos, at}` and drawn above the place name on every layout (`drawLogo` in mapRender.js). The customer can
-  drag it on the poster (location.js `logoHit`, `MapRender.lastLogoRect()`): then `pos` {x, y} (centre, fractions of the poster)
+  drag it on the poster (not when `at: 'under'`; location.js `logoHit`, `MapRender.lastLogoRect()`): then `pos` {x, y} (centre, fractions of the poster)
   takes it out of the caption; "Back in its place" clears it. `at: 'under'` puts the logo in the region line (office name),
   which is then not printed. "Apply to all posters"
   (default on) puts it on the whole set; off, an office keeps its own `logo` in the set. Business pins: red `#D7192D`, size 1.8 (once,

@@ -1215,6 +1215,7 @@ window.LocationApp = (() => {
     let logoDrag = null;
     function logoHit(pt) {
       if (multi || !logo || !logo.ok || state.addingPin) return false;
+      if (logo.at === 'under' && !logo.pos) return false; // in place of the office name: a fixed spot, not draggable
       const r = previewLogoRect;
       if (!r) return false;
       // a finger is wide: at least about 16 screen pixels around the logo

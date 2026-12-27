@@ -318,7 +318,7 @@
     $('bizLogoTint').checked = !has || L.tint !== false;
     $('bizLogoTint').closest('.biz-row').hidden = !has;
     $('bizLogoSizeRow').hidden = !has;
-    $('bizLogoDrag').hidden = !has;
+    $('bizLogoDrag').hidden = !has || (L.at === 'under' && !L.pos);
     $('bizLogoAt').hidden = !has;
     var at = has && !L.pos ? (L.at === 'under' ? 'under' : 'above') : '';
     logoBox.querySelectorAll('input[name=bizLogoAt]').forEach(function (r) { r.checked = r.value === at; });
