@@ -1440,6 +1440,78 @@ window.LocationApp = (() => {
     }
   }
 
+  // Suggesties terwijl je typt (dec 2026), zoals op de zakelijke pagina: Photon (OpenStreetMap-data,
+  // gemaakt voor zoeken-tijdens-typen; Nominatim staat dat niet toe). Een gekozen suggestie gaat als
+  // Nominatim-achtig resultaat door selectSearchResult, dus zoom en grens werken als bij Zoeken.
+  // Enter zonder gekozen suggestie en de zoekknop zoeken nog steeds via Nominatim.
+  const PHOTON_LANGS = { en: 'en', de: 'de', fr: 'fr', it: 'it' };
+  let suggestTimer = 0, suggestSeq = 0, suggestAt = -1;
+  function photonLabel(p) {
+    const town = p.city || p.town || p.village || p.district || '';
+    const street = [p.street || (p.osm_key === 'highway' ? p.name : ''), p.housenumber].filter(Boolean).join(' ');
+    const head = p.name && p.osm_key !== 'highway' && p.name !== p.street ? p.name : (street || p.name || town);
+    const place = [p.postcode, town !== head ? town : ''].filter(Boolean).join(' ');
+    const sub = [street && street !== head ? street : '', place, !town && p.state ? p.state : (p.osm_value === 'city' || p.osm_value === 'town' ? p.state : ''), p.country]
+      .filter((x, i, a) => x && x !== head && a.indexOf(x) === i).join(', ');
+    return { head, sub };
+  }
+  function photonToResult(f) {
+    const p = f.properties || {}, c = f.geometry.coordinates, l = photonLabel(p);
+    const ext = p.extent; // [west, north, east, south]
+    const d = 0.0025;
+    return {
+      lat: String(c[1]), lon: String(c[0]),
+      boundingbox: ext ? [String(ext[3]), String(ext[1]), String(ext[0]), String(ext[2])] : [String(c[1] - d), String(c[1] + d), String(c[0] - d), String(c[0] + d)],
+      osm_type: { N: 'node', W: 'way', R: 'relation' }[p.osm_type], osm_id: p.osm_id,
+      display_name: [l.head, l.sub].filter(Boolean).join(', '),
+    };
+  }
+  function closeSuggest() { suggestAt = -1; if (searchResults.dataset.suggest) { searchResults.hidden = true; delete searchResults.dataset.suggest; } }
+  function showSuggest(feats, q) {
+    searchResults.innerHTML = ''; suggestAt = -1;
+    if (!feats.length) { searchResults.hidden = true; delete searchResults.dataset.suggest; return; }
+    searchResults.dataset.suggest = '1';
+    feats.forEach(f => {
+      const l = photonLabel(f.properties || {});
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'location-search-result';
+      btn.textContent = l.head;
+      if (l.sub) { const sm = document.createElement('small'); sm.textContent = l.sub; sm.style.cssText = 'display:block;font-size:.84em;opacity:.62;margin-top:2px'; btn.appendChild(sm); }
+      btn.addEventListener('mousedown', e => e.preventDefault()); // keep the keyboard open until the tap lands
+      btn.addEventListener('click', () => { delete searchResults.dataset.suggest; selectSearchResult(photonToResult(f), q, null); });
+      searchResults.appendChild(btn);
+    });
+    searchResults.hidden = false;
+  }
+  function suggestPlaces() {
+    clearTimeout(suggestTimer);
+    const q = searchInput.value.trim();
+    if (q.length < 3 || isArabicText(q)) { suggestSeq++; closeSuggest(); return; }
+    suggestTimer = setTimeout(() => {
+      const my = ++suggestSeq;
+      const lang = PHOTON_LANGS[window.N98_LANG || 'en'] || 'default';
+      fetch('https://photon.komoot.io/api/?limit=6&lang=' + lang + '&q=' + encodeURIComponent(q))
+        .then(r => (r.ok ? r.json() : { features: [] }))
+        .then(d => { if (my === suggestSeq && searchInput.value.trim() === q) showSuggest((d && d.features) || [], q); })
+        .catch(() => { /* geen suggesties: Zoeken werkt gewoon */ });
+    }, 280);
+  }
+  function suggestKey(e) {
+    if (!searchResults.dataset.suggest || searchResults.hidden) return false;
+    const items = searchResults.querySelectorAll('.location-search-result'), n = items.length;
+    if (!n) return false;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      suggestAt = (suggestAt + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
+      items.forEach((b, i) => b.classList.toggle('is-active', i === suggestAt));
+      items[suggestAt].scrollIntoView({ block: 'nearest' });
+      return true;
+    }
+    if (e.key === 'Enter' && suggestAt >= 0) { e.preventDefault(); items[suggestAt].click(); return true; }
+    if (e.key === 'Escape') { closeSuggest(); return true; }
+    return false;
+  }
+
   // Naast de kaart verplaatsen, ook de exacte bestuurlijke grens van dit
   // resultaat proberen op te halen — nodig zodra een Game Style (MW2/RDR2)
   // het gebied automatisch isoleert (zie forcesIsolate). Niet elk resultaat
@@ -2191,7 +2263,9 @@ window.LocationApp = (() => {
     SOLID_PALETTES.forEach(p => buildPaletteCard(p, solidPaletteGrid));
 
     searchBtn.addEventListener('click', runSearch);
-    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
+    searchInput.addEventListener('keydown', e => { if (suggestKey(e)) return; if (e.key === 'Enter') { clearTimeout(suggestTimer); suggestSeq++; delete searchResults.dataset.suggest; runSearch(); } });
+    searchInput.addEventListener('input', suggestPlaces);
+    searchInput.addEventListener('blur', () => setTimeout(closeSuggest, 200));
 
     [showPlaceCheck, showRegionCheck, showCountryCheck, showCoordsCheck].forEach(cb => cb.addEventListener('change', () => {
       state.showPlace = showPlaceCheck.checked;
