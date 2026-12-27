@@ -146,8 +146,9 @@ const MapRender = (() => {
     // with a logo it sits at the top of the block and the sky disk gives up the room for it
     const logoH = caption.logo && !caption.logo.pos ? Math.min(h * 0.028 * (caption.logo.scale || 1), sl.total * 0.12) : 0;
     const logoRoom = logoH ? logoH + sl.total * 0.03 : 0;
+    const under = caption.logo && caption.logo.at === 'under';
     const R = Math.max(sl.D * 0.3, sl.D / 2 - logoRoom / 2);
-    const cx = w / 2, cy = y0 + sl.total * 0.075 + logoRoom + R;
+    const cx = w / 2, cy = y0 + sl.total * 0.075 + (under ? 0 : logoRoom) + R;
     // The block takes the palette's own colours: its background, the sky disk in the darkest
     // palette colour (on a dark palette: the water colour, deepened) and stars in the palette's
     // text colour, so map and sky read as one poster.
@@ -171,7 +172,7 @@ const MapRender = (() => {
       ink = t ? { ink: t, sub: mixColor(t, bg, 0.28), faint: mixColor(t, bg, 0.45) } : pickContrastInkSet(bg);
     }
     painter.polygon([[0, y0], [w, y0], [w, h], [0, h]], { fill: bg });
-    if (logoH) drawLogo(painter, caption.logo, w / 2, y0 + sl.total * 0.06, w * 0.5, logoH, ink.ink, 'center');
+    if (logoH && !under) drawLogo(painter, caption.logo, w / 2, y0 + sl.total * 0.06, w * 0.5, logoH, ink.ink, 'center');
     if (window.SkyRender) {
       window.SkyRender.draw(painter, cx, cy, R, {
         lat: caption.lat, lon: caption.lon, utc: sky && sky.utc != null ? sky.utc : null,
@@ -189,6 +190,10 @@ const MapRender = (() => {
         align: 'center', letterSpacing: rtl ? 0 : placeSpacing(h * 0.0028, font), maxWidth: w * 0.86,
       });
       y += h * 0.032;
+    }
+    if (logoH && under) {
+      drawLogo(painter, caption.logo, w / 2, y - h * 0.012, w * 0.5, logoH, ink.ink, 'center');
+      y += logoRoom;
     }
     if (sky && sky.label) {
       painter.text(w / 2, y, sky.label, {
@@ -736,10 +741,12 @@ const MapRender = (() => {
     logoFrame = { w, h }; lastLogo = null;
     const {
       bounds, streets = [], buildings = [],
-      caption = {}, gtaStyle = false, mw2Style = false, rdr2Style = false, experimentalStyle = false, nightlightStyle = false, tier = null, isolate = null,
+      caption: caption0 = {}, gtaStyle = false, mw2Style = false, rdr2Style = false, experimentalStyle = false, nightlightStyle = false, tier = null, isolate = null,
       layout: layoutId = 'default', mask: maskId = null, pins = [], pinColor = null, pinIcon: pinIconId = 'basic', pinScale = 1, watermarkText = null,
       captionTextColor = null, sky = null,
     } = opts;
+    // logo.at 'under': the company logo takes the line of the region (the office name) under the place name
+    const caption = caption0.logo && caption0.logo.at === 'under' && !caption0.logo.pos ? Object.assign({}, caption0, { showRegion: false }) : caption0;
     const palette = gtaStyle ? GTA_STYLE_PALETTE : mw2Style ? MW2_STYLE_PALETTE : rdr2Style ? RDR2_STYLE_PALETTE : experimentalStyle ? EXPERIMENTAL_STYLE_PALETTE : nightlightStyle ? NIGHTLIGHT_STYLE_PALETTE : opts.palette;
     const matColor = gtaStyle ? '#0a0a0a' : mw2Style ? '#0d100a' : rdr2Style ? '#c7b688' : experimentalStyle ? '#0a0a0a' : nightlightStyle ? '#020202' : (opts.matColor || '#f7f4ee');
     // Buiten een game-style: handmatige tekstkleur wint altijd (vlak, geen
@@ -1103,6 +1110,7 @@ const MapRender = (() => {
     }
     return m[color];
   }
+  function logoUnder(caption) { return !!(caption.logo && !caption.logo.pos && caption.logo.at === 'under'); }
   function drawLogo(painter, logo, x, y, boxW, boxH, color, align) {
     if (!logo || !painter.image || !(boxW > 0) || !(boxH > 0)) return;
     const lw = Math.min(boxW, boxH * logo.ar), lh = lw / logo.ar;
@@ -1116,7 +1124,8 @@ const MapRender = (() => {
     const font = resolveCaptionFont(rtl, caption.font);
     const placeScale = caption.placeScale || 1, regionScale = caption.regionScale || 1, countryScale = caption.countryScale || 1;
     let y = topY + layout.gap;
-    if (caption.logo && !caption.logo.pos && layout.logoH) {
+    const under = logoUnder(caption);
+    if (caption.logo && !caption.logo.pos && layout.logoH && !under) {
       drawLogo(painter, caption.logo, w / 2, y, Math.min(w * 0.8, w * 0.42 * (caption.logo.scale || 1)), layout.logoH, ink.ink, 'center');
       y += layout.logoH + layout.logoGap;
     }
@@ -1128,6 +1137,11 @@ const MapRender = (() => {
         align: 'center', letterSpacing: rtl ? 0 : placeSpacing(layout.cityH * 0.06, font), maxWidth: w * 0.88,
       });
       y += layout.cityH * 0.25 + extra;
+    }
+    if (under && layout.logoH) {
+      y += layout.logoGap * 0.6;
+      drawLogo(painter, caption.logo, w / 2, y, Math.min(w * 0.8, w * 0.42 * (caption.logo.scale || 1)), layout.logoH, ink.ink, 'center');
+      y += layout.logoH + layout.logoGap * 0.4;
     }
     if (caption.showRegion) {
       y += layout.regionH * 0.75;
@@ -1198,7 +1212,8 @@ const MapRender = (() => {
     const textX = rtl ? x0 + plateW * 0.91 : x0 + plateW * 0.09;
     const align = rtl ? 'right' : 'left';
     let y = y0 + layout.gap * 0.5;
-    if (caption.logo && !caption.logo.pos && layout.logoH) {
+    const under = logoUnder(caption);
+    if (caption.logo && !caption.logo.pos && layout.logoH && !under) {
       const lh = layout.logoH * 0.8;
       drawLogo(painter, caption.logo, textX, y + layout.gap * 0.2, plateW * 0.82, lh, ink, align);
       y += lh + layout.logoGap * 0.6;
@@ -1211,6 +1226,11 @@ const MapRender = (() => {
         align, letterSpacing: rtl ? 0 : placeSpacing(layout.cityH * 0.03, font), maxWidth: plateW * 0.82,
       });
       y += layout.cityH * 0.2 + extra;
+    }
+    if (under && layout.logoH) {
+      const lh = layout.logoH * 0.8;
+      drawLogo(painter, caption.logo, textX, y + layout.logoGap * 0.3, plateW * 0.82, lh, ink, align);
+      y += lh + layout.logoGap * 0.6;
     }
     if (caption.showRegion) {
       y += layout.regionH * 0.68;
@@ -1260,7 +1280,8 @@ const MapRender = (() => {
     const textX = rtl ? w * 0.915 : w * 0.085;
     const align = rtl ? 'right' : 'left';
     let y = y0 + bandH * 0.2;
-    if (caption.logo && !caption.logo.pos && layout.logoH) {
+    const under = logoUnder(caption);
+    if (caption.logo && !caption.logo.pos && layout.logoH && !under) {
       const lh = layout.logoH * 0.7;
       drawLogo(painter, caption.logo, textX, y - bandH * 0.06, w * 0.5, lh, ink, align);
       y += lh * 0.95;
@@ -1273,6 +1294,11 @@ const MapRender = (() => {
         align, letterSpacing: rtl ? 0 : placeSpacing(layout.cityH * 0.05, font), maxWidth: w * 0.83,
       });
       y += layout.cityH * 0.14 + extra;
+    }
+    if (under && layout.logoH) {
+      const lh = layout.logoH * 0.7;
+      drawLogo(painter, caption.logo, textX, y + bandH * 0.02, w * 0.5, lh, ink, align);
+      y += lh * 0.95;
     }
     if (caption.showRegion || caption.showCountry || caption.showCoords) {
       // Ledger's compacte tweede regel voegt land+coördinaten al samen —

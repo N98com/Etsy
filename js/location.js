@@ -407,9 +407,9 @@ window.LocationApp = (() => {
   const logoPos = p => (p && isFinite(+p.x) && isFinite(+p.y) ? { x: Math.max(0, Math.min(1, +p.x)), y: Math.max(0, Math.min(1, +p.y)) } : null);
   function setLogo(d) {
     if (!d || !d.url) { logo = null; requestRender(); return; }
-    const scale = Math.max(0.4, Math.min(2.5, +d.scale || 1)), pos = logoPos(d.pos);
-    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.scale = scale; logo.pos = pos; requestRender(); return; }
-    const L = logo = { url: String(d.url), tint: d.tint !== false, scale, pos, img: new Image(), ok: false };
+    const scale = Math.max(0.4, Math.min(2.5, +d.scale || 1)), pos = logoPos(d.pos), at = d.at === 'under' ? 'under' : null;
+    if (logo && logo.url === d.url) { logo.tint = d.tint !== false; logo.scale = scale; logo.pos = pos; logo.at = at; requestRender(); return; }
+    const L = logo = { url: String(d.url), tint: d.tint !== false, scale, pos, at, img: new Image(), ok: false };
     L.img.crossOrigin = 'anonymous';
     L.img.onload = () => {
       if (logo !== L) return;
@@ -423,7 +423,7 @@ window.LocationApp = (() => {
   function logoForCaption() {
     if (!logo || !logo.ok) return null;
     const img = logo.img;
-    return { img, ar: img.naturalWidth / Math.max(1, img.naturalHeight), tint: logo.tint, scale: logo.scale, pos: logo.pos };
+    return { img, ar: img.naturalWidth / Math.max(1, img.naturalHeight), tint: logo.tint, scale: logo.scale, pos: logo.pos, at: logo.at };
   }
   function captionOpts() {
     return {
@@ -2016,7 +2016,7 @@ window.LocationApp = (() => {
       style: state.gtaStyle ? 'gta' : state.mw2Style ? 'mw2' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null,
       ...(multi ? { multi: exportMultiState() } : {}),
       ...(state.layoutId === 'sky' ? { sky: { date: state.sky.date, time: state.sky.time, lines: state.sky.lines !== false } } : {}),
-      ...(logo ? { logo: { url: logo.url, tint: logo.tint, scale: logo.scale, ...(logo.pos ? { pos: { ...logo.pos } } : {}) } } : {}),
+      ...(logo ? { logo: { url: logo.url, tint: logo.tint, scale: logo.scale, ...(logo.pos ? { pos: { ...logo.pos } } : {}), ...(logo.at ? { at: logo.at } : {}) } } : {}),
       ...(state.coordsAt ? { coordsAt: { ...state.coordsAt } } : {}),
     };
   }
@@ -2590,7 +2590,7 @@ window.LocationApp = (() => {
     renderPrintFile: scale => renderPrintBlob(scale),
     // business sets: the company logo ({ url, tint } or null) and the zoom for a span in degrees
     setLogo: d => setLogo(d),
-    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, scale: logo.scale, pos: logo.pos ? { ...logo.pos } : null, ok: logo.ok } : null),
+    getLogo: () => (logo ? { url: logo.url, tint: logo.tint, scale: logo.scale, pos: logo.pos ? { ...logo.pos } : null, at: logo.at, ok: logo.ok } : null),
     scaleForSpan: deg => clampScale(mapAreaHeight(VH()) / Math.max(0.002, +deg || 0.03)),
     applyDesign: d => applyDesignState(d),
     setOrientation: on => setOrientation(on),
