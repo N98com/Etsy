@@ -68,7 +68,11 @@
     '.biz-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 6px; font:500 10px/1.3 var(--mono, "IBM Plex Mono", monospace); letter-spacing:.14em; text-transform:uppercase; color:#5E594F; white-space:nowrap; }',
     '.biz-head .biz-co { overflow:hidden; text-overflow:ellipsis; }',
     '.biz-head b { font-weight:500; color:#141414; }',
-    '.biz-rail { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 2px 6px; margin:0 -2px; scroll-snap-type:x proximity; }',
+    '.biz-rail { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:11px 11px 6px 2px; margin:-9px -11px 0 -2px; scroll-snap-type:x proximity; }',
+    '.biz-slot { position:relative; flex:0 0 auto; display:flex; scroll-snap-align:start; }',
+    '.biz-x { position:absolute; top:-9px; right:-9px; z-index:2; width:28px; height:28px; padding:0; border-radius:50%; border:2px solid #FBFAF7; background:#141414; color:#F4F1EB; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.25); animation:biz-pop .18s ease-out; }',
+    '.biz-x svg { width:12px; height:12px; display:block; }',
+    '@keyframes biz-pop { from { transform:scale(.4); opacity:0; } to { transform:scale(1); opacity:1; } }',
     '.biz-rail::-webkit-scrollbar { display:none; }',
     '.biz-chip { flex:0 0 auto; scroll-snap-align:start; display:flex; align-items:center; gap:9px; padding:6px 14px 6px 6px; border:1px solid #DDD6CA; background:#FBFAF7; color:#141414; cursor:pointer; font:inherit; text-align:left; min-height:44px; }',
     '.biz-chip .biz-n { flex:0 0 auto; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#EFEBE3; font:500 12px/1 var(--mono, "IBM Plex Mono", monospace); }',
@@ -107,6 +111,10 @@
   top.className = 'biz-top';
   top.innerHTML = '<p class="biz-head"><span class="biz-co"></span><b class="biz-count"></b></p><div class="biz-rail" role="tablist" aria-label="Your offices"></div>';
   var rail = top.querySelector('.biz-rail');
+  var armDel = -1; // the office whose remove cross is showing
+  document.addEventListener('click', function (e) {
+    if (armDel >= 0 && !(e.target.closest && e.target.closest('.biz-slot'))) { armDel = -1; drawRail(); }
+  });
   function drawRail() {
     var n = S.offices.length, ok = S.offices.filter(function (o) { return o.ok; }).length;
     top.querySelector('.biz-co').textContent = S.company ? S.company + ' · ' + n + (n === 1 ? ' office' : ' offices') : (n === 1 ? 'Your office' : 'Your ' + n + ' offices');
@@ -124,8 +132,29 @@
       else b.querySelector('.biz-n').textContent = String(i + 1);
       b.querySelector('.biz-c').textContent = o.fresh && !o.geo ? 'New office' : cityOf(o);
       b.querySelector('.biz-s').textContent = o.err ? 'Address not found' : (o.name || (o.ok ? 'Approved' : 'To check'));
-      b.addEventListener('click', function () { go(i); });
-      rail.appendChild(b);
+      // tap the office on screen again: a cross to remove it
+      b.addEventListener('click', function () {
+        if (i === S.active && S.offices.length > 1) { armDel = armDel === i ? -1 : i; drawRail(); return; }
+        go(i);
+      });
+      var slot = document.createElement('div');
+      slot.className = 'biz-slot';
+      slot.appendChild(b);
+      if (armDel === i && i === S.active && S.offices.length > 1) {
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'biz-x';
+        x.setAttribute('aria-label', 'Remove ' + (cityOf(o) || 'this office'));
+        x.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+        x.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var name = cityOf(o);
+          armDel = -1;
+          removeOffice();
+          toast((name ? name : 'The office') + ' is removed from the set.');
+        });
+        slot.appendChild(x);
+      }
+      rail.appendChild(slot);
     });
     if (S.offices.length < 20) {
       var add = document.createElement('button');
@@ -178,6 +207,7 @@
     LA.applyDesign(st);
   }
   function go(i, keep) {
+    armDel = -1;
     if (i < 0 || i >= S.offices.length) return;
     if (!keep) saveCur();
     var style = LA.getDesignState(), o = S.offices[i];
