@@ -810,6 +810,9 @@ html.easy .step-lede { font-size: 17px; margin-bottom: 6px; }
 #ezRotVal { min-width: 56px; text-align: center; font-family: var(--mono); font-size: 16px; color: var(--ink); }
 .ez-rot.is-off { opacity: 0.45; }
 .ez-rot-note { margin: 0; font-size: 16px; color: var(--ink-2); }
+.ez-resetall { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line, #E3DDD2); }
+.ez-reset-all { min-height: 56px; border: 1.5px solid #9A3B2A; background: var(--card); color: #9A3B2A; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
+.ez-reset-all.is-armed { background: #9A3B2A; color: #FBFAF7; }
 
 /* frames: a drawn corner of each frame on a wall */
 html.easy .frame-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

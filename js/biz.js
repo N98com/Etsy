@@ -468,6 +468,17 @@
   function placed() { return S.offices.filter(function (o) { return o.geo || o.state; }); }
   function allOk() { return S.offices.every(function (o) { return o.ok; }); }
   window.N98Biz = {
+    // Advanced, Reset the whole map: this office back to its address, red pin, the colours of the start
+    resetOffice: function (start) {
+      var o = cur(); if (!o || !o.geo) return false;
+      var now = LA.getDesignState(), st = freshState(o, start || now);
+      st.pinColor = PIN_RED; st.pinScale = PIN_SCALE;
+      st.ratioId = now.ratioId;
+      if (now.orientation) st.orientation = now.orientation; else delete st.orientation;
+      o.state = st; apply(st); persist(); drawRail(); sync();
+      toast(cityOf(o) + ' is back to how it started.');
+      return true;
+    },
     count: function () { return Math.max(1, placed().length); },
     // the shop's automatic volume discount (Shopify): 10% from 5 posters, 15% from 10
     factor: function () { var n = placed().length; return n >= 10 ? 0.85 : n >= 5 ? 0.9 : 1; },

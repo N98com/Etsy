@@ -434,7 +434,13 @@
           '<button type="button" class="ez-rot-reset" id="ezRotReset">Reset</button></div>' +
           '<div class="ez-rot-steps"><button type="button" data-turn="-15">\u21BA Turn left</button><span id="ezRotVal">0\u00B0</span><button type="button" data-turn="15">Turn right \u21BB</button></div>' +
           '<p class="ez-rot-note" id="ezRotNote" hidden>Turning works on a poster with one map.</p>';
-        add(5, rot);
+        // start over: back to the design the designer opened with (place, colours, pins, words)
+        const rs = document.createElement('div');
+        rs.className = 'ez-resetall'; rs.id = 'easyResetAll';
+        rs.innerHTML = '<h3 class="step-sub">Start over</h3>' +
+          '<p class="ez-rot-note" id="ezResetNote">Back to the map you started with: the place, colours, pins and words.</p>' +
+          '<button type="button" class="ez-reset-all" id="ezResetAll"><span>Reset the whole map</span></button>';
+        add(5, rot, rs);
         const help = document.createElement('p'); help.className = 'easy-help';
         help.innerHTML = 'Questions? Email us at <a href="mailto:info@n98maps.com">info@n98maps.com</a>. A real person answers.';
         panels[3].appendChild(help);
@@ -1462,6 +1468,36 @@
       const target = window.scrollY + grid.getBoundingClientRect().bottom - (window.innerHeight - (buy ? buy.offsetHeight : 0)) + 10;
       if (target > window.scrollY + 4) window.scrollTo({ top: target, behavior: 'smooth' });
     }, 30));
+    // Simple version, Advanced: reset the whole map. The design the customer starts from is noted at their
+    // first touch of the page (before that touch changes anything); the size and orientation they chose stay.
+    if (EASY) (function easyResetAll() {
+      const A = window.LocationApp, btn = $('ezResetAll');
+      if (!btn || !A || !A.getDesignState || !A.applyDesign) return;
+      let start = null, armed = 0;
+      const note = () => { if (start) return; try { start = JSON.parse(JSON.stringify(A.getDesignState())); } catch (e) { start = null; } };
+      ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, note, { capture: true, passive: true }));
+      if (window.N98Biz && window.N98Biz.resetOffice) $('ezResetNote').textContent = 'Back to the address of this office, with the colours and red pin you started with.';
+      const label = t => { btn.querySelector('span').textContent = t; };
+      btn.addEventListener('click', () => {
+        // two taps: the first one asks, so nobody loses a design by accident
+        if (!armed) {
+          btn.classList.add('is-armed'); label('Tap again to reset');
+          armed = setTimeout(() => { armed = 0; btn.classList.remove('is-armed'); label('Reset the whole map'); }, 3500);
+          return;
+        }
+        clearTimeout(armed); armed = 0; btn.classList.remove('is-armed'); label('Reset the whole map');
+        if (!start) return;
+        if (window.N98Biz && window.N98Biz.resetOffice) { window.N98Biz.resetOffice(start); }
+        else {
+          const now = A.getDesignState(), d = JSON.parse(JSON.stringify(start));
+          d.ratioId = now.ratioId;
+          if (now.orientation) d.orientation = now.orientation; else delete d.orientation;
+          A.applyDesign(d);
+        }
+        const r = $('ezRot'), v = $('ezRotVal'), deg = (A.getRotation && A.getRotation()) || 0;
+        if (r) r.value = deg; if (v) v.textContent = deg + '\u00B0';
+      });
+    })();
     // Simple version, Advanced: turn the map (also on the print, see location.js rotDeg)
     if (EASY) (function easyRotate() {
       const A = window.LocationApp, r = $('ezRot'), val = $('ezRotVal'), note = $('ezRotNote'), box = $('easyRotate');
