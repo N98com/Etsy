@@ -69,6 +69,8 @@
   `biz.html` (config `biz-1.json`) is the business reel: world clocks that open into the office maps, from the
   home-renders `b-*.jpg` copied into `tools/reel/assets/` (gitignored). Film: `node tools/reel/film.mjs <config> <out> film`
   (or `stills 0,90,…` first); a config's `"page"` picks the page.
+  `sale.html` (`sale-eu.json`, `sale-us.json`): sales reel from the gift renders (home-renders `m-*.jpg`) on the wall photos,
+  whip pans between moments, an end card with the price.
 - Winter snow (theme V9 and later): `shopify/assets/n98-snow.js`, loaded from layout/theme.liquid when the theme setting
   `n98_snow` is on. It shows itself only from 1 to 31 December (visitor's date), every year, so the setting can stay on;
   `?snow=1` shows it on other days for testing. Each button's snow is a canvas inserted right after the button.

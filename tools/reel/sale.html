@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N°98 sales reel</title>
+<!-- Sales reel: framed gift prints on real walls (img/rooms, 8 px per cm), fast cuts with a whip pan between
+     moments, one frame where the print keeps changing, and an end card with the price. Built from finished
+     print renders (home-renders m-*.jpg), no traces. Every frame is drawn from its time alone.
+     film.mjs films it (config "page": "sale.html"); same REEL interface as reel.html. -->
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="v"></canvas>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const CFG = await (await fetch(q.get('cfg') || 'sale-eu.json')).json();
+  const W = CFG.w || 1080, H = CFG.h || 1920, FPS = CFG.fps || 30;
+  const v = document.getElementById('v'); v.width = W; v.height = H;
+  const ctx = v.getContext('2d');
+  const cache = {};
+  const img = src => cache[src] || (cache[src] = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image ' + src)); i.src = src; }));
+  const SC = CFG.scenes;
+  for (const s of SC) {
+    s.roomImg = await img(s.room);
+    s.printImgs = await Promise.all((s.prints || [s.print]).map(img));
+  }
+  await Promise.all(['400 100px "IBM Plex Mono"', 'italic 400 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"'].map(f => document.fonts.load(f)));
+
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const ease = u => (u = clamp(u, 0, 1), u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+  const easeOut = u => (u = clamp(u, 0, 1), 1 - Math.pow(1 - u, 3));
+  const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+
+  // ---------- the wall: room photo in its own pixels (8 px per cm), print centred on the hang point ----------
+  const HANG = CFG.hang || [540, 579];
+  const PCM = CFG.posterCm || [50, 70];
+  const PW = PCM[0] * 8, PH = PCM[1] * 8, FR = (CFG.frameCm || 2.2) * 8;
+  const PX = HANG[0] - PW / 2, PY = HANG[1] - PH / 2;
+  const K0 = H / 1300;                                   // the room photo fills the screen height
+  const BASE = { x: 540, y: 650 };
+  const FRAMES = { black: '#1d1c1a', white: '#f2f0eb', oak: '#c29a6b', walnut: '#5b3f2c' };
+
+  // room light on the print, sampled from the photo behind it (as in reel.html)
+  function lightFor(room) {
+    const c = document.createElement('canvas'); c.width = 24; c.height = 18;
+    const lc = c.getContext('2d'); lc.filter = 'blur(2px)';
+    lc.drawImage(room, PX - FR, PY - FR, PW + 2 * FR, PH + 2 * FR, 0, 0, 24, 18);
+    const d = lc.getImageData(0, 0, 24, 18), px = d.data; let max = 0;
+    for (let i = 0; i < px.length; i += 4) max = Math.max(max, 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]);
+    const st = CFG.lightStrength == null ? 0.3 : CFG.lightStrength;
+    for (let i = 0; i < px.length; i += 4) { const l = (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) / max; const g = 255 * (1 - st + st * l); px[i] = px[i + 1] = px[i + 2] = g; px[i + 3] = 255; }
+    lc.putImageData(d, 0, 0); return c;
+  }
+  SC.forEach(s => { s.light = lightFor(s.roomImg); });
+
+  // camera of a scene at local time tau: z = zoom on top of the fit, moving towards the focus point
+  function camOf(s, tau) {
+    const dur = s.end - s.start, cm = s.cam || {};
+    const u = (cm.ease === 'out' ? easeOut : ease)(clamp(tau / (cm.dur || dur), 0, 1));
+    const z0 = cm.z0 || 1, z1 = cm.z1 || 1.05;
+    const z = Math.exp(lerp(Math.log(z0), Math.log(z1), u));
+    const f = cm.focus ? { x: PX + cm.focus[0] * PW, y: PY + cm.focus[1] * PH } : { x: HANG[0], y: HANG[1] };
+    // pulling back: the centre moves with the visible width from the focus to the room's middle; pushing in: drifts towards the focus
+    let cx, cy;
+    if (z0 > z1) { const k = (1 / z - 1 / z0) / (1 / z1 - 1 / z0); cx = lerp(f.x, BASE.x, k); cy = lerp(f.y, BASE.y, k); }
+    else { cx = lerp(BASE.x, f.x, u * 0.6); cy = lerp(BASE.y, f.y, u * 0.6); }
+    const s_ = K0 * z, hw = W / 2 / s_, hh = H / 2 / s_;
+    cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, hh, 1300 - hh);
+    return { x: cx, y: cy, s: s_ };
+  }
+
+  // which print is in the frame (scenes with several prints change them with a slanted wipe)
+  function drawPrint(c2, s, tau) {
+    const list = s.printImgs;
+    if (list.length === 1 || !s.swap) { c2.drawImage(list[0], PX, PY, PW, PH); return; }
+    const n = list.length, step = s.swap.every, t0 = s.swap.from || 0;
+    const k = clamp(Math.floor((tau - t0) / step), -1, n - 2);
+    if (k < 0) { c2.drawImage(list[0], PX, PY, PW, PH); return; }
+    const prev = list[k], cur = list[k + 1];
+    const u = easeOut((tau - t0 - k * step) / (s.swap.wipe || 0.16));
+    c2.drawImage(prev, PX, PY, PW, PH);
+    const sl = PH * 0.2, x = PX - sl + (PW + 2 * sl) * u;
+    c2.save(); c2.beginPath(); c2.rect(PX, PY, PW, PH); c2.clip();
+    c2.beginPath(); c2.moveTo(PX - 10, PY - 10); c2.lineTo(x + sl, PY - 10); c2.lineTo(x - sl, PY + PH + 10); c2.lineTo(PX - 10, PY + PH + 10); c2.closePath(); c2.clip();
+    c2.drawImage(cur, PX, PY, PW, PH); c2.restore();
+    if (u > 0 && u < 1) { c2.save(); c2.strokeStyle = 'rgba(255,255,255,0.85)'; c2.lineWidth = 3; c2.beginPath(); c2.moveTo(x + sl, PY); c2.lineTo(x - sl, PY + PH); c2.stroke(); c2.restore(); }
+  }
+
+  function drawScene(c2, s, tau) {
+    const c = camOf(s, tau);
+    c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
+    c2.setTransform(c.s, 0, 0, c.s, W / 2 - c.x * c.s, H / 2 - c.y * c.s);
+    c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = 'high';
+    c2.drawImage(s.roomImg, 0, 0);
+    // frame with a soft shadow
+    c2.save();
+    c2.shadowColor = 'rgba(28,24,18,0.45)'; c2.shadowBlur = 40 * c.s; c2.shadowOffsetY = 20 * c.s; c2.shadowOffsetX = 5 * c.s;
+    c2.fillStyle = FRAMES[s.frame] || s.frame || FRAMES.black;
+    c2.fillRect(PX - FR, PY - FR, PW + 2 * FR, PH + 2 * FR);
+    c2.restore();
+    const g = c2.createLinearGradient(PX - FR, PY - FR, PX + PW + FR, PY + PH + FR);
+    g.addColorStop(0, 'rgba(255,255,255,0.12)'); g.addColorStop(0.5, 'rgba(255,255,255,0.02)'); g.addColorStop(1, 'rgba(0,0,0,0.14)');
+    c2.fillStyle = g; c2.fillRect(PX - FR, PY - FR, PW + 2 * FR, PH + 2 * FR);
+    drawPrint(c2, s, tau);
+    // room light, glass sheen, the inner shadow of the frame
+    c2.save(); c2.globalCompositeOperation = 'multiply'; c2.drawImage(s.light, PX, PY, PW, PH); c2.restore();
+    const gl = c2.createLinearGradient(PX, PY, PX + PW * 0.8, PY + PH);
+    gl.addColorStop(0.2, 'rgba(255,255,255,0)'); gl.addColorStop(0.42, 'rgba(255,255,255,0.07)'); gl.addColorStop(0.6, 'rgba(255,255,255,0)');
+    c2.fillStyle = gl; c2.fillRect(PX, PY, PW, PH);
+    c2.strokeStyle = 'rgba(0,0,0,0.22)'; c2.lineWidth = 2; c2.strokeRect(PX + 1, PY + 1, PW - 2, PH - 2);
+  }
+
+  // ---------- words (as in reel.html, with a width limit) ----------
+  function words(c2, t, list) {
+    (list || []).forEach(T => {
+      const fin = T.fade == null ? 0.22 : T.fade, fout = T.fadeOut == null ? 0.16 : T.fadeOut;
+      let a = T.from <= 0 && t < T.to ? 1 : smooth(T.from, T.from + fin, t);
+      if (T.to != null) a *= 1 - smooth(T.to - fout, T.to, t);
+      if (a <= 0) return;
+      if (T.scrim) { // a dark wash from the top, so light words stay readable over a light print
+        const k = T.scrimTo == null ? 1 : 1 - smooth(T.scrimTo[0], T.scrimTo[1], t);
+        if (k > 0) {
+          const g = c2.createLinearGradient(0, 0, 0, T.scrim[1]);
+          g.addColorStop(0, T.scrim[0]); g.addColorStop(0.6, T.scrim[0]); g.addColorStop(1, 'rgba(0,0,0,0)');
+          c2.save(); c2.globalAlpha = a * k; c2.fillStyle = g; c2.fillRect(0, 0, W, T.scrim[1]); c2.restore();
+        }
+      }
+      const rise = (1 - easeOut((t - T.from) / (fin * 1.4))) * (T.from <= 0 || T.rise === false ? 0 : 22);
+      (T.lines || []).forEach(L => {
+        if (L.from != null && t < L.from) return;
+        const la = L.from != null ? smooth(L.from, L.from + fin, t) : 1;
+        const lr = L.from != null ? (1 - easeOut((t - L.from) / (fin * 1.4))) * 22 : rise;
+        c2.save();
+        c2.globalAlpha = a * la;
+        c2.font = L.font; c2.textAlign = 'center'; c2.textBaseline = 'alphabetic';
+        if ('letterSpacing' in c2) c2.letterSpacing = (L.ls || 0) + 'px';
+        const maxW = L.maxW || W - 110, tw = c2.measureText(L.text).width, k = tw > maxW ? maxW / tw : 1;
+        c2.translate(L.x == null ? W / 2 : L.x, L.y + lr); c2.scale(k, k);
+        const glow = L.glowColor || T.glowColor;
+        if (T.glow !== false && glow !== 'none') {
+          c2.shadowColor = glow || 'rgba(247,244,238,0.9)'; c2.shadowBlur = L.glow || 30;
+          c2.fillStyle = glow || 'rgba(247,244,238,0.9)';
+          c2.fillText(L.text, 0, 0); c2.fillText(L.text, 0, 0);
+          c2.shadowBlur = 0; c2.shadowColor = 'transparent';
+        }
+        c2.fillStyle = L.color || T.color || '#1f1c19';
+        c2.fillText(L.text, 0, 0);
+        c2.restore();
+      });
+    });
+  }
+
+  // ---------- frames: one scene, or a whip pan from the scene before ----------
+  const A = document.createElement('canvas'); A.width = W; A.height = H; const actx = A.getContext('2d');
+  const B = document.createElement('canvas'); B.width = W; B.height = H; const bctx = B.getContext('2d');
+  const WHIP = CFG.whip || 0.24;
+  const END = CFG.end || SC[SC.length - 1].end, FRAMES_N = Math.round(END * FPS);
+  function draw(t, texts) {
+    let i = SC.findIndex(s => t < s.end); if (i < 0) i = SC.length - 1;
+    const s = SC[i], tau = t - s.start;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (i > 0 && tau < WHIP && s.whip !== false) {
+      // whip pan: the old wall flies out to the left, the new one comes in from the right, smeared
+      const p = SC[i - 1], u = ease(tau / WHIP);
+      drawScene(actx, p, p.end - p.start + tau);
+      drawScene(bctx, s, tau);
+      ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
+      const smear = Math.sin(Math.PI * u) * 70, n = 6;
+      for (let k = 0; k < n; k++) {
+        const o = (k / (n - 1) - 0.5) * smear;
+        ctx.globalAlpha = 1 / (k + 1);
+        ctx.drawImage(A, -u * W + o, 0);
+        ctx.drawImage(B, (1 - u) * W + o, 0);
+      }
+      ctx.globalAlpha = 1;
+    } else {
+      drawScene(ctx, s, tau);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    words(ctx, t, texts);
+  }
+  window.REEL = {
+    frames: FRAMES_N, fps: FPS, end: END,
+    starts: SC.map(s => s.start), PB: SC[SC.length - 1].start, WALL: SC[SC.length - 1].start,
+    step: i => draw(i / FPS, CFG.texts),
+    jpeg: (qual) => v.toDataURL('image/jpeg', qual || 0.92).split(',')[1],
+    cover: (texts) => { draw(CFG.coverAt == null ? 1.9 : CFG.coverAt, texts); return v.toDataURL('image/jpeg', 0.92).split(',')[1]; },
+  };
+  window.REEL_READY = true;
+})().catch(e => { window.REEL_ERROR = String(e && e.stack || e); });
+</script>
+</body>
+</html>
