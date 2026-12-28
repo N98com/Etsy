@@ -5,11 +5,11 @@
 // kent) naar de vier stappen, en stuurt de bestaande <select>/knoppen aan.
 // Alles wat de kaart doet blijft dus precies wat location.js al deed.
 (() => {
-  // ---- Prijzen per formaat (PLACEHOLDERS — zet hier je eigen prijzen) ----
+  // ---- Prijzen per formaat (gelijk aan Shopify sinds 28 dec 2026; in de winkel komen ze via ?prices=) ----
   // Sleutels = de preset-id's uit GELATO_SIZES in location.js.
   const PRICES = { // zonder lijst
-    in8x10: 39, in11x14: 49, in12x16: 55, in16x20: 65,
-    in18x24: 75, in20x28: 85, in24x36: 109, in28x40: 129,
+    in8x10: 35, in11x14: 45, in12x16: 49, in16x20: 59,
+    in18x24: 69, in20x28: 79, in24x36: 89, in28x40: 99,
   };
   // Met lijst (Gelato "Wooden framed poster", ready-to-hang): per formaat,
   // per lijstkleur. SKU in Shopify = "<formaat>-<lijst>", bv. in20x28-black.
@@ -21,8 +21,8 @@
     { id: 'darkwood', label: 'Dark wood', swatch: '#5B3F2C' },
   ];
   const FRAMED_DEFAULT = {
-    in8x10: 69, in11x14: 89, in12x16: 95, in16x20: 119,
-    in18x24: 135, in20x28: 159, in24x36: 215, in28x40: 239,
+    in8x10: 65, in11x14: 79, in12x16: 89, in16x20: 115,
+    in18x24: 129, in20x28: 149, in24x36: 169, in28x40: 195,
   };
   const FRAMED = {}; // FRAMED[size][frame] = prijs
   Object.keys(FRAMED_DEFAULT).forEach(s => { FRAMED[s] = {}; FRAMES.slice(1).forEach(f => { FRAMED[s][f.id] = FRAMED_DEFAULT[s]; }); });
