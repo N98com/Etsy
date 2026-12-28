@@ -6,7 +6,7 @@
 // layout, typeface, size, frame, logo) is one for the whole set; place, zoom, pins and words are per
 // office. The customer checks the offices one by one ("Approve"), then adds the whole set to the
 // cart in one go (shop page: message 'confirm-set'). The set is kept in sessionStorage, so a reload
-// keeps it. Hooks in shop.js: N98Biz.label / click / count / added / wantsSize.
+// of the business link keeps it; opening the designer without #biz= / ?biz=1 forgets it. Hooks in shop.js: N98Biz.label / click / count / added / wantsSize.
 (function () {
   'use strict';
   var SKEY = 'n98.biz';
@@ -39,8 +39,13 @@
       });
     }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  } else if (!S && /[?&]biz=1\b/.test(location.search)) {
-    S = { src: 'empty', company: '', logo: null, active: 0, offices: [{ name: '', address: '', geo: null, state: null, ok: false, err: '', fresh: true }] };
+  } else if (/[?&]biz=1\b/.test(location.search)) {
+    if (!S) S = { src: 'empty', company: '', logo: null, active: 0, offices: [{ name: '', address: '', geo: null, state: null, ok: false, err: '', fresh: true }] };
+  } else {
+    // opened without a set (from the homepage, a city page, a gift): the normal designer, and the
+    // set of an earlier visit is forgotten. A reload of the business link brings its set back (#biz= again).
+    if (S) { try { sessionStorage.removeItem(SKEY); } catch (e) {} }
+    S = null;
   }
   if (!S || !S.offices || !S.offices.length) return;
   document.documentElement.classList.add('biz');

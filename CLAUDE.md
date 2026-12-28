@@ -78,7 +78,8 @@
   template `page.business`). Its form sends `?biz=<base64url {c, o:[[name, address]]}>` to the product page, which
   passes it on as `#biz=`; `js/biz.js` (only active then, or with `?biz=1`) draws one poster per office with a pin on the
   address, the office name in the region line, one shared style; the customer approves each office, then the shop page
-  adds all lines at once (message `confirm-set`, line properties Office, Company, Set). Company logo: uploaded by the
+  adds all lines at once (message `confirm-set`, line properties Office, Company, Set). The set is kept in sessionStorage only for
+  a reload of the business link; the designer opened without `#biz=` / `?biz=1` forgets it. Company logo: uploaded by the
   customer as a cleaned PNG to Supabase storage bucket `logos` (public, anon insert only), stored in the design state as
   `logo {url, tint, scale, pos, at}` and drawn above the place name on every layout (`drawLogo` in mapRender.js). The customer can
   drag it on the poster (not when `at: 'under'`; location.js `logoHit`, `MapRender.lastLogoRect()`): then `pos` {x, y} (centre, fractions of the poster)
