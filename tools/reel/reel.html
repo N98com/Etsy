@@ -96,6 +96,12 @@
   const S_DRAW = Math.max(W / panels[0].w, H / panels[0].h) * (CFG.drawZoom || 1);
   const CY = panels[0].y + panels[0].h / 2;
   const camStrip = (i, tau) => ({ x: panels[i].x + panels[i].w / 2, y: CY, s: S_DRAW * (1 + (CFG.pushIn || 0.035) * clamp(tau / STRIPS[i].dur, 0, 1)) });
+  // CFG.open {z, dur}: the first strip starts z times closer on its focus and eases out to the normal framing
+  const camOpen = (c, tau) => {
+    if (!CFG.open || tau >= CFG.open.dur) return c;
+    const u = easeOut(tau / CFG.open.dur), p = panels[0];
+    return { x: lerp(p.fx, c.x, u), y: lerp(p.fy, c.y, u), s: c.s * lerp(CFG.open.z, 1, u) };
+  };
   // the wall: room photo at real scale (img/rooms: 8 px per cm, see js/shop.js), print centred on the hang point
   const CM = PW / CFG.posterCm[0];                  // world px per cm
   const RS = CM / 8;                                // world px per room px
@@ -107,7 +113,7 @@
   function camAt(t) {
     for (let i = 0; i < STRIPS.length; i++) {
       const a = starts[i], b = a + STRIPS[i].dur;
-      if (t < b || i === STRIPS.length - 1 && t < PB) return camStrip(i, t - a);
+      if (t < b || i === STRIPS.length - 1 && t < PB) return i === 0 ? camOpen(camStrip(0, t - a), t - a) : camStrip(i, t - a);
       if (i < STRIPS.length - 1 && t < starts[i + 1]) {
         const u = ease((t - b) / PAN), c0 = camStrip(i, STRIPS[i].dur), c1 = camStrip(i + 1, 0);
         return { x: lerp(c0.x, c1.x, u), y: c0.y, s: lerp(c0.s, c1.s, u) * (1 - (CFG.panDip || 0.1) * Math.sin(Math.PI * u)), pan: true };
@@ -170,6 +176,53 @@
       p.baked = true; partial = null;
     }
     return partial;
+  }
+
+  // ---------- the pin: drops onto the focus while the streets are drawn, then the printed pin takes over ----------
+  // CFG.pin {x, y, r (print px), color, at (s), drop (s)}: x, y = centre of the printed pin
+  const PIN = CFG.pin || null;
+  let pinSprite = null;
+  if (PIN) {
+    const R = Math.ceil(PIN.r * 1.25), sc = document.createElement('canvas'); sc.width = sc.height = 2 * R;
+    const sx = sc.getContext('2d'); sx.drawImage(poster, PIN.x - R, PIN.y - R, 2 * R, 2 * R, 0, 0, 2 * R, 2 * R);
+    const d = sx.getImageData(0, 0, 2 * R, 2 * R), px = d.data;
+    const hx = PIN.color.replace('#', ''), pr = parseInt(hx.slice(0, 2), 16), pg = parseInt(hx.slice(2, 4), 16), pb = parseInt(hx.slice(4, 6), 16);
+    for (let i = 0; i < px.length; i += 4) {
+      const dd = Math.hypot(px[i] - pr, px[i + 1] - pg, px[i + 2] - pb);
+      px[i + 3] = Math.round(255 * clamp(1 - (dd - 28) / 90, 0, 1)); px[i] = pr; px[i + 1] = pg; px[i + 2] = pb;
+    }
+    sx.putImageData(d, 0, 0);
+    pinSprite = { c: sc, R };
+  }
+  function drawPin(c2, c, t) {
+    const T0 = PIN.at, DUR = PIN.drop || 0.42;
+    if (t < T0) return;
+    const p0 = panels[0], gone = 1 - smooth(0.02, 0.3, p0.revealed);
+    if (p0.baked || gone <= 0) return;
+    const u = clamp((t - T0) / DUR, 0, 1);
+    const fall = 1 - easeOut(u);                                // falls in from above
+    const k = 1 / c.s;                                          // one screen px in print px
+    const y = PIN.y - fall * 260 * k;
+    const land = clamp((t - T0 - DUR) / 0.22, 0, 1);            // a small squash when it lands
+    const sq = u >= 1 ? 1 + 0.16 * Math.sin(Math.PI * land) : 1;
+    c2.save();
+    // warm glow on the corner, and a ring that runs out from it when the pin lands
+    const ga = gone * smooth(T0 + DUR * 0.6, T0 + DUR + 0.5, t) * (PIN.glow == null ? 0.55 : PIN.glow);
+    if (ga > 0) {
+      const gr = PIN.r * 3.4, g = c2.createRadialGradient(PIN.x, PIN.y, 0, PIN.x, PIN.y, gr);
+      g.addColorStop(0, PIN.color); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c2.globalAlpha = ga * 0.55; c2.fillStyle = g; c2.beginPath(); c2.arc(PIN.x, PIN.y, gr, 0, Math.PI * 2); c2.fill();
+    }
+    const rt = (t - T0 - DUR) / 1.0;
+    if (rt > 0 && rt < 1) {
+      c2.globalAlpha = gone * 0.8 * (1 - rt); c2.strokeStyle = PIN.color; c2.lineWidth = 4 * k;
+      c2.beginPath(); c2.arc(PIN.x, PIN.y, PIN.r * (0.9 + 3.2 * easeOut(rt)), 0, Math.PI * 2); c2.stroke();
+    }
+    c2.globalAlpha = gone * clamp(u * 4, 0, 1);
+    const S = pinSprite.R;
+    c2.translate(PIN.x, y + PIN.r); c2.scale(sq, 1 / sq); c2.translate(-PIN.x, -(y + PIN.r));
+    c2.drawImage(pinSprite.c, PIN.x - S, y - S);
+    c2.restore();
   }
 
   // ---------- room light on the print (soft, from the photo itself) ----------
@@ -238,6 +291,7 @@
     });
     setCam(c2, c);
     (partials || []).forEach(pp => { if (pp) { clipPanel(c2, pp.p); stroke(c2, pp.l, pp.until); c2.restore(); } });
+    if (PIN) drawPin(c2, c, t);
     // title and names under the strips fade in during the pull back
     const ta = TL.titleIn ? smooth(PB + TL.titleIn[0], PB + TL.titleIn[1], t) : 0;
     if (ta > 0) {
@@ -258,6 +312,15 @@
       c2.save(); c2.strokeStyle = 'rgba(0,0,0,0.22)'; c2.lineWidth = 9; c2.strokeRect(4.5, 4.5, PW - 9, PH - 9); c2.restore();
     }
     c2.setTransform(1, 0, 0, 1, 0, 0);
+    if (CFG.vignette) {
+      // darker edges while the map is drawn, so the words read; gone once the wall is in view
+      const va = CFG.vignette * (1 - smooth(S_DRAW * 0.9, S_DRAW * 0.45, c.s));
+      if (va > 0) {
+        const g = c2.createRadialGradient(W / 2, H * 0.5, H * 0.18, W / 2, H * 0.5, H * 0.72);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, CFG.vignetteColor || 'rgba(12,2,6,1)');
+        c2.save(); c2.globalAlpha = va; c2.fillStyle = g; c2.fillRect(0, 0, W, H); c2.restore();
+      }
+    }
   }
 
   // ---------- words on screen ----------
@@ -268,12 +331,31 @@
       if (T.to != null) a *= 1 - smooth(T.to - fout, T.to, t);
       if (a <= 0) return;
       const rise = (1 - easeOut((t - T.from) / (fin * 1.4))) * (T.from <= 0 || T.rise === false ? 0 : 26);
+      if (T.scrim) {
+        // a soft dark cloud behind the words, so they read over a busy map: [colour, alpha]
+        const ys = T.lines.map(L => L.y), size = parseFloat((T.lines[0].font.match(/(\d+)px/) || [0, 100])[1]);
+        const cy = (Math.min(...ys) - size * 0.4 + Math.max(...ys)) / 2, ry = (Math.max(...ys) - Math.min(...ys)) / 2 + size * 1.5;
+        c2.save(); c2.globalAlpha = a * T.scrim[1];
+        c2.translate(W / 2, cy); c2.scale(W * 0.6 / ry, 1);
+        const g = c2.createRadialGradient(0, 0, 0, 0, 0, ry);
+        g.addColorStop(0, T.scrim[0]); g.addColorStop(0.45, T.scrim[0]); g.addColorStop(1, 'rgba(0,0,0,0)');
+        c2.fillStyle = g; c2.beginPath(); c2.arc(0, 0, ry, 0, Math.PI * 2); c2.fill(); c2.restore();
+      }
       (T.lines || []).forEach(L => {
         c2.save();
         c2.globalAlpha = a;
         c2.font = L.font; c2.textAlign = L.align || 'center'; c2.textBaseline = 'alphabetic';
         if ('letterSpacing' in c2) c2.letterSpacing = (L.ls || 0) + 'px';
         const x = L.x == null ? W / 2 : L.x, y = L.y + rise;
+        if (L.pill) {
+          const m = c2.measureText(L.text), size = parseFloat((L.font.match(/(\d+)px/) || [0, 60])[1]);
+          const pw = m.width + 2 * (L.pill.padX || size * 0.7), ph = L.pill.h || size * 1.45;
+          const top = y - size * 0.72 - (ph - size * 0.95) / 2;
+          c2.save(); c2.shadowColor = 'rgba(30,10,12,0.35)'; c2.shadowBlur = 24; c2.shadowOffsetY = 8;
+          c2.beginPath(); c2.roundRect(x - pw / 2, top, pw, ph, ph / 2); c2.fillStyle = L.pill.fill; c2.fill(); c2.restore();
+          c2.fillStyle = L.color || '#fff'; c2.fillText(L.text, x, y); c2.restore();
+          return;
+        }
         if (T.glow !== false) {
           c2.shadowColor = T.glowColor || 'rgba(247,244,238,0.92)'; c2.shadowBlur = L.glow || 26;
           c2.fillStyle = T.glowColor || 'rgba(247,244,238,0.92)';

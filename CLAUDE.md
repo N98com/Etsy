@@ -69,6 +69,8 @@
   `biz.html` (config `biz-1.json`) is the business reel: world clocks that open into the office maps, from the
   home-renders `b-*.jpg` copied into `tools/reel/assets/` (gitignored). Film: `node tools/reel/film.mjs <config> <out> film`
   (or `stills 0,90,…` first); a config's `"page"` picks the page.
+  `tram.json` (reel.html): love story reel "She thought I'd forgotten": Amsterdam draws itself out from one corner, a heart drops on it
+  (reel.html options `open`, `pin`, `vignette`, text `scrim`, line `pill`; print `tram-ams-140` from reel-assets).
   `sale.html` (`sale.json`, no prices in it on purpose): sales reel from the gift renders (home-renders `m-*.jpg`) on the wall photos,
   whip pans between moments, an end card with Valentine's Day and the shop.
 - Winter snow (theme V9 and later): `shopify/assets/n98-snow.js`, loaded from layout/theme.liquid when the theme setting

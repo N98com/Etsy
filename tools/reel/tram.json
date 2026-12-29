@@ -1,0 +1,267 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "poster": "assets/tram-ams-140.jpg",
+ "trace": "assets/tram-ams-140.trace.json",
+ "room": "../../img/rooms/linen.jpg",
+ "posterCm": [
+  45,
+  63
+ ],
+ "hang": [
+  540,
+  612
+ ],
+ "frame": {
+  "cm": 2.2,
+  "color": "#1d1c1a"
+ },
+ "mat": "#3a0f18",
+ "ink": "#dcb874",
+ "focus": [
+  0.5,
+  0.4748
+ ],
+ "open": {
+  "z": 2.4,
+  "dur": 3.0
+ },
+ "pushIn": 0.06,
+ "maxLine": 3.0,
+ "vignette": 0.62,
+ "pin": {
+  "x": 1500,
+  "y": 1994,
+  "r": 115,
+  "color": "#F06A7E",
+  "at": 1.95,
+  "drop": 0.42
+ },
+ "timeline": {
+  "strips": [
+   {
+    "dur": 7.3,
+    "maj": [
+     -1.2,
+     3.8
+    ],
+    "wave": [
+     0.2,
+     5.4
+    ],
+    "rev": [
+     6.35,
+     7.15
+    ]
+   }
+  ],
+  "pan": 0.4,
+  "pull": 2.0,
+  "wall": 5.9
+ },
+ "texts": [
+  {
+   "from": -1,
+   "to": 1.95,
+   "glowColor": "rgba(26,4,10,0.92)",
+   "lines": [
+    {
+     "text": "She thought",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 560,
+     "color": "#F7EBD3",
+     "glow": 34
+    },
+    {
+     "text": "I’d forgotten.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 690,
+     "color": "#F7EBD3",
+     "glow": 34
+    }
+   ],
+   "scrim": [
+    "rgba(24,4,9,1)",
+    0.6
+   ]
+  },
+  {
+   "from": 2.0,
+   "to": 3.75,
+   "glowColor": "rgba(26,4,10,0.92)",
+   "lines": [
+    {
+     "text": "AMSTERDAM · 2018",
+     "font": "500 36px 'IBM Plex Mono'",
+     "y": 515,
+     "color": "#E2BF7C",
+     "glow": 16,
+     "ls": 12
+    },
+    {
+     "text": "This corner.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 650,
+     "color": "#F7EBD3",
+     "glow": 34
+    }
+   ],
+   "scrim": [
+    "rgba(24,4,9,1)",
+    0.6
+   ]
+  },
+  {
+   "from": 3.8,
+   "to": 5.25,
+   "glowColor": "rgba(26,4,10,0.92)",
+   "lines": [
+    {
+     "text": "She’d missed",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 560,
+     "color": "#F7EBD3",
+     "glow": 34
+    },
+    {
+     "text": "the last tram.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 690,
+     "color": "#F7EBD3",
+     "glow": 34
+    }
+   ],
+   "scrim": [
+    "rgba(24,4,9,1)",
+    0.6
+   ]
+  },
+  {
+   "from": 5.3,
+   "to": 6.5,
+   "glowColor": "rgba(26,4,10,0.92)",
+   "lines": [
+    {
+     "text": "I told her",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 560,
+     "color": "#F7EBD3",
+     "glow": 34
+    },
+    {
+     "text": "I had too.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 690,
+     "color": "#F7EBD3",
+     "glow": 34
+    }
+   ],
+   "scrim": [
+    "rgba(24,4,9,1)",
+    0.6
+   ]
+  },
+  {
+   "from": 6.55,
+   "to": 7.6,
+   "glowColor": "rgba(26,4,10,0.92)",
+   "lines": [
+    {
+     "text": "I hadn’t.",
+     "font": "italic 400 156px 'Cormorant Garamond'",
+     "y": 650,
+     "color": "#F7EBD3",
+     "glow": 34
+    }
+   ],
+   "scrim": [
+    "rgba(24,4,9,1)",
+    0.6
+   ]
+  },
+  {
+   "from": 8.7,
+   "to": 10.6,
+   "glowColor": "rgba(247,242,232,0.95)",
+   "lines": [
+    {
+     "text": "So I gave her",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 300,
+     "color": "#2a1a17",
+     "glow": 34
+    },
+    {
+     "text": "the corner.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 418,
+     "color": "#2a1a17",
+     "glow": 34
+    }
+   ]
+  },
+  {
+   "from": 10.65,
+   "to": 12.35,
+   "glowColor": "rgba(247,242,232,0.95)",
+   "lines": [
+    {
+     "text": "Now she sees it",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 300,
+     "color": "#2a1a17",
+     "glow": 34
+    },
+    {
+     "text": "every morning.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 418,
+     "color": "#2a1a17",
+     "glow": 34
+    }
+   ]
+  },
+  {
+   "from": 12.4,
+   "to": null,
+   "glowColor": "rgba(247,242,232,0.95)",
+   "lines": [
+    {
+     "text": "Every love story",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 300,
+     "color": "#2a1a17",
+     "glow": 34
+    },
+    {
+     "text": "has an address.",
+     "font": "500 124px 'Cormorant Garamond'",
+     "y": 418,
+     "color": "#2a1a17",
+     "glow": 34
+    },
+    {
+     "text": "DESIGN YOURS AT",
+     "font": "400 30px 'IBM Plex Mono'",
+     "y": 1352,
+     "color": "#2a1a17",
+     "glow": 18,
+     "ls": 8
+    },
+    {
+     "text": "n98maps.com",
+     "font": "500 80px 'Cormorant Garamond'",
+     "y": 1462,
+     "color": "#F7EBD3",
+     "glow": 34,
+     "pill": {
+      "fill": "#3a0f18",
+      "padX": 58,
+      "h": 112
+     }
+    }
+   ]
+  }
+ ]
+}
