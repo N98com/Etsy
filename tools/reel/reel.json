@@ -1,74 +1,84 @@
 [
  {
-  "id": "story-us-55",
-  "w": 4200,
-  "h": 3000,
-  "orientation": "landscape",
+  "w": 3000,
+  "h": 4200,
+  "place": "Amsterdam",
+  "lat": 52.3641,
+  "lon": 4.8829,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 52.3641,
+    "lon": 4.8829,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#F06A7E",
+  "pinScale": 2.4,
+  "id": "tram-ams-115",
+  "zoom": 1.15,
   "trace": true,
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.55,
-   "title": "Our story",
-   "subtitle": "Emma & Jake",
-   "panels": [
-    {
-     "place": "Boston",
-     "lat": 42.357,
-     "lon": -71.066,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "New Orleans",
-     "lat": 29.953,
-     "lon": -90.063,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Seattle",
-     "lat": 47.615,
-     "lon": -122.339,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "country": "Where it all began · 2018"
  },
  {
-  "id": "story-us-40",
-  "w": 4200,
-  "h": 3000,
-  "orientation": "landscape",
+  "w": 3000,
+  "h": 4200,
+  "place": "Amsterdam",
+  "lat": 52.3641,
+  "lon": 4.8829,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 52.3641,
+    "lon": 4.8829,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#F06A7E",
+  "pinScale": 2.4,
+  "id": "tram-ams-115-nl",
+  "zoom": 1.15,
+  "country": "Waar het allemaal begon · 2018"
+ },
+ {
+  "w": 3000,
+  "h": 4200,
+  "place": "Amsterdam",
+  "lat": 52.3641,
+  "lon": 4.8829,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 52.3641,
+    "lon": 4.8829,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#F06A7E",
+  "pinScale": 2.4,
+  "id": "tram-ams-140",
+  "zoom": 1.4,
   "trace": true,
-  "multi": {
-   "arrangement": "stack",
-   "zoom": 0.4,
-   "title": "Our story",
-   "subtitle": "Emma & Jake",
-   "panels": [
-    {
-     "place": "Boston",
-     "lat": 42.357,
-     "lon": -71.066,
-     "line": "Where we met · 2016",
-     "palette": "sorbet"
-    },
-    {
-     "place": "New Orleans",
-     "lat": 29.953,
-     "lon": -90.063,
-     "line": "Where we said yes · 2021",
-     "palette": "peach-lemon"
-    },
-    {
-     "place": "Seattle",
-     "lat": 47.615,
-     "lon": -122.339,
-     "line": "Home · since 2023",
-     "palette": "mint-sky"
-    }
-   ]
-  }
+  "country": "Where it all began · 2018"
+ },
+ {
+  "w": 3000,
+  "h": 4200,
+  "place": "Amsterdam",
+  "lat": 52.3641,
+  "lon": 4.8829,
+  "palette": "bordeaux-gold",
+  "pins": [
+   {
+    "lat": 52.3641,
+    "lon": 4.8829,
+    "icon": "heart"
+   }
+  ],
+  "pinColor": "#F06A7E",
+  "pinScale": 2.4,
+  "id": "tram-ams-140-nl",
+  "zoom": 1.4,
+  "country": "Waar het allemaal begon · 2018"
  }
 ]
