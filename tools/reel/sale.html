@@ -6,6 +6,8 @@
 <!-- Sales reel: framed gift prints on real walls (img/rooms, 8 px per cm), fast cuts with a whip pan between
      moments, one frame where the print keeps changing, and an end card with the price. Built from finished
      print renders (home-renders m-*.jpg), no traces. Every frame is drawn from its time alone.
+     A scene can also flip prints with hard cuts at its own pace (swap.durs, swap.pop) with a big name under
+     the frame (labels[], CFG.label): the city game reel, game.json.
      film.mjs films it (config "page": "sale.html"); same REEL interface as reel.html. -->
 <link rel="stylesheet" href="../../css/fonts.css">
 <style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
@@ -73,8 +75,22 @@
   }
 
   // which print is in the frame (scenes with several prints change them with a slanted wipe)
+  // swap.durs: how long each print stays (the last one stays to the end); returns the print shown at tau and when it came
+  function printAt(s, tau) {
+    const d = s.swap && s.swap.durs; if (!d) return null;
+    let k = 0, at = s.swap.from || 0;
+    while (k < s.printImgs.length - 1 && tau >= at + d[k]) { at += d[k]; k++; }
+    return { k, at };
+  }
+  function popOf(s, tau) {
+    const pa = printAt(s, tau);
+    if (!pa || !pa.k || !s.swap.pop) return 1;
+    return 1 + s.swap.pop * (1 - easeOut((tau - pa.at) / 0.18));
+  }
   function drawPrint(c2, s, tau) {
     const list = s.printImgs;
+    const pa = printAt(s, tau);
+    if (pa) { c2.drawImage(list[pa.k], PX, PY, PW, PH); return; }   // hard cuts
     if (list.length === 1 || !s.swap) { c2.drawImage(list[0], PX, PY, PW, PH); return; }
     const n = list.length, step = s.swap.every, t0 = s.swap.from || 0;
     const k = clamp(Math.floor((tau - t0) / step), -1, n - 2);
@@ -95,6 +111,8 @@
     c2.setTransform(c.s, 0, 0, c.s, W / 2 - c.x * c.s, H / 2 - c.y * c.s);
     c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = 'high';
     c2.drawImage(s.roomImg, 0, 0);
+    const pop = popOf(s, tau);
+    c2.save(); c2.translate(HANG[0], HANG[1]); c2.scale(pop, pop); c2.translate(-HANG[0], -HANG[1]);
     // frame with a soft shadow
     c2.save();
     c2.shadowColor = 'rgba(28,24,18,0.45)'; c2.shadowBlur = 40 * c.s; c2.shadowOffsetY = 20 * c.s; c2.shadowOffsetX = 5 * c.s;
@@ -111,6 +129,22 @@
     gl.addColorStop(0.2, 'rgba(255,255,255,0)'); gl.addColorStop(0.42, 'rgba(255,255,255,0.07)'); gl.addColorStop(0.6, 'rgba(255,255,255,0)');
     c2.fillStyle = gl; c2.fillRect(PX, PY, PW, PH);
     c2.strokeStyle = 'rgba(0,0,0,0.22)'; c2.lineWidth = 2; c2.strokeRect(PX + 1, PY + 1, PW - 2, PH - 2);
+    c2.restore();
+  }
+
+  // the name of the print in the frame, big, under it (scene labels[], CFG.label {y, font, color, ls, to})
+  function label(c2, s, t, tau) {
+    const pa = printAt(s, tau), L = CFG.label;
+    if (!pa || !s.labels || !L || (L.to != null && t >= L.to)) return;
+    const text = s.labels[pa.k]; if (!text) return;
+    c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0);
+    c2.font = L.font; c2.textAlign = 'center'; c2.textBaseline = 'alphabetic';
+    if ('letterSpacing' in c2) c2.letterSpacing = (L.ls || 0) + 'px';
+    const maxW = L.maxW || W - 140, tw = c2.measureText(text).width, k = tw > maxW ? maxW / tw : 1;
+    c2.translate(W / 2, L.y); c2.scale(k, k);
+    if (L.glowColor) { c2.shadowColor = L.glowColor; c2.shadowBlur = L.glow || 24; c2.fillStyle = L.glowColor; c2.fillText(text, 0, 0); c2.shadowBlur = 0; c2.shadowColor = 'transparent'; }
+    c2.fillStyle = L.color || '#1f1c19'; c2.fillText(text, 0, 0);
+    c2.restore();
   }
 
   // ---------- words (as in reel.html, with a width limit) ----------
@@ -139,6 +173,14 @@
         if ('letterSpacing' in c2) c2.letterSpacing = (L.ls || 0) + 'px';
         const maxW = L.maxW || W - 110, tw = c2.measureText(L.text).width, k = tw > maxW ? maxW / tw : 1;
         c2.translate(L.x == null ? W / 2 : L.x, L.y + lr); c2.scale(k, k);
+        if (L.pill) {
+          const size = parseFloat((L.font.match(/(\d+)px/) || [0, 60])[1]);
+          const pw = tw + 2 * (L.pill.padX || size * 0.7), ph = L.pill.h || size * 1.45, top = -size * 0.72 - (ph - size * 0.95) / 2;
+          c2.save(); c2.shadowColor = 'rgba(30,10,12,0.35)'; c2.shadowBlur = 24; c2.shadowOffsetY = 8;
+          c2.beginPath(); c2.roundRect(-pw / 2, top, pw, ph, ph / 2); c2.fillStyle = L.pill.fill; c2.fill(); c2.restore();
+          c2.fillStyle = L.color || '#fff'; c2.fillText(L.text, 0, 0); c2.restore();
+          return;
+        }
         const glow = L.glowColor || T.glowColor;
         if (T.glow !== false && glow !== 'none') {
           c2.shadowColor = glow || 'rgba(247,244,238,0.9)'; c2.shadowBlur = L.glow || 30;
@@ -179,6 +221,7 @@
     } else {
       drawScene(ctx, s, tau);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
+      label(ctx, s, t, tau);
     }
     words(ctx, t, texts);
   }

@@ -1,0 +1,234 @@
+{
+ "page": "sale.html",
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "posterCm": [
+  45,
+  63
+ ],
+ "hang": [
+  540,
+  600
+ ],
+ "frameCm": 2.2,
+ "end": 13.22,
+ "coverAt": 0.3,
+ "label": {
+  "y": 1405,
+  "font": "500 86px 'Cormorant Garamond'",
+  "color": "#1f1c19",
+  "ls": 6,
+  "glowColor": "rgba(247,242,232,0.92)",
+  "glow": 22
+ },
+ "scenes": [
+  {
+   "start": 0,
+   "end": 13.22,
+   "room": "../../img/rooms/linen.jpg",
+   "frame": "black",
+   "prints": [
+    "assets/game/v-amsterdam.jpg",
+    "assets/game/v-new-york.jpg",
+    "assets/game/v-paris.jpg",
+    "assets/game/v-london.jpg",
+    "assets/game/v-rotterdam.jpg",
+    "assets/game/v-barcelona.jpg",
+    "assets/game/v-berlin.jpg",
+    "assets/game/v-utrecht.jpg",
+    "assets/game/v-lisbon.jpg",
+    "assets/game/v-copenhagen.jpg",
+    "assets/game/v-rome.jpg",
+    "assets/game/v-the-hague.jpg",
+    "assets/game/v-venice.jpg",
+    "assets/game/v-antwerp.jpg",
+    "assets/game/v-stockholm.jpg",
+    "assets/game/v-los-angeles.jpg",
+    "assets/game/v-prague.jpg",
+    "assets/game/v-munich.jpg",
+    "assets/game/v-vienna.jpg",
+    "assets/game/v-edinburgh.jpg",
+    "assets/game/v-brussels.jpg",
+    "assets/game/v-san-francisco.jpg",
+    "assets/game/n-groningen.jpg",
+    "assets/game/w-chicago.jpg",
+    "assets/game/n-eindhoven.jpg",
+    "assets/game/w-milan.jpg",
+    "assets/game/n-enschede.jpg",
+    "assets/game/w-lyon.jpg",
+    "assets/game/n-haarlem.jpg",
+    "assets/game/w-krakow.jpg",
+    "assets/game/n-maastricht.jpg",
+    "assets/game/w-manchester.jpg",
+    "assets/game/n-nijmegen.jpg",
+    "assets/game/w-gothenburg.jpg",
+    "assets/game/n-zwolle.jpg",
+    "assets/game/w-seattle.jpg",
+    "assets/game/n-leiden.jpg",
+    "assets/game/w-florence.jpg",
+    "assets/game/home-18-gh.jpg"
+   ],
+   "labels": [
+    "AMSTERDAM",
+    "NEW YORK",
+    "PARIS",
+    "LONDON",
+    "ROTTERDAM",
+    "BARCELONA",
+    "BERLIN",
+    "UTRECHT",
+    "LISBON",
+    "COPENHAGEN",
+    "ROME",
+    "THE HAGUE",
+    "VENICE",
+    "ANTWERP",
+    "STOCKHOLM",
+    "LOS ANGELES",
+    "PRAGUE",
+    "MUNICH",
+    "VIENNA",
+    "EDINBURGH",
+    "BRUSSELS",
+    "SAN FRANCISCO",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "swap": {
+    "durs": [
+     0.55,
+     0.45,
+     0.4,
+     0.36,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.32,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "pop": 0.025
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.03
+   }
+  }
+ ],
+ "texts": [
+  {
+   "from": -1,
+   "to": 7.52,
+   "glowColor": "rgba(247,242,232,0.92)",
+   "lines": [
+    {
+     "text": "Stop at the city",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 300,
+     "color": "#1f1c19"
+    },
+    {
+     "text": "you call home.",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 410,
+     "color": "#1f1c19"
+    }
+   ]
+  },
+  {
+   "from": 7.55,
+   "to": 9.62,
+   "glowColor": "rgba(247,242,232,0.92)",
+   "lines": [
+    {
+     "text": "Didn’t see yours?",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 330,
+     "color": "#1f1c19"
+    },
+    {
+     "text": "ANY TOWN · ANY STREET · ANYWHERE",
+     "font": "400 30px 'IBM Plex Mono'",
+     "y": 420,
+     "color": "#1f1c19",
+     "ls": 6,
+     "glow": 16
+    }
+   ]
+  },
+  {
+   "from": 9.69,
+   "to": null,
+   "glowColor": "rgba(247,242,232,0.92)",
+   "lines": [
+    {
+     "text": "Frame the place",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 300,
+     "color": "#1f1c19"
+    },
+    {
+     "text": "you call home.",
+     "font": "500 104px 'Cormorant Garamond'",
+     "y": 410,
+     "color": "#1f1c19"
+    },
+    {
+     "text": "Design yours at n98maps.com",
+     "font": "500 58px 'Cormorant Garamond'",
+     "y": 1440,
+     "color": "#F7EBD3",
+     "pill": {
+      "fill": "#3a0f18",
+      "padX": 52,
+      "h": 92
+     }
+    }
+   ]
+  }
+ ]
+}
