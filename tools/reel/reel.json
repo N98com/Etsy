@@ -1,84 +1,65 @@
 [
  {
-  "w": 3000,
-  "h": 4200,
-  "place": "Amsterdam",
-  "lat": 52.3641,
-  "lon": 4.8829,
-  "palette": "bordeaux-gold",
+  "w": 1200,
+  "h": 1680,
+  "place": "Home",
+  "country": "Wherever yours is",
+  "lat": 52.3127,
+  "lon": 6.9289,
+  "palette": "ember-glow",
+  "layout": "default",
   "pins": [
    {
-    "lat": 52.3641,
-    "lon": 4.8829,
+    "lat": 52.3127,
+    "lon": 6.9289,
     "icon": "heart"
    }
   ],
-  "pinColor": "#F06A7E",
-  "pinScale": 2.4,
-  "id": "tram-ams-115",
-  "zoom": 1.15,
-  "trace": true,
-  "country": "Where it all began · 2018"
+  "pinColor": "#f6f3ec",
+  "pinScale": 1.5,
+  "id": "home-18",
+  "zoom": 1.8
  },
  {
-  "w": 3000,
-  "h": 4200,
-  "place": "Amsterdam",
-  "lat": 52.3641,
-  "lon": 4.8829,
-  "palette": "bordeaux-gold",
+  "w": 1200,
+  "h": 1680,
+  "place": "Home",
+  "country": "Wherever yours is",
+  "lat": 52.3127,
+  "lon": 6.9289,
+  "palette": "ember-glow",
+  "layout": "default",
   "pins": [
    {
-    "lat": 52.3641,
-    "lon": 4.8829,
+    "lat": 52.3127,
+    "lon": 6.9289,
     "icon": "heart"
    }
   ],
-  "pinColor": "#F06A7E",
-  "pinScale": 2.4,
-  "id": "tram-ams-115-nl",
-  "zoom": 1.15,
-  "country": "Waar het allemaal begon · 2018"
+  "pinColor": "#f6f3ec",
+  "pinScale": 1.5,
+  "id": "home-24",
+  "zoom": 2.4
  },
  {
-  "w": 3000,
-  "h": 4200,
-  "place": "Amsterdam",
-  "lat": 52.3641,
-  "lon": 4.8829,
-  "palette": "bordeaux-gold",
+  "w": 1200,
+  "h": 1680,
+  "place": "Home",
+  "country": "Wherever yours is",
+  "lat": 52.3127,
+  "lon": 6.9289,
+  "palette": "golden-hour",
+  "layout": "default",
   "pins": [
    {
-    "lat": 52.3641,
-    "lon": 4.8829,
+    "lat": 52.3127,
+    "lon": 6.9289,
     "icon": "heart"
    }
   ],
-  "pinColor": "#F06A7E",
-  "pinScale": 2.4,
-  "id": "tram-ams-140",
-  "zoom": 1.4,
-  "trace": true,
-  "country": "Where it all began · 2018"
- },
- {
-  "w": 3000,
-  "h": 4200,
-  "place": "Amsterdam",
-  "lat": 52.3641,
-  "lon": 4.8829,
-  "palette": "bordeaux-gold",
-  "pins": [
-   {
-    "lat": 52.3641,
-    "lon": 4.8829,
-    "icon": "heart"
-   }
-  ],
-  "pinColor": "#F06A7E",
-  "pinScale": 2.4,
-  "id": "tram-ams-140-nl",
-  "zoom": 1.4,
-  "country": "Waar het allemaal begon · 2018"
+  "pinColor": "#f6f3ec",
+  "pinScale": 1.5,
+  "id": "home-18-gh",
+  "zoom": 1.8
  }
 ]
