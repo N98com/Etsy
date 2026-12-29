@@ -1343,7 +1343,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1355,7 +1355,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1367,7 +1367,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1379,7 +1379,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1391,7 +1391,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1403,7 +1403,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1415,7 +1415,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -1427,7 +1427,7 @@
   "palette": "bordeaux-gold",
   "w": 1200,
   "h": 1680,
-  "zoom": 1.35,
+  "zoom": 1.1,
   "layout": "default"
  },
  {
@@ -30998,7 +30998,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--nl",
@@ -31010,7 +31011,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--de",
@@ -31022,7 +31024,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--fr",
@@ -31034,7 +31037,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--sv",
@@ -31046,7 +31050,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--nb",
@@ -31058,7 +31063,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--pl",
@@ -31070,7 +31076,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "g-las-vegas--it",
@@ -31082,7 +31089,8 @@
   "w": 1200,
   "h": 1680,
   "zoom": 1.12,
-  "layout": "fade"
+  "layout": "fade",
+  "v": 2
  },
  {
   "id": "b-oldenzaal",

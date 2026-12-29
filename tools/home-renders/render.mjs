@@ -54,7 +54,9 @@ async function renderOnce(d) {
       out.width = crop[2]; out.height = crop[3];
       out.getContext('2d').drawImage(c, crop[0], crop[1], crop[2], crop[3], 0, 0, crop[2], crop[3]);
     }
-    return { b64: out.toDataURL('image/jpeg', 0.86).split(',')[1], blank: sd < 2 };
+    // tiles that kept failing leave empty squares in an otherwise full map: try again as well
+    const holes = typeof ProtomapsFetch !== 'undefined' && ProtomapsFetch.failedTiles ? ProtomapsFetch.failedTiles() : 0;
+    return { b64: out.toDataURL('image/jpeg', 0.86).split(',')[1], blank: sd < 2 || holes > 0, holes };
   }, { w: d.w, h: d.h, crop: d.crop || null });
 }
 
@@ -113,8 +115,8 @@ for (let d of designs) {
       catch (e) { console.log('data timeout', d.id, 'attempt', attempt + 1); }
     }
     await page.waitForTimeout(900 + attempt * 2000);
-    ({ b64, blank } = await renderOnce(d));
-    if (blank) console.log('empty map', d.id, 'attempt', attempt + 1, consoleErrors.length, 'errors:', [...new Set(consoleErrors)].slice(0, 4).join(' | '));
+    let holes; ({ b64, blank, holes } = await renderOnce(d));
+    if (blank) console.log('empty map', d.id, 'attempt', attempt + 1, 'empty tiles', holes, consoleErrors.length, 'errors:', [...new Set(consoleErrors)].slice(0, 4).join(' | '));
     if (process.env.TEST_SKIP_DATA === '1') blank = false;
   }
   if (blank) delete newManifest[d.id];

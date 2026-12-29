@@ -100,7 +100,17 @@ const ProtomapsFetch = (() => {
     return tiles;
   }
 
+  // A tile that fails is tried twice more after a short pause (a busy server or a network hiccup),
+  // so a map does not end up with empty squares.
   async function fetchTileFeatures(z, x, y) {
+    let r = await fetchTileOnce(z, x, y);
+    for (let i = 0; r.error && i < 2; i++) {
+      await new Promise(res => setTimeout(res, 400 + i * 1200));
+      r = await fetchTileOnce(z, x, y);
+    }
+    return r;
+  }
+  async function fetchTileOnce(z, x, y) {
     try {
       const result = await getArchive().getZxy(z, x, y);
       if (!result || !result.data) return { features: [], error: null };
@@ -191,12 +201,14 @@ const ProtomapsFetch = (() => {
     }
   }
 
+  let lastFailed = 0;
   async function fetchArea(bounds, tier, zoom) {
     const z = zoom != null ? zoom : zoomForFetch(bounds, tier);
     const tiles = tilesForBounds(bounds, z);
     const perTile = await Promise.all(tiles.map(t => cachedTile(t.z, t.x, t.y)));
     trimTileCache(new Set(tiles.map(t => t.z + '/' + t.x + '/' + t.y)));
     const errorCount = perTile.reduce((n, r) => n + (r.error ? 1 : 0), 0);
+    if (zoom == null) lastFailed = errorCount; // the full map (not the quick preview): how many tiles stayed empty
     // Eén of een paar mislukte tegels tussen verder geslaagde (bv. een
     // kortstondige netwerkhapering) mogen genegeerd worden — maar als
     // ELKE tegel dezelfde fout geeft, is dit geen toeval meer (verkeerd
@@ -227,7 +239,11 @@ const ProtomapsFetch = (() => {
   let lastAreaKey = null, lastAreaPromise = null;
   function fetchAreaCached(bounds, tier, zoom) {
     const key = tier + ':' + (zoom != null ? zoom : '') + ':' + [bounds.south, bounds.west, bounds.north, bounds.east].map(n => n.toFixed(4)).join(',');
-    if (key !== lastAreaKey) { lastAreaKey = key; lastAreaPromise = fetchArea(bounds, tier, zoom); }
+    if (key !== lastAreaKey) {
+      lastAreaKey = key;
+      const pr = lastAreaPromise = fetchArea(bounds, tier, zoom);
+      pr.then(() => { if (lastFailed && lastAreaPromise === pr) lastAreaKey = null; }, () => { if (lastAreaPromise === pr) lastAreaKey = null; });
+    }
     return lastAreaPromise;
   }
 
@@ -297,5 +313,6 @@ const ProtomapsFetch = (() => {
     return all.filter(f => f.tags.building);
   }
 
-  return { fetchStreets, fetchBuildings, tilesForBounds, lonLatToTile, zoomForFetch, previewZoom, PMTILES_URL };
+  // failedTiles(): tiles of the last full map that stayed empty after the retries (0 = complete)
+  return { fetchStreets, fetchBuildings, tilesForBounds, lonLatToTile, zoomForFetch, previewZoom, PMTILES_URL, failedTiles: () => lastFailed };
 })();

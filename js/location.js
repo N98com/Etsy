@@ -619,6 +619,7 @@ window.LocationApp = (() => {
     schedulePlaceNameRefresh();
   }
 
+  let holeRetries = 0;
   async function maybeFetch() {
     if (state.fetching) { scheduleFetch(200); return; }
     const bounds = coverBounds(effectiveBounds());
@@ -670,8 +671,11 @@ window.LocationApp = (() => {
         statusEl.textContent = 'Fetching buildings…';
         buildings = await ProtomapsFetch.fetchBuildings(padded, tier);
       }
-      storeCachedFetch(tier, styleHint, state.mw2Style, padded, streets, buildings);
+      // a map with empty squares (tiles that kept failing) is shown, not cached, and fetched again shortly
+      const holes = ProtomapsFetch.failedTiles ? ProtomapsFetch.failedTiles() : 0;
+      if (!holes) { storeCachedFetch(tier, styleHint, state.mw2Style, padded, streets, buildings); holeRetries = 0; }
       applyFetchResult(padded, tier, streets, buildings, false);
+      if (holes && holeRetries < 3) { holeRetries++; setTimeout(() => { state.fetchedBounds = null; scheduleFetch(0); }, 1500 * holeRetries); }
     } catch (err) {
       statusEl.textContent = `Fetch failed: ${err.message}. Try a smaller or different area.`;
     } finally {
@@ -925,7 +929,7 @@ window.LocationApp = (() => {
     const cached = findCachedFetch(tier, null, false, b);
     try {
       const streets = cached ? cached.streets : await ProtomapsFetch.fetchStreets(padded, tier, null);
-      if (!cached) storeCachedFetch(tier, null, false, padded, streets, []);
+      if (!cached && !(ProtomapsFetch.failedTiles && ProtomapsFetch.failedTiles())) storeCachedFetch(tier, null, false, padded, streets, []);
       Object.assign(p, { streets, buildings: [], fetchedBounds: cached ? cached.bounds : padded, fetchedTier: tier, tier });
       if (!p.autoPlace && !p.place) {
         try { const g = await MapGeo.reverseGeocode(p.center.lat, p.center.lon, state.captionLang); p.autoPlace = g.place; p.autoRegion = g.region; p.autoCountry = g.country; } catch (e) { /* decorative */ }
