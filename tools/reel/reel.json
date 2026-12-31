@@ -1,65 +1,24 @@
 [
  {
-  "w": 1200,
-  "h": 1680,
-  "place": "Home",
-  "country": "Wherever yours is",
-  "lat": 52.3127,
-  "lon": 6.9289,
-  "palette": "ember-glow",
-  "layout": "default",
-  "pins": [
-   {
-    "lat": 52.3127,
-    "lon": 6.9289,
-    "icon": "heart"
-   }
-  ],
-  "pinColor": "#f6f3ec",
-  "pinScale": 1.5,
-  "id": "home-18",
-  "zoom": 1.8
+  "w": 2400,
+  "h": 3360,
+  "place": "Amsterdam",
+  "country": "Netherlands",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.15,
+  "id": "shelf-ams-parchment",
+  "palette": "parchment-sepia"
  },
  {
-  "w": 1200,
-  "h": 1680,
-  "place": "Home",
-  "country": "Wherever yours is",
-  "lat": 52.3127,
-  "lon": 6.9289,
-  "palette": "ember-glow",
-  "layout": "default",
-  "pins": [
-   {
-    "lat": 52.3127,
-    "lon": 6.9289,
-    "icon": "heart"
-   }
-  ],
-  "pinColor": "#f6f3ec",
-  "pinScale": 1.5,
-  "id": "home-24",
-  "zoom": 2.4
- },
- {
-  "w": 1200,
-  "h": 1680,
-  "place": "Home",
-  "country": "Wherever yours is",
-  "lat": 52.3127,
-  "lon": 6.9289,
-  "palette": "golden-hour",
-  "layout": "default",
-  "pins": [
-   {
-    "lat": 52.3127,
-    "lon": 6.9289,
-    "icon": "heart"
-   }
-  ],
-  "pinColor": "#f6f3ec",
-  "pinScale": 1.5,
-  "id": "home-18-gh",
-  "zoom": 1.8
+  "w": 2400,
+  "h": 3360,
+  "place": "Amsterdam",
+  "country": "Netherlands",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.15,
+  "id": "shelf-ams-champagne",
+  "palette": "champagne-dusk"
  }
 ]
