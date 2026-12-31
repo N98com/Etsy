@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 SRC = '/tmp/shelf/src.png'
-quad = [(723, 1452), (1112, 1458), (1136, 1992), (729, 1986)]   # inner edge of the frame: TL TR BR BL
+quad = [(723, 1452), (1112, 1458), (1135, 1980), (729, 1986)]   # inner edge of the frame: TL TR BR BL
 X0, Y0, X1, Y1 = 700, 1430, 1160, 2010                          # work area
 SS = 4                                                          # supersampling
 
