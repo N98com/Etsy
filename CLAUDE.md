@@ -76,6 +76,10 @@
   prints from home-renders v-/n-/w- copied into `tools/reel/assets/game/`.
   `sale.html` (`sale.json`, no prices in it on purpose): sales reel from the gift renders (home-renders `m-*.jpg`) on the wall photos,
   whip pans between moments, an end card with Valentine's Day and the shop.
+- Mockups from interior photos Bram sends (`tools/mockup/`, first one `shelf-1.py`): pick a fitting place and a palette that
+  matches the room, render it full size via reel-assets (`tools/reel/reel.json`), warp it into the frame (inner corners measured
+  from the photo), keep real objects in front only where they are dark, carry the room light over, and remove anything that
+  hides the map or its name. The print must be fully readable. Deliver two palettes (one light, one dark) as JPG.
 - Winter snow (theme V9 and later): `shopify/assets/n98-snow.js`, loaded from layout/theme.liquid when the theme setting
   `n98_snow` is on. It shows itself only from 1 to 31 December (visitor's date), every year, so the setting can stay on;
   `?snow=1` shows it on other days for testing. Each button's snow is a canvas inserted right after the button.
