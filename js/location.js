@@ -619,19 +619,25 @@ window.LocationApp = (() => {
     schedulePlaceNameRefresh();
   }
 
-  let holeRetries = 0;
+  // refetchHoles: fetch the same view again for its empty squares, keeping the map that is shown
+  // (clearing fetchedBounds made the coarse preview flash in between)
+  let holeRetries = 0, refetchHoles = false;
   async function maybeFetch() {
     if (state.fetching) { scheduleFetch(200); return; }
     const bounds = coverBounds(effectiveBounds());
     const tier = MapGeo.classifyAreaTier(multi && mFocus ? focusPrintBounds() : bounds);
-    const haveEnough = state.fetchedBounds && state.fetchedTier === tier && boundsContain(state.fetchedBounds, bounds);
-    if (haveEnough) return;
     // Een vaste, opgezochte isolatiegrens verandert niet door pannen, dus
     // die hoeft niet gepad te worden; de live-view (normaal/uitlichten/
     // isoleren-zonder-grens) wel, zodat kleine bewegingen niet meteen
     // opnieuw hoeven te verversen.
     const fixedBounds = isolating() && hasRealBoundary();
     const padded = fixedBounds ? bounds : padBounds(bounds, FETCH_PADDING);
+    // Enough data = it covers the view AND has the detail this view gets. Zooming in inside a wider,
+    // coarser fetch used to keep the coarse map, so the detail depended on the zoom path you took.
+    const haveEnough = state.fetchedBounds && state.fetchedTier === tier && boundsContain(state.fetchedBounds, bounds)
+      && ProtomapsFetch.zoomForFetch(padded, tier) <= ProtomapsFetch.zoomForFetch(state.fetchedBounds, tier);
+    if (haveEnough && !refetchHoles) return;
+    refetchHoles = false;
     const styleHint = state.gtaStyle ? 'gta' : state.rdr2Style ? 'rdr2' : state.experimentalStyle ? 'experimental' : state.nightlightStyle ? 'nightlight' : null;
     // Toets tegen de kale live-view (net als haveEnough hierboven), niet
     // tegen de al opgehoogde `padded` — twee opgehoogde gebieden bevatten
@@ -675,7 +681,7 @@ window.LocationApp = (() => {
       const holes = ProtomapsFetch.failedTiles ? ProtomapsFetch.failedTiles() : 0;
       if (!holes) { storeCachedFetch(tier, styleHint, state.mw2Style, padded, streets, buildings); holeRetries = 0; }
       applyFetchResult(padded, tier, streets, buildings, false);
-      if (holes && holeRetries < 3) { holeRetries++; setTimeout(() => { state.fetchedBounds = null; scheduleFetch(0); }, 1500 * holeRetries); }
+      if (holes && holeRetries < 3) { holeRetries++; setTimeout(() => { refetchHoles = true; scheduleFetch(0); }, 1500 * holeRetries); }
     } catch (err) {
       statusEl.textContent = `Fetch failed: ${err.message}. Try a smaller or different area.`;
     } finally {
@@ -924,7 +930,8 @@ window.LocationApp = (() => {
     const r = MapRender.multiRects(multi.arrangement, canvas.width, canvas.height)[multi.panels.indexOf(p)] || VR();
     const b = panelBounds(p.center, p.scale, r.w, r.h);
     const tier = MapGeo.classifyAreaTier(b);
-    if (p.streets && p.fetchedTier === tier && p.fetchedBounds && boundsContain(p.fetchedBounds, b)) return;
+    if (p.streets && p.fetchedTier === tier && p.fetchedBounds && boundsContain(p.fetchedBounds, b)
+      && ProtomapsFetch.zoomForFetch(padBounds(b, 0.5), tier) <= ProtomapsFetch.zoomForFetch(p.fetchedBounds, tier)) return;
     const padded = padBounds(b, 0.5);
     const cached = findCachedFetch(tier, null, false, b);
     try {
