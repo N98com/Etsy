@@ -7,8 +7,8 @@
   "lat": 52.3702,
   "lon": 4.8952,
   "zoom": 1.15,
-  "id": "shelf-ams-bordeaux",
-  "palette": "bordeaux-gold"
+  "id": "shelf-ams-forest-brass",
+  "palette": "forest-brass"
  },
  {
   "w": 2400,
@@ -18,7 +18,18 @@
   "lat": 52.3702,
   "lon": 4.8952,
   "zoom": 1.15,
-  "id": "shelf-ams-navy",
-  "palette": "old-navy"
+  "id": "shelf-ams-terracotta-sun",
+  "palette": "terracotta-sun"
+ },
+ {
+  "w": 2400,
+  "h": 3360,
+  "place": "Amsterdam",
+  "country": "Netherlands",
+  "lat": 52.3702,
+  "lon": 4.8952,
+  "zoom": 1.15,
+  "id": "shelf-ams-chalk-line",
+  "palette": "chalk-line"
  }
 ]
