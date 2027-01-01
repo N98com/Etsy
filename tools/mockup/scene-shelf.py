@@ -7,6 +7,16 @@ POSTER = sys.argv[sys.argv.index('--poster') + 1] if '--poster' in sys.argv else
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/home/claude/scene/out.png'
 RES = float(sys.argv[sys.argv.index('--res') + 1]) if '--res' in sys.argv else 1.0
 WINE = '--wine' in sys.argv
+SETTING = sys.argv[sys.argv.index('--setting') + 1] if '--setting' in sys.argv else 'greige'
+# room settings: wall, shelf wood (two grain tones), frame colour/metal, props
+SETTINGS = {
+  'greige':   dict(wall=(0.62, 0.55, 0.48), wood=((0.03, 0.022, 0.018), (0.07, 0.052, 0.04)), frame=((0.015, 0.014, 0.013), 0.0, 0.35), props='vase', vase=(0.09, 0.07, 0.05), spot=16),
+  'sage':     dict(wall=(0.36, 0.42, 0.33), wood=((0.33, 0.22, 0.13), (0.48, 0.34, 0.21)), frame=((0.42, 0.29, 0.17), 0.0, 0.5), props='books', bowl=((0.85, 0.83, 0.78), 0.0), vase=(0.84, 0.82, 0.77), spot=18),
+  'plaster':  dict(wall=(0.78, 0.71, 0.62), wood=((0.62, 0.55, 0.46), (0.74, 0.66, 0.56)), frame=((0.86, 0.85, 0.82), 0.0, 0.4), props='vase', vase=(0.82, 0.79, 0.73), spot=14),
+  'walnut':   dict(wall=(0.70, 0.62, 0.52), wood=((0.09, 0.05, 0.032), (0.17, 0.10, 0.06)), frame=((0.78, 0.6, 0.32), 1.0, 0.28), props='books', bowl=((0.78, 0.6, 0.32), 1.0), spot=16),
+  'charcoal': dict(wall=(0.075, 0.075, 0.072), wood=((0.02, 0.018, 0.016), (0.05, 0.045, 0.04)), frame=((0.012, 0.012, 0.012), 0.0, 0.35), props='vase', vase=(0.8, 0.78, 0.74), spot=24),
+}
+S_ = SETTINGS[SETTING]
 SAMPLES = int(sys.argv[sys.argv.index('--samples') + 1]) if '--samples' in sys.argv else 64
 random.seed(7)
 
@@ -38,7 +48,7 @@ def box(name, size, loc, m, rot=(0, 0, 0)):
     o.data.materials.append(m); return o
 
 # --- room: back wall, side walls of the niche, ceiling lip
-wall_m = mat('wall', (0.62, 0.55, 0.48), rough=0.92); noise_bump(wall_m, scale=180, strength=0.04)
+wall_m = mat('wall', S_['wall'], rough=0.92); noise_bump(wall_m, scale=180, strength=0.04)
 box('back', (2.4, 0.02, 1.8), (0, 0.31, 0.6), wall_m)
 box('left', (0.02, 0.6, 1.8), (-0.78, 0.05, 0.6), wall_m)
 box('right', (0.02, 0.6, 1.8), (0.78, 0.05, 0.6), wall_m)
@@ -47,7 +57,7 @@ oak = mat('oak', (0.045, 0.034, 0.027), rough=0.45)
 nt = oak.node_tree; b = nt.nodes['Principled BSDF']
 wave = nt.nodes.new('ShaderNodeTexWave'); wave.inputs['Scale'].default_value = 6; wave.inputs['Distortion'].default_value = 9; wave.inputs['Detail'].default_value = 6
 wave.bands_direction = 'X'
-ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (0.03, 0.022, 0.018, 1); ramp.color_ramp.elements[1].color = (0.07, 0.052, 0.04, 1)
+ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*S_['wood'][0], 1); ramp.color_ramp.elements[1].color = (*S_['wood'][1], 1)
 nt.links.new(wave.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
 box('shelf', (1.56, 0.30, 0.045), (0, 0.155, -0.0225), oak)
 # a soft lower wall below the shelf
@@ -56,7 +66,7 @@ box('below', (1.56, 0.02, 0.6), (0, 0.31, -0.35), wall_m)
 # --- frame leaning against the wall, with the print
 W, H, T, B = 0.42, 0.588, 0.018, 0.018          # print 50x70 scaled, frame depth and border
 tilt = math.radians(7)
-frame_m = mat('frame', (0.015, 0.014, 0.013), rough=0.35)
+frame_m = mat('frame', S_['frame'][0], rough=S_['frame'][2], metal=S_['frame'][1])
 cx = 0.19
 foot_y = 0.297 - (H + 2 * B) * math.sin(tilt) - T * math.cos(tilt)   # the top just touches the wall
 cy = foot_y + math.sin(tilt) * (H / 2 + B)
@@ -79,6 +89,7 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -T / 2 + 0.0025, 0), rotat
 gl = bpy.context.object; gl.scale = (W, H, 1); bpy.ops.object.transform_apply(scale=True); gl.parent = pivot
 gm = mat('glass', (1, 1, 1), rough=0.02, **{'Transmission Weight': 1.0, 'IOR': 1.45}); gl.data.materials.append(gm)
 gl.visible_shadow = False
+bpy.data.objects.remove(gl, do_unlink=True)   # no glass: no glare over the map, the print must read clearly
 
 # --- vase: turned profile, dark bronze ceramic with a speckled glaze
 prof = [(0.0, 0.0), (0.055, 0.0), (0.085, 0.03), (0.105, 0.12), (0.108, 0.2), (0.095, 0.28), (0.07, 0.34), (0.045, 0.375), (0.042, 0.395), (0.047, 0.405)]
@@ -97,11 +108,12 @@ vase = bpy.data.objects.new('vase', me); sc.collection.objects.link(vase)
 vase.location = (-0.37, 0.17, 0)
 for p in me.polygons: p.use_smooth = True
 vase.modifiers.new('solid', 'SOLIDIFY').thickness = 0.004
-vm = mat('vase', (0.09, 0.07, 0.05), rough=0.45, metal=0.35)
+vm = mat('vase', S_.get('vase', (0.09, 0.07, 0.05)), rough=0.45, metal=0.35 if S_.get('vase', (0.09,))[0] < 0.3 else 0.0)
 vnt = vm.node_tree; vb = vnt.nodes['Principled BSDF']
 vor = vnt.nodes.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value = 160
 vr = vnt.nodes.new('ShaderNodeValToRGB'); vr.color_ramp.elements[0].position = 0.08
-vr.color_ramp.elements[0].color = (0.5, 0.4, 0.26, 1); vr.color_ramp.elements[1].color = (0.06, 0.05, 0.04, 1)
+vc = S_.get('vase', (0.09, 0.07, 0.05)); light_vase = vc[0] > 0.3
+vr.color_ramp.elements[0].color = ((0.45, 0.4, 0.34, 1) if light_vase else (0.5, 0.4, 0.26, 1)); vr.color_ramp.elements[1].color = ((*vc, 1) if light_vase else (0.06, 0.05, 0.04, 1))
 vnt.links.new(vor.outputs['Distance'], vr.inputs['Fac']); vnt.links.new(vr.outputs['Color'], vb.inputs['Base Color'])
 noise_bump(vm, scale=300, strength=0.08)
 vase.data.materials.append(vm)
@@ -146,6 +158,34 @@ for k, (ang, length, yaw) in enumerate(stems):
     pl.data.materials.append(fib); f.material = 1
     pl.show_instancer_for_render = False
 
+if S_['props'] == 'books' and not WINE:
+    # vase with pampas further left, books with a bowl between vase and frame
+    for o in list(bpy.data.objects):
+        if o.name.startswith(('vase', 'stem', 'plume')):
+            o.location.x -= 0.09
+    covers = [(0.12, 0.13, 0.12), (0.55, 0.5, 0.42), (0.2, 0.16, 0.13)]
+    z = 0.0
+    for k, (w, d, h, rot, col) in enumerate([(0.27, 0.20, 0.03, 4, covers[0]), (0.24, 0.18, 0.026, -3, covers[1]), (0.22, 0.165, 0.022, 7, covers[2])]):
+        cover = mat(f'cover{k}', col, rough=0.7); pages = mat(f'pages{k}', (0.85, 0.8, 0.7), rough=0.9)
+        box(f'book{k}', (w, d, h), (-0.19, 0.13, z + h / 2), cover, rot=(0, 0, math.radians(rot)))
+        box(f'pages{k}', (w - 0.01, d - 0.006, h - 0.004), (-0.185, 0.128, z + h / 2), pages, rot=(0, 0, math.radians(rot)))
+        z += h
+    prof_b = [(0.0, 0.0), (0.03, 0.0), (0.05, 0.012), (0.062, 0.03), (0.066, 0.045)]
+    vs, fs, N = [], [], 64
+    for i in range(N):
+        a = 2 * math.pi * i / N
+        for (r, zz) in prof_b: vs.append((r * math.cos(a), r * math.sin(a), zz))
+    L = len(prof_b)
+    for i in range(N):
+        for j in range(L - 1):
+            a0, a1 = i * L + j, ((i + 1) % N) * L + j
+            fs.append((a0, a1, a1 + 1, a0 + 1))
+    me = bpy.data.meshes.new('bowl'); me.from_pydata(vs, [], fs); me.update()
+    for pp in me.polygons: pp.use_smooth = True
+    bowl = bpy.data.objects.new('bowl', me); sc.collection.objects.link(bowl); bowl.location = (-0.2, 0.13, z)
+    bowl.modifiers.new('s', 'SOLIDIFY').thickness = 0.004
+    bowl.data.materials.append(mat('bowl', S_['bowl'][0], rough=0.35 if S_['bowl'][1] else 0.5, metal=S_['bowl'][1]))
+
 # --- optional: a glass of red wine in place of the vase and pampas
 if WINE:
     for o in list(bpy.data.objects):
@@ -173,7 +213,6 @@ if WINE:
         ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); ob.location = loc
         return ob
     gx, gy = -0.10, 0.03
-    bpy.data.objects.remove(gl, do_unlink=True)   # no glare over the map in this shot
     glass_prof = [(0.0, 0.0), (0.037, 0.0), (0.038, 0.002), (0.030, 0.004), (0.006, 0.008), (0.0042, 0.02), (0.0038, 0.085),
                   (0.006, 0.094), (0.016, 0.100), (0.030, 0.112), (0.040, 0.132), (0.0435, 0.152), (0.042, 0.175),
                   (0.038, 0.198), (0.0345, 0.218)]
@@ -211,7 +250,7 @@ def candle(x, y):
 
 # --- light: a warm downlight washing the wall from above left, faint fill
 bpy.ops.object.light_add(type='SPOT', location=(0.05, 0.02, 1.2))
-sp = bpy.context.object; sp.data.energy = 16; sp.data.color = (1.0, 0.78, 0.55)
+sp = bpy.context.object; sp.data.energy = S_['spot']; sp.data.color = (1.0, 0.78, 0.55)
 sp.data.spot_size = math.radians(95); sp.data.spot_blend = 1.0; sp.data.shadow_soft_size = 0.05
 sp.rotation_euler = (math.radians(14), math.radians(4), 0)
 bpy.ops.object.light_add(type='AREA', location=(0.6, -1.2, 0.6))
