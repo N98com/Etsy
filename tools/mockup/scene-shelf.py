@@ -162,7 +162,7 @@ def candle(x, y):
     fnt.links.new(e.outputs['Emission'], fnt.nodes['Material Output'].inputs['Surface']); f.data.materials.append(fm)
     bpy.ops.object.light_add(type='POINT', location=(x, y, 0.045))
     l = bpy.context.object; l.data.energy = 1.6; l.data.color = (1.0, 0.6, 0.28); l.data.shadow_soft_size = 0.008
-candle(-0.08, 0.08); candle(0.0, 0.11)
+# candles left out (looked fake): candle(-0.08, 0.08); candle(0.0, 0.11)
 
 # --- light: a warm downlight washing the wall from above left, faint fill
 bpy.ops.object.light_add(type='SPOT', location=(0.05, 0.02, 1.2))
