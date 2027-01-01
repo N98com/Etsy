@@ -449,6 +449,20 @@
 @media (max-width: 899px) {
   .n98h .n98-hero-photo::before { background: rgba(8, 11, 24, 0.45); }
 }
+/* room photo hero (Jan 2027): our own 3D shelf scene, the print slowly turns from light to dark */
+.n98h .n98-hero-room { background: #1c1713; }
+.n98h .n98-hero-room::before { background: linear-gradient(90deg, rgba(14, 10, 7, 0.62) 0%, rgba(14, 10, 7, 0.34) 42%, rgba(14, 10, 7, 0) 62%); }
+.n98h .n98-room-bg img { position: absolute; inset: 0; object-position: 62% 60%; }
+.n98h .n98-room-alt { opacity: 0; animation: n98-roomfade 18s ease-in-out 5s infinite; }
+@keyframes n98-roomfade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.n98h .n98-room-m { display: none; }
+@media (max-width: 899px) {
+  .n98h .n98-hero-room .n98-room-bg { display: none; }
+  .n98h .n98-hero-room::before { display: none; }
+  .n98h .n98-room-m { display: block; position: relative; margin: 0 calc(-1 * clamp(20px, 4vw, 48px)); aspect-ratio: 4 / 5; overflow: hidden; }
+  .n98h .n98-room-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .n98h .n98-room-alt { animation: none; } }
 }
 .n98h .n98-steps3 { background: var(--card); }
 .n98h .n98-s3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
@@ -523,11 +537,44 @@
 </style>
 
 <main>
-<section class="n98-hero2 n98-hero-photo" data-shop-url="{{ n98_configurator_url }}">
+{%- liquid
+  assign hero_room = true
+  if n98_settings.hero_style == 'drawing'
+    assign hero_room = false
+  endif
+  if n98_settings.room_image != blank
+    assign room_a = n98_settings.room_image | image_url: width: 2000
+  else
+    assign room_a = 'n98-room-hero-a.jpg' | asset_url
+  endif
+  if n98_settings.room_image_2 != blank
+    assign room_b = n98_settings.room_image_2 | image_url: width: 2000
+  else
+    assign room_b = 'n98-room-hero-b.jpg' | asset_url
+  endif
+  if n98_settings.room_image_m != blank
+    assign room_am = n98_settings.room_image_m | image_url: width: 1080
+  else
+    assign room_am = 'n98-room-hero-a-m.jpg' | asset_url
+  endif
+  if n98_settings.room_image_m_2 != blank
+    assign room_bm = n98_settings.room_image_m_2 | image_url: width: 1080
+  else
+    assign room_bm = 'n98-room-hero-b-m.jpg' | asset_url
+  endif
+-%}
+<section class="n98-hero2 n98-hero-photo{% if hero_room %} n98-hero-room{% endif %}" data-shop-url="{{ n98_configurator_url }}">
+  {%- if hero_room -%}
+  <div class="n98-hero-bg n98-room-bg" aria-hidden="true">
+    <img src="{{ room_a }}" alt="" width="2000" height="1000" fetchpriority="high">
+    <img class="n98-room-alt" src="{{ room_b }}" alt="" width="2000" height="1000" fetchpriority="low">
+  </div>
+  {%- else -%}
   <picture class="n98-hero-bg">
     <source media="(max-width: 899px)" srcset="{{ 'n98-life-hero-m.jpg' | asset_url }}">
     <img src="{{ 'n98-life-hero.jpg' | asset_url }}" alt="" width="2000" height="900" fetchpriority="high">
   </picture>
+  {%- endif -%}
   {%- if n98_reviews >= 5 -%}
   <a class="n98-rating" href="#reviews"><span class="n98-rating-star" aria-hidden="true">★</span> <b>{{ n98_rating | round: 1 }}</b><span class="n98-rating-max">/5</span> <span class="n98-dot">·</span> <span>{{ n98_reviews }}</span> <span>Bewertungen</span></a>
   {%- endif -%}
@@ -537,6 +584,12 @@
       <h1 aria-label="Die Orte, die dich geprägt haben, gezeichnet für immer."><span class="w" style="--i:0">Die</span> <span class="w" style="--i:1">Orte,</span> <span class="w" style="--i:2">die</span> <span class="w" style="--i:3">dich</span> <span class="w" style="--i:4">geprägt</span> <span class="w" style="--i:5">haben,</span> <em><span class="w" style="--i:6">gezeichnet</span> <span class="w" style="--i:7">für</span> <span class="w" style="--i:8">immer.</span></em></h1>
       <p class="n98-lede">Jede Stadt, Straße oder Küste, gezeichnet in deinen Farben und Worten. Auf Bestellung gedruckt auf hochwertigem Mattpapier und gemacht zum Einrahmen.</p>
     </div>
+    {%- if hero_room -%}
+    <div class="n98-hero2-art n98-room-m" aria-hidden="true">
+      <img src="{{ room_am }}" alt="" width="1080" height="1350" loading="lazy">
+      <img class="n98-room-alt" src="{{ room_bm }}" alt="" width="1080" height="1350" loading="lazy">
+    </div>
+    {%- else -%}
     <div class="n98-hero2-art">
       <div class="n98-frame" id="n98h-frame" data-trace-base="{{ n98_app_url | split: 'shop.html' | first }}img/home/ https://cdn.jsdelivr.net/gh/N98com/Etsy@5406f31e2f30306ccabf3d59bd4f34e86d3de07f/img/home/ https://raw.githubusercontent.com/N98com/Etsy/5406f31e2f30306ccabf3d59bd4f34e86d3de07f/img/home/" data-pencil="off">
         <div class="n98-frame-mat">
@@ -574,6 +627,7 @@
       </div>
       <p class="n98-now" id="n98h-now" aria-live="polite">Wird gezeichnet · <b>Amsterdam</b></p>
     </div>
+    {%- endif -%}
     <div class="n98-hero2-find">
       <form class="n98-find n98-find--solid" id="n98h-find" action="{{ n98_configurator_url }}" role="search">
         <label class="n98-vh" for="n98h-place">Wo ist dein Ort?</label>

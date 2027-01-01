@@ -27,14 +27,14 @@
   endcapture
 -%}
 {%- case request.locale.iso_code -%}
-  {%- when 'de' -%}{% render 'n98-home--de', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- when 'fr' -%}{% render 'n98-home--fr', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- when 'it' -%}{% render 'n98-home--it', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- when 'nb' -%}{% render 'n98-home--nb', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- when 'nl' -%}{% render 'n98-home--nl', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- when 'pl' -%}{% render 'n98-home--pl', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- when 'sv' -%}{% render 'n98-home--sv', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
-  {%- else -%}{% render 'n98-home--en', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks %}
+  {%- when 'de' -%}{% render 'n98-home--de', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- when 'fr' -%}{% render 'n98-home--fr', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- when 'it' -%}{% render 'n98-home--it', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- when 'nb' -%}{% render 'n98-home--nb', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- when 'nl' -%}{% render 'n98-home--nl', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- when 'pl' -%}{% render 'n98-home--pl', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- when 'sv' -%}{% render 'n98-home--sv', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
+  {%- else -%}{% render 'n98-home--en', n98_configurator_url: n98_configurator_url, n98_app_url: n98_app_url, n98_sid: section.id, n98_from: n98_from, n98_framed_from: n98_framed_from, n98_rating: n98_rating, n98_reviews: n98_reviews, n98_app_blocks: n98_app_blocks, n98_settings: section.settings %}
 {%- endcase -%}
 
 {% schema %}
@@ -56,6 +56,37 @@
       "label": "Map designer address (hero)",
       "default": "https://n98com.github.io/Etsy/shop.html",
       "info": "The homepage hero draws maps with the designer on this address."
+    },
+    {
+      "type": "select",
+      "id": "hero_style",
+      "label": "Hero",
+      "options": [
+        { "value": "room", "label": "Room photo" },
+        { "value": "drawing", "label": "Map being drawn" }
+      ],
+      "default": "room"
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image",
+      "label": "Room photo (wide, 2:1)",
+      "info": "Empty: the built in shelf scene. Keep the left part calm, the copy sits there."
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image_2",
+      "label": "Second room photo (fades in)"
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image_m",
+      "label": "Room photo on phones (4:5)"
+    },
+    {
+      "type": "image_picker",
+      "id": "room_image_m_2",
+      "label": "Second room photo on phones (4:5)"
     }
   ],
   "presets": [

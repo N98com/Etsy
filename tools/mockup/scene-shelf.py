@@ -7,6 +7,7 @@ POSTER = sys.argv[sys.argv.index('--poster') + 1] if '--poster' in sys.argv else
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/home/claude/scene/out.png'
 RES = float(sys.argv[sys.argv.index('--res') + 1]) if '--res' in sys.argv else 1.0
 WINE = '--wine' in sys.argv
+HERO = '--hero' in sys.argv   # wide 2:1 homepage hero: longer wall and shelf, group on the right, room for copy on the left
 SETTING = sys.argv[sys.argv.index('--setting') + 1] if '--setting' in sys.argv else 'greige'
 # room settings: wall, shelf wood (two grain tones), frame colour/metal, props
 SETTINGS = {
@@ -49,9 +50,10 @@ def box(name, size, loc, m, rot=(0, 0, 0)):
 
 # --- room: back wall, side walls of the niche, ceiling lip
 wall_m = mat('wall', S_['wall'], rough=0.92); noise_bump(wall_m, scale=180, strength=0.04)
-box('back', (2.4, 0.02, 1.8), (0, 0.31, 0.6), wall_m)
-box('left', (0.02, 0.6, 1.8), (-0.78, 0.05, 0.6), wall_m)
-box('right', (0.02, 0.6, 1.8), (0.78, 0.05, 0.6), wall_m)
+NICHE = 2.2 if HERO else 0.78
+box('back', (6.0 if HERO else 2.4, 0.02, 1.8), (0, 0.31, 0.6), wall_m)
+box('left', (0.02, 0.6, 1.8), (-NICHE, 0.05, 0.6), wall_m)
+box('right', (0.02, 0.6, 1.8), (NICHE, 0.05, 0.6), wall_m)
 # shelf: dark stained oak, with grain
 oak = mat('oak', (0.045, 0.034, 0.027), rough=0.45)
 nt = oak.node_tree; b = nt.nodes['Principled BSDF']
@@ -59,9 +61,10 @@ wave = nt.nodes.new('ShaderNodeTexWave'); wave.inputs['Scale'].default_value = 6
 wave.bands_direction = 'X'
 ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (*S_['wood'][0], 1); ramp.color_ramp.elements[1].color = (*S_['wood'][1], 1)
 nt.links.new(wave.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
-box('shelf', (1.56, 0.30, 0.045), (0, 0.155, -0.0225), oak)
+SHELF = 4.2 if HERO else 1.56
+box('shelf', (SHELF, 0.30, 0.045), (0, 0.155, -0.0225), oak)
 # a soft lower wall below the shelf
-box('below', (1.56, 0.02, 0.6), (0, 0.31, -0.35), wall_m)
+box('below', (SHELF, 0.02, 0.6), (0, 0.31, -0.35), wall_m)
 
 # --- frame leaning against the wall, with the print
 W, H, T, B = 0.42, 0.588, 0.018, 0.018          # print 50x70 scaled, frame depth and border
@@ -265,12 +268,14 @@ cam = bpy.context.object; sc.camera = cam; cam.data.lens = 38
 target = Vector((-0.05, 0.18, 0.34))
 if WINE:
     cam.location = (0.05, -1.05, 0.225); cam.data.lens = 44; target = Vector((0.06, 0.18, 0.28))
+if HERO:
+    cam.location = (-0.57, -2.22, 0.44); cam.data.lens = 35; target = Vector((-0.57, 0.31, 0.44))
 cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (Vector((cx, cy, cz)) - cam.location).length; cam.data.dof.aperture_fstop = 11.0
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 12; sc.cycles.transmission_bounces = 12; sc.cycles.volume_bounces = 2
-sc.render.resolution_x = int(1080 * RES); sc.render.resolution_y = int(1350 * RES)
+sc.render.resolution_x = int((2000 if HERO else 1080) * RES); sc.render.resolution_y = int((1000 if HERO else 1350) * RES)
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = 0.3
 sc.render.film_transparent = False
 sc.render.filepath = OUT
