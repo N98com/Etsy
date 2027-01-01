@@ -7,8 +7,8 @@
   "lat": 52.3702,
   "lon": 4.8952,
   "zoom": 1.15,
-  "id": "shelf-ams-parchment",
-  "palette": "parchment-sepia"
+  "id": "shelf-ams-bordeaux",
+  "palette": "bordeaux-gold"
  },
  {
   "w": 2400,
@@ -18,7 +18,7 @@
   "lat": 52.3702,
   "lon": 4.8952,
   "zoom": 1.15,
-  "id": "shelf-ams-champagne",
-  "palette": "champagne-dusk"
+  "id": "shelf-ams-navy",
+  "palette": "old-navy"
  }
 ]
