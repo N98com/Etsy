@@ -6,6 +6,7 @@ from mathutils import Vector
 POSTER = sys.argv[sys.argv.index('--poster') + 1] if '--poster' in sys.argv else '/tmp/shelf/shelf-ams-parchment.jpg'
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/home/claude/scene/out.png'
 RES = float(sys.argv[sys.argv.index('--res') + 1]) if '--res' in sys.argv else 1.0
+WINE = '--wine' in sys.argv
 SAMPLES = int(sys.argv[sys.argv.index('--samples') + 1]) if '--samples' in sys.argv else 64
 random.seed(7)
 
@@ -145,6 +146,50 @@ for k, (ang, length, yaw) in enumerate(stems):
     pl.data.materials.append(fib); f.material = 1
     pl.show_instancer_for_render = False
 
+# --- optional: a glass of red wine in place of the vase and pampas
+if WINE:
+    for o in list(bpy.data.objects):
+        if o.name.startswith(('vase', 'stem', 'plume')):
+            bpy.data.objects.remove(o, do_unlink=True)
+    def lathe(name, prof, loc, n=72, cap=False):
+        vs, fs = [], []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            for (r, z) in prof: vs.append((r * math.cos(a), r * math.sin(a), z))
+        L = len(prof)
+        for i in range(n):
+            for j in range(L - 1):
+                a0, a1 = i * L + j, ((i + 1) % n) * L + j
+                fs.append((a0, a1, a1 + 1, a0 + 1))
+        if cap:
+            top = len(vs); vs.append((0, 0, prof[-1][1])); bot = len(vs); vs.append((0, 0, prof[0][1]))
+            for i in range(n):
+                a0, a1 = i * L + L - 1, ((i + 1) % n) * L + L - 1
+                fs.append((a0, a1, top))
+                b0, b1 = i * L, ((i + 1) % n) * L
+                fs.append((b1, b0, bot))
+        me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+        for pp in me.polygons: pp.use_smooth = True
+        ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); ob.location = loc
+        return ob
+    gx, gy = -0.10, 0.03
+    bpy.data.objects.remove(gl, do_unlink=True)   # no glare over the map in this shot
+    glass_prof = [(0.0, 0.0), (0.037, 0.0), (0.038, 0.002), (0.030, 0.004), (0.006, 0.008), (0.0042, 0.02), (0.0038, 0.085),
+                  (0.006, 0.094), (0.016, 0.100), (0.030, 0.112), (0.040, 0.132), (0.0435, 0.152), (0.042, 0.175),
+                  (0.038, 0.198), (0.0345, 0.218)]
+    g = lathe('wineglass', glass_prof, (gx, gy, 0))
+    g.modifiers.new('s', 'SOLIDIFY').thickness = 0.0012
+    g.data.materials.append(mat('glass2', (1, 1, 1), rough=0.0, **{'Transmission Weight': 1.0, 'IOR': 1.5}))
+    wine_prof = [(0.0, 0.1005), (0.014, 0.1015), (0.028, 0.1125), (0.0385, 0.132), (0.0415, 0.148)]
+    w = lathe('wine', wine_prof, (gx, gy, 0), cap=True)
+    wm = bpy.data.materials.new('wine'); wm.use_nodes = True
+    wnt = wm.node_tree; wnt.nodes.remove(wnt.nodes['Principled BSDF'])
+    gb = wnt.nodes.new('ShaderNodeBsdfGlass'); gb.inputs['IOR'].default_value = 1.34; gb.inputs['Roughness'].default_value = 0.0
+    va = wnt.nodes.new('ShaderNodeVolumeAbsorption'); va.inputs['Color'].default_value = (0.7, 0.03, 0.07, 1); va.inputs['Density'].default_value = 45
+    outn = wnt.nodes['Material Output']
+    wnt.links.new(gb.outputs['BSDF'], outn.inputs['Surface']); wnt.links.new(va.outputs['Volume'], outn.inputs['Volume'])
+    w.data.materials.append(wm)
+
 # --- candles: smoky glass, wax, flame
 def candle(x, y):
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.036, depth=0.085, location=(x, y, 0.0425))
@@ -173,17 +218,19 @@ bpy.ops.object.light_add(type='AREA', location=(0.6, -1.2, 0.6))
 fl = bpy.context.object; fl.data.energy = 6; fl.data.size = 1.2; fl.data.color = (1.0, 0.85, 0.7)
 fl.rotation_euler = (math.radians(70), 0, math.radians(25))
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.02, 0.016, 0.013, 1)
+world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.09, 0.075, 0.06, 1) if WINE else (0.02, 0.016, 0.013, 1)
 
 # --- camera
 bpy.ops.object.camera_add(location=(0.0, -1.22, 0.40))
 cam = bpy.context.object; sc.camera = cam; cam.data.lens = 38
 target = Vector((-0.05, 0.18, 0.34))
+if WINE:
+    cam.location = (0.05, -1.05, 0.225); cam.data.lens = 44; target = Vector((0.06, 0.18, 0.28))
 cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (Vector((cx, cy, cz)) - cam.location).length; cam.data.dof.aperture_fstop = 11.0
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
-sc.cycles.max_bounces = 6; sc.cycles.transmission_bounces = 6
+sc.cycles.max_bounces = 12; sc.cycles.transmission_bounces = 12; sc.cycles.volume_bounces = 2
 sc.render.resolution_x = int(1080 * RES); sc.render.resolution_y = int(1350 * RES)
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = 0.3
 sc.render.film_transparent = False
