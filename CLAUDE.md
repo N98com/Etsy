@@ -80,6 +80,9 @@
   matches the room, render it full size via reel-assets (`tools/reel/reel.json`), warp it into the frame (inner corners measured
   from the photo), keep real objects in front only where they are dark, carry the room light over, and remove anything that
   hides the map or its name. The print must be fully readable. Deliver two palettes (one light, one dark) as JPG.
+  Photos from Pinterest or other people may not be used on the site or socials (copyright): instead build an original
+  scene in 3D with `tools/mockup/scene-shelf.py` (Blender as a Python module: `pip install bpy`; run
+  `python3 scene-shelf.py -- --poster <print.jpg> --out <png> --samples 64`, about 8 minutes on this machine).
 - Winter snow (theme V9 and later): `shopify/assets/n98-snow.js`, loaded from layout/theme.liquid when the theme setting
   `n98_snow` is on. It shows itself only from 1 to 31 December (visitor's date), every year, so the setting can stay on;
   `?snow=1` shows it on other days for testing. Each button's snow is a canvas inserted right after the button.
