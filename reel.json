@@ -1,24 +1,130 @@
 [
  {
+  "id": "ad-legend-ams",
   "w": 2400,
   "h": 3360,
   "place": "Amsterdam",
-  "country": "Netherlands",
-  "lat": 52.3702,
-  "lon": 4.8952,
-  "zoom": 1.15,
-  "id": "ad-ams-deep-teal",
-  "palette": "deep-teal"
+  "country": "Our places",
+  "lat": 52.3676,
+  "lon": 4.8936,
+  "zoom": 1.6,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3745,
+    "lon": 4.884,
+    "icon": "heart"
+   },
+   {
+    "lat": 52.36,
+    "lon": 4.8852,
+    "icon": "rings"
+   },
+   {
+    "lat": 52.364,
+    "lon": 4.906,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#a3461f",
+  "pinScale": 1.6
  },
  {
+  "id": "ad-baby-utrecht",
   "w": 2400,
   "h": 3360,
-  "place": "Amsterdam",
-  "country": "Netherlands",
-  "lat": 52.3702,
-  "lon": 4.8952,
+  "place": "Utrecht",
+  "country": "Where you were born",
+  "lat": 52.0907,
+  "lon": 5.1214,
+  "zoom": 1.6,
+  "palette": "glacier-mist",
+  "pins": [
+   {
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "icon": "star"
+   }
+  ],
+  "pinColor": "#c79a3b",
+  "pinScale": 1.6,
+  "mask": "circle"
+ },
+ {
+  "id": "ad-neon-berlin",
+  "w": 2400,
+  "h": 3360,
+  "place": "Berlin",
+  "country": "Germany",
+  "lat": 52.517,
+  "lon": 13.395,
   "zoom": 1.15,
-  "id": "ad-ams-rose-hour",
-  "palette": "rose-hour"
+  "palette": "neon-tokyo"
+ },
+ {
+  "id": "ad-circle-copenhagen",
+  "w": 2400,
+  "h": 3360,
+  "place": "Copenhagen",
+  "country": "Denmark",
+  "lat": 55.6786,
+  "lon": 12.5753,
+  "zoom": 1.2,
+  "palette": "deep-teal",
+  "mask": "circle"
+ },
+ {
+  "id": "ad-diamond-rome",
+  "w": 2400,
+  "h": 3360,
+  "place": "Rome",
+  "country": "Italy",
+  "lat": 41.9028,
+  "lon": 12.4964,
+  "zoom": 1.2,
+  "palette": "champagne-dusk",
+  "mask": "diamond"
+ },
+ {
+  "id": "ad-newhome-haarlem",
+  "w": 2400,
+  "h": 3360,
+  "place": "Haarlem",
+  "country": "Our first home",
+  "lat": 52.3812,
+  "lon": 4.6368,
+  "zoom": 2.2,
+  "palette": "parchment-sepia",
+  "pins": [
+   {
+    "lat": 52.3812,
+    "lon": 4.6368,
+    "icon": "house"
+   }
+  ],
+  "pinColor": "#7a3b1c",
+  "pinScale": 1.6
+ },
+ {
+  "id": "ad-blueprint-rotterdam",
+  "w": 2400,
+  "h": 3360,
+  "place": "Rotterdam",
+  "country": "Netherlands",
+  "lat": 51.918,
+  "lon": 4.483,
+  "zoom": 1.15,
+  "palette": "steel-blue"
+ },
+ {
+  "id": "ad-lisbon-terracotta",
+  "w": 2400,
+  "h": 3360,
+  "place": "Lisbon",
+  "country": "Portugal",
+  "lat": 38.7139,
+  "lon": -9.1394,
+  "zoom": 1.15,
+  "palette": "terracotta-sun"
  }
 ]
