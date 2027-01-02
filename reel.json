@@ -1,68 +1,80 @@
 [
  {
+  "id": "ad-heart-paris",
   "w": 2400,
   "h": 3360,
   "place": "Paris",
-  "country": "France",
+  "country": "Where we met",
   "lat": 48.8566,
-  "lon": 2.3522,
-  "zoom": 1.15,
-  "id": "ad-paris-rose-hour",
-  "palette": "rose-hour"
+  "lon": 2.3422,
+  "zoom": 1.2,
+  "palette": "rose-hour",
+  "mask": "heart",
+  "pins": [
+   {
+    "lat": 48.853,
+    "lon": 2.3499,
+    "icon": "heartpin"
+   }
+  ],
+  "pinColor": "#f6d3d6",
+  "pinScale": 1.5
  },
  {
+  "id": "ad-duo",
   "w": 2400,
   "h": 3360,
-  "place": "Rome",
-  "country": "Italy",
-  "lat": 41.9028,
-  "lon": 12.4964,
-  "zoom": 1.15,
-  "id": "ad-rome-champagne-dusk",
-  "palette": "champagne-dusk"
+  "multi": {
+   "arrangement": "duo",
+   "title": "Our story",
+   "panels": [
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Where we met · 2016",
+     "palette": "bordeaux-gold"
+    },
+    {
+     "place": "Lisbon",
+     "lat": 38.7139,
+     "lon": -9.1394,
+     "line": "Where we said yes · 2021",
+     "palette": "champagne-dusk"
+    }
+   ]
+  }
  },
  {
+  "id": "ad-trio",
   "w": 2400,
   "h": 3360,
-  "place": "Barcelona",
-  "country": "Spain",
-  "lat": 41.3874,
-  "lon": 2.1686,
-  "zoom": 1.15,
-  "id": "ad-barcelona-deep-teal",
-  "palette": "deep-teal"
- },
- {
-  "w": 2400,
-  "h": 3360,
-  "place": "Lisbon",
-  "country": "Portugal",
-  "lat": 38.7223,
-  "lon": -9.1393,
-  "zoom": 1.15,
-  "id": "ad-lisbon-midnight-copper",
-  "palette": "midnight-copper"
- },
- {
-  "w": 2400,
-  "h": 3360,
-  "place": "Copenhagen",
-  "country": "Denmark",
-  "lat": 55.6761,
-  "lon": 12.5683,
-  "zoom": 1.15,
-  "id": "ad-copenhagen-royal-velvet",
-  "palette": "royal-velvet"
- },
- {
-  "w": 2400,
-  "h": 3360,
-  "place": "Chicago",
-  "country": "United States",
-  "lat": 41.8781,
-  "lon": -87.6298,
-  "zoom": 1.15,
-  "id": "ad-chicago-parchment-sepia",
-  "palette": "parchment-sepia"
+  "multi": {
+   "arrangement": "trio",
+   "title": "Our places",
+   "panels": [
+    {
+     "place": "Barcelona",
+     "lat": 41.391,
+     "lon": 2.17,
+     "line": "Where we met",
+     "palette": "deep-teal"
+    },
+    {
+     "place": "Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "line": "Where we said yes",
+     "palette": "terracotta-sun"
+    },
+    {
+     "place": "Amsterdam",
+     "lat": 52.3702,
+     "lon": 4.8952,
+     "line": "Home",
+     "palette": "old-navy"
+    }
+   ]
+  }
  }
 ]
