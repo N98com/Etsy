@@ -93,6 +93,8 @@ gl = bpy.context.object; gl.scale = (W, H, 1); bpy.ops.object.transform_apply(sc
 gm = mat('glass', (1, 1, 1), rough=0.02, **{'Transmission Weight': 1.0, 'IOR': 1.45}); gl.data.materials.append(gm)
 gl.visible_shadow = False
 bpy.data.objects.remove(gl, do_unlink=True)   # no glass: no glare over the map, the print must read clearly
+if '--noframe' in sys.argv:   # empty wall, for before and after images
+    for o in list(pivot.children): o.hide_render = True
 
 # --- vase: turned profile, dark bronze ceramic with a speckled glaze
 prof = [(0.0, 0.0), (0.055, 0.0), (0.085, 0.03), (0.105, 0.12), (0.108, 0.2), (0.095, 0.28), (0.07, 0.34), (0.045, 0.375), (0.042, 0.395), (0.047, 0.405)]
